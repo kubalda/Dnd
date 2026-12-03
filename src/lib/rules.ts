@@ -1,0 +1,103 @@
+import raw from '../../pravidla-cz.json';
+import { extractLinks, toPlainText } from './markdown';
+import { normalize } from './text';
+
+export interface Rule {
+  id: string;
+  /** název */
+  t: string;
+  /** kategorie */
+  c: string;
+  /** anglický název */
+  en: string;
+  /** klíčová slova (čárkami oddělená) */
+  k: string;
+  /** text (markdown) */
+  b: string;
+}
+
+export const RULES: Rule[] = raw as Rule[];
+export const RULE_BY_ID = new Map(RULES.map((r) => [r.id, r]));
+
+/** Kategorie v pořadí prvního výskytu. */
+export const CATEGORIES: string[] = Array.from(new Set(RULES.map((r) => r.c)));
+
+export const RULES_BY_CATEGORY: Record<string, Rule[]> = Object.fromEntries(
+  CATEGORIES.map((c) => [c, RULES.filter((r) => r.c === c)]),
+);
+
+export function getRule(id: string): Rule | undefined {
+  return RULE_BY_ID.get(id);
+}
+
+/** Zpětné odkazy: id → hesla, která na něj odkazují. */
+export const BACKLINKS: Map<string, Rule[]> = (() => {
+  const m = new Map<string, Rule[]>();
+  for (const r of RULES) {
+    const seen = new Set<string>();
+    for (const l of extractLinks(r.b)) {
+      if (seen.has(l.target) || l.target === r.id) continue;
+      seen.add(l.target);
+      if (!m.has(l.target)) m.set(l.target, []);
+      m.get(l.target)!.push(r);
+    }
+  }
+  return m;
+})();
+
+/** Neplatné odkazy v pravidlech (pro kontrolu kvality – má být prázdné). */
+export function brokenRuleLinks(): { from: string; target: string }[] {
+  const out: { from: string; target: string }[] = [];
+  for (const r of RULES) for (const l of extractLinks(r.b)) if (!RULE_BY_ID.has(l.target)) out.push({ from: r.id, target: l.target });
+  return out;
+}
+
+export function rulePlainText(r: Rule): string {
+  return toPlainText(r.b, (id) => RULE_BY_ID.get(id)?.t ?? id);
+}
+
+/** Prvních pár řádků hesla pro náhled. */
+export function rulePreview(r: Rule, maxChars = 240): string {
+  // náhled bez tabulek (pokud zbude rozumné množství textu)
+  const noTables = { ...r, b: r.b.split('\n').filter((l) => !l.trim().startsWith('|')).join('\n') };
+  const src = rulePlainText(noTables).replace(/\s+/g, ' ').trim().length > 60 ? noTables : r;
+  const text = rulePlainText(src)
+    .split('\n')
+    .filter((l) => l.trim())
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (text.length <= maxChars) return text;
+  const cut = text.slice(0, maxChars);
+  return cut.slice(0, cut.lastIndexOf(' ')) + '…';
+}
+
+export function neighbours(id: string): { prev?: Rule; next?: Rule } {
+  const i = RULES.findIndex((r) => r.id === id);
+  if (i < 0) return {};
+  return { prev: RULES[i - 1], next: RULES[i + 1] };
+}
+
+const BY_NAME = (() => {
+  const m = new Map<string, Rule>();
+  for (const r of RULES) {
+    m.set(normalize(r.t), r);
+    for (const en of r.en.split(',')) m.set(normalize(en.trim()), r);
+  }
+  return m;
+})();
+
+/**
+ * Najde heslo podle id, českého nebo anglického názvu (bez diakritiky).
+ * Používá se pro odkazy [[Ohnivá koule]] v textech světa.
+ */
+export function findRule(target: string): Rule | undefined {
+  return RULE_BY_ID.get(target) ?? BY_NAME.get(normalize(target.trim()));
+}
+
+export function keywordsOf(r: Rule): string[] {
+  return r.k
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+}

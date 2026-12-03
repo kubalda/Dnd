@@ -1,0 +1,766 @@
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Hero } from '../components/Hero';
+import { RuleMarkdown } from '../components/Links';
+import {
+  abilityMod, allSkillProficiencies, defaultAssign, derive, extraSkillCount, fixedSkills, fmtSpeed, isWeaponProficient, newCharacter,
+  pointBuyCost, POINT_BUDGET, POINT_COST, racialBonuses, roll4d6, STANDARD_ARRAY, baseAbilities, clampLevel, type AbilityMethod, type Character,
+} from '../lib/character/calc';
+import {
+  ABILITIES, ABILITY_INFO, ALIGNMENTS, ARMOR_TYPE_LABEL, ARMORS, BACKGROUND_BY_ID, BACKGROUNDS, CLASS_BY_ID, CLASSES, DRAGON_ANCESTRIES,
+  FIGHTING_STYLES, RACE_BY_ID, RACES, SKILL_BY_ID, SKILLS, SPELL_SUGGESTIONS, WEAPONS, type Ability, type ClassId, type SkillId,
+} from '../lib/character/data';
+import { getRule } from '../lib/rules';
+import { href, navigate } from '../lib/router';
+import { fmtMod } from '../lib/text';
+import { pickScene } from '../scenes/themes';
+import { useStore } from '../store';
+import type { SceneId } from '../scenes/scenes';
+
+const STEPS = ['Rasa', 'Zázemí', 'Povolání', 'Vlastnosti', 'Výbava', 'Popis', 'Hotovo'];
+
+export function newId() {
+  return 'p-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+}
+
+/* ------------------------------------------------------------------ */
+/* Pomocné komponenty                                                  */
+/* ------------------------------------------------------------------ */
+
+function RuleBox({ id, title }: { id: string; title?: string }) {
+  const r = getRule(id);
+  const [open, setOpen] = useState(false);
+  if (!r) return null;
+  return (
+    <aside className={`rule-box ${open ? 'open' : ''}`}>
+      <div className="rule-box-head">
+        <span className="pv-kicker">Z pravidel</span>
+        <strong>{title ?? r.t}</strong>
+        <a className="small" href={href.rule(r.id)} target="_blank" rel="noreferrer">Celé heslo →</a>
+      </div>
+      <div className="rule-box-body">
+        <RuleMarkdown src={r.b} />
+      </div>
+      <button type="button" className="linkish small" onClick={() => setOpen((o) => !o)}>{open ? 'Méně' : 'Zobrazit celé zde'}</button>
+    </aside>
+  );
+}
+
+function Choice({ selected, onClick, title, sub, children }: { selected: boolean; onClick: () => void; title: ReactNode; sub?: ReactNode; children?: ReactNode }) {
+  return (
+    <button type="button" className={`choice ${selected ? 'selected' : ''}`} aria-pressed={selected} onClick={onClick}>
+      <strong>{title}</strong>
+      {sub && <span className="choice-sub">{sub}</span>}
+      {children}
+    </button>
+  );
+}
+
+function bonusText(b: Partial<Record<Ability, number>>) {
+  const entries = ABILITIES.filter((a) => b[a]).map((a) => `${ABILITY_INFO[a].short} ${fmtMod(b[a]!)}`);
+  return entries.length === 6 ? '+1 ke všem' : entries.join(', ');
+}
+
+function toggleIn<T>(arr: T[], v: T, max: number): T[] {
+  if (arr.includes(v)) return arr.filter((x) => x !== v);
+  if (arr.length >= max) return arr;
+  return [...arr, v];
+}
+
+/* ------------------------------------------------------------------ */
+/* Kroky                                                               */
+/* ------------------------------------------------------------------ */
+
+type Upd = (patch: Partial<Character>) => void;
+
+function StepRace({ c, upd }: { c: Character; upd: Upd }) {
+  const race = RACE_BY_ID[c.race];
+  return (
+    <>
+      <h2 className="step-title">1 · Rasa</h2>
+      <div className="choices">
+        {RACES.map((r) => (
+          <Choice key={r.id} selected={c.race === r.id} onClick={() => upd({ race: r.id, halfElfAbilities: [], halfElfSkills: [] })} title={r.name} sub={`${bonusText(r.bonuses)}${r.choice ? ' a +1 ke dvěma' : ''} · ${fmtSpeed(r.speed)}`} />
+        ))}
+      </div>
+      <div className="step-detail">
+        <div>
+          <h3>{race.name}</h3>
+          <dl className="dl">
+            <dt>Vlastnosti</dt><dd>{bonusText(race.bonuses)}{race.choice ? ' + dvě další dle volby +1' : ''}</dd>
+            <dt>Velikost</dt><dd>{race.size}</dd>
+            <dt>Rychlost</dt><dd>{fmtSpeed(race.speed)}</dd>
+            {race.skills.length > 0 && (<><dt>Dovednosti</dt><dd>{race.skills.map((s) => SKILL_BY_ID[s].name).join(', ')}</dd></>)}
+            <dt>Jazyky</dt><dd>{race.languages.join(', ')}</dd>
+          </dl>
+          {race.traits.length > 0 && <ul className="traits">{race.traits.map((t) => <li key={t}>{t}</li>)}</ul>}
+
+          {race.choice && (
+            <div className="subchoice">
+              <h4>+1 ke dvěma vlastnostem (kromě Charismy) <span className="muted small">{c.halfElfAbilities.length}/2</span></h4>
+              <div className="checks">
+                {ABILITIES.filter((a) => a !== 'cha').map((a) => (
+                  <label key={a} className={`check ${c.halfElfAbilities.includes(a) ? 'on' : ''}`}>
+                    <input type="checkbox" checked={c.halfElfAbilities.includes(a)} disabled={!c.halfElfAbilities.includes(a) && c.halfElfAbilities.length >= 2} onChange={() => upd({ halfElfAbilities: toggleIn(c.halfElfAbilities, a, 2) })} />
+                    {ABILITY_INFO[a].name}
+                  </label>
+                ))}
+              </div>
+              <h4>Všestrannost: dvě dovednosti <span className="muted small">{c.halfElfSkills.length}/2</span></h4>
+              <div className="checks">
+                {SKILLS.map((s) => (
+                  <label key={s.id} className={`check ${c.halfElfSkills.includes(s.id) ? 'on' : ''}`}>
+                    <input type="checkbox" checked={c.halfElfSkills.includes(s.id)} disabled={!c.halfElfSkills.includes(s.id) && c.halfElfSkills.length >= 2} onChange={() => upd({ halfElfSkills: toggleIn(c.halfElfSkills, s.id, 2) })} />
+                    {s.name} <span className="muted small">{ABILITY_INFO[s.ability].short}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
+          {c.race === 'drakorozeny' && (
+            <div className="subchoice">
+              <h4>Dračí předek</h4>
+              <div className="table-wrap">
+                <table className="table-pick">
+                  <thead><tr><th></th><th>Drak</th><th>Zranění</th><th>Dechová zbraň</th><th>Záchrana</th></tr></thead>
+                  <tbody>
+                    {DRAGON_ANCESTRIES.map((d) => (
+                      <tr key={d.id} className={c.dragonAncestry === d.id ? 'on' : ''} onClick={() => upd({ dragonAncestry: d.id })}>
+                        <td><input type="radio" name="anc" checked={c.dragonAncestry === d.id} onChange={() => upd({ dragonAncestry: d.id })} aria-label={d.name} /></td>
+                        <td>{d.name}</td><td>{d.damage}</td><td>{d.area}</td><td>{ABILITY_INFO[d.save].short}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </div>
+        <RuleBox id={race.ruleId} />
+      </div>
+    </>
+  );
+}
+
+function StepBackground({ c, upd }: { c: Character; upd: Upd }) {
+  const bg = BACKGROUND_BY_ID[c.background];
+  const raceSkills = fixedSkills({ ...c, background: 'vlastni', customBgSkills: [] });
+  return (
+    <>
+      <h2 className="step-title">2 · Zázemí</h2>
+      <div className="choices">
+        {BACKGROUNDS.map((b) => (
+          <Choice key={b.id} selected={c.background === b.id} onClick={() => upd({ background: b.id, ...(b.id === 'vlastni' ? {} : { customBgSkills: [] }), money: '' })} title={b.name} sub={b.skills.length ? b.skills.map((s) => SKILL_BY_ID[s].name).join(', ') : '2 libovolné dovednosti'} />
+        ))}
+      </div>
+      <div className="step-detail">
+        <div>
+          <h3>{bg.name}</h3>
+          <dl className="dl">
+            <dt>Dovednosti</dt>
+            <dd>
+              {bg.skills.length ? bg.skills.map((s) => (
+                <span key={s}>{SKILL_BY_ID[s].name}{raceSkills.has(s) && <em className="warn small"> (už máš z rasy – za překryv si v kroku Povolání vybereš jinou)</em>}{' '}</span>
+              )) : 'dvě libovolné'}
+            </dd>
+            <dt>Nástroje a jazyky</dt><dd>{bg.other}</dd>
+            <dt>Výbava</dt><dd>{bg.equipment}, {bg.money} zl</dd>
+            <dt>Zvláštní výhoda</dt><dd>{bg.feature}</dd>
+          </dl>
+          {c.background === 'vlastni' && (
+            <div className="subchoice">
+              <h4>Vyber 2 dovednosti <span className="muted small">{c.customBgSkills.length}/2</span></h4>
+              <div className="checks">
+                {SKILLS.map((s) => {
+                  const fromRace = raceSkills.has(s.id);
+                  return (
+                    <label key={s.id} className={`check ${c.customBgSkills.includes(s.id) ? 'on' : ''} ${fromRace ? 'dim' : ''}`}>
+                      <input type="checkbox" checked={c.customBgSkills.includes(s.id)} disabled={fromRace || (!c.customBgSkills.includes(s.id) && c.customBgSkills.length >= 2)} onChange={() => upd({ customBgSkills: toggleIn(c.customBgSkills, s.id, 2) })} />
+                      {s.name} {fromRace && <span className="tag">z rasy</span>}
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+        <RuleBox id="zazemi" />
+      </div>
+    </>
+  );
+}
+
+function SpellPicker({ c, upd }: { c: Character; upd: Upd }) {
+  const [name, setName] = useState('');
+  const [lvl, setLvl] = useState(0);
+  const cls = CLASS_BY_ID[c.classId];
+  const sugg = SPELL_SUGGESTIONS.filter((s) => s.classes.includes(c.classId) && !c.spells.some((x) => x.name === s.name));
+  const add = (n: string, l: number) => n.trim() && upd({ spells: [...c.spells, { name: n.trim(), level: l }].sort((a, b) => a.level - b.level || a.name.localeCompare(b.name, 'cs')) });
+  return (
+    <div className="subchoice">
+      <h4>Triky a kouzla <span className="muted small">{cls.spellcasting?.cantrips ? `${cls.spellcasting.cantrips} triky, ` : ''}{cls.spellcasting?.known}</span></h4>
+      {c.spells.length > 0 && (
+        <ul className="chips">
+          {c.spells.map((s, i) => (
+            <li key={i} className="chip">
+              {s.level === 0 ? 'trik' : `${s.level}.`} · {s.name}
+              <button type="button" className="chip-x" aria-label={`Odebrat ${s.name}`} onClick={() => upd({ spells: c.spells.filter((_, j) => j !== i) })}>×</button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {sugg.length > 0 && (
+        <div className="sugg">
+          <span className="muted small">Přidat:</span>
+          {sugg.map((s) => (
+            <button type="button" key={s.name} className="chip chip-btn" onClick={() => add(s.name, s.level)}>
+              + {s.name} <span className="muted small">{s.level === 0 ? 'trik' : `${s.level}. st.`}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="inline-form">
+        <input className="input" placeholder="Jiné kouzlo…" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); add(name, lvl); setName(''); } }} />
+        <select className="input input-inline" value={lvl} onChange={(e) => setLvl(+e.target.value)} aria-label="Stupeň kouzla">
+          {Array.from({ length: 10 }, (_, i) => <option key={i} value={i}>{i === 0 ? 'trik' : `${i}. stupeň`}</option>)}
+        </select>
+        <button type="button" className="btn" onClick={() => { add(name, lvl); setName(''); }}>Přidat</button>
+      </div>
+    </div>
+  );
+}
+
+function StepClass({ c, upd }: { c: Character; upd: Upd }) {
+  const cls = CLASS_BY_ID[c.classId];
+  const fixed = fixedSkills(c);
+  const list = cls.skillList ?? SKILLS.map((s) => s.id);
+  const extraN = extraSkillCount(c);
+  const chosen = c.classSkills.filter((s) => list.includes(s) && !fixed.has(s));
+  const profs = allSkillProficiencies(c);
+  const pickClass = (id: ClassId) => {
+    const d = CLASS_BY_ID[id].defaults;
+    upd({
+      classId: id, classSkills: [], extraSkills: [], expertise: [], spells: [],
+      armor: d.armor, shield: d.shield, weapons: [...d.weapons], gear: d.gear,
+      stdAssign: defaultAssign(CLASS_BY_ID[id].priority),
+    });
+  };
+  const sourceLabel = (s: SkillId) => (fixed.get(s) === 'rasa' ? 'z rasy' : 'ze zázemí');
+  return (
+    <>
+      <h2 className="step-title">3 · Povolání</h2>
+      <div className="choices choices-12">
+        {CLASSES.map((k) => (
+          <Choice key={k.id} selected={c.classId === k.id} onClick={() => pickClass(k.id)} title={k.name} sub={`k${k.hitDie} · ${k.primary}`} />
+        ))}
+      </div>
+      <div className="step-detail">
+        <div>
+          <h3>{cls.name}</h3>
+          <dl className="dl">
+            <dt>Kostka životů</dt><dd>k{cls.hitDie}</dd>
+            <dt>Záchrany</dt><dd>{cls.saves.map((a) => ABILITY_INFO[a].name).join(', ')}</dd>
+            <dt>Zbroje</dt><dd>{cls.armorText}</dd>
+            <dt>Zbraně</dt><dd>{cls.weaponsText}</dd>
+            {cls.tools && (<><dt>Nástroje</dt><dd>{cls.tools}</dd></>)}
+          </dl>
+          <h4>Schopnosti 1. úrovně</h4>
+          <ul className="traits">{cls.features.map((f) => <li key={f.name}><strong>{f.name}:</strong> {f.text}</li>)}</ul>
+
+          <div className="subchoice">
+            <h4>
+              Dovednosti: vyber {cls.skillCount} {cls.skillList ? 'ze seznamu povolání' : '(libovolné)'} <span className="muted small">{Math.min(chosen.length, cls.skillCount)}/{cls.skillCount}</span>
+            </h4>
+            <div className="checks">
+              {list.map((s) => {
+                const owned = fixed.has(s);
+                const on = chosen.includes(s);
+                return (
+                  <label key={s} className={`check ${on ? 'on' : ''} ${owned ? 'dim' : ''}`}>
+                    <input type="checkbox" checked={owned || on} disabled={owned || (!on && chosen.length >= cls.skillCount)} onChange={() => upd({ classSkills: toggleIn(chosen, s, cls.skillCount) })} />
+                    {SKILL_BY_ID[s].name} <span className="muted small">{ABILITY_INFO[SKILL_BY_ID[s].ability].short}</span>
+                    {owned && <span className="tag">{sourceLabel(s)}</span>}
+                  </label>
+                );
+              })}
+            </div>
+          </div>
+
+          {extraN > 0 && (
+            <div className="subchoice subchoice-extra">
+              <h4>Náhradní dovednost{extraN > 1 ? 'i' : ''}: vyber {extraN} libovolné <span className="muted small">{c.extraSkills.filter((s) => !fixed.has(s) && !chosen.includes(s)).length}/{extraN}</span></h4>
+              <p className="muted small">Za každou dovednost, která se kryje (rasa a zázemí, nebo nedostatek volných v seznamu povolání), smíš vybrat jinou.</p>
+              <div className="checks">
+                {SKILLS.filter((s) => !fixed.has(s.id) && !chosen.includes(s.id)).map((s) => {
+                  const ex = c.extraSkills.filter((x) => !fixed.has(x) && !chosen.includes(x));
+                  const on = ex.includes(s.id);
+                  return (
+                    <label key={s.id} className={`check ${on ? 'on' : ''}`}>
+                      <input type="checkbox" checked={on} disabled={!on && ex.length >= extraN} onChange={() => upd({ extraSkills: toggleIn(ex, s.id, extraN) })} />
+                      {s.name}
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {c.classId === 'bojovnik' && (
+            <div className="subchoice">
+              <h4>Bojový styl</h4>
+              <div className="radios">
+                {FIGHTING_STYLES.map((f) => (
+                  <label key={f.id} className={`radio ${c.fightingStyle === f.id ? 'on' : ''}`}>
+                    <input type="radio" name="fs" checked={c.fightingStyle === f.id} onChange={() => upd({ fightingStyle: f.id })} />
+                    <strong>{f.name}</strong> <span className="muted small">{f.text}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {c.classId === 'tulak' && (
+            <div className="subchoice">
+              <h4>Odbornost: 2 zdatné dovednosti nebo zlodějské náčiní <span className="muted small">{c.expertise.length}/2</span></h4>
+              <div className="checks">
+                {[...profs.keys()].map((s) => (
+                  <label key={s} className={`check ${c.expertise.includes(s) ? 'on' : ''}`}>
+                    <input type="checkbox" checked={c.expertise.includes(s)} disabled={!c.expertise.includes(s) && c.expertise.length >= 2} onChange={() => upd({ expertise: toggleIn(c.expertise, s, 2) })} />
+                    {SKILL_BY_ID[s].name}
+                  </label>
+                ))}
+                <label className={`check ${c.expertise.includes('naradi') ? 'on' : ''}`}>
+                  <input type="checkbox" checked={c.expertise.includes('naradi')} disabled={!c.expertise.includes('naradi') && c.expertise.length >= 2} onChange={() => upd({ expertise: toggleIn(c.expertise, 'naradi' as const, 2) })} />
+                  zlodějské náčiní
+                </label>
+              </div>
+            </div>
+          )}
+
+          {cls.spellcasting && <SpellPicker c={c} upd={upd} />}
+        </div>
+        <RuleBox id={cls.ruleId} />
+      </div>
+    </>
+  );
+}
+
+function StepAbilities({ c, upd }: { c: Character; upd: Upd }) {
+  const base = baseAbilities(c);
+  const bon = racialBonuses(c);
+  const cls = CLASS_BY_ID[c.classId];
+  const spent = pointBuyCost(c.pointBuy);
+  const methods: { id: AbilityMethod; label: string }[] = [
+    { id: 'standard', label: 'Standardní sada' },
+    { id: 'pointbuy', label: 'Nákup bodů' },
+    { id: 'roll', label: 'Házení 4k6' },
+  ];
+  // výběr s prohozením: přiřazení indexu vlastnosti, druhá vlastnost si vezme původní
+  const swapAssign = (key: 'stdAssign' | 'rollAssign', a: Ability, idx: number) => {
+    const cur = { ...c[key] };
+    const other = ABILITIES.find((x) => cur[x] === idx);
+    if (other) cur[other] = cur[a];
+    cur[a] = idx;
+    upd({ [key]: cur } as Partial<Character>);
+  };
+  const rollAll = () => upd({ rolls: Array.from({ length: 6 }, () => roll4d6()).sort((a, b) => b.total - a.total), rollAssign: defaultAssign(cls.priority) });
+
+  return (
+    <>
+      <h2 className="step-title">4 · Vlastnosti</h2>
+      <div className="seg seg-big" role="tablist">
+        {methods.map((m) => (
+          <button key={m.id} type="button" role="tab" aria-selected={c.abilityMethod === m.id} className={c.abilityMethod === m.id ? 'on' : ''} onClick={() => upd({ abilityMethod: m.id, ...(m.id === 'roll' && c.rolls.length === 0 ? { rolls: Array.from({ length: 6 }, () => roll4d6()).sort((a, b) => b.total - a.total), rollAssign: defaultAssign(cls.priority) } : {}) })}>
+            {m.label}
+          </button>
+        ))}
+      </div>
+      <div className="step-detail">
+        <div>
+          {c.abilityMethod === 'standard' && (
+            <p className="muted">Rozděl hodnoty {STANDARD_ARRAY.join(', ')} mezi šest vlastností. Když vybereš hodnotu, kterou už má jiná vlastnost, prohodí se. <button type="button" className="linkish" onClick={() => upd({ stdAssign: defaultAssign(cls.priority) })}>Doporučené rozdělení ({cls.name.toLowerCase()})</button></p>
+          )}
+          {c.abilityMethod === 'pointbuy' && (
+            <p className={spent > POINT_BUDGET ? 'warn' : 'muted'}>
+              Utraceno <strong>{spent}</strong> z {POINT_BUDGET} bodů (zbývá {POINT_BUDGET - spent}). Ceny: {Object.entries(POINT_COST).map(([k, v]) => `${k} = ${v}`).join(', ')}.
+            </p>
+          )}
+          {c.abilityMethod === 'roll' && (
+            <div className="rolls">
+              <div className="roll-list">
+                {c.rolls.map((r, i) => {
+                  const low = r.dice.indexOf(Math.min(...r.dice));
+                  return (
+                    <div key={i} className="roll">
+                      {r.dice.map((d, j) => <span key={j} className={`die ${j === low ? 'struck' : ''}`}>{d}</span>)}
+                      <strong>= {r.total}</strong>
+                    </div>
+                  );
+                })}
+              </div>
+              <button type="button" className="btn" onClick={rollAll}>🎲 Hodit znovu (6 × 4k6)</button>
+            </div>
+          )}
+          <div className="table-wrap">
+            <table className="ab-table">
+              <thead>
+                <tr><th>Vlastnost</th><th>Základ</th><th>Rasa</th><th>Celkem</th><th>Oprava</th></tr>
+              </thead>
+              <tbody>
+                {ABILITIES.map((a) => {
+                  const total = base[a] + bon[a];
+                  return (
+                    <tr key={a}>
+                      <th scope="row">{ABILITY_INFO[a].name} <span className="muted small">{ABILITY_INFO[a].short}</span>{cls.saves.includes(a) && <span className="tag" title="záchranný hod povolání">záchrana</span>}</th>
+                      <td>
+                        {c.abilityMethod === 'standard' && (
+                          <select className="input input-inline" value={c.stdAssign[a]} onChange={(e) => swapAssign('stdAssign', a, +e.target.value)} aria-label={ABILITY_INFO[a].name}>
+                            {STANDARD_ARRAY.map((v, i) => <option key={i} value={i}>{v}</option>)}
+                          </select>
+                        )}
+                        {c.abilityMethod === 'pointbuy' && (
+                          <div className="stepper">
+                            <button type="button" aria-label={`Snížit ${ABILITY_INFO[a].name}`} disabled={c.pointBuy[a] <= 8} onClick={() => upd({ pointBuy: { ...c.pointBuy, [a]: c.pointBuy[a] - 1 } })}>−</button>
+                            <span>{c.pointBuy[a]}</span>
+                            <button type="button" aria-label={`Zvýšit ${ABILITY_INFO[a].name}`} disabled={c.pointBuy[a] >= 15 || spent - POINT_COST[c.pointBuy[a]] + POINT_COST[c.pointBuy[a] + 1] > POINT_BUDGET} onClick={() => upd({ pointBuy: { ...c.pointBuy, [a]: c.pointBuy[a] + 1 } })}>+</button>
+                          </div>
+                        )}
+                        {c.abilityMethod === 'roll' && (
+                          <select className="input input-inline" value={c.rollAssign[a]} onChange={(e) => swapAssign('rollAssign', a, +e.target.value)} aria-label={ABILITY_INFO[a].name}>
+                            {c.rolls.map((r, i) => <option key={i} value={i}>{r.total} ({i + 1}. hod)</option>)}
+                          </select>
+                        )}
+                      </td>
+                      <td>{bon[a] ? fmtMod(bon[a]) : '–'}</td>
+                      <td><strong>{total}</strong></td>
+                      <td><span className="mod-pill">{fmtMod(abilityMod(total))}</span></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          {RACE_BY_ID[c.race].choice && c.halfElfAbilities.length < 2 && <p className="warn small">Půlelf: v kroku Rasa ještě vyber dvě vlastnosti pro +1.</p>}
+        </div>
+        <RuleBox id="urceni-vlastnosti" />
+      </div>
+    </>
+  );
+}
+
+function StepEquipment({ c, upd }: { c: Character; upd: Upd }) {
+  const cls = CLASS_BY_ID[c.classId];
+  const bg = BACKGROUND_BY_ID[c.background];
+  const d = derive(c);
+  const groups: { title: string; filter: (w: (typeof WEAPONS)[number]) => boolean }[] = [
+    { title: 'Jednoduché na blízko', filter: (w) => w.cat === 'simple' && !w.ranged },
+    { title: 'Jednoduché na dálku', filter: (w) => w.cat === 'simple' && w.ranged },
+    { title: 'Válečné na blízko', filter: (w) => w.cat === 'martial' && !w.ranged },
+    { title: 'Válečné na dálku', filter: (w) => w.cat === 'martial' && w.ranged },
+  ];
+  const armor = c.armor ? ARMORS.find((a) => a.id === c.armor) : undefined;
+  const armorProf = !armor || cls.armor.includes(armor.type);
+  return (
+    <>
+      <h2 className="step-title">5 · Výbava</h2>
+      <div className="step-detail">
+        <div>
+          <div className="form-grid">
+            <label className="field">
+              <span>Zbroj</span>
+              <select className="input" value={c.armor} onChange={(e) => upd({ armor: e.target.value })}>
+                <option value="">bez zbroje</option>
+                {(['light', 'medium', 'heavy'] as const).map((t) => (
+                  <optgroup key={t} label={`${ARMOR_TYPE_LABEL[t]}${cls.armor.includes(t) ? '' : ' (bez zdatnosti)'}`}>
+                    {ARMORS.filter((a) => a.type === t).map((a) => (
+                      <option key={a.id} value={a.id}>{a.name} – OČ {a.base}{t === 'light' ? ' + OBR' : t === 'medium' ? ' + OBR (max 2)' : ''}{a.strReq ? `, SIL ${a.strReq}` : ''}</option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+              {!armorProf && <small className="warn">{cls.name} není zdatný v této zbroji: nevýhoda na SIL a OBR, nemůže sesílat kouzla.</small>}
+            </label>
+            <label className="field field-check">
+              <input type="checkbox" checked={c.shield} onChange={(e) => upd({ shield: e.target.checked })} /> <span>Štít (+2 OČ)</span>
+              {c.shield && !cls.shields && <small className="warn">Bez zdatnosti ve štítech.</small>}
+            </label>
+          </div>
+          <p className="calc-line">Obranné číslo: <strong>{d.ac}</strong> <span className="muted">({d.acFormula})</span></p>
+
+          <h4>Zbraně <span className="muted small">(útoky se spočítají v panelu a v deníku)</span></h4>
+          <div className="weapon-groups">
+            {groups.map((g) => (
+              <fieldset key={g.title} className="wgroup">
+                <legend>{g.title}</legend>
+                {WEAPONS.filter(g.filter).map((w) => {
+                  const prof = isWeaponProficient(cls, c.race, w);
+                  return (
+                    <label key={w.id} className={`check ${c.weapons.includes(w.id) ? 'on' : ''} ${prof ? '' : 'dim'}`}>
+                      <input type="checkbox" checked={c.weapons.includes(w.id)} onChange={() => upd({ weapons: c.weapons.includes(w.id) ? c.weapons.filter((x) => x !== w.id) : [...c.weapons, w.id] })} />
+                      {w.name} <span className="muted small">{w.damage}</span>
+                      {!prof && <span className="tag tag-warn">bez zdatnosti</span>}
+                    </label>
+                  );
+                })}
+              </fieldset>
+            ))}
+          </div>
+          <div className="form-grid">
+            <label className="field field-wide">
+              <span>Výbava z povolání a další předměty</span>
+              <textarea className="input textarea" rows={3} value={c.gear} onChange={(e) => upd({ gear: e.target.value })} />
+              <small className="muted">Ze zázemí ({bg.name}) navíc: {bg.equipment}.</small>
+            </label>
+            <label className="field">
+              <span>Peníze</span>
+              <input className="input" value={c.money} placeholder={`${bg.money} zl`} onChange={(e) => upd({ money: e.target.value })} />
+            </label>
+          </div>
+        </div>
+        <div className="rule-stack">
+          <RuleBox id="zbroje" />
+          <RuleBox id="zbrane" />
+        </div>
+      </div>
+    </>
+  );
+}
+
+function StepDescription({ c, upd }: { c: Character; upd: Upd }) {
+  const race = RACE_BY_ID[c.race];
+  const bg = BACKGROUND_BY_ID[c.background];
+  const field = (key: keyof Character, label: string, rows = 0, placeholder = '') => (
+    <label className={`field ${rows ? 'field-wide' : ''}`}>
+      <span>{label}</span>
+      {rows ? (
+        <textarea className="input textarea" rows={rows} value={String(c[key] ?? '')} placeholder={placeholder} onChange={(e) => upd({ [key]: e.target.value } as Partial<Character>)} />
+      ) : (
+        <input className="input" value={String(c[key] ?? '')} placeholder={placeholder} onChange={(e) => upd({ [key]: e.target.value } as Partial<Character>)} />
+      )}
+    </label>
+  );
+  return (
+    <>
+      <h2 className="step-title">6 · Popis</h2>
+      <div className="step-detail">
+        <div className="form-grid">
+          {field('name', 'Jméno postavy', 0, 'např. Mira z Vranova')}
+          {field('player', 'Hráč')}
+          <label className="field">
+            <span>Přesvědčení</span>
+            <select className="input" value={c.alignment} onChange={(e) => upd({ alignment: e.target.value })}>
+              {ALIGNMENTS.map((a) => <option key={a}>{a}</option>)}
+            </select>
+          </label>
+          {field('xp', 'Zkušenosti (ZK)', 0, '0')}
+          {field('languages', 'Jazyky a další zdatnosti', 2, [...race.languages, bg.other].join(', '))}
+          {field('trait', 'Rys povahy', 2)}
+          {field('ideal', 'Ideál', 2)}
+          {field('bond', 'Pouto', 2)}
+          {field('flaw', 'Vada', 2)}
+          {field('appearance', 'Vzhled', 3, 'věk, výška, oči, vlasy, oblečení…')}
+          {field('backstory', 'Příběh postavy', 5)}
+          {field('notes', 'Poznámky', 3)}
+        </div>
+        <RuleBox id="presvedceni" />
+      </div>
+    </>
+  );
+}
+
+function checklist(c: Character): string[] {
+  const out: string[] = [];
+  const race = RACE_BY_ID[c.race];
+  const cls = CLASS_BY_ID[c.classId];
+  if (!c.name.trim()) out.push('Postava nemá jméno (krok 6).');
+  if (race.choice && c.halfElfAbilities.length < 2) out.push('Půlelf: vyber dvě vlastnosti pro +1 (krok 1).');
+  if (race.choice && c.halfElfSkills.length < 2) out.push('Půlelf: vyber dvě dovednosti (krok 1).');
+  if (c.background === 'vlastni' && c.customBgSkills.length < 2) out.push('Vlastní zázemí: vyber dvě dovednosti (krok 2).');
+  const fixed = fixedSkills(c);
+  const list = cls.skillList ?? SKILLS.map((s) => s.id);
+  const chosen = c.classSkills.filter((s) => list.includes(s) && !fixed.has(s));
+  const avail = list.filter((s) => !fixed.has(s)).length;
+  if (chosen.length < Math.min(cls.skillCount, avail)) out.push(`Vyber dovednosti povolání: ${chosen.length}/${cls.skillCount} (krok 3).`);
+  const ex = c.extraSkills.filter((x) => !fixed.has(x) && !chosen.includes(x));
+  if (ex.length < extraSkillCount(c)) out.push('Vyber náhradní dovednost za překryv (krok 3).');
+  if (c.classId === 'tulak' && c.expertise.length < 2) out.push('Tulák: vyber 2 odbornosti (krok 3).');
+  if (c.classId === 'bojovnik' && !c.fightingStyle) out.push('Bojovník: vyber bojový styl (krok 3).');
+  if (c.abilityMethod === 'pointbuy' && pointBuyCost(c.pointBuy) > POINT_BUDGET) out.push('Nákup bodů překračuje 27 bodů (krok 4).');
+  if (c.abilityMethod === 'roll' && c.rolls.length < 6) out.push('Hoď vlastnosti (krok 4).');
+  return out;
+}
+
+function StepDone({ c, upd, onSave }: { c: Character; upd: Upd; onSave: (open: boolean) => void }) {
+  const d = derive(c);
+  const issues = checklist(c);
+  const cls = CLASS_BY_ID[c.classId];
+  return (
+    <>
+      <h2 className="step-title">7 · Hotovo</h2>
+      <div className="done">
+        <p className="done-lead">
+          <strong>{c.name || 'Bezejmenný hrdina'}</strong> – {RACE_BY_ID[c.race].name}, {cls.name} {d.level}. úrovně, zázemí {BACKGROUND_BY_ID[c.background].name.toLowerCase()}.
+        </p>
+        <label className="field field-inline">
+          <span>Úroveň</span>
+          <input className="input input-inline" type="number" min={1} max={20} value={c.level} onChange={(e) => upd({ level: clampLevel(+e.target.value) })} />
+          <input type="range" min={1} max={20} value={c.level} onChange={(e) => upd({ level: +e.target.value })} aria-label="Úroveň" />
+        </label>
+        <p className="muted small">Se změnou úrovně se přepočítá zdatnostní bonus, životy, kouzelné pozice i dechová zbraň.</p>
+        {issues.length > 0 ? (
+          <div className="issues">
+            <strong>Ještě zbývá:</strong>
+            <ul>{issues.map((i) => <li key={i}>{i}</li>)}</ul>
+          </div>
+        ) : (
+          <p className="ok">Vše je vyplněno. ✔</p>
+        )}
+        <div className="row-btns">
+          <button type="button" className="btn btn-red" onClick={() => onSave(true)}>Uložit a otevřít deník</button>
+          <button type="button" className="btn" onClick={() => onSave(false)}>Uložit</button>
+        </div>
+        <div className="summary-grid">
+          <div><h4>Dovednosti</h4><p>{d.skills.filter((s) => s.proficient).map((s) => `${s.name} ${fmtMod(s.total)}${s.expertise ? ' ◆' : ''}`).join(', ') || '—'}</p></div>
+          <div><h4>Útoky</h4><p>{d.attacks.map((a) => `${a.name} ${fmtMod(a.toHit)} (${a.damage})`).join('; ') || '—'}</p></div>
+          {d.spell && <div><h4>Kouzla</h4><p>SO {d.spell.dc}, útok {fmtMod(d.spell.attack)}, pozice {d.spell.slots.map((n, i) => (n ? `${i + 1}. st. ×${n}` : '')).filter(Boolean).join(', ')}</p></div>}
+          {d.breath && <div><h4>Dechová zbraň</h4><p>{d.breath.dice} {d.breath.damage}, {d.breath.area}, SO {d.breath.dc} ({ABILITY_INFO[d.breath.save].short})</p></div>}
+        </div>
+      </div>
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Živý panel                                                          */
+/* ------------------------------------------------------------------ */
+
+function LivePanel({ c, upd }: { c: Character; upd: Upd }) {
+  const d = derive(c);
+  const cls = CLASS_BY_ID[c.classId];
+  return (
+    <aside className="panel live" aria-label="Průběžný přehled postavy">
+      <div className="live-name">{c.name || <span className="muted">Bezejmenný hrdina</span>}</div>
+      <div className="live-sub">{RACE_BY_ID[c.race].name} · {cls.name}</div>
+      <label className="live-level">
+        Úroveň
+        <select className="input input-inline" value={c.level} onChange={(e) => upd({ level: +e.target.value })}>
+          {Array.from({ length: 20 }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}
+        </select>
+      </label>
+      <div className="live-stats">
+        <div className="stat"><span>Životy</span><strong>{d.hp}</strong></div>
+        <div className="stat"><span>OČ</span><strong>{d.ac}</strong></div>
+        <div className="stat"><span>Iniciativa</span><strong>{fmtMod(d.initiative)}</strong></div>
+      </div>
+      <div className="live-abs">
+        {ABILITIES.map((a) => (
+          <div key={a} className={`ab ${cls.saves.includes(a) ? 'save' : ''}`} title={cls.saves.includes(a) ? 'zdatnost v záchranách' : undefined}>
+            <span className="ab-name">{ABILITY_INFO[a].short}</span>
+            <strong className="ab-mod">{fmtMod(d.mods[a])}</strong>
+            <span className="ab-score">{d.abilities[a]}</span>
+          </div>
+        ))}
+      </div>
+      <dl className="live-dl">
+        <dt>Zdatnostní bonus</dt><dd>{fmtMod(d.prof)}</dd>
+        <dt>Rychlost</dt><dd>{fmtSpeed(d.speed)}</dd>
+        <dt>Pasivní Vnímání</dt><dd>{d.passivePerception}</dd>
+        <dt>Kostky životů</dt><dd>{d.hitDice}</dd>
+        <dt>Hlavní útok</dt><dd>{d.mainAttack ? `${d.mainAttack.name} ${fmtMod(d.mainAttack.toHit)}, ${d.mainAttack.damage}` : '—'}</dd>
+        {d.spell && (<><dt>SO kouzel</dt><dd>{d.spell.dc} · útok {fmtMod(d.spell.attack)}</dd><dt>Pozice</dt><dd>{d.spell.slots.map((n, i) => (n ? `${i + 1}.×${n}` : null)).filter(Boolean).join(' ') || '—'}</dd></>)}
+        {cls.spellcasting?.type === 'half' && c.level < 2 && (<><dt>Kouzla</dt><dd className="muted">od 2. úrovně</dd></>)}
+      </dl>
+    </aside>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Průvodce                                                            */
+/* ------------------------------------------------------------------ */
+
+export function Builder({ id, step: stepParam }: { id?: string; step?: number }) {
+  const { characters, saveCharacter, ready } = useStore();
+  const existing = id ? characters.find((x) => x.id === id) : undefined;
+  const [c, setC] = useState<Character>(() => existing ?? newCharacter(newId()));
+  const [step, setStep] = useState(stepParam && stepParam >= 1 && stepParam <= 7 ? stepParam : 1);
+  const [saved, setSaved] = useState('');
+
+  useEffect(() => {
+    if (existing && existing.id !== c.id) setC(existing);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [existing?.id]);
+  useEffect(() => {
+    document.title = `${existing ? 'Upravit postavu' : 'Nová postava'} – Kodex`;
+  }, [existing]);
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [step]);
+
+  const upd: Upd = (patch) => {
+    setSaved('');
+    setC((prev) => ({ ...prev, ...patch }));
+  };
+
+  const scene: SceneId = useMemo(() => {
+    if (step === 1) return pickScene({ race: c.race, ruleId: RACE_BY_ID[c.race].ruleId }, 'castle-dawn');
+    if (step === 2) return 'tavern';
+    return pickScene({ classId: c.classId }, 'battle');
+  }, [step, c.race, c.classId]);
+
+  if (id && !existing && ready) {
+    return (
+      <main className="content">
+        <div className="panel">Postava neexistuje. <a href={href.characters()}>Zpět na postavy</a></div>
+      </main>
+    );
+  }
+
+  const save = (open: boolean) => {
+    saveCharacter(c);
+    setSaved('Uloženo.');
+    if (open) navigate(href.sheet(c.id));
+    else if (!id) navigate(href.editCharacter(c.id, step));
+  };
+
+  return (
+    <>
+      <Hero scene={scene} kicker={<><a href={href.characters()}>Postavy</a> · krok {step} ze 7</>} title={c.name.trim() || (existing ? 'Úprava postavy' : 'Nová postava')} subtitle={`${RACE_BY_ID[c.race].name} · ${CLASS_BY_ID[c.classId].name} · ${c.level}. úroveň`} />
+      <main className="content">
+        <nav className="panel stepper-nav" aria-label="Kroky průvodce">
+          <ol>
+            {STEPS.map((s, i) => (
+              <li key={s}>
+                <button type="button" className={step === i + 1 ? 'on' : step > i + 1 ? 'done' : ''} aria-current={step === i + 1 ? 'step' : undefined} onClick={() => setStep(i + 1)}>
+                  <span className="num">{i + 1}</span> <span className="lbl">{s}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <div className="builder">
+          <section className="panel builder-main">
+            {step === 1 && <StepRace c={c} upd={upd} />}
+            {step === 2 && <StepBackground c={c} upd={upd} />}
+            {step === 3 && <StepClass c={c} upd={upd} />}
+            {step === 4 && <StepAbilities c={c} upd={upd} />}
+            {step === 5 && <StepEquipment c={c} upd={upd} />}
+            {step === 6 && <StepDescription c={c} upd={upd} />}
+            {step === 7 && <StepDone c={c} upd={upd} onSave={save} />}
+            <div className="step-nav">
+              <button type="button" className="btn" disabled={step === 1} onClick={() => setStep((s) => s - 1)}>← Zpět</button>
+              <span className="muted small" role="status">{saved}</span>
+              {step < 7 ? (
+                <button type="button" className="btn btn-red" onClick={() => setStep((s) => s + 1)}>Další: {STEPS[step]} →</button>
+              ) : (
+                <button type="button" className="btn btn-red" onClick={() => save(true)}>Uložit a otevřít deník</button>
+              )}
+            </div>
+          </section>
+          <div className="builder-side">
+            <LivePanel c={c} upd={upd} />
+            <button type="button" className="btn btn-block" onClick={() => save(false)}>Uložit rozpracovanou postavu</button>
+          </div>
+        </div>
+      </main>
+    </>
+  );
+}

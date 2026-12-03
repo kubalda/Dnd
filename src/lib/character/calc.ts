@@ -1,0 +1,490 @@
+/**
+ * Výpočty postavy – čisté funkce (testované v tests/character.test.ts).
+ */
+import {
+  ABILITIES, ARMOR_BY_ID, BACKGROUND_BY_ID, CLASS_BY_ID, DRAGON_ANCESTRIES, RACE_BY_ID, SKILLS, WEAPON_BY_ID,
+  type Abilities, type Ability, type BackgroundId, type ClassDef, type ClassId, type FightingStyle, type RaceId, type SkillId, type Weapon,
+} from './data';
+import { fmtMod } from '../text';
+
+/* ------------------------------------------------------------------ */
+/* Model postavy                                                       */
+/* ------------------------------------------------------------------ */
+
+export type AbilityMethod = 'standard' | 'pointbuy' | 'roll';
+
+export interface RolledSet {
+  dice: number[]; // 4 kostky
+  total: number; // součet tří nejvyšších
+}
+
+export interface Character {
+  id: string;
+  createdAt: number;
+  updatedAt: number;
+  name: string;
+  player: string;
+  alignment: string;
+  level: number;
+  xp: string;
+
+  race: RaceId;
+  halfElfAbilities: Ability[];
+  halfElfSkills: SkillId[];
+  dragonAncestry: string;
+
+  background: BackgroundId;
+  customBgSkills: SkillId[];
+
+  classId: ClassId;
+  classSkills: SkillId[];
+  /** náhradní dovednosti za překryvy */
+  extraSkills: SkillId[];
+  expertise: (SkillId | 'naradi')[];
+  fightingStyle: FightingStyle | '';
+
+  abilityMethod: AbilityMethod;
+  /** standardní sada: vlastnost → index do [15,14,13,12,10,8] */
+  stdAssign: Record<Ability, number>;
+  /** nákup bodů: přímo hodnoty 8–15 */
+  pointBuy: Abilities;
+  rolls: RolledSet[];
+  /** házení: vlastnost → index hodu */
+  rollAssign: Record<Ability, number>;
+
+  armor: string;
+  shield: boolean;
+  weapons: string[];
+  gear: string;
+  money: string;
+  spells: { name: string; level: number }[];
+  languages: string;
+
+  trait: string;
+  ideal: string;
+  bond: string;
+  flaw: string;
+  appearance: string;
+  backstory: string;
+  notes: string;
+}
+
+export const STANDARD_ARRAY = [15, 14, 13, 12, 10, 8];
+export const POINT_COST: Record<number, number> = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 };
+export const POINT_BUDGET = 27;
+
+export function defaultAssign(order: Ability[] = ABILITIES): Record<Ability, number> {
+  const out = {} as Record<Ability, number>;
+  order.forEach((a, i) => (out[a] = i));
+  return out;
+}
+
+export function newCharacter(id: string): Character {
+  const now = Date.now();
+  const cls = CLASS_BY_ID.bojovnik;
+  return {
+    id, createdAt: now, updatedAt: now,
+    name: '', player: '', alignment: 'neutrální', level: 1, xp: '',
+    race: 'clovek', halfElfAbilities: [], halfElfSkills: [], dragonAncestry: 'cerveny',
+    background: 'vojak', customBgSkills: [],
+    classId: 'bojovnik', classSkills: [], extraSkills: [], expertise: [], fightingStyle: 'obrana',
+    abilityMethod: 'standard', stdAssign: defaultAssign(cls.priority),
+    pointBuy: { sil: 8, obr: 8, odl: 8, int: 8, mdr: 8, cha: 8 }, rolls: [], rollAssign: defaultAssign(),
+    armor: cls.defaults.armor, shield: cls.defaults.shield, weapons: [...cls.defaults.weapons], gear: cls.defaults.gear, money: '',
+    spells: [], languages: '',
+    trait: '', ideal: '', bond: '', flaw: '', appearance: '', backstory: '', notes: '',
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Základní výpočty                                                    */
+/* ------------------------------------------------------------------ */
+
+/** Oprava vlastnosti = floor((hodnota − 10) / 2). */
+export function abilityMod(score: number): number {
+  return Math.floor((score - 10) / 2);
+}
+
+/** Zdatnostní bonus podle úrovně: 1–4 → +2, 5–8 → +3, 9–12 → +4, 13–16 → +5, 17–20 → +6. */
+export function proficiencyBonus(level: number): number {
+  const l = clampLevel(level);
+  return 2 + Math.floor((l - 1) / 4);
+}
+
+export function clampLevel(level: number): number {
+  return Math.min(20, Math.max(1, Math.round(level || 1)));
+}
+
+export function pointBuyCost(scores: Abilities): number {
+  return ABILITIES.reduce((sum, a) => sum + (POINT_COST[scores[a]] ?? 99), 0);
+}
+
+/** Hod 4k6, nejnižší kostka se škrtá. */
+export function roll4d6(rand: () => number = Math.random): RolledSet {
+  const dice = Array.from({ length: 4 }, () => 1 + Math.floor(rand() * 6));
+  const sorted = [...dice].sort((a, b) => a - b);
+  return { dice, total: sorted[1] + sorted[2] + sorted[3] };
+}
+
+/** Základní hodnoty (před rasovými bonusy) podle zvolené metody. */
+export function baseAbilities(c: Character): Abilities {
+  const out = {} as Abilities;
+  for (const a of ABILITIES) {
+    if (c.abilityMethod === 'standard') out[a] = STANDARD_ARRAY[c.stdAssign[a]] ?? 8;
+    else if (c.abilityMethod === 'pointbuy') out[a] = c.pointBuy[a];
+    else out[a] = c.rolls[c.rollAssign[a]]?.total ?? 10;
+  }
+  return out;
+}
+
+export function racialBonuses(c: Pick<Character, 'race' | 'halfElfAbilities'>): Abilities {
+  const race = RACE_BY_ID[c.race];
+  const out = { sil: 0, obr: 0, odl: 0, int: 0, mdr: 0, cha: 0 } as Abilities;
+  for (const a of ABILITIES) out[a] = race.bonuses[a] ?? 0;
+  if (race.choice) for (const a of c.halfElfAbilities.slice(0, race.choice.abilities)) if (a !== 'cha') out[a] += 1;
+  return out;
+}
+
+export function finalAbilities(c: Character): Abilities {
+  const base = baseAbilities(c);
+  const bon = racialBonuses(c);
+  const out = {} as Abilities;
+  for (const a of ABILITIES) out[a] = base[a] + bon[a];
+  return out;
+}
+
+export function mods(ab: Abilities): Abilities {
+  const out = {} as Abilities;
+  for (const a of ABILITIES) out[a] = abilityMod(ab[a]);
+  return out;
+}
+
+/* ------------------------------------------------------------------ */
+/* Životy                                                              */
+/* ------------------------------------------------------------------ */
+
+export interface HpInput {
+  hitDie: number;
+  level: number;
+  conMod: number;
+  /** extra životy za úroveň (trpaslík, dračí čaroděj) */
+  perLevelBonus?: number;
+}
+
+/** 1. úroveň: maximum kostky + ODL; každá další: průměr (zaokr. nahoru) + ODL; minimálně 1 za úroveň. */
+export function maxHitPoints({ hitDie, level, conMod, perLevelBonus = 0 }: HpInput): number {
+  const l = clampLevel(level);
+  const avg = hitDie / 2 + 1;
+  let hp = Math.max(1, hitDie + conMod);
+  for (let i = 2; i <= l; i++) hp += Math.max(1, avg + conMod);
+  return hp + perLevelBonus * l;
+}
+
+export function hpPerLevelBonus(race: RaceId, classId: ClassId): number {
+  return (RACE_BY_ID[race].hpPerLevel ?? 0) + (classId === 'carodej' ? 1 : 0);
+}
+
+/* ------------------------------------------------------------------ */
+/* Obranné číslo                                                       */
+/* ------------------------------------------------------------------ */
+
+export interface AcInput {
+  armorId: string;
+  shield: boolean;
+  classId: ClassId;
+  dexMod: number;
+  conMod: number;
+  wisMod: number;
+  fightingStyle?: FightingStyle | '';
+}
+
+export function armorClass(i: AcInput): { ac: number; formula: string } {
+  const shield = i.shield ? 2 : 0;
+  const armor = i.armorId ? ARMOR_BY_ID[i.armorId] : undefined;
+  if (armor) {
+    const dex = armor.type === 'light' ? i.dexMod : armor.type === 'medium' ? Math.min(2, i.dexMod) : 0;
+    const style = i.fightingStyle === 'obrana' ? 1 : 0;
+    const parts = [`${armor.name} ${armor.base}`];
+    if (armor.type !== 'heavy') parts.push(`OBR ${fmtMod(dex)}${armor.type === 'medium' ? ' (max 2)' : ''}`);
+    if (shield) parts.push('štít +2');
+    if (style) parts.push('Obrana +1');
+    return { ac: armor.base + dex + shield + style, formula: parts.join(', ') };
+  }
+  // bez zbroje
+  const options: { ac: number; formula: string }[] = [{ ac: 10 + i.dexMod + shield, formula: `10 + OBR${shield ? ' + štít' : ''}` }];
+  if (i.classId === 'barbar') options.push({ ac: 10 + i.dexMod + i.conMod + shield, formula: `10 + OBR + ODL${shield ? ' + štít' : ''} (obrana bez zbroje)` });
+  if (i.classId === 'mnich' && !i.shield) options.push({ ac: 10 + i.dexMod + i.wisMod, formula: '10 + OBR + MDR (obrana bez zbroje)' });
+  if (i.classId === 'carodej') options.push({ ac: 13 + i.dexMod + shield, formula: `13 + OBR${shield ? ' + štít' : ''} (dračí odolnost)` });
+  return options.reduce((best, o) => (o.ac > best.ac ? o : best));
+}
+
+/* ------------------------------------------------------------------ */
+/* Útoky                                                               */
+/* ------------------------------------------------------------------ */
+
+export function isWeaponProficient(cls: ClassDef, race: RaceId, w: Weapon): boolean {
+  return cls.weapons.includes(w.cat) || cls.weapons.includes(w.id) || RACE_BY_ID[race].weapons.includes(w.id);
+}
+
+/** Mnišská zbraň: krátký meč nebo jednoduchá zbraň na blízko bez vlastnosti těžká/obouruční. */
+export function isMonkWeapon(w: Weapon): boolean {
+  return w.id === 'kratky-mec' || (w.cat === 'simple' && !w.ranged && !w.heavy && !w.twoHanded);
+}
+
+export interface AttackInput {
+  weapon: Weapon;
+  strMod: number;
+  dexMod: number;
+  prof: number;
+  proficient: boolean;
+  classId?: ClassId;
+  fightingStyle?: FightingStyle | '';
+}
+
+export interface Attack {
+  name: string;
+  toHit: number;
+  damage: string;
+  ability: Ability;
+  note?: string;
+}
+
+export function weaponAttack(i: AttackInput): Attack {
+  const w = i.weapon;
+  let ability: Ability = 'sil';
+  if (w.ranged) ability = 'obr';
+  else if (w.finesse || (i.classId === 'mnich' && isMonkWeapon(w))) ability = i.dexMod > i.strMod ? 'obr' : 'sil';
+  const mod = ability === 'obr' ? i.dexMod : i.strMod;
+  let toHit = mod + (i.proficient ? i.prof : 0);
+  if (i.fightingStyle === 'lukostrelba' && w.ranged) toHit += 2;
+  let dmgBonus = mod;
+  if (i.fightingStyle === 'souboj' && !w.ranged && !w.twoHanded) dmgBonus += 2;
+  let die = w.damage;
+  if (i.classId === 'mnich' && isMonkWeapon(w) && dieAvg(die) < 2.5) die = '1k4';
+  const notes: string[] = [];
+  if (w.versatile) notes.push(`obouručně ${w.versatile}`);
+  if (!i.proficient) notes.push('bez zdatnosti');
+  return { name: w.name, toHit, damage: `${die}${dmgBonus ? fmtMod(dmgBonus) : ''} ${w.type}`, ability, note: notes.join(', ') || undefined };
+}
+
+function dieAvg(d: string): number {
+  const m = /^(\d+)k(\d+)$/.exec(d);
+  return m ? (+m[1] * (+m[2] + 1)) / 2 : 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Kouzla                                                              */
+/* ------------------------------------------------------------------ */
+
+export const FULL_CASTER_SLOTS: number[][] = [
+  [2], [3], [4, 2], [4, 3], [4, 3, 2], [4, 3, 3], [4, 3, 3, 1], [4, 3, 3, 2], [4, 3, 3, 3, 1], [4, 3, 3, 3, 2],
+  [4, 3, 3, 3, 2, 1], [4, 3, 3, 3, 2, 1], [4, 3, 3, 3, 2, 1, 1], [4, 3, 3, 3, 2, 1, 1], [4, 3, 3, 3, 2, 1, 1, 1],
+  [4, 3, 3, 3, 2, 1, 1, 1], [4, 3, 3, 3, 2, 1, 1, 1, 1], [4, 3, 3, 3, 3, 1, 1, 1, 1], [4, 3, 3, 3, 3, 2, 1, 1, 1],
+  [4, 3, 3, 3, 3, 2, 2, 1, 1],
+];
+
+/** Paktová magie: [počet pozic, stupeň]. */
+export function pactSlots(level: number): { count: number; slotLevel: number } {
+  const l = clampLevel(level);
+  const count = l === 1 ? 1 : l <= 10 ? 2 : l <= 16 ? 3 : 4;
+  const slotLevel = Math.min(5, Math.ceil(l / 2));
+  return { count, slotLevel };
+}
+
+/**
+ * Kouzelné pozice jako pole [1. stupeň, 2. stupeň, …].
+ * Plní sesilatelé dle tabulky, poloviční od 2. úrovně jako plní s poloviční úrovní (zaokr. nahoru),
+ * černokněžník: všechny pozice nejvyššího dostupného stupně.
+ */
+export function spellSlots(type: 'full' | 'half' | 'pact' | undefined, level: number): number[] {
+  const l = clampLevel(level);
+  if (type === 'full') return [...FULL_CASTER_SLOTS[l - 1]];
+  if (type === 'half') {
+    if (l < 2) return [];
+    return [...FULL_CASTER_SLOTS[Math.ceil(l / 2) - 1]];
+  }
+  if (type === 'pact') {
+    const { count, slotLevel } = pactSlots(l);
+    const out = Array(slotLevel).fill(0);
+    out[slotLevel - 1] = count;
+    return out;
+  }
+  return [];
+}
+
+export function spellSaveDC(prof: number, mod: number): number {
+  return 8 + prof + mod;
+}
+export function spellAttackBonus(prof: number, mod: number): number {
+  return prof + mod;
+}
+
+/* ------------------------------------------------------------------ */
+/* Dovednosti                                                          */
+/* ------------------------------------------------------------------ */
+
+export type SkillSource = 'rasa' | 'zazemi' | 'povolani' | 'volba';
+
+/** Dovednosti z rasy a zázemí (bez povolání). */
+export function fixedSkills(c: Character): Map<SkillId, SkillSource> {
+  const m = new Map<SkillId, SkillSource>();
+  const race = RACE_BY_ID[c.race];
+  for (const s of race.skills) m.set(s, 'rasa');
+  if (race.choice) for (const s of c.halfElfSkills.slice(0, race.choice.skills)) if (!m.has(s)) m.set(s, 'rasa');
+  const bg = c.background === 'vlastni' ? c.customBgSkills.slice(0, 2) : BACKGROUND_BY_ID[c.background].skills;
+  for (const s of bg) if (!m.has(s)) m.set(s, 'zazemi');
+  return m;
+}
+
+/** Počet dovedností z rasy+zázemí, které se navzájem kryjí → náhradní volby. */
+export function overlapCount(c: Character): number {
+  const race = RACE_BY_ID[c.race];
+  const raceSet = new Set<SkillId>([...race.skills, ...(race.choice ? c.halfElfSkills.slice(0, race.choice.skills) : [])]);
+  const bg = c.background === 'vlastni' ? c.customBgSkills.slice(0, 2) : BACKGROUND_BY_ID[c.background].skills;
+  return bg.filter((s) => raceSet.has(s)).length;
+}
+
+/**
+ * Kolik náhradních dovedností (z libovolného seznamu) smí postava vybrat:
+ * za každou překrývající se dovednost jednu, plus pokud v seznamu povolání
+ * nezbývá dost volných dovedností.
+ */
+export function extraSkillCount(c: Character): number {
+  const cls = CLASS_BY_ID[c.classId];
+  const fixed = fixedSkills(c);
+  const list = cls.skillList ?? SKILLS.map((s) => s.id);
+  const available = list.filter((s) => !fixed.has(s)).length;
+  return overlapCount(c) + Math.max(0, cls.skillCount - available);
+}
+
+export function allSkillProficiencies(c: Character): Map<SkillId, SkillSource> {
+  const m = fixedSkills(c);
+  const cls = CLASS_BY_ID[c.classId];
+  const list = cls.skillList ?? SKILLS.map((s) => s.id);
+  for (const s of c.classSkills.filter((x) => list.includes(x) && !m.has(x)).slice(0, cls.skillCount)) m.set(s, 'povolani');
+  for (const s of c.extraSkills.filter((x) => !m.has(x)).slice(0, extraSkillCount(c))) m.set(s, 'volba');
+  return m;
+}
+
+/* ------------------------------------------------------------------ */
+/* Souhrn                                                              */
+/* ------------------------------------------------------------------ */
+
+export interface Derived {
+  level: number;
+  abilities: Abilities;
+  mods: Abilities;
+  prof: number;
+  hp: number;
+  hitDice: string;
+  ac: number;
+  acFormula: string;
+  initiative: number;
+  speed: number;
+  speedNote?: string;
+  saves: Record<Ability, { proficient: boolean; total: number }>;
+  skills: { id: SkillId; name: string; ability: Ability; proficient: boolean; expertise: boolean; source?: SkillSource; total: number }[];
+  passivePerception: number;
+  attacks: Attack[];
+  mainAttack?: Attack;
+  spell?: {
+    ability: Ability;
+    dc: number;
+    attack: number;
+    slots: number[];
+    note?: string;
+  };
+  breath?: { damage: string; dc: number; save: Ability; area: string; dice: string };
+}
+
+export function derive(c: Character): Derived {
+  const level = clampLevel(c.level);
+  const cls = CLASS_BY_ID[c.classId];
+  const race = RACE_BY_ID[c.race];
+  const abilities = finalAbilities(c);
+  const m = mods(abilities);
+  const prof = proficiencyBonus(level);
+
+  const hp = maxHitPoints({ hitDie: cls.hitDie, level, conMod: m.odl, perLevelBonus: hpPerLevelBonus(c.race, c.classId) });
+  const { ac, formula } = armorClass({
+    armorId: c.armor, shield: c.shield, classId: c.classId, dexMod: m.obr, conMod: m.odl, wisMod: m.mdr,
+    fightingStyle: c.classId === 'bojovnik' ? c.fightingStyle : '',
+  });
+
+  let speed = race.speed;
+  let speedNote: string | undefined;
+  const armor = c.armor ? ARMOR_BY_ID[c.armor] : undefined;
+  if (armor?.strReq && abilities.sil < armor.strReq && !race.ignoresHeavyArmorSpeed) {
+    speed -= 3;
+    speedNote = `−3 m (${armor.name} vyžaduje SIL ${armor.strReq})`;
+  }
+
+  const saves = {} as Derived['saves'];
+  for (const a of ABILITIES) {
+    const p = cls.saves.includes(a);
+    saves[a] = { proficient: p, total: m[a] + (p ? prof : 0) };
+  }
+
+  const profs = allSkillProficiencies(c);
+  const exp = new Set(c.classId === 'tulak' ? c.expertise.slice(0, 2) : []);
+  const skills = SKILLS.map((s) => {
+    const p = profs.has(s.id);
+    const e = p && exp.has(s.id);
+    return { id: s.id, name: s.name, ability: s.ability, proficient: p, expertise: e, source: profs.get(s.id), total: m[s.ability] + (p ? prof : 0) + (e ? prof : 0) };
+  });
+  const perception = skills.find((s) => s.id === 'vnimani')!;
+
+  const attacks = c.weapons
+    .map((id) => WEAPON_BY_ID[id])
+    .filter(Boolean)
+    .map((w) =>
+      weaponAttack({
+        weapon: w, strMod: m.sil, dexMod: m.obr, prof, proficient: isWeaponProficient(cls, c.race, w),
+        classId: c.classId, fightingStyle: c.classId === 'bojovnik' ? c.fightingStyle : '',
+      }),
+    );
+  if (c.classId === 'mnich') {
+    const ab: Ability = m.obr > m.sil ? 'obr' : 'sil';
+    const mod = m[ab];
+    attacks.push({ name: 'Úder beze zbraně', toHit: mod + prof, damage: `1k4${mod ? fmtMod(mod) : ''} drtivé`, ability: ab });
+  }
+  // útočné triky, pokud je postava zná
+  const knows = (n: string) => c.spells.some((s) => s.name.trim().toLowerCase() === n.toLowerCase());
+  const castAb = cls.spellcasting?.ability ?? (c.race === 'elf' ? 'int' : 'cha');
+  const cantripDice = level >= 17 ? 4 : level >= 11 ? 3 : level >= 5 ? 2 : 1;
+  if (knows('Tajemný výboj')) {
+    attacks.push({ name: 'Tajemný výboj', toHit: m[castAb] + prof, damage: `${cantripDice}× 1k10 silové`, ability: castAb, note: 'trik, 36 m' });
+  }
+  if (knows('Ohnivý šíp')) {
+    attacks.push({ name: 'Ohnivý šíp', toHit: m[castAb] + prof, damage: `${cantripDice}k10 ohnivé`, ability: castAb, note: 'trik, 36 m' });
+  }
+  const mainAttack = attacks.length ? attacks.reduce((best, a) => (a.toHit > best.toHit ? a : best), attacks[0]) : undefined;
+
+  let spell: Derived['spell'];
+  if (cls.spellcasting) {
+    const sc = cls.spellcasting;
+    const slots = spellSlots(sc.type, level);
+    if (sc.type !== 'half' || level >= 2) {
+      const mod = m[sc.ability];
+      spell = { ability: sc.ability, dc: spellSaveDC(prof, mod), attack: spellAttackBonus(prof, mod), slots, note: sc.type === 'pact' ? 'paktová magie – obnova po krátkém odpočinku' : undefined };
+    }
+  }
+
+  let breath: Derived['breath'];
+  if (c.race === 'drakorozeny') {
+    const anc = DRAGON_ANCESTRIES.find((d) => d.id === c.dragonAncestry) ?? DRAGON_ANCESTRIES[0];
+    const dice = level >= 16 ? '5k6' : level >= 11 ? '4k6' : level >= 6 ? '3k6' : '2k6';
+    breath = { damage: anc.damage, dc: 8 + m.odl + prof, save: anc.save, area: anc.area, dice };
+  }
+
+  return {
+    level, abilities, mods: m, prof, hp, hitDice: `${level}k${cls.hitDie}`, ac, acFormula: formula, initiative: m.obr,
+    speed, speedNote, saves, skills,
+    passivePerception: 10 + perception.total,
+    attacks, mainAttack, spell, breath,
+  };
+}
+
+export function fmtSpeed(m: number): string {
+  return `${String(m).replace('.', ',')} m`;
+}
