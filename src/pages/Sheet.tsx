@@ -110,7 +110,7 @@ export function SheetPage({ id }: { id: string }) {
   ).filter(Boolean).join(', ');
   const languages = c.languages.trim() || race.languages.join(', ');
   const weaponProfs = [cls.weaponsText, ...race.weapons.map((w) => WEAPON_BY_ID[w]?.name.toLowerCase())].filter(Boolean).join(', ');
-  const toolProfs = [cls.tools, bg.other].filter(Boolean).join('; ');
+  const toolProfs = [race.tools, cls.tools, bg.other].filter(Boolean).join('; ');
   const feats = features(c);
   const spellsByLevel = new Map<number, string[]>();
   for (const s of c.spells) {

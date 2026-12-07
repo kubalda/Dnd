@@ -29,3 +29,15 @@ describe('markdown', () => {
     for (const r of RULES) expect(parseBlocks(r.b).length).toBeGreaterThan(0);
   });
 });
+
+describe('návaznost dat průvodce na pravidla', () => {
+  it('každá rasa a povolání má heslo a výchozí výbava je z hesla', async () => {
+    const { CLASSES, RACES } = await import('../src/lib/character/data');
+    const { RULE_BY_ID } = await import('../src/lib/rules');
+    for (const r of RACES) expect(RULE_BY_ID.has(r.ruleId)).toBe(true);
+    for (const c of CLASSES) {
+      expect(RULE_BY_ID.has(c.ruleId)).toBe(true);
+      expect(RULE_BY_ID.get(c.ruleId)!.b).toContain(c.defaults.gear);
+    }
+  });
+});

@@ -1,3 +1,5 @@
+import { RULE_BY_ID } from '../rules';
+
 /**
  * Herní data pro tvorbu postavy (SRD 5.1, volný český převod).
  */
@@ -57,7 +59,12 @@ export type RaceId = 'clovek' | 'elf' | 'trpaslik' | 'pulcik' | 'gnom' | 'pulelf
 export interface Race {
   id: RaceId;
   name: string;
+  /** základní rasa a poddruh (SRD 5.1 má u každé rasy nejvýš jeden poddruh) */
+  base: string;
+  subrace?: string;
   ruleId: string;
+  /** zdatnost v nástrojích */
+  tools?: string;
   bonuses: Partial<Abilities>;
   /** rychlost v metrech */
   speed: number;
@@ -77,50 +84,52 @@ export interface Race {
 
 export const RACES: Race[] = [
   {
-    id: 'clovek', name: 'Člověk', ruleId: 'rasa-clovek',
+    id: 'clovek', name: 'Člověk', base: 'Člověk', ruleId: 'rasa-clovek',
     bonuses: { sil: 1, obr: 1, odl: 1, int: 1, mdr: 1, cha: 1 }, speed: 9, size: 'střední',
     skills: [], languages: ['obecná řeč', 'jeden další jazyk'], weapons: [], traits: [],
   },
   {
-    id: 'elf', name: 'Elf (vznešený)', ruleId: 'rasa-elf', bonuses: { obr: 2, int: 1 }, speed: 9, size: 'střední',
+    id: 'elf', name: 'Elf (vznešený)', base: 'Elf', subrace: 'vznešený', ruleId: 'rasa-elf', bonuses: { obr: 2, int: 1 }, speed: 9, size: 'střední',
     skills: ['vnimani'], languages: ['obecná řeč', 'elfština', 'jeden další jazyk'],
     weapons: ['dlouhy-mec', 'kratky-mec', 'kratky-luk', 'dlouhy-luk'], darkvision: true,
     traits: ['Vidění ve tmě (18 m)', 'Bystré smysly', 'Elfí původ: výhoda proti okouzlení, magie tě neuspí', 'Trans (4 h meditace)', 'Trik ze seznamu kouzelníka (INT)'],
   },
   {
-    id: 'trpaslik', name: 'Trpaslík (kopcový)', ruleId: 'rasa-trpaslik', bonuses: { odl: 2, mdr: 1 }, speed: 7.5, size: 'střední',
+    id: 'trpaslik', name: 'Trpaslík (kopcový)', base: 'Trpaslík', subrace: 'kopcový', ruleId: 'rasa-trpaslik', bonuses: { odl: 2, mdr: 1 }, speed: 7.5, size: 'střední',
     skills: [], languages: ['obecná řeč', 'trpasličtina'], weapons: ['valecna-sekera', 'rucni-sekera', 'lehke-kladivo', 'valecne-kladivo'],
     hpPerLevel: 1, ignoresHeavyArmorSpeed: true, darkvision: true,
+    tools: 'jedno řemeslné náčiní dle volby: kovářské, pivovarnické nebo kamenické',
     traits: ['Vidění ve tmě (18 m)', 'Trpasličí odolnost: výhoda proti jedu, odolnost vůči jedu', 'Znalost kamene', 'Trpasličí houževnatost: +1 život za úroveň'],
   },
   {
-    id: 'pulcik', name: 'Půlčík (lehkonohý)', ruleId: 'rasa-pulcik', bonuses: { obr: 2, cha: 1 }, speed: 7.5, size: 'malá',
+    id: 'pulcik', name: 'Půlčík (lehkonohý)', base: 'Půlčík', subrace: 'lehkonohý', ruleId: 'rasa-pulcik', bonuses: { obr: 2, cha: 1 }, speed: 7.5, size: 'malá',
     skills: [], languages: ['obecná řeč', 'půlčičtina'], weapons: [],
     traits: ['Šťastlivec: přehoď 1 na k20', 'Statečnost: výhoda proti vyděšení', 'Hbitost', 'Přirozeně nenápadný'],
   },
   {
-    id: 'gnom', name: 'Gnóm (skalní)', ruleId: 'rasa-gnom', bonuses: { int: 2, odl: 1 }, speed: 7.5, size: 'malá',
+    id: 'gnom', name: 'Gnóm (skalní)', base: 'Gnóm', subrace: 'skalní', ruleId: 'rasa-gnom', bonuses: { int: 2, odl: 1 }, speed: 7.5, size: 'malá',
     skills: [], languages: ['obecná řeč', 'gnómština'], weapons: [], darkvision: true,
+    tools: 'dráteníkovo náčiní',
     traits: ['Vidění ve tmě (18 m)', 'Gnómí lstivost: výhoda na záchrany INT/MDR/CHA proti magii', 'Znalost artefaktů', 'Dráteník'],
   },
   {
-    id: 'pulelf', name: 'Půlelf', ruleId: 'rasa-pulelf', bonuses: { cha: 2 }, speed: 9, size: 'střední',
+    id: 'pulelf', name: 'Půlelf', base: 'Půlelf', ruleId: 'rasa-pulelf', bonuses: { cha: 2 }, speed: 9, size: 'střední',
     skills: [], languages: ['obecná řeč', 'elfština', 'jeden další jazyk'], weapons: [], darkvision: true,
     choice: { abilities: 2, skills: 2 },
     traits: ['Vidění ve tmě (18 m)', 'Elfí původ: výhoda proti okouzlení, magie tě neuspí', 'Všestrannost: 2 dovednosti dle volby'],
   },
   {
-    id: 'pulork', name: 'Půlork', ruleId: 'rasa-pulork', bonuses: { sil: 2, odl: 1 }, speed: 9, size: 'střední',
+    id: 'pulork', name: 'Půlork', base: 'Půlork', ruleId: 'rasa-pulork', bonuses: { sil: 2, odl: 1 }, speed: 9, size: 'střední',
     skills: ['zastrasovani'], languages: ['obecná řeč', 'orkština'], weapons: [], darkvision: true,
     traits: ['Vidění ve tmě (18 m)', 'Hrozivý', 'Neúprosná výdrž: 1× za dlouhý odpočinek zůstaneš na 1 životě', 'Divoké útoky: kritický zásah +1 kostka'],
   },
   {
-    id: 'tiefling', name: 'Tiefling', ruleId: 'rasa-tiefling', bonuses: { cha: 2, int: 1 }, speed: 9, size: 'střední',
+    id: 'tiefling', name: 'Tiefling', base: 'Tiefling', ruleId: 'rasa-tiefling', bonuses: { cha: 2, int: 1 }, speed: 9, size: 'střední',
     skills: [], languages: ['obecná řeč', 'pekelština'], weapons: [], darkvision: true,
     traits: ['Vidění ve tmě (18 m)', 'Pekelná odolnost: odolnost vůči ohni', 'Pekelné dědictví: Taumaturgie (od 3. úr. Pekelné pokárání, od 5. Tma)'],
   },
   {
-    id: 'drakorozeny', name: 'Drakorozený', ruleId: 'rasa-drakorozeny', bonuses: { sil: 2, cha: 1 }, speed: 9, size: 'střední',
+    id: 'drakorozeny', name: 'Drakorozený', base: 'Drakorozený', ruleId: 'rasa-drakorozeny', bonuses: { sil: 2, cha: 1 }, speed: 9, size: 'střední',
     skills: [], languages: ['obecná řeč', 'dračí řeč'], weapons: [],
     traits: ['Dračí předek', 'Dechová zbraň', 'Odolnost vůči typu zranění předka'],
   },
@@ -449,6 +458,11 @@ export const CLASSES: ClassDef[] = [
     priority: ['obr', 'odl', 'mdr', 'int', 'cha', 'sil'],
   },
 ];
+// výchozí výbava se bere přímo z hesla povolání v pravidla-cz.json („**Výchozí výbava:** …“)
+for (const c of CLASSES) {
+  const m = /\*\*Výchozí výbava:\*\*\s*(.+?)\.?\s*$/m.exec(RULE_BY_ID.get(c.ruleId)?.b ?? '');
+  if (m) c.defaults.gear = m[1].trim();
+}
 export const CLASS_BY_ID = Object.fromEntries(CLASSES.map((c) => [c.id, c])) as Record<ClassId, ClassDef>;
 
 export const FIGHTING_STYLES = [

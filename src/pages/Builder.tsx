@@ -79,17 +79,19 @@ function StepRace({ c, upd }: { c: Character; upd: Upd }) {
       <h2 className="step-title">1 · Rasa</h2>
       <div className="choices">
         {RACES.map((r) => (
-          <Choice key={r.id} selected={c.race === r.id} onClick={() => upd({ race: r.id, halfElfAbilities: [], halfElfSkills: [] })} title={r.name} sub={`${bonusText(r.bonuses)}${r.choice ? ' a +1 ke dvěma' : ''} · ${fmtSpeed(r.speed)}`} />
+          <Choice key={r.id} selected={c.race === r.id} onClick={() => upd({ race: r.id, halfElfAbilities: [], halfElfSkills: [] })} title={r.base} sub={<>{r.subrace && <span className="choice-subrace">poddruh: {r.subrace}</span>}{`${bonusText(r.bonuses)}${r.choice ? ' a +1 ke dvěma' : ''} · ${fmtSpeed(r.speed)}`}</>} />
         ))}
       </div>
       <div className="step-detail">
         <div>
-          <h3>{race.name}</h3>
+          <h3>{race.base}{race.subrace && <span className="muted"> · poddruh {race.subrace}</span>}</h3>
+          {race.subrace && <p className="muted small">SRD 5.1 uvádí u této rasy jediný poddruh; hodnoty níže jsou rasa a poddruh dohromady.</p>}
           <dl className="dl">
             <dt>Vlastnosti</dt><dd>{bonusText(race.bonuses)}{race.choice ? ' + dvě další dle volby +1' : ''}</dd>
             <dt>Velikost</dt><dd>{race.size}</dd>
             <dt>Rychlost</dt><dd>{fmtSpeed(race.speed)}</dd>
             {race.skills.length > 0 && (<><dt>Dovednosti</dt><dd>{race.skills.map((s) => SKILL_BY_ID[s].name).join(', ')}</dd></>)}
+            {race.tools && (<><dt>Nástroje</dt><dd>{race.tools}</dd></>)}
             <dt>Jazyky</dt><dd>{race.languages.join(', ')}</dd>
           </dl>
           {race.traits.length > 0 && <ul className="traits">{race.traits.map((t) => <li key={t}>{t}</li>)}</ul>}
