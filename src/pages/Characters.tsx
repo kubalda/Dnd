@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Hero } from '../components/Hero';
+import { ConfirmButton } from '../components/ConfirmButton';
 import { derive, type Character } from '../lib/character/calc';
 import { CLASS_BY_ID, RACE_BY_ID, BACKGROUND_BY_ID } from '../lib/character/data';
 import { href, navigate } from '../lib/router';
@@ -40,14 +41,9 @@ function CharacterCard({ c }: { c: Character }) {
           >
             Duplikovat
           </button>
-          <button
-            className="btn btn-danger"
-            onClick={() => {
-              if (confirm(`Opravdu smazat postavu „${c.name || 'Bezejmenný hrdina'}“?`)) deleteCharacter(c.id);
-            }}
-          >
+          <ConfirmButton confirmLabel="Ano, smazat" onConfirm={() => deleteCharacter(c.id)}>
             Smazat
-          </button>
+          </ConfirmButton>
         </div>
       </div>
     </li>

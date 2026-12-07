@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Hero } from '../components/Hero';
+import { ConfirmButton } from '../components/ConfirmButton';
 import { downloadJson, makeBackup, parseBackup } from '../lib/storage';
 import { plural } from '../lib/text';
 import type { WorldEntry } from '../lib/world';
@@ -68,7 +69,7 @@ export function BackupPage() {
                 </p>
                 <div className="row-btns">
                   <button className="btn btn-violet" onClick={() => apply('merge')}>Sloučit (stejná ID přepíše)</button>
-                  <button className="btn btn-danger" onClick={() => confirm('Opravdu nahradit všechna současná data?') && apply('replace')}>Nahradit vše</button>
+                  <ConfirmButton confirmLabel="Ano, nahradit všechna data" onConfirm={() => apply('replace')}>Nahradit vše</ConfirmButton>
                   <button className="btn" onClick={() => setPending(null)}>Zrušit</button>
                 </div>
               </div>

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Hero } from '../components/Hero';
+import { ConfirmButton } from '../components/ConfirmButton';
 import { WorldLink, WorldMarkdown } from '../components/Links';
 import { MentionSnippet } from '../components/Snippet';
 import { href, navigate } from '../lib/router';
@@ -145,17 +146,15 @@ export function WorldEntryView({ id }: { id: string }) {
           {entry.text.trim() ? <WorldMarkdown src={entry.text} selfId={entry.id} /> : <p className="muted">Záznam zatím nemá žádný text.</p>}
           <div className="row-btns">
             <a className="btn btn-violet" href={href.editEntry(entry.id)}>Upravit</a>
-            <button
-              className="btn btn-danger"
-              onClick={() => {
-                if (confirm(`Opravdu smazat záznam „${entry.name}“? Tuto akci nelze vrátit.`)) {
-                  deleteEntry(entry.id);
-                  navigate(href.world());
-                }
+            <ConfirmButton
+              confirmLabel={`Ano, smazat „${entry.name}“`}
+              onConfirm={() => {
+                deleteEntry(entry.id);
+                navigate(href.world());
               }}
             >
               Smazat
-            </button>
+            </ConfirmButton>
           </div>
         </article>
         <aside className="entry-side">

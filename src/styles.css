@@ -503,6 +503,19 @@ button {
 .btn-danger:hover {
   background: #fff1ec;
 }
+.btn-danger-solid {
+  background: #a3330f;
+  border-color: #a3330f;
+  color: #fff;
+}
+.btn-danger-solid:hover {
+  background: #8a2a0c;
+}
+.confirm-inline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 .btn-block {
   display: flex;
   width: 100%;
