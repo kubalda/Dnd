@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Hero } from '../components/Hero';
 import { RuleLink, RuleMarkdown } from '../components/Links';
 import {
-  abilityMod, activeFightingStyle, equipmentList, allSkillProficiencies, asiPoints, asiSpent, expertiseCount, fightingStyleOptions, fixedLanguages, languageChoiceCount, defaultAssign, derive, emptyAssign, finalAbilities, spellLimits, extraSkillCount, fixedSkills, fmtSpeed, isWeaponProficient, newCharacter,
+  capstoneBonus, classArmor, abilityMod, activeFightingStyle, equipmentList, allSkillProficiencies, asiPoints, asiSpent, expertiseCount, fightingStyleOptions, fixedLanguages, languageChoiceCount, defaultAssign, derive, emptyAssign, finalAbilities, spellLimits, extraSkillCount, fixedSkills, fmtSpeed, isWeaponProficient, newCharacter,
   pointBuyCost, POINT_BUDGET, POINT_COST, racialBonuses, roll4d6, STANDARD_ARRAY, baseAbilities, clampLevel, type AbilityMethod, type Character,
 } from '../lib/character/calc';
 import {
@@ -652,7 +652,7 @@ function StepEquipment({ c, upd }: { c: Character; upd: Upd }) {
     { title: 'Válečné na dálku', filter: (w) => w.cat === 'martial' && w.ranged },
   ];
   const armor = c.armor ? ARMORS.find((a) => a.id === c.armor) : undefined;
-  const canWear = (t: ArmorType) => cls.armor.includes(t) || !!RACE_BY_ID[c.race].armor?.includes(t);
+  const canWear = (t: ArmorType) => classArmor(c).includes(t) || !!RACE_BY_ID[c.race].armor?.includes(t);
   const armorProf = !armor || canWear(armor.type);
   return (
     <>
@@ -826,7 +826,7 @@ export function checklist(c: Character): string[] {
   const asiN = asiPoints(c), asiS = asiSpent(c);
   if (asiS < asiN) out.push(`Rozděl body zvýšení vlastností: ${asiS}/${asiN} (krok 4).`);
   if (asiS > asiN) out.push(`Zvýšení vlastností je víc, než dovoluje úroveň: ${asiS}/${asiN} (krok 4).`);
-  if (ABILITIES.some((a) => (c.asi?.[a] ?? 0) > 0 && finalAbilities(c)[a] > 20)) out.push('Zvýšením vlastností nesmíš překročit 20 (krok 4).');
+  if (ABILITIES.some((a) => (c.asi?.[a] ?? 0) > 0 && finalAbilities(c)[a] - (capstoneBonus(c)[a] ?? 0) > 20)) out.push('Zvýšením vlastností nesmíš překročit 20 (krok 4).');
   const langN = languageChoiceCount(c), langs = (c.langChoices ?? []).filter((l) => !fixedLanguages(c).includes(l));
   if (langs.length < langN) out.push(`Vyber jazyky: ${langs.length}/${langN} (krok 7).`);
   if (langs.length > langN) out.push(`Jazyků je víc, než dovolují rasa a zázemí: ${langs.length}/${langN} (krok 7).`);
@@ -843,7 +843,7 @@ export function checklist(c: Character): string[] {
     if (c.spells.some((s) => s.level > lim.maxLevel)) out.push(lim.maxLevel ? `Některé kouzlo je vyššího stupně, než na jaký máš pozice (nejvýš ${lim.maxLevel}.) (krok 5).` : 'Na této úrovni ještě nemáš pozice kouzel – odeber kouzla (krok 5).');
   }
   const arm = c.armor ? ARMORS.find((a) => a.id === c.armor) : undefined;
-  if (arm && !cls.armor.includes(arm.type) && !race.armor?.includes(arm.type)) out.push(`${cls.name} není zdatný ve zbroji ${arm.name.toLowerCase()} (krok 6).`);
+  if (arm && !classArmor(c).includes(arm.type) && !race.armor?.includes(arm.type)) out.push(`${cls.name} není zdatný ve zbroji ${arm.name.toLowerCase()} (krok 6).`);
   if (c.shield && !cls.shields) out.push(`${cls.name} není zdatný se štíty (krok 6).`);
   if (c.weapons.length > cls.maxWeapons) out.push(`Zbraní je víc, než dovoluje výchozí výbava: ${c.weapons.length}/${cls.maxWeapons} (krok 6).`);
   if (c.abilityMethod === 'roll' && c.rolls.length < 6) out.push('Hoď vlastnosti (krok 4).');

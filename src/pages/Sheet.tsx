@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
-import { activeFightingStyle, asiSpent, derive, equipmentList, expertiseCount, fixedLanguages, fmtSpeed, type Character } from '../lib/character/calc';
+import { classArmor, scaledFeatureText, srdSubclassFeatureHidden, activeFightingStyle, asiSpent, derive, equipmentList, expertiseCount, fixedLanguages, fmtSpeed, type Character } from '../lib/character/calc';
 import {
   ABILITIES, ABILITY_INFO, BACKGROUND_BY_ID, CLASS_BY_ID, DRAGON_ANCESTRIES, FIGHTING_STYLES, RACE_BY_ID, SKILL_BY_ID, WEAPON_BY_ID,
   type Ability,
@@ -55,7 +55,11 @@ export function features(c: Character): { name: string; text: string }[] {
     out.push({ name: 'Dechová zbraň', text: `${d.breath!.dice} ${d.breath!.damage}, ${d.breath!.area}, záchrana ${ABILITY_INFO[d.breath!.save].short} SO ${d.breath!.dc}; obnova po krátkém odpočinku` });
   }
   const style = activeFightingStyle(c);
-  for (const f of cls.features) if (!(f.name === 'Bojový styl' && style)) out.push(f);
+  for (const f of cls.features) {
+    if (f.name === 'Bojový styl' && style) continue;
+    if (srdSubclassFeatureHidden(c, f.name)) continue;
+    out.push({ name: f.name, text: scaledFeatureText(c, f.name, f.text) });
+  }
   if (style) {
     const fs = FIGHTING_STYLES.find((x) => x.id === style);
     if (fs) out.push({ name: `Bojový styl: ${fs.name}`, text: fs.text });
@@ -63,7 +67,6 @@ export function features(c: Character): { name: string; text: string }[] {
   if (expertiseCount(c) && c.expertise.length) {
     out.push({ name: 'Odbornost', text: c.expertise.slice(0, expertiseCount(c)).map((e) => (e === 'naradi' ? 'zlodějské náčiní' : SKILL_BY_ID[e].name)).join(', ') });
   }
-  if (c.classId === 'tulak') out.push({ name: 'Zákeřný útok', text: `${Math.ceil(Math.min(20, c.level) / 2)}k6` });
   if (asiSpent(c)) out.push({ name: 'Zvýšení vlastností', text: ABILITIES.filter((a) => c.asi?.[a]).map((a) => `${ABILITY_INFO[a].short} +${c.asi![a]}`).join(', ') });
   const sub = c.subclass ? getRule(c.subclass) : undefined;
   if (sub && c.level >= SUBCLASS_LEVEL[c.classId]) out.push({ name: `Podtřída: ${sub.t}`, text: '' });
@@ -114,8 +117,9 @@ export function SheetPage({ id }: { id: string }) {
   const equipment = equipmentList(c).join(', ');
   const languages = [...fixedLanguages(c), ...(c.langChoices ?? []), ...(c.languages.trim() ? [c.languages.trim()] : [])].join(', ');
   const weaponProfs = [cls.weaponsText, ...race.weapons.map((w) => WEAPON_BY_ID[w]?.name.toLowerCase())].filter(Boolean).join(', ');
-  const raceArmor = (race.armor ?? []).filter((t) => !cls.armor.includes(t)).map((t) => ({ light: 'lehké', medium: 'střední', heavy: 'těžké' })[t]);
-  const armorProfs = cls.armor.length ? [cls.armorText, ...raceArmor].join(', ') : raceArmor.length ? raceArmor.join(', ') : cls.armorText;
+  const clsArmor = classArmor(c);
+  const raceArmor = (race.armor ?? []).filter((t) => !clsArmor.includes(t)).map((t) => ({ light: 'lehké', medium: 'střední', heavy: 'těžké' })[t]);
+  const armorProfs = clsArmor.length ? [c.classId === 'klerik' ? (clsArmor.includes('heavy') ? 'lehké, střední, těžké, štíty' : 'lehké, střední, štíty') : cls.armorText, ...raceArmor].join(', ') : raceArmor.length ? raceArmor.join(', ') : cls.armorText;
   const toolProfs = [race.tools, cls.tools, bg.other].filter(Boolean).join('; ');
   const feats = features(c);
   const spellsByLevel = new Map<number, string[]>();

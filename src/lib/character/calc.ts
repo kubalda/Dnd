@@ -3,7 +3,7 @@
  */
 import {
   ABILITIES, ARMOR_BY_ID, BACKGROUND_BY_ID, CLASS_BY_ID, DRAGON_ANCESTRIES, RACE_BY_ID, SKILLS, WEAPON_BY_ID,
-  type Abilities, type Ability, type BackgroundId, type ClassDef, type ClassId, type FightingStyle, type RaceId, type SkillId, type Weapon,
+  type Abilities, type Ability, type ArmorType, type BackgroundId, type ClassDef, type ClassId, type FightingStyle, type RaceId, type SkillId, type Weapon,
 } from './data';
 import { fmtMod } from '../text';
 
@@ -165,8 +165,30 @@ export function finalAbilities(c: Character): Abilities {
   const bon = racialBonuses(c);
   const out = {} as Abilities;
   const asi = c.asi ?? {};
-  for (const a of ABILITIES) out[a] = base[a] + bon[a] + (asi[a] ?? 0);
+  const cap = capstoneBonus(c);
+  for (const a of ABILITIES) out[a] = base[a] + bon[a] + (asi[a] ?? 0) + (cap[a] ?? 0);
   return out;
+}
+
+/** Vrcholná schopnost barbara (20. úr., Prvotní šampion): SIL a ODL +4, maximum 24. */
+export function capstoneBonus(c: Pick<Character, 'classId' | 'level'>): Partial<Abilities> {
+  return c.classId === 'barbar' && c.level >= 20 ? { sil: 4, odl: 4 } : {};
+}
+
+/** Kostka úderu beze zbraně / mnišské zbraně podle úrovně mnicha (Bojová umění). */
+export function martialArtsDie(level: number): string {
+  return level >= 17 ? '1k10' : level >= 11 ? '1k8' : level >= 5 ? '1k6' : '1k4';
+}
+
+/** Zrychlení bez zbroje: mnich od 2. úr. (+3 m … +9 m), barbar od 5. úr. +3 m (ne v těžké zbroji). */
+export function speedBonus(c: Pick<Character, 'classId' | 'level' | 'armor' | 'shield'>): number {
+  const armor = c.armor ? ARMOR_BY_ID[c.armor] : undefined;
+  if (c.classId === 'mnich' && !armor && !c.shield) {
+    const L = c.level;
+    return L >= 18 ? 9 : L >= 14 ? 7.5 : L >= 10 ? 6 : L >= 6 ? 4.5 : L >= 2 ? 3 : 0;
+  }
+  if (c.classId === 'barbar' && c.level >= 5 && armor?.type !== 'heavy') return 3;
+  return 0;
 }
 
 /* ------------------------------------------------------------------ */
@@ -249,8 +271,31 @@ export function maxHitPoints({ hitDie, level, conMod, perLevelBonus = 0, rolls }
   return hp + perLevelBonus * l;
 }
 
-export function hpPerLevelBonus(race: RaceId, classId: ClassId): number {
-  return (RACE_BY_ID[race].hpPerLevel ?? 0) + (classId === 'carodej' ? 1 : 0);
+export function hpPerLevelBonus(race: RaceId, classId: ClassId, subclass?: string): number {
+  return (RACE_BY_ID[race].hpPerLevel ?? 0) + (isDraconic({ classId, subclass }) ? 1 : 0);
+}
+
+/**
+ * Má postava danou podtřídu? Bez zvolené podtřídy (veřejná verze jen se SRD)
+ * platí výchozí podtřída ze SRD (dračí pokrevní linie, doména života, …).
+ */
+export function hasSubclass(c: { subclass?: string }, id: string): boolean {
+  return !c.subclass || c.subclass === id;
+}
+
+/** Dračí pokrevní linie čaroděje: +1 život za úroveň, bez zbroje OČ 13 + OBR. */
+export function isDraconic(c: { classId: ClassId; subclass?: string }): boolean {
+  return c.classId === 'carodej' && hasSubclass(c, 'carodej-draci');
+}
+
+/** Domény, které klerikovi dávají zdatnost v těžké zbroji. */
+const HEAVY_DOMAINS = ['klerik-zivot', 'klerik-boure', 'klerik-valka', 'klerik-priroda', 'klerik-kovarna', 'klerik-rad', 'klerik-soumrak'];
+
+/** Druhy zbroje, ve kterých je postava zdatná díky povolání (u klerika podle domény). */
+export function classArmor(c: { classId: ClassId; subclass?: string }): ArmorType[] {
+  const cls = CLASS_BY_ID[c.classId];
+  if (c.classId === 'klerik' && c.subclass && !HEAVY_DOMAINS.includes(c.subclass)) return cls.armor.filter((t) => t !== 'heavy');
+  return cls.armor;
 }
 
 /* ------------------------------------------------------------------ */
@@ -265,6 +310,8 @@ export interface AcInput {
   conMod: number;
   wisMod: number;
   fightingStyle?: FightingStyle | '';
+  /** dračí odolnost čaroděje (13 + OBR) */
+  draconic?: boolean;
 }
 
 export function armorClass(i: AcInput): { ac: number; formula: string } {
@@ -283,7 +330,7 @@ export function armorClass(i: AcInput): { ac: number; formula: string } {
   const options: { ac: number; formula: string }[] = [{ ac: 10 + i.dexMod + shield, formula: `10 + OBR${shield ? ' + štít' : ''}` }];
   if (i.classId === 'barbar') options.push({ ac: 10 + i.dexMod + i.conMod + shield, formula: `10 + OBR + ODL${shield ? ' + štít' : ''} (obrana bez zbroje)` });
   if (i.classId === 'mnich' && !i.shield) options.push({ ac: 10 + i.dexMod + i.wisMod, formula: '10 + OBR + MDR (obrana bez zbroje)' });
-  if (i.classId === 'carodej') options.push({ ac: 13 + i.dexMod + shield, formula: `13 + OBR${shield ? ' + štít' : ''} (dračí odolnost)` });
+  if (i.draconic ?? i.classId === 'carodej') options.push({ ac: 13 + i.dexMod + shield, formula: `13 + OBR${shield ? ' + štít' : ''} (dračí odolnost)` });
   return options.reduce((best, o) => (o.ac > best.ac ? o : best));
 }
 
@@ -308,6 +355,8 @@ export interface AttackInput {
   proficient: boolean;
   classId?: ClassId;
   fightingStyle?: FightingStyle | '';
+  /** úroveň (kostka Bojových umění mnicha) */
+  level?: number;
 }
 
 export interface Attack {
@@ -329,7 +378,7 @@ export function weaponAttack(i: AttackInput): Attack {
   let dmgBonus = mod;
   if (i.fightingStyle === 'souboj' && !w.ranged && !w.twoHanded) dmgBonus += 2;
   let die = w.damage;
-  if (i.classId === 'mnich' && isMonkWeapon(w) && dieAvg(die) < 2.5) die = '1k4';
+  if (i.classId === 'mnich' && isMonkWeapon(w) && dieAvg(die) < dieAvg(martialArtsDie(i.level ?? 1))) die = martialArtsDie(i.level ?? 1);
   const notes: string[] = [];
   if (w.versatile) notes.push(`obouručně ${w.versatile}`);
   if (!i.proficient) notes.push('bez zdatnosti');
@@ -475,15 +524,20 @@ export function derive(c: Character): Derived {
   const m = mods(abilities);
   const prof = proficiencyBonus(level);
 
-  const hp = maxHitPoints({ hitDie: cls.hitDie, level, conMod: m.odl, perLevelBonus: hpPerLevelBonus(c.race, c.classId), rolls: c.hpRolls });
+  const hp = maxHitPoints({ hitDie: cls.hitDie, level, conMod: m.odl, perLevelBonus: hpPerLevelBonus(c.race, c.classId, c.subclass), rolls: c.hpRolls });
   const { ac, formula } = armorClass({
     armorId: c.armor, shield: c.shield, classId: c.classId, dexMod: m.obr, conMod: m.odl, wisMod: m.mdr,
-    fightingStyle: activeFightingStyle(c),
+    fightingStyle: activeFightingStyle(c), draconic: isDraconic(c),
   });
 
   let speed = race.speed;
   let speedNote: string | undefined;
   const armor = c.armor ? ARMOR_BY_ID[c.armor] : undefined;
+  const fast = speedBonus(c);
+  if (fast) {
+    speed += fast;
+    speedNote = c.classId === 'mnich' ? `+${String(fast).replace('.', ',')} m pohyb bez zbroje` : '+3 m rychlý pohyb';
+  }
   if (armor?.strReq && abilities.sil < armor.strReq && !race.ignoresHeavyArmorSpeed) {
     speed -= 3;
     speedNote = `−3 m (${armor.name} vyžaduje SIL ${armor.strReq})`;
@@ -510,13 +564,13 @@ export function derive(c: Character): Derived {
     .map((w) =>
       weaponAttack({
         weapon: w, strMod: m.sil, dexMod: m.obr, prof, proficient: isWeaponProficient(cls, c.race, w),
-        classId: c.classId, fightingStyle: activeFightingStyle(c),
+        classId: c.classId, fightingStyle: activeFightingStyle(c), level,
       }),
     );
   if (c.classId === 'mnich') {
     const ab: Ability = m.obr > m.sil ? 'obr' : 'sil';
     const mod = m[ab];
-    attacks.push({ name: 'Úder beze zbraně', toHit: mod + prof, damage: `1k4${mod ? fmtMod(mod) : ''} drtivé`, ability: ab });
+    attacks.push({ name: 'Úder beze zbraně', toHit: mod + prof, damage: `${martialArtsDie(level)}${mod ? fmtMod(mod) : ''} drtivé`, ability: ab });
   }
   // útočné triky, pokud je postava zná
   const knows = (n: string) => c.spells.some((s) => s.name.trim().toLowerCase() === n.toLowerCase());
@@ -614,3 +668,52 @@ export function equipmentList(c: Character): string[] {
     BACKGROUND_BY_ID[c.background].equipment,
   ].filter(Boolean);
 }
+
+/* ------------------------------------------------------------------ */
+/* Texty schopností 1. úrovně přepočtené na aktuální úroveň            */
+/* ------------------------------------------------------------------ */
+
+/** Schopnosti výchozí podtřídy ze SRD, které se nezobrazí, když má postava jinou podtřídu. */
+const SRD_SUBCLASS_FEATURES: { prefix: string; id: string }[] = [
+  { prefix: 'Dračí pokrevní linie', id: 'carodej-draci' },
+  { prefix: 'Mimosvětský patron', id: 'cernokneznik-bes' },
+  { prefix: 'Božská doména', id: 'klerik-zivot' },
+];
+
+export function srdSubclassFeatureHidden(c: Pick<Character, 'subclass'>, name: string): boolean {
+  const f = SRD_SUBCLASS_FEATURES.find((x) => name.startsWith(x.prefix));
+  return !!f && !hasSubclass(c, f.id);
+}
+
+export function scaledFeatureText(c: Character, name: string, text: string): string {
+  const L = clampLevel(c.level);
+  const m = mods(finalAbilities(c));
+  const cls = CLASS_BY_ID[c.classId];
+  if (name === 'Zuřivost') {
+    const uses = L >= 20 ? 'neomezeně' : `${L >= 17 ? 6 : L >= 12 ? 5 : L >= 6 ? 4 : L >= 3 ? 3 : 2}× za dlouhý odpočinek`;
+    const dmg = L >= 16 ? 4 : L >= 9 ? 3 : 2;
+    return `${uses}, bonusová akce: výhoda na SIL, +${dmg} ke zranění na blízko, odolnost vůči sečnému, bodnému a drtivému.`;
+  }
+  if (name === 'Sesílání kouzel' || name === 'Paktová magie') {
+    const lim = spellLimits(c);
+    const sc = cls.spellcasting;
+    if (!lim || !sc) return text;
+    const ab = ABILITY_INFO_SHORT[sc.ability];
+    const parts = [lim.cantrips ? `${lim.cantrips} triky` : '', `${lim.spells} ${lim.prepared ? 'připravených' : 'známých'} kouzel`, lim.maxLevel ? `nejvýš ${lim.maxLevel}. stupně` : 'zatím bez pozic'].filter(Boolean);
+    if (c.classId === 'kouzelnik') parts.push('kniha kouzel');
+    if (name === 'Paktová magie') parts.push('pozice se obnoví po krátkém odpočinku');
+    return `${parts.join(', ')} (${ab}).`;
+  }
+  if (name === 'Bardská inspirace') {
+    const die = L >= 15 ? 'k12' : L >= 10 ? 'k10' : L >= 5 ? 'k8' : 'k6';
+    return `Bonusovou akcí dáš spojenci ${die} k jednomu hodu. Použití = oprava CHA (${Math.max(1, m.cha)}×) za ${L >= 5 ? 'krátký nebo dlouhý' : 'dlouhý'} odpočinek.`;
+  }
+  if (name === 'Bojová umění') return `S mnišskými zbraněmi OBR místo SIL, beze zbraně ${martialArtsDie(L).replace('1', '')}, bonusový úder beze zbraně.`;
+  if (name === 'Zákeřný útok') return text.replace('X', String(Math.ceil(L / 2)));
+  if (name === 'Vkládání rukou') return `Zásoba léčení ${5 * L} životů (5 × úroveň).`;
+  if (name === 'Druhý dech') return `Bonusová akce, 1× za krátký odpočinek: obnovíš si 1k10 + ${L} životů.`;
+  if (name === 'Božský smysl') return `Akcí vycítíš do 18 m nebeské bytosti, ďábly a nemrtvé (${1 + Math.max(0, m.cha)}× za dlouhý odpočinek).`;
+  return text;
+}
+
+const ABILITY_INFO_SHORT: Record<Ability, string> = { sil: 'SIL', obr: 'OBR', odl: 'ODL', int: 'INT', mdr: 'MDR', cha: 'CHA' };

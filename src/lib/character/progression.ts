@@ -71,6 +71,7 @@ export function featureDetails(classId: ClassId, subclass: string | undefined, l
   const cls = bullets(progressionRule(classId));
   const sub = subclass && level >= SUBCLASS_LEVEL[classId] ? bullets(getRule(subclass), true) : [];
   const out: FeatureDetail[] = [];
+  out.push(...sub.filter((b) => b.level === 1));
   for (let L = 2; L <= level; L++) {
     const subHere = sub.filter((b) => b.level === L);
     for (const f of table.filter((t) => t.level === L)) {

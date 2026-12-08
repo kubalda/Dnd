@@ -301,3 +301,30 @@ describe('postup na úroveň', () => {
     expect(maxHitPoints({ ...base, conMod: -3, rolls: { 2: 1, 3: 2 } })).toBe(5 + 1 + 1);
   });
 });
+
+describe('schopnosti podle úrovně a podtřídy', () => {
+  it('barbar na 20. úrovni: SIL a ODL +4 (Prvotní šampion), rychlý pohyb +3 m', async () => {
+    const { capstoneBonus } = await import('../src/lib/character/calc');
+    const b19 = char({ classId: 'barbar', level: 19 });
+    const b20 = { ...b19, level: 20 };
+    expect(finalAbilities(b20).sil - finalAbilities(b19).sil).toBe(4);
+    expect(capstoneBonus(b20)).toEqual({ sil: 4, odl: 4 });
+    expect(derive(b20).speed).toBe(derive({ ...b19, level: 4 }).speed + 3);
+  });
+  it('mnich: kostka Bojových umění a pohyb bez zbroje rostou s úrovní', () => {
+    const m = (level: number) => derive(char({ classId: 'mnich', level, armor: '', shield: false }));
+    expect(m(1).attacks.find((a) => a.name === 'Úder beze zbraně')!.damage).toMatch(/^1k4/);
+    expect(m(17).attacks.find((a) => a.name === 'Úder beze zbraně')!.damage).toMatch(/^1k10/);
+    expect(m(18).speed - m(1).speed).toBe(9);
+  });
+  it('čaroděj jiné podtřídy nemá bonusy dračí linie; klerik bez těžké domény nemá těžkou zbroj', async () => {
+    const { classArmor } = await import('../src/lib/character/calc');
+    const dr = char({ classId: 'carodej', level: 5, armor: '', subclass: 'carodej-draci' });
+    const wild = { ...dr, subclass: 'carodej-divoka-magie' };
+    expect(derive(dr).hp - derive(wild).hp).toBe(5);
+    expect(derive(dr).ac - derive(wild).ac).toBe(3);
+    expect(classArmor({ classId: 'klerik', subclass: 'klerik-znalost' })).not.toContain('heavy');
+    expect(classArmor({ classId: 'klerik', subclass: 'klerik-zivot' })).toContain('heavy');
+    expect(classArmor({ classId: 'klerik', subclass: '' })).toContain('heavy');
+  });
+});
