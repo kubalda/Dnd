@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Logo } from './Logo';
 import { SearchBox } from './SearchBox';
 import { href, type Route } from '../lib/router';
+import { EXTENDED } from '../lib/rules';
 
 const NAV = [
   { to: href.rules(), label: 'Pravidla', key: 'pravidla' },
@@ -50,7 +51,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
           <p>
             Pravidla vycházejí z System Reference Document 5.1 od Wizards of the Coast LLC, licence{' '}
             <a href="https://creativecommons.org/licenses/by/4.0/deed.cs" target="_blank" rel="noreferrer">CC BY 4.0</a>; český převod je volný a zkrácený.
-            Poddruhy ras označené „mimo SRD“ jsou doplněné z Příručky hráče a Průvodce Mečovým pobřežím.
+            {EXTENDED && ' Hesla se štítkem knihy jsou ze soukromého rozšíření mimo SRD a slouží jen pro osobní potřebu.'}
           </p>
           <p className="footer-links">
             <a href={href.backup()}>Záloha a obnova dat</a> · Data se ukládají jen ve vašem prohlížeči.

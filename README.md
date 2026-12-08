@@ -31,6 +31,23 @@ Výsledek je ve složce `dist/` – statické soubory, které lze nahrát na lib
 (GitHub Pages, Netlify, obyčejný webserver). Díky hash routingu a `base: './'` funguje
 i z podadresáře a bez nastavení přesměrování. Náhled sestavené verze: `npm run preview`.
 
+## Soukromé rozšíření pravidel
+
+Veřejný repozitář obsahuje jen pravidla ze SRD 5.1. Hesla z dalších knih (Příručka hráče,
+Xanatharův průvodce, Tashin kotel, Průvodce Mečovým pobřežím, Divutepec) leží v soukromém
+repozitáři `kubalda/dnd-zdroje` ve složce `rozsireni/` a Kodex si je při spuštění a sestavení
+přibalí, pokud je najde vedle sebe:
+
+```
+../dnd-zdroje/rozsireni/*.json
+```
+
+Jinou cestu určí proměnná `KODEX_ROZSIRENI`. Soubory mají stejný formát jako `pravidla-cz.json`;
+heslo se stejným `id` nahradí heslo SRD, nové heslo se zařadí za heslo uvedené v poli `po`
+a pole `z` nese zkratku knihy (PH, XG, TC, MP, DT). Bez balíčku se aplikace sestaví jen se SRD.
+
+Sestavení s rozšířením nešiř dál – obsah knih je chráněný autorským právem.
+
 ## Struktura
 
 - `pravidla-cz.json` – 105 hesel pravidel (zdroj v `docs/pravidla-cz-zdroj.md`)

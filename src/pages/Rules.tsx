@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Hero } from '../components/Hero';
 import { RuleLink, RuleMarkdown, WorldLink } from '../components/Links';
 import { MentionSnippet } from '../components/Snippet';
-import { BACKLINKS, CATEGORIES, getRule, neighbours, RULES_BY_CATEGORY, type Rule } from '../lib/rules';
+import { SOURCES, BACKLINKS, CATEGORIES, getRule, neighbours, RULES_BY_CATEGORY, type Rule } from '../lib/rules';
 import { href } from '../lib/router';
 import { pickScene } from '../scenes/themes';
 import { useStore } from '../store';
@@ -90,7 +90,7 @@ export function RulesPage({ id }: { id?: string }) {
         scene={scene}
         kicker={rule ? <><a href={href.rules()}>Pravidla</a> · {rule.c}</> : 'Pravidla D&D 5e'}
         title={rule ? rule.t : 'Pravidla'}
-        subtitle={rule ? <span lang="en">{rule.en}</span> : 'Rejstřík podle kategorií. Odkazy mezi hesly ukazují po najetí myší náhled.'}
+        subtitle={rule ? <><span lang="en">{rule.en}</span>{rule.z && <span className="src-badge" title="Mimo SRD 5.1">{SOURCES[rule.z] ?? rule.z}</span>}</> : 'Rejstřík podle kategorií. Odkazy mezi hesly ukazují po najetí myší náhled.'}
       />
       <main className="content rules-layout">
         <RuleIndex current={rule} />

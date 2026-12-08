@@ -1,11 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { brokenRuleLinks, RULES } from '../src/lib/rules';
+import { BASE_RULES, brokenRuleLinks, mergeRules, RULES } from '../src/lib/rules';
 import { parseBlocks, parseInline, splitTableRow } from '../src/lib/markdown';
 
 describe('pravidla', () => {
-  it('obsahují 113 hesel s unikátními id (105 původních + 8 poddruhů ras)', () => {
-    expect(RULES.length).toBe(113);
-    expect(new Set(RULES.map((r) => r.id)).size).toBe(113);
+  it('SRD obsahuje 105 hesel s unikátními id', () => {
+    expect(BASE_RULES.length).toBe(105);
+    expect(new Set(BASE_RULES.map((r) => r.id)).size).toBe(105);
+  });
+  it('rozšíření nemá duplicitní id', () => {
+    expect(new Set(RULES.map((r) => r.id)).size).toBe(RULES.length);
+  });
+  it('rozšíření nahradí heslo se stejným id a nové zařadí za „po“', () => {
+    const base = [{ id: 'a', t: 'A', c: 'X', en: '', k: '', b: '' }, { id: 'b', t: 'B', c: 'X', en: '', k: '', b: '' }];
+    const m = mergeRules(base, [{ id: 'b', t: 'B2', c: 'X', en: '', k: '', b: '' }, { id: 'a2', t: 'A2', c: 'X', en: '', k: '', b: '', po: 'a' }, { id: 'z', t: 'Z', c: 'Y', en: '', k: '', b: '' }]);
+    expect(m.map((r) => r.id)).toEqual(['a', 'a2', 'b', 'z']);
+    expect(m[2].t).toBe('B2');
   });
   it('všechny odkazy [[…]] vedou na existující hesla', () => {
     expect(brokenRuleLinks()).toEqual([]);
@@ -34,7 +43,8 @@ describe('návaznost dat průvodce na pravidla', () => {
   it('každá rasa a povolání má heslo a výchozí výbava je z hesla', async () => {
     const { CLASSES, RACES } = await import('../src/lib/character/data');
     const { RULE_BY_ID } = await import('../src/lib/rules');
-    for (const r of RACES) expect(RULE_BY_ID.has(r.ruleId)).toBe(true);
+    // poddruhy mimo SRD mají heslo jen s balíčkem rozšíření
+    for (const r of RACES) if (!r.source) expect(RULE_BY_ID.has(r.ruleId)).toBe(true);
     for (const c of CLASSES) {
       expect(RULE_BY_ID.has(c.ruleId)).toBe(true);
       expect(RULE_BY_ID.get(c.ruleId)!.b).toContain(c.defaults.gear);
@@ -44,6 +54,7 @@ describe('návaznost dat průvodce na pravidla', () => {
     const { RACES, ABILITY_INFO } = await import('../src/lib/character/data');
     const { RULE_BY_ID } = await import('../src/lib/rules');
     for (const r of RACES) {
+      if (!RULE_BY_ID.has(r.ruleId)) continue;
       const b = RULE_BY_ID.get(r.ruleId)!.b;
       const head = /\*\*Vlastnosti:\*\*\s*([^.]+)\./.exec(b)![1];
       if (r.id === 'clovek') expect(head).toContain('+1 ke všem');

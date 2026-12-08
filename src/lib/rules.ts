@@ -1,4 +1,5 @@
 import raw from '../../pravidla-cz.json';
+import ext from 'virtual:kodex-rozsireni';
 import { extractLinks, toPlainText } from './markdown';
 import { normalize } from './text';
 
@@ -14,9 +15,45 @@ export interface Rule {
   k: string;
   /** text (markdown) */
   b: string;
+  /** zdroj mimo SRD (zkratka knihy), u hesel z rozšíření */
+  z?: string;
 }
 
-export const RULES: Rule[] = raw as Rule[];
+/** Heslo z balíčku rozšíření: stejné id nahradí heslo SRD, nové se zařadí za `po`. */
+export interface RuleExt extends Rule {
+  po?: string | null;
+}
+
+/** Zkratky knih v rozšíření. */
+export const SOURCES: Record<string, string> = {
+  PH: 'Příručka hráče',
+  XG: 'Xanatharův průvodce vším',
+  TC: 'Tashin kotel na všechno',
+  MP: 'Dobrodruhův průvodce Mečovým pobřežím',
+  DT: 'Divutepec',
+};
+
+/** Hesla SRD z pravidla-cz.json, bez rozšíření. */
+export const BASE_RULES: Rule[] = raw as Rule[];
+
+export function mergeRules(base: Rule[], extra: RuleExt[]): Rule[] {
+  const out = [...base];
+  const strip = ({ po: _po, ...r }: RuleExt): Rule => r;
+  for (const e of extra) {
+    const i = out.findIndex((r) => r.id === e.id);
+    if (i >= 0) {
+      out[i] = strip(e);
+      continue;
+    }
+    const at = e.po ? out.findIndex((r) => r.id === e.po) : -1;
+    if (at >= 0) out.splice(at + 1, 0, strip(e));
+    else out.push(strip(e));
+  }
+  return out;
+}
+
+export const EXTENDED = ext.length > 0;
+export const RULES: Rule[] = mergeRules(BASE_RULES, ext);
 export const RULE_BY_ID = new Map(RULES.map((r) => [r.id, r]));
 
 /** Kategorie v pořadí prvního výskytu. */
