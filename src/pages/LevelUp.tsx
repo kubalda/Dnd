@@ -42,7 +42,7 @@ export function LevelUpPage({ id }: { id: string }) {
   if (orig.level >= 20) {
     return (
       <main className="content">
-        <div className="panel">{orig.name || 'Postava'} už má 20. úroveň – víc pravidla nedovolují. <a href={href.sheet(orig.id)}>Zpět na deník</a></div>
+        <div className="panel">{orig.name || 'Postava'} už má 20. úroveň – víc pravidla nedovolují. <a href={href.play(orig.id)}>Zpět na deník</a></div>
       </main>
     );
   }
@@ -96,8 +96,11 @@ export function LevelUpPage({ id }: { id: string }) {
 
   const confirm = () => {
     if (uniq.length) return;
-    saveCharacter({ ...next, updatedAt: Date.now() });
-    navigate(href.sheet(c.id));
+    // aktuální životy se zvednou o stejný přírůstek jako maximum
+    const gain = derive(next).hp - derive(orig).hp;
+    const play = next.play && next.play.hp != null ? { ...next.play, hp: next.play.hp + gain } : next.play;
+    saveCharacter({ ...next, play, updatedAt: Date.now() });
+    navigate(href.play(c.id));
   };
 
   const rollHp = () => setHpRoll(1 + Math.floor(Math.random() * cls.hitDie));
@@ -105,7 +108,7 @@ export function LevelUpPage({ id }: { id: string }) {
 
   return (
     <>
-      <Hero scene={scene} kicker={<><a href={href.sheet(c.id)}>{orig.name || 'Postava'}</a> · postup na úroveň</>} title={`${cls.name}: ${orig.level}. → ${L}. úroveň`} subtitle="Projdi, co postava na nové úrovni získává, a rozhodni volby, které pravidla nabízejí." />
+      <Hero scene={scene} kicker={<><a href={href.play(c.id)}>{orig.name || 'Postava'}</a> · postup na úroveň</>} title={`${cls.name}: ${orig.level}. → ${L}. úroveň`} subtitle="Projdi, co postava na nové úrovni získává, a rozhodni volby, které pravidla nabízejí." />
       <main className="content">
         <div className="levelup">
           <section className="panel">
@@ -254,7 +257,7 @@ export function LevelUpPage({ id }: { id: string }) {
               <p>Vše je vybráno. Postava bude mít {L}. úroveň a {after.hp} životů.</p>
             )}
             <div className="row-btns">
-              <a className="btn" href={href.sheet(c.id)}>Zrušit</a>
+              <a className="btn" href={href.play(c.id)}>Zrušit</a>
               <button type="button" className="btn btn-red" disabled={uniq.length > 0} onClick={confirm}>Potvrdit postup na {L}. úroveň</button>
             </div>
           </section>

@@ -76,7 +76,7 @@ export function Home() {
               <ul className="list-plain">
                 {characters.slice(0, 5).map((c) => (
                   <li key={c.id}>
-                    <a href={href.sheet(c.id)}><strong>{c.name || 'Bezejmenný hrdina'}</strong></a>{' '}
+                    <a href={href.play(c.id)}><strong>{c.name || 'Bezejmenný hrdina'}</strong></a>{' '}
                     <span className="muted">· {RACE_BY_ID[c.race]?.name}, {CLASS_BY_ID[c.classId]?.name} {c.level}. úrovně</span>
                   </li>
                 ))}

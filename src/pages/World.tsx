@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Hero } from '../components/Hero';
 import { ConfirmButton } from '../components/ConfirmButton';
 import { WorldLink, WorldMarkdown } from '../components/Links';
@@ -9,6 +9,7 @@ import { findWorldEntry, newEntryId, WORLD_TYPE_LABEL, WORLD_TYPES, type WorldEn
 import { findRule } from '../lib/rules';
 import { pickScene } from '../scenes/themes';
 import { useStore } from '../store';
+import { addItem, getPlay } from '../lib/character/play';
 
 export function sceneForEntry(e: Pick<WorldEntry, 'name' | 'aliases' | 'type' | 'text'>) {
   // u míst rozhoduje i text (řeka, les, město, hrad…), u ostatních typů jen název a typ
@@ -113,6 +114,39 @@ export function WorldList({ typeFilter }: { typeFilter: string | null }) {
 /* Detail                                                              */
 /* ------------------------------------------------------------------ */
 
+function GiveItem({ entry }: { entry: WorldEntry }) {
+  const { characters, saveCharacter } = useStore();
+  const [done, setDone] = useState('');
+  const holders = characters.filter((c) => c.play?.items.some((i) => i.worldId === entry.id));
+  return (
+    <section className="panel">
+      <h2 className="panel-title">Dát postavě</h2>
+      {characters.length ? (
+        <div className="chips">
+          {characters.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              className="chip chip-btn"
+              onClick={() => {
+                saveCharacter({ ...c, play: addItem(getPlay(c), entry.name, 1, { worldId: entry.id }) });
+                setDone(`Zapsáno do inventáře: ${c.name || "bez jména"}.`);
+              }}
+            >
+              {c.name || 'Bezejmenný hrdina'}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <p className="muted small">Zatím tu není žádná postava.</p>
+      )}
+      {done && <p className="small" role="status">{done}</p>}
+      {holders.length > 0 && <p className="muted small">Má ho: {holders.map((c) => <a key={c.id} href={href.play(c.id)}>{c.name || 'bez jména'}</a>).reduce<ReactNode[]>((acc, x, i) => (i ? [...acc, ', ', x] : [x]), [])}</p>}
+      <p className="muted small">Hráči si předmět mohou zapsat i sami v herním deníku (Inventář → Předměty ze světa).</p>
+    </section>
+  );
+}
+
 export function WorldEntryView({ id }: { id: string }) {
   const { world, worldIndex, deleteEntry } = useStore();
   const entry = world.find((e) => e.id === id);
@@ -158,6 +192,7 @@ export function WorldEntryView({ id }: { id: string }) {
           </div>
         </article>
         <aside className="entry-side">
+          {entry.type === 'predmet' && <GiveItem entry={entry} />}
           <section className="panel">
             <h2 className="panel-title panel-title-world">Zmíněno v</h2>
             {mentions.length ? (

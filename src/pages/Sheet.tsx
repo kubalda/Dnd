@@ -38,7 +38,7 @@ function Lines({ n }: { n: number }) {
   );
 }
 
-function features(c: Character): { name: string; text: string }[] {
+export function features(c: Character): { name: string; text: string }[] {
   const out: { name: string; text: string }[] = [];
   const race = RACE_BY_ID[c.race];
   const cls = CLASS_BY_ID[c.classId];
@@ -124,7 +124,7 @@ export function SheetPage({ id }: { id: string }) {
   return (
     <div className="sheet-screen">
       <div className="sheet-toolbar no-print">
-        <a className="btn" href={href.characters()}>← Postavy</a>
+        <a className="btn" href={href.play(c.id)}>← Herní deník</a>
         <a className="btn" href={href.editCharacter(c.id)}>Upravit</a>
         {c.level < 20 && <a className="btn btn-red" href={href.levelUp(c.id)}>Postup na {c.level + 1}. úroveň</a>}
         <button className="btn btn-red" onClick={() => window.print()}>Tisk</button>

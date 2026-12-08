@@ -67,6 +67,8 @@ export interface Character {
   hpRolls?: Record<number, number>;
   /** body zvýšení vlastností (2 za každé zvýšení dle úrovně) */
   asi?: Partial<Abilities>;
+  /** stav během hry (životy, pozice, inventář, mince) */
+  play?: import('./play').PlayState;
 
   trait: string;
   ideal: string;

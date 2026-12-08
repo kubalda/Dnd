@@ -19,7 +19,7 @@ function CharacterCard({ c }: { c: Character }) {
         <SceneSvg scene={pickScene({ classId: c.classId }, 'battle')} />
       </div>
       <div className="char-body">
-        <h3><a href={href.sheet(c.id)}>{c.name || 'Bezejmenný hrdina'}</a></h3>
+        <h3><a href={href.play(c.id)}>{c.name || 'Bezejmenný hrdina'}</a></h3>
         <p className="muted">
           {RACE_BY_ID[c.race]?.name}, {CLASS_BY_ID[c.classId]?.name} {d.level}. úrovně · {BACKGROUND_BY_ID[c.background]?.name}
         </p>
@@ -30,7 +30,8 @@ function CharacterCard({ c }: { c: Character }) {
           <span><small>ZB</small><strong>{fmtMod(d.prof)}</strong></span>
         </div>
         <div className="row-btns">
-          <a className="btn btn-red" href={href.sheet(c.id)}>Deník</a>
+          <a className="btn btn-red" href={href.play(c.id)}>Deník</a>
+          <a className="btn" href={href.sheet(c.id)}>Tisk / PDF</a>
           <a className="btn" href={href.editCharacter(c.id)}>Upravit</a>
           {c.level < 20 && <a className="btn" href={href.levelUp(c.id)}>Postup na {c.level + 1}. úr.</a>}
           <button

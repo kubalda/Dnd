@@ -1,0 +1,60 @@
+import { describe, expect, it } from 'vitest';
+import { derive, newCharacter } from '../src/lib/character/calc';
+import { type PlayState, addItem, applyDamage, applyHealing, currentHp, initialPlay, longRest, setTemp, shortRest, spendHitDie, totalCopper } from '../src/lib/character/play';
+
+const mk = (patch = {}) => ({ ...newCharacter('p'), level: 4, ...patch });
+
+describe('herní deník', () => {
+  it('výchozí stav: plné životy, výbava v inventáři, zlaťáky ze zázemí', () => {
+    const c = mk();
+    const p = initialPlay(c);
+    expect(currentHp(c, p)).toBe(derive(c).hp);
+    expect(p.items.length).toBeGreaterThan(0);
+    expect(p.coins.zl).toBeGreaterThan(0);
+  });
+  it('zranění bere nejdřív dočasné životy, nejníž na 0', () => {
+    const c = mk();
+    const max = derive(c).hp;
+    let p = setTemp(initialPlay(c), 5);
+    p = applyDamage(c, p, 7);
+    expect(p.temp).toBe(0);
+    expect(currentHp(c, p)).toBe(max - 2);
+    p = applyDamage(c, p, 999);
+    expect(currentHp(c, p)).toBe(0);
+  });
+  it('léčení nepřesáhne maximum a nuluje hody proti smrti', () => {
+    const c = mk();
+    let p = { ...applyDamage(c, initialPlay(c), 999), deathFail: 2 };
+    p = applyHealing(c, p, 3);
+    expect(currentHp(c, p)).toBe(3);
+    expect(p.deathFail).toBe(0);
+    expect(currentHp(c, applyHealing(c, p, 999))).toBe(derive(c).hp);
+  });
+  it('kostky životů a dlouhý odpočinek', () => {
+    const c = mk({ level: 5 });
+    let p = applyDamage(c, initialPlay(c), 20);
+    p = spendHitDie(c, p, 4);
+    p = spendHitDie(c, p, 4);
+    p = spendHitDie(c, p, 4);
+    expect(p.hdUsed).toBe(3);
+    p = { ...p, slotsUsed: [2, 1] };
+    p = longRest(c, p);
+    expect(currentHp(c, p)).toBe(derive(c).hp);
+    expect(p.slotsUsed).toEqual([]);
+    expect(p.hdUsed).toBe(1); // vrací se polovina (2)
+  });
+  it('krátký odpočinek obnoví jen paktové pozice', () => {
+    const p0 = { ...initialPlay(mk()), slotsUsed: [1] };
+    expect(shortRest(mk({ classId: 'cernokneznik' }), p0).slotsUsed).toEqual([]);
+    expect(shortRest(mk({ classId: 'kouzelnik' }), p0).slotsUsed).toEqual([1]);
+  });
+  it('předměty ze světa se slučují podle záznamu', () => {
+    let p: PlayState = { ...initialPlay(mk()), items: [] };
+    p = addItem(p, 'Meč osudu', 1, { worldId: 'w1' });
+    p = addItem(p, 'Meč osudu', 1, { worldId: 'w1' });
+    p = addItem(p, 'lano', 2);
+    expect(p.items).toHaveLength(2);
+    expect(p.items[0].qty).toBe(2);
+    expect(totalCopper({ md: 5, st: 1, el: 1, zl: 2, pl: 1 })).toBe(1265);
+  });
+});

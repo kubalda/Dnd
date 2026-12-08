@@ -50,6 +50,7 @@ export const href = {
   newCharacter: () => '#/postavy/nova',
   editCharacter: (id: string, step?: number) => `#/postavy/${encodeURIComponent(id)}/upravit${step ? `?krok=${step}` : ''}`,
   levelUp: (id: string) => `#/postavy/${encodeURIComponent(id)}/uroven`,
+  play: (id: string) => `#/postavy/${encodeURIComponent(id)}/hra`,
   sheet: (id: string) => `#/postavy/${encodeURIComponent(id)}/denik`,
   backup: () => '#/zaloha',
 };

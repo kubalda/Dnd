@@ -1010,7 +1010,7 @@ export function Builder({ id, step: stepParam }: { id?: string; step?: number })
   const save = (open: boolean) => {
     saveCharacter(c);
     setSaved('Uloženo.');
-    if (open) navigate(href.sheet(c.id));
+    if (open) navigate(href.play(c.id));
     else if (!id) navigate(href.editCharacter(c.id, step));
   };
 
