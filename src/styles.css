@@ -2208,3 +2208,7 @@ mark {
 .chip-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .money-box { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; margin: .2rem 0 .4rem; }
 .money-box strong { font-size: 1.25rem; }
+.chip-btn.on { background: var(--red); border-color: var(--red); color: #fff; }
+.chip-warn { border-color: #c77d00; background: #fff4dc; }
+.spell-level { margin-top: .6rem; }
+.spell-level h5 { margin: 0 0 .3rem; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted, #776); }

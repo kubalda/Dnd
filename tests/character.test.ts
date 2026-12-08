@@ -281,3 +281,14 @@ describe('schopnosti podle úrovně', () => {
     expect(equipmentList({ ...c, money: '120' }).join()).not.toContain('výbava do podzemí');
   });
 });
+
+describe('seznam kouzel', () => {
+  it('každé povolání sesilatele má kouzla ze SRD', async () => {
+    const { classSpellList, SRD_SPELLS } = await import('../src/lib/character/spells');
+    expect(SRD_SPELLS.length).toBeGreaterThan(300);
+    expect(classSpellList('kouzelnik').some((s) => s.en === 'Fireball')).toBe(true);
+    expect(classSpellList('klerik').some((s) => s.en === 'Fireball')).toBe(false);
+    expect(classSpellList('paladin').every((s) => s.level >= 1 && s.level <= 5)).toBe(true);
+    expect(classSpellList('hranicar').some((s) => s.level === 0)).toBe(false);
+  });
+});

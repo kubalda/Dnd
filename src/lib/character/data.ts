@@ -584,39 +584,6 @@ export const ALIGNMENTS = [
   'zákonně zlé', 'neutrálně zlé', 'chaoticky zlé',
 ];
 
-/** Kouzla pro rychlé přidání (úroveň 0 = trik). Ta s `ruleId` mají heslo v pravidlech. */
-export interface SpellSuggestion {
-  name: string;
-  level: number;
-  ruleId?: string;
-  classes: ClassId[];
-}
-export const SPELL_SUGGESTIONS: SpellSuggestion[] = [
-  { name: 'Ohnivý šíp', level: 0, ruleId: 'kouzlo-ohnivy-sip', classes: ['carodej', 'kouzelnik', 'divutepec'] },
-  { name: 'Světlo', level: 0, ruleId: 'kouzlo-svetlo', classes: ['bard', 'klerik', 'carodej', 'kouzelnik', 'divutepec'] },
-  { name: 'Mrazivý paprsek', level: 0, classes: ['carodej', 'kouzelnik', 'divutepec'] },
-  { name: 'Mágova ruka', level: 0, classes: ['bard', 'carodej', 'cernokneznik', 'kouzelnik', 'divutepec'] },
-  { name: 'Posvátný plamen', level: 0, classes: ['klerik'] },
-  { name: 'Vedení', level: 0, classes: ['klerik', 'druid', 'divutepec'] },
-  { name: 'Taumaturgie', level: 0, classes: ['klerik'] },
-  { name: 'Tajemný výboj', level: 0, classes: ['cernokneznik'] },
-  { name: 'Zlomyslný výsměch', level: 0, classes: ['bard'] },
-  { name: 'Hromová rána', level: 0, classes: ['druid'] },
-  { name: 'Druidské řemeslo', level: 0, classes: ['druid'] },
-  { name: 'Magická střela', level: 1, ruleId: 'kouzlo-magicka-strela', classes: ['carodej', 'kouzelnik'] },
-  { name: 'Štít', level: 1, ruleId: 'kouzlo-stit', classes: ['carodej', 'kouzelnik'] },
-  { name: 'Uspání', level: 1, ruleId: 'kouzlo-uspani', classes: ['bard', 'carodej', 'kouzelnik'] },
-  { name: 'Léčení zranění', level: 1, ruleId: 'kouzlo-leceni-zraneni', classes: ['bard', 'klerik', 'druid', 'paladin', 'hranicar', 'divutepec'] },
-  { name: 'Požehnání', level: 1, classes: ['klerik', 'paladin'] },
-  { name: 'Okouzlení osoby', level: 1, classes: ['bard', 'carodej', 'cernokneznik', 'druid', 'kouzelnik'] },
-  { name: 'Odhalení magie', level: 1, classes: ['bard', 'klerik', 'druid', 'paladin', 'hranicar', 'carodej', 'kouzelnik', 'divutepec'] },
-  { name: 'Hromová vlna', level: 1, classes: ['bard', 'druid', 'carodej', 'kouzelnik'] },
-  { name: 'Pekelné pokárání', level: 1, classes: ['cernokneznik'] },
-  { name: 'Kletba', level: 1, classes: ['cernokneznik'] },
-  { name: 'Lovcovo znamení', level: 1, classes: ['hranicar'] },
-  { name: 'Ohnivá koule', level: 3, ruleId: 'kouzlo-ohniva-koule', classes: ['carodej', 'kouzelnik'] },
-];
-
 /** Počáteční bohatství místo výbavy z povolání: počet k4 × násobek (zl). */
 export const STARTING_WEALTH: Record<ClassId, { dice: number; mult: number }> = {
   barbar: { dice: 2, mult: 10 }, bard: { dice: 5, mult: 10 }, bojovnik: { dice: 5, mult: 10 },

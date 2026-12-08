@@ -7,12 +7,13 @@ import {
 } from '../lib/character/calc';
 import {
   ABILITIES, ABILITY_INFO, ALIGNMENTS, ARMOR_TYPE_LABEL, ARMORS, BACKGROUND_BY_ID, BACKGROUNDS, CLASS_BY_ID, CLASSES, DRAGON_ANCESTRIES,
-  FIGHTING_STYLES, RACE_BY_ID, RACES, SKILL_BY_ID, SKILLS, SPELL_SUGGESTIONS, STARTING_WEALTH, LANGUAGES, WEAPONS, type Ability, type ArmorType, type ClassId, type RaceId, type SkillId,
+  FIGHTING_STYLES, RACE_BY_ID, RACES, SKILL_BY_ID, SKILLS, STARTING_WEALTH, LANGUAGES, WEAPONS, type Ability, type ArmorType, type ClassId, type RaceId, type SkillId,
 } from '../lib/character/data';
 import { getRule, SOURCES } from '../lib/rules';
+import { classSpellList } from '../lib/character/spells';
 import { levelFeatures, subclassOptions, SUBCLASS_LEVEL } from '../lib/character/progression';
 import { href, navigate } from '../lib/router';
-import { fmtMod } from '../lib/text';
+import { fmtMod, normalize } from '../lib/text';
 import { pickScene } from '../scenes/themes';
 import { useStore } from '../store';
 import type { SceneId } from '../scenes/scenes';
@@ -225,16 +226,19 @@ function StepBackground({ c, upd }: { c: Character; upd: Upd }) {
 }
 
 function SpellPicker({ c, upd }: { c: Character; upd: Upd }) {
-  const [name, setName] = useState('');
-  const [lvl, setLvl] = useState(0);
+  const [q, setQ] = useState('');
   const lim = spellLimits(c)!;
+  const list = classSpellList(c.classId);
   const nCan = c.spells.filter((s) => s.level === 0).length;
   const nSp = c.spells.filter((s) => s.level > 0).length;
   const canAdd = (l: number) => (l === 0 ? nCan < lim.cantrips : l <= lim.maxLevel && nSp < lim.spells);
-  const sugg = SPELL_SUGGESTIONS.filter((s) => s.classes.includes(c.classId) && !c.spells.some((x) => x.name === s.name) && (s.level === 0 ? lim.cantrips > 0 : s.level <= lim.maxLevel));
-  const add = (n: string, l: number) => n.trim() && canAdd(l) && upd({ spells: [...c.spells, { name: n.trim(), level: l }].sort((a, b) => a.level - b.level || a.name.localeCompare(b.name, 'cs')) });
+  const has = (n: string) => c.spells.some((x) => x.name === n);
+  const toggle = (n: string, l: number) => {
+    if (has(n)) upd({ spells: c.spells.filter((x) => x.name !== n) });
+    else if (canAdd(l)) upd({ spells: [...c.spells, { name: n, level: l }].sort((a, b) => a.level - b.level || a.name.localeCompare(b.name, 'cs')) });
+  };
   const levels = [...(lim.cantrips > 0 ? [0] : []), ...Array.from({ length: lim.maxLevel }, (_, i) => i + 1)];
-  const lvlSel = levels.includes(lvl) ? lvl : levels[0] ?? 0;
+  const nq = normalize(q.trim());
   if (lim.cantrips === 0 && lim.spells === 0) {
     return (
       <div className="subchoice">
@@ -256,31 +260,32 @@ function SpellPicker({ c, upd }: { c: Character; upd: Upd }) {
       {lim.prepared && <p className="muted small">Počet připravených kouzel závisí na úrovni a opravě sesílací vlastnosti, takže se změní, když upravíš vlastnosti.</p>}
       {c.spells.length > 0 && (
         <ul className="chips">
-          {c.spells.map((s, i) => (
-            <li key={i} className="chip">
+          {c.spells.map((s) => (
+            <li key={s.name} className={`chip ${list.some((x) => x.name === s.name) ? '' : 'chip-warn'}`}>
               {s.level === 0 ? 'trik' : `${s.level}.`} · {s.name}
-              <button type="button" className="chip-x" aria-label={`Odebrat ${s.name}`} onClick={() => upd({ spells: c.spells.filter((_, j) => j !== i) })}>×</button>
+              <button type="button" className="chip-x" aria-label={`Odebrat ${s.name}`} onClick={() => upd({ spells: c.spells.filter((x) => x.name !== s.name) })}>×</button>
             </li>
           ))}
         </ul>
       )}
-      {sugg.length > 0 && (
-        <div className="sugg">
-          <span className="muted small">Přidat:</span>
-          {sugg.map((s) => (
-            <button type="button" key={s.name} className="chip chip-btn" disabled={!canAdd(s.level)} onClick={() => add(s.name, s.level)}>
-              + {s.name} <span className="muted small">{s.level === 0 ? 'trik' : `${s.level}. st.`}</span>
-            </button>
-          ))}
-        </div>
-      )}
-      <div className="inline-form">
-        <input className="input" placeholder="Jiné kouzlo…" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); add(name, lvlSel); setName(''); } }} />
-        <select className="input input-inline" value={lvlSel} onChange={(e) => setLvl(+e.target.value)} aria-label="Stupeň kouzla">
-          {levels.map((i) => <option key={i} value={i} disabled={!canAdd(i)}>{i === 0 ? 'trik' : `${i}. stupeň`}</option>)}
-        </select>
-        <button type="button" className="btn" disabled={!canAdd(lvlSel)} onClick={() => { add(name, lvlSel); setName(''); }}>Přidat</button>
-      </div>
+      <input className="input" type="search" placeholder="Hledat v seznamu kouzel…" value={q} onChange={(e) => setQ(e.target.value)} />
+      {levels.map((l) => {
+        const items = list.filter((s) => s.level === l && (!nq || normalize(s.name).includes(nq) || normalize(s.en).includes(nq)));
+        if (!items.length) return null;
+        return (
+          <div key={l} className="spell-level">
+            <h5>{l === 0 ? 'Triky' : `${l}. stupeň`}</h5>
+            <div className="sugg">
+              {items.map((s) => (
+                <button type="button" key={s.name} className={`chip chip-btn ${has(s.name) ? 'on' : ''}`} aria-pressed={has(s.name)} disabled={!has(s.name) && !canAdd(l)} title={s.en || undefined} onClick={() => toggle(s.name, l)}>
+                  {has(s.name) ? '✓' : '+'} {s.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+      {!list.length && <p className="muted small">Seznam kouzel tohoto povolání je v rozšíření, které tu není načtené.</p>}
       {!canAdd(0) && !canAdd(1) && lim.maxLevel > 0 && <p className="muted small">Máš vybraný plný počet. Chceš-li jiné kouzlo, nejdřív nějaké odeber.</p>}
     </div>
   );
@@ -763,6 +768,9 @@ function checklist(c: Character): string[] {
     const nSp = c.spells.filter((s) => s.level > 0).length;
     if (nCan > lim.cantrips) out.push(`Triků je víc, než pravidla dovolují: ${nCan}/${lim.cantrips} (krok 3).`);
     if (nSp > lim.spells) out.push(`Kouzel je víc, než pravidla dovolují: ${nSp}/${lim.spells} (krok 3).`);
+    const list = classSpellList(c.classId);
+    const off = c.spells.filter((s) => list.length && !list.some((x) => x.name === s.name));
+    if (off.length) out.push(`Není na seznamu kouzel povolání: ${off.map((s) => s.name).join(', ')} (krok 3).`);
     if (c.spells.some((s) => s.level > lim.maxLevel)) out.push(lim.maxLevel ? `Některé kouzlo je vyššího stupně, než na jaký máš pozice (nejvýš ${lim.maxLevel}.) (krok 3).` : 'Na této úrovni ještě nemáš pozice kouzel – odeber kouzla (krok 3).');
   }
   const arm = c.armor ? ARMORS.find((a) => a.id === c.armor) : undefined;
