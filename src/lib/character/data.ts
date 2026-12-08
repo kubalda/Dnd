@@ -599,3 +599,12 @@ export const SPELL_SUGGESTIONS: SpellSuggestion[] = [
   { name: 'Lovcovo znamení', level: 1, classes: ['hranicar'] },
   { name: 'Ohnivá koule', level: 3, ruleId: 'kouzlo-ohniva-koule', classes: ['carodej', 'kouzelnik'] },
 ];
+
+/** Počáteční bohatství místo výbavy z povolání: počet k4 × násobek (zl). */
+export const STARTING_WEALTH: Record<ClassId, { dice: number; mult: number }> = {
+  barbar: { dice: 2, mult: 10 }, bard: { dice: 5, mult: 10 }, bojovnik: { dice: 5, mult: 10 },
+  carodej: { dice: 3, mult: 10 }, cernokneznik: { dice: 4, mult: 10 }, druid: { dice: 2, mult: 10 },
+  hranicar: { dice: 5, mult: 10 }, klerik: { dice: 5, mult: 10 }, kouzelnik: { dice: 4, mult: 10 },
+  mnich: { dice: 5, mult: 1 }, paladin: { dice: 5, mult: 10 }, tulak: { dice: 4, mult: 10 },
+  divutepec: { dice: 5, mult: 10 },
+};

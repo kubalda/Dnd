@@ -7,7 +7,7 @@ import {
 } from '../lib/character/calc';
 import {
   ABILITIES, ABILITY_INFO, ALIGNMENTS, ARMOR_TYPE_LABEL, ARMORS, BACKGROUND_BY_ID, BACKGROUNDS, CLASS_BY_ID, CLASSES, DRAGON_ANCESTRIES,
-  FIGHTING_STYLES, RACE_BY_ID, RACES, SKILL_BY_ID, SKILLS, SPELL_SUGGESTIONS, WEAPONS, type Ability, type ArmorType, type ClassId, type RaceId, type SkillId,
+  FIGHTING_STYLES, RACE_BY_ID, RACES, SKILL_BY_ID, SKILLS, SPELL_SUGGESTIONS, STARTING_WEALTH, WEAPONS, type Ability, type ArmorType, type ClassId, type RaceId, type SkillId,
 } from '../lib/character/data';
 import { getRule, SOURCES } from '../lib/rules';
 import { levelFeatures, subclassOptions, SUBCLASS_LEVEL } from '../lib/character/progression';
@@ -551,6 +551,7 @@ function StepAbilities({ c, upd }: { c: Character; upd: Upd }) {
 function StepEquipment({ c, upd }: { c: Character; upd: Upd }) {
   const cls = CLASS_BY_ID[c.classId];
   const bg = BACKGROUND_BY_ID[c.background];
+  const wealth = STARTING_WEALTH[cls.id];
   const d = derive(c);
   const groups: { title: string; filter: (w: (typeof WEAPONS)[number]) => boolean }[] = [
     { title: 'Jednoduché na blízko', filter: (w) => w.cat === 'simple' && !w.ranged },
@@ -618,10 +619,22 @@ function StepEquipment({ c, upd }: { c: Character; upd: Upd }) {
               <textarea className="input textarea" rows={3} value={c.gear} onChange={(e) => upd({ gear: e.target.value })} />
               <small className="muted">Ze zázemí ({bg.name}) navíc: {bg.equipment}.</small>
             </label>
-            <label className="field">
+            <div className="field">
               <span>Peníze</span>
-              <input className="input" value={c.money} placeholder={`${bg.money} zl`} onChange={(e) => upd({ money: e.target.value })} />
-            </label>
+              <div className="money-box">
+                <strong>{c.money || bg.money} zl</strong>
+                <span className="muted small">{c.money ? `hozeno ${wealth.dice}k4${wealth.mult > 1 ? ` × ${wealth.mult}` : ''} – místo výbavy z povolání` : `podle zázemí (${bg.name})`}</span>
+              </div>
+              <div className="row-btns">
+                <button type="button" className="btn" onClick={() => {
+                  let sum = 0;
+                  for (let i = 0; i < wealth.dice; i++) sum += 1 + Math.floor(Math.random() * 4);
+                  upd({ money: String(sum * wealth.mult) });
+                }}>Hodit {wealth.dice}k4{wealth.mult > 1 ? ` × ${wealth.mult}` : ''} zl</button>
+                {c.money && <button type="button" className="linkish small" onClick={() => upd({ money: '' })}>Zpět na {bg.money} zl</button>}
+              </div>
+              <small className="muted">Podle pravidel dostaneš buď výbavu z povolání a zázemí plus {bg.money} zl ze zázemí, nebo si místo výbavy z povolání hodíš zlaťáky a vybavení si nakoupíš.</small>
+            </div>
           </div>
         </div>
         <div className="rule-stack">
@@ -659,7 +672,6 @@ function StepDescription({ c, upd }: { c: Character; upd: Upd }) {
               {ALIGNMENTS.map((a) => <option key={a}>{a}</option>)}
             </select>
           </label>
-          {field('xp', 'Zkušenosti (ZK)', 0, '0')}
           {field('languages', 'Jazyky a další zdatnosti', 2, [...race.languages, bg.other].join(', '))}
           {field('trait', 'Rys povahy', 2)}
           {field('ideal', 'Ideál', 2)}

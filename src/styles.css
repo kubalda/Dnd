@@ -2206,3 +2206,5 @@ mark {
 }
 .step-block ul { margin: 4px 0 0; padding-left: 20px; }
 .chip-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.money-box { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; margin: .2rem 0 .4rem; }
+.money-box strong { font-size: 1.25rem; }
