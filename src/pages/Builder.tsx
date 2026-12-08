@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Hero } from '../components/Hero';
 import { RuleLink, RuleMarkdown } from '../components/Links';
 import {
-  abilityMod, allSkillProficiencies, defaultAssign, derive, extraSkillCount, fixedSkills, fmtSpeed, isWeaponProficient, newCharacter,
+  abilityMod, allSkillProficiencies, defaultAssign, derive, emptyAssign, extraSkillCount, fixedSkills, fmtSpeed, isWeaponProficient, newCharacter,
   pointBuyCost, POINT_BUDGET, POINT_COST, racialBonuses, roll4d6, STANDARD_ARRAY, baseAbilities, clampLevel, type AbilityMethod, type Character,
 } from '../lib/character/calc';
 import {
@@ -276,7 +276,6 @@ function StepClass({ c, upd }: { c: Character; upd: Upd }) {
     upd({
       classId: id, subclass: '', classSkills: [], extraSkills: [], expertise: [], spells: [],
       armor: d.armor, shield: d.shield, weapons: [...d.weapons], gear: d.gear,
-      stdAssign: defaultAssign(CLASS_BY_ID[id].priority),
     });
   };
   const sourceLabel = (s: SkillId) => (fixed.get(s) === 'rasa' ? 'z rasy' : 'ze zázemí');
@@ -413,22 +412,29 @@ function StepAbilities({ c, upd }: { c: Character; upd: Upd }) {
     { id: 'pointbuy', label: 'Nákup bodů' },
     { id: 'roll', label: 'Házení 4k6' },
   ];
-  // výběr s prohozením: přiřazení indexu vlastnosti, druhá vlastnost si vezme původní
-  const swapAssign = (key: 'stdAssign' | 'rollAssign', a: Ability, idx: number) => {
+  // klikací přiřazení: každá hodnota jen jednou, opětovné kliknutí ji uvolní
+  const pick = (key: 'stdAssign' | 'rollAssign', a: Ability, idx: number) => {
     const cur = { ...c[key] };
-    const other = ABILITIES.find((x) => cur[x] === idx);
-    if (other) cur[other] = cur[a];
-    cur[a] = idx;
+    if (cur[a] === idx) cur[a] = -1;
+    else if (ABILITIES.some((x) => x !== a && cur[x] === idx)) return;
+    else cur[a] = idx;
     upd({ [key]: cur } as Partial<Character>);
   };
-  const rollAll = () => upd({ rolls: Array.from({ length: 6 }, () => roll4d6()).sort((a, b) => b.total - a.total), rollAssign: defaultAssign(cls.priority) });
+  const newRolls = () => ({ rolls: Array.from({ length: 6 }, () => roll4d6()).sort((a, b) => b.total - a.total), rollAssign: emptyAssign() });
+  const rollAll = () => upd(newRolls());
+  const assignKey = c.abilityMethod === 'roll' ? 'rollAssign' : 'stdAssign';
+  const values = c.abilityMethod === 'roll' ? c.rolls.map((r) => r.total) : STANDARD_ARRAY;
+  const assign = c[assignKey];
+  const unassigned = c.abilityMethod !== 'pointbuy' ? ABILITIES.filter((a) => !(assign[a] >= 0 && assign[a] < values.length)) : [];
+  const freeIdx = values.map((_, i) => i).filter((i) => !ABILITIES.some((a) => assign[a] === i));
+  const owner = (i: number) => ABILITIES.find((a) => assign[a] === i);
 
   return (
     <>
       <h2 className="step-title">4 · Vlastnosti</h2>
       <div className="seg seg-big" role="tablist">
         {methods.map((m) => (
-          <button key={m.id} type="button" role="tab" aria-selected={c.abilityMethod === m.id} className={c.abilityMethod === m.id ? 'on' : ''} onClick={() => upd({ abilityMethod: m.id, ...(m.id === 'roll' && c.rolls.length === 0 ? { rolls: Array.from({ length: 6 }, () => roll4d6()).sort((a, b) => b.total - a.total), rollAssign: defaultAssign(cls.priority) } : {}) })}>
+          <button key={m.id} type="button" role="tab" aria-selected={c.abilityMethod === m.id} className={c.abilityMethod === m.id ? 'on' : ''} onClick={() => upd({ abilityMethod: m.id, ...(m.id === 'roll' && c.rolls.length === 0 ? newRolls() : {}) })}>
             {m.label}
           </button>
         ))}
@@ -436,7 +442,7 @@ function StepAbilities({ c, upd }: { c: Character; upd: Upd }) {
       <div className="step-detail">
         <div>
           {c.abilityMethod === 'standard' && (
-            <p className="muted">Rozděl hodnoty {STANDARD_ARRAY.join(', ')} mezi šest vlastností. Když vybereš hodnotu, kterou už má jiná vlastnost, prohodí se. <button type="button" className="linkish" onClick={() => upd({ stdAssign: defaultAssign(cls.priority) })}>Doporučené rozdělení ({cls.name.toLowerCase()})</button></p>
+            <p className="muted">Rozděl hodnoty {STANDARD_ARRAY.join(', ')} mezi šest vlastností: u každé vlastnosti klikni na jednu hodnotu. Každou hodnotu lze použít jen jednou, dalším kliknutím ji uvolníš.</p>
           )}
           {c.abilityMethod === 'pointbuy' && (
             <p className={spent > POINT_BUDGET ? 'warn' : 'muted'}>
@@ -456,7 +462,18 @@ function StepAbilities({ c, upd }: { c: Character; upd: Upd }) {
                   );
                 })}
               </div>
-              <button type="button" className="btn" onClick={rollAll}>🎲 Hodit znovu (6 × 4k6)</button>
+              <p className="muted small">Podle pravidel hodíš 4k6, nejnižší kostku škrtneš a zbylé tři sečteš – šestkrát. Hodnoty pak rozdělíš kliknutím jako u standardní sady.</p>
+              <button type="button" className="btn" onClick={rollAll}>🎲 {c.rolls.length ? 'Hodit znovu' : 'Hodit'} (6 × 4k6)</button>
+            </div>
+          )}
+          {c.abilityMethod !== 'pointbuy' && values.length > 0 && (
+            <div className="val-pool">
+              <span className="muted small">Volné hodnoty:</span>
+              {freeIdx.length ? freeIdx.map((i) => <span key={i} className="val-chip">{values[i]}</span>) : <span className="small">vše rozděleno ✓</span>}
+              <span className="val-pool-actions">
+                <button type="button" className="linkish small" onClick={() => upd({ [assignKey]: defaultAssign(cls.priority) } as Partial<Character>)}>Doporučit ({cls.name.toLowerCase()})</button>
+                <button type="button" className="linkish small" onClick={() => upd({ [assignKey]: emptyAssign() } as Partial<Character>)}>Vymazat</button>
+              </span>
             </div>
           )}
           <div className="table-wrap">
@@ -471,10 +488,17 @@ function StepAbilities({ c, upd }: { c: Character; upd: Upd }) {
                     <tr key={a}>
                       <th scope="row">{ABILITY_INFO[a].name} <span className="muted small">{ABILITY_INFO[a].short}</span>{cls.saves.includes(a) && <span className="tag" title="záchranný hod povolání">záchrana</span>}</th>
                       <td>
-                        {c.abilityMethod === 'standard' && (
-                          <select className="input input-inline" value={c.stdAssign[a]} onChange={(e) => swapAssign('stdAssign', a, +e.target.value)} aria-label={ABILITY_INFO[a].name}>
-                            {STANDARD_ARRAY.map((v, i) => <option key={i} value={i}>{v}</option>)}
-                          </select>
+                        {c.abilityMethod !== 'pointbuy' && (
+                          <div className="val-pick" role="group" aria-label={ABILITY_INFO[a].name}>
+                            {values.map((v, i) => {
+                              const o = owner(i);
+                              const taken = !!o && o !== a;
+                              return (
+                                <button key={i} type="button" className={assign[a] === i ? 'on' : ''} aria-pressed={assign[a] === i} disabled={taken}
+                                  title={taken ? `Už má ${ABILITY_INFO[o!].name}` : undefined} onClick={() => pick(assignKey, a, i)}>{v}</button>
+                              );
+                            })}
+                          </div>
                         )}
                         {c.abilityMethod === 'pointbuy' && (
                           <div className="stepper">
@@ -483,21 +507,17 @@ function StepAbilities({ c, upd }: { c: Character; upd: Upd }) {
                             <button type="button" aria-label={`Zvýšit ${ABILITY_INFO[a].name}`} disabled={c.pointBuy[a] >= 15 || spent - POINT_COST[c.pointBuy[a]] + POINT_COST[c.pointBuy[a] + 1] > POINT_BUDGET} onClick={() => upd({ pointBuy: { ...c.pointBuy, [a]: c.pointBuy[a] + 1 } })}>+</button>
                           </div>
                         )}
-                        {c.abilityMethod === 'roll' && (
-                          <select className="input input-inline" value={c.rollAssign[a]} onChange={(e) => swapAssign('rollAssign', a, +e.target.value)} aria-label={ABILITY_INFO[a].name}>
-                            {c.rolls.map((r, i) => <option key={i} value={i}>{r.total} ({i + 1}. hod)</option>)}
-                          </select>
-                        )}
                       </td>
                       <td>{bon[a] ? fmtMod(bon[a]) : '–'}</td>
-                      <td><strong>{total}</strong></td>
-                      <td><span className="mod-pill">{fmtMod(abilityMod(total))}</span></td>
+                      <td><strong>{unassigned.includes(a) ? '–' : total}</strong></td>
+                      <td>{unassigned.includes(a) ? <span className="muted">–</span> : <span className="mod-pill">{fmtMod(abilityMod(total))}</span>}</td>
                     </tr>
                   );
                 })}
               </tbody>
             </table>
           </div>
+          {unassigned.length > 0 && values.length > 0 && <p className="warn small">Ještě přiřaď hodnotu: {unassigned.map((x) => ABILITY_INFO[x].name).join(', ')}.</p>}
           {RACE_BY_ID[c.race].choice && c.halfElfAbilities.length < 2 && <p className="warn small">Půlelf: v kroku Rasa ještě vyber dvě vlastnosti pro +1.</p>}
         </div>
         <RuleBox id="urceni-vlastnosti" />

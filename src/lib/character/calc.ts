@@ -81,6 +81,11 @@ export function defaultAssign(order: Ability[] = ABILITIES): Record<Ability, num
   return out;
 }
 
+/** Žádná hodnota zatím nepřiřazena (−1 u všech vlastností). */
+export function emptyAssign(): Record<Ability, number> {
+  return Object.fromEntries(ABILITIES.map((a) => [a, -1])) as Record<Ability, number>;
+}
+
 export function newCharacter(id: string): Character {
   const now = Date.now();
   const cls = CLASS_BY_ID.bojovnik;
@@ -90,7 +95,7 @@ export function newCharacter(id: string): Character {
     race: 'clovek', halfElfAbilities: [], halfElfSkills: [], dragonAncestry: 'cerveny',
     background: 'vojak', customBgSkills: [],
     classId: 'bojovnik', classSkills: [], extraSkills: [], expertise: [], fightingStyle: 'obrana',
-    abilityMethod: 'standard', stdAssign: defaultAssign(cls.priority),
+    abilityMethod: 'standard', stdAssign: emptyAssign(),
     pointBuy: { sil: 8, obr: 8, odl: 8, int: 8, mdr: 8, cha: 8 }, rolls: [], rollAssign: defaultAssign(),
     armor: cls.defaults.armor, shield: cls.defaults.shield, weapons: [...cls.defaults.weapons], gear: cls.defaults.gear, money: '',
     spells: [], languages: '',
@@ -132,7 +137,7 @@ export function roll4d6(rand: () => number = Math.random): RolledSet {
 export function baseAbilities(c: Character): Abilities {
   const out = {} as Abilities;
   for (const a of ABILITIES) {
-    if (c.abilityMethod === 'standard') out[a] = STANDARD_ARRAY[c.stdAssign[a]] ?? 8;
+    if (c.abilityMethod === 'standard') out[a] = STANDARD_ARRAY[c.stdAssign[a]] ?? 10;
     else if (c.abilityMethod === 'pointbuy') out[a] = c.pointBuy[a];
     else out[a] = c.rolls[c.rollAssign[a]]?.total ?? 10;
   }

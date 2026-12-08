@@ -2186,3 +2186,16 @@ mark {
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   }
 }
+
+/* Klikací rozdělení hodnot vlastností */
+.val-pick { display: flex; flex-wrap: wrap; gap: 4px; }
+.val-pick button {
+  min-width: 2.3em; padding: 4px 6px; border-radius: 7px; border: 1px solid var(--line);
+  background: #fff; font: inherit; font-weight: 600; cursor: pointer; color: inherit;
+}
+.val-pick button:hover:not(:disabled) { border-color: var(--red); }
+.val-pick button.on { background: var(--red); border-color: var(--red); color: #fff; }
+.val-pick button:disabled { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; }
+.val-pool { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0; }
+.val-chip { padding: 2px 9px; border-radius: 999px; background: var(--paper-2, #f1e9dc); border: 1px solid var(--line); font-weight: 600; }
+.val-pool-actions { margin-left: auto; display: flex; gap: 12px; }
