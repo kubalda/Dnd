@@ -218,7 +218,7 @@ function StepBackground({ c, upd }: { c: Character; upd: Upd }) {
             </div>
           )}
         </div>
-        <RuleBox id="zazemi" />
+        <RuleBox id="zazemi" linkOnly />
       </div>
     </>
   );
