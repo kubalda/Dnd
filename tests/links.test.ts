@@ -73,3 +73,15 @@ describe('návaznost dat průvodce na pravidla', () => {
     expect(count('Gnóm')).toBe(3);
   });
 });
+
+describe('vnořené seznamy', () => {
+  it('odsazené položky patří pod předchozí položku', () => {
+    const b = parseBlocks('- a\n - b\n - c\n- d\n 1. x\n 2. y\n\ntext');
+    expect(b[0].type).toBe('ul');
+    if (b[0].type !== 'ul') return;
+    expect(b[0].items.length).toBe(2);
+    expect(b[0].subs?.[0]?.type).toBe('ul');
+    expect(b[0].subs?.[1]?.type).toBe('ol');
+    expect(b[1].type).toBe('paragraph');
+  });
+});

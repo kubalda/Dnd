@@ -36,7 +36,7 @@ export function Markdown({ src, renderLink, renderText, className }: MarkdownPro
         return (
           <ul key={k}>
             {b.items.map((it, j) => (
-              <li key={j}>{inl(it, `${k}.${j}`)}</li>
+              <li key={j}>{inl(it, `${k}.${j}`)}{b.subs?.[j] && block(b.subs[j]!, j)}</li>
             ))}
           </ul>
         );
@@ -44,7 +44,7 @@ export function Markdown({ src, renderLink, renderText, className }: MarkdownPro
         return (
           <ol key={k} start={b.start}>
             {b.items.map((it, j) => (
-              <li key={j}>{inl(it, `${k}.${j}`)}</li>
+              <li key={j}>{inl(it, `${k}.${j}`)}{b.subs?.[j] && block(b.subs[j]!, j)}</li>
             ))}
           </ol>
         );

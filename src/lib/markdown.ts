@@ -15,8 +15,8 @@ export type Inline =
 export type Block =
   | { type: 'heading'; level: 2 | 3; children: Inline[] }
   | { type: 'paragraph'; children: Inline[] }
-  | { type: 'ul'; items: Inline[][] }
-  | { type: 'ol'; start: number; items: Inline[][] }
+  | { type: 'ul'; items: Inline[][]; subs?: (Block | undefined)[] }
+  | { type: 'ol'; start: number; items: Inline[][]; subs?: (Block | undefined)[] }
   | { type: 'table'; head: Inline[][]; rows: Inline[][][] };
 
 /** Rozdělí řádek tabulky na buňky – svislítka uvnitř [[…|…]] ignoruje. */
@@ -55,6 +55,7 @@ const isSeparatorRow = (l: string) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)
 const UL_RE = /^\s*[-*]\s+(.*)$/;
 const OL_RE = /^\s*(\d+)\.\s+(.*)$/;
 const H_RE = /^(#{2,3})\s+(.*)$/;
+const indentOf = (l: string) => l.length - l.trimStart().length;
 
 export function parseBlocks(src: string): Block[] {
   const lines = src.replace(/\r\n?/g, '\n').split('\n');
@@ -87,23 +88,31 @@ export function parseBlocks(src: string): Block[] {
       blocks.push({ type: 'table', head: pad(cells[0] ?? []), rows: cells.slice(1).map(pad) });
       continue;
     }
-    if (UL_RE.test(line)) {
+    if (UL_RE.test(line) || OL_RE.test(line)) {
+      // seznam; odsazené položky pod položkou tvoří vnořený seznam
+      const ordered = !UL_RE.test(line);
+      const re = ordered ? OL_RE : UL_RE;
+      const base = indentOf(line);
       const items: Inline[][] = [];
-      while (i < lines.length && UL_RE.test(lines[i])) {
-        items.push(parseInline(UL_RE.exec(lines[i])![1]));
+      const subs: (Block | undefined)[] = [];
+      while (i < lines.length && lines[i].trim() !== '') {
+        const l = lines[i];
+        const ind = indentOf(l);
+        if (ind > base && items.length > 0 && (UL_RE.test(l) || OL_RE.test(l))) {
+          const nested: string[] = [];
+          while (i < lines.length && lines[i].trim() !== '' && indentOf(lines[i]) > base) nested.push(lines[i++]);
+          const cut = Math.min(...nested.map(indentOf));
+          subs[items.length - 1] = parseBlocks(nested.map((n) => n.slice(cut)).join('\n'))[0];
+          continue;
+        }
+        if (ind !== base || !re.test(l)) break;
+        const m = re.exec(l)!;
+        items.push(parseInline(ordered ? m[2] : m[1]));
         i++;
       }
-      blocks.push({ type: 'ul', items });
-      continue;
-    }
-    if (OL_RE.test(line)) {
-      const items: Inline[][] = [];
-      const start = parseInt(OL_RE.exec(line)![1], 10);
-      while (i < lines.length && OL_RE.test(lines[i])) {
-        items.push(parseInline(OL_RE.exec(lines[i])![2]));
-        i++;
-      }
-      blocks.push({ type: 'ol', start, items });
+      const start = ordered ? parseInt(OL_RE.exec(line)![1], 10) : 0;
+      const extra = subs.length ? { subs } : {};
+      blocks.push(ordered ? { type: 'ol', start, items, ...extra } : { type: 'ul', items, ...extra });
       continue;
     }
     // odstavec: spojí po sobě jdoucí „obyčejné“ řádky
