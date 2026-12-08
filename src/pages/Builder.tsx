@@ -18,7 +18,7 @@ import { pickScene } from '../scenes/themes';
 import { useStore } from '../store';
 import type { SceneId } from '../scenes/scenes';
 
-const STEPS = ['Rasa', 'Zázemí', 'Povolání', 'Vlastnosti', 'Výbava', 'Popis', 'Hotovo'];
+const STEPS = ['Rasa', 'Zázemí', 'Povolání', 'Vlastnosti', 'Kouzla', 'Výbava', 'Popis', 'Hotovo'];
 
 export function newId() {
   return 'p-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
@@ -277,7 +277,6 @@ function SpellPicker({ c, upd }: { c: Character; upd: Upd }) {
           {lim.maxLevel > 0 && <> · nejvýš {lim.maxLevel}. stupně</>}
         </span>
       </h4>
-      {lim.prepared && <p className="muted small">Počet připravených kouzel závisí na úrovni a opravě sesílací vlastnosti, takže se změní, když upravíš vlastnosti.</p>}
       {c.spells.length > 0 && (
         <ul className="chips">
           {c.spells.map((s) => (
@@ -447,7 +446,7 @@ function StepClass({ c, upd }: { c: Character; upd: Upd }) {
             </div>
           )}
 
-          {cls.spellcasting && <SpellPicker c={c} upd={upd} />}
+          {cls.spellcasting && <p className="muted small">Triky a kouzla vybereš v kroku 5, až budeš znát své vlastnosti – jejich počet závisí na sesílací vlastnosti ({ABILITY_INFO[cls.spellcasting.ability].name}).</p>}
         </div>
         <RuleBox id={cls.ruleId} linkOnly />
       </div>
@@ -596,6 +595,37 @@ function StepAbilities({ c, upd }: { c: Character; upd: Upd }) {
   );
 }
 
+function StepSpells({ c, upd }: { c: Character; upd: Upd }) {
+  const cls = CLASS_BY_ID[c.classId];
+  const sc = cls.spellcasting;
+  const lim = spellLimits(c);
+  const score = sc ? finalAbilities(c)[sc.ability] : 0;
+  return (
+    <>
+      <h2 className="step-title">5 · Kouzla</h2>
+      <div className="step-detail">
+        <div>
+          {!sc || !lim ? (
+            <p className="muted">{cls.name} nesesílá kouzla – tento krok můžeš přeskočit.</p>
+          ) : (
+            <>
+              <p>
+                Sesílací vlastnost: <strong>{ABILITY_INFO[sc.ability].name} {score} ({fmtMod(abilityMod(score))})</strong>.{' '}
+                {lim.prepared
+                  ? <>Připravit si můžeš <strong>{lim.spells}</strong> {lim.spells === 1 ? 'kouzlo' : lim.spells < 5 ? 'kouzla' : 'kouzel'} (oprava {ABILITY_INFO[sc.ability].short} + {sc.type === 'full' ? 'úroveň' : 'polovina úrovně'}, nejméně 1).</>
+                  : <>Počet známých kouzel určuje úroveň: <strong>{lim.spells}</strong>.</>}
+                {lim.cantrips > 0 && <> Triků: <strong>{lim.cantrips}</strong>.</>}
+              </p>
+              <SpellPicker c={c} upd={upd} />
+            </>
+          )}
+        </div>
+        <RuleBox id="sesilani-kouzel" linkOnly />
+      </div>
+    </>
+  );
+}
+
 function StepEquipment({ c, upd }: { c: Character; upd: Upd }) {
   const cls = CLASS_BY_ID[c.classId];
   const bg = BACKGROUND_BY_ID[c.background];
@@ -612,7 +642,7 @@ function StepEquipment({ c, upd }: { c: Character; upd: Upd }) {
   const armorProf = !armor || canWear(armor.type);
   return (
     <>
-      <h2 className="step-title">5 · Výbava</h2>
+      <h2 className="step-title">6 · Výbava</h2>
       <div className="step-detail">
         <div>
           <div className="form-grid">
@@ -732,7 +762,7 @@ function StepDescription({ c, upd }: { c: Character; upd: Upd }) {
   );
   return (
     <>
-      <h2 className="step-title">6 · Popis</h2>
+      <h2 className="step-title">7 · Popis</h2>
       <div className="step-detail">
         <div className="form-grid">
           {field('name', 'Jméno postavy', 0, 'např. Mira z Vranova')}
@@ -762,7 +792,7 @@ function checklist(c: Character): string[] {
   const out: string[] = [];
   const race = RACE_BY_ID[c.race];
   const cls = CLASS_BY_ID[c.classId];
-  if (!c.name.trim()) out.push('Postava nemá jméno (krok 6).');
+  if (!c.name.trim()) out.push('Postava nemá jméno (krok 7).');
   if (race.choice && c.halfElfAbilities.length < 2) out.push('Půlelf: vyber dvě vlastnosti pro +1 (krok 1).');
   if (race.choice && c.halfElfSkills.length < 2) out.push('Půlelf: vyber dvě dovednosti (krok 1).');
   if (c.background === 'vlastni' && c.customBgSkills.length < 2) out.push('Vlastní zázemí: vyber dvě dovednosti (krok 2).');
@@ -782,24 +812,24 @@ function checklist(c: Character): string[] {
   if (asiS > asiN) out.push(`Zvýšení vlastností je víc, než dovoluje úroveň: ${asiS}/${asiN} (krok 4).`);
   if (ABILITIES.some((a) => (c.asi?.[a] ?? 0) > 0 && finalAbilities(c)[a] > 20)) out.push('Zvýšením vlastností nesmíš překročit 20 (krok 4).');
   const langN = languageChoiceCount(c), langs = (c.langChoices ?? []).filter((l) => !fixedLanguages(c).includes(l));
-  if (langs.length < langN) out.push(`Vyber jazyky: ${langs.length}/${langN} (krok 6).`);
-  if (langs.length > langN) out.push(`Jazyků je víc, než dovolují rasa a zázemí: ${langs.length}/${langN} (krok 6).`);
+  if (langs.length < langN) out.push(`Vyber jazyky: ${langs.length}/${langN} (krok 7).`);
+  if (langs.length > langN) out.push(`Jazyků je víc, než dovolují rasa a zázemí: ${langs.length}/${langN} (krok 7).`);
   if (c.abilityMethod === 'pointbuy' && pointBuyCost(c.pointBuy) > POINT_BUDGET) out.push('Nákup bodů překračuje 27 bodů (krok 4).');
   const lim = spellLimits(c);
   if (lim) {
     const nCan = c.spells.filter((s) => s.level === 0).length;
     const nSp = c.spells.filter((s) => s.level > 0).length;
-    if (nCan > lim.cantrips) out.push(`Triků je víc, než pravidla dovolují: ${nCan}/${lim.cantrips} (krok 3).`);
-    if (nSp > lim.spells) out.push(`Kouzel je víc, než pravidla dovolují: ${nSp}/${lim.spells} (krok 3).`);
+    if (nCan > lim.cantrips) out.push(`Triků je víc, než pravidla dovolují: ${nCan}/${lim.cantrips} (krok 5).`);
+    if (nSp > lim.spells) out.push(`Kouzel je víc, než pravidla dovolují: ${nSp}/${lim.spells} (krok 5).`);
     const list = classSpellList(c.classId);
     const off = c.spells.filter((s) => list.length && !list.some((x) => x.name === s.name));
-    if (off.length) out.push(`Není na seznamu kouzel povolání: ${off.map((s) => s.name).join(', ')} (krok 3).`);
-    if (c.spells.some((s) => s.level > lim.maxLevel)) out.push(lim.maxLevel ? `Některé kouzlo je vyššího stupně, než na jaký máš pozice (nejvýš ${lim.maxLevel}.) (krok 3).` : 'Na této úrovni ještě nemáš pozice kouzel – odeber kouzla (krok 3).');
+    if (off.length) out.push(`Není na seznamu kouzel povolání: ${off.map((s) => s.name).join(', ')} (krok 5).`);
+    if (c.spells.some((s) => s.level > lim.maxLevel)) out.push(lim.maxLevel ? `Některé kouzlo je vyššího stupně, než na jaký máš pozice (nejvýš ${lim.maxLevel}.) (krok 5).` : 'Na této úrovni ještě nemáš pozice kouzel – odeber kouzla (krok 5).');
   }
   const arm = c.armor ? ARMORS.find((a) => a.id === c.armor) : undefined;
-  if (arm && !cls.armor.includes(arm.type) && !race.armor?.includes(arm.type)) out.push(`${cls.name} není zdatný ve zbroji ${arm.name.toLowerCase()} (krok 5).`);
-  if (c.shield && !cls.shields) out.push(`${cls.name} není zdatný se štíty (krok 5).`);
-  if (c.weapons.length > cls.maxWeapons) out.push(`Zbraní je víc, než dovoluje výchozí výbava: ${c.weapons.length}/${cls.maxWeapons} (krok 5).`);
+  if (arm && !cls.armor.includes(arm.type) && !race.armor?.includes(arm.type)) out.push(`${cls.name} není zdatný ve zbroji ${arm.name.toLowerCase()} (krok 6).`);
+  if (c.shield && !cls.shields) out.push(`${cls.name} není zdatný se štíty (krok 6).`);
+  if (c.weapons.length > cls.maxWeapons) out.push(`Zbraní je víc, než dovoluje výchozí výbava: ${c.weapons.length}/${cls.maxWeapons} (krok 6).`);
   if (c.abilityMethod === 'roll' && c.rolls.length < 6) out.push('Hoď vlastnosti (krok 4).');
   if (c.abilityMethod !== 'pointbuy') {
     const assign = c.abilityMethod === 'roll' ? c.rollAssign : c.stdAssign;
@@ -822,7 +852,7 @@ function StepDone({ c, upd, onSave }: { c: Character; upd: Upd; onSave: (open: b
   const cls = CLASS_BY_ID[c.classId];
   return (
     <>
-      <h2 className="step-title">7 · Hotovo</h2>
+      <h2 className="step-title">8 · Hotovo</h2>
       <div className="done">
         <p className="done-lead">
           <strong>{c.name || 'Bezejmenný hrdina'}</strong> – {RACE_BY_ID[c.race].name}, {cls.name} {d.level}. úrovně, zázemí {BACKGROUND_BY_ID[c.background].name.toLowerCase()}.
@@ -908,7 +938,7 @@ export function Builder({ id, step: stepParam }: { id?: string; step?: number })
   const { characters, saveCharacter, ready } = useStore();
   const existing = id ? characters.find((x) => x.id === id) : undefined;
   const [c, setC] = useState<Character>(() => existing ?? newCharacter(newId()));
-  const [step, setStep] = useState(stepParam && stepParam >= 1 && stepParam <= 7 ? stepParam : 1);
+  const [step, setStep] = useState(stepParam && stepParam >= 1 && stepParam <= 8 ? stepParam : 1);
   const [saved, setSaved] = useState('');
 
   useEffect(() => {
@@ -965,7 +995,7 @@ export function Builder({ id, step: stepParam }: { id?: string; step?: number })
 
   return (
     <>
-      <Hero scene={scene} kicker={<><a href={href.characters()}>Postavy</a> · krok {step} ze 7</>} title={c.name.trim() || (existing ? 'Úprava postavy' : 'Nová postava')} subtitle={`${RACE_BY_ID[c.race].name} · ${CLASS_BY_ID[c.classId].name} · ${c.level}. úroveň`} />
+      <Hero scene={scene} kicker={<><a href={href.characters()}>Postavy</a> · krok {step} ze {STEPS.length}</>} title={c.name.trim() || (existing ? 'Úprava postavy' : 'Nová postava')} subtitle={`${RACE_BY_ID[c.race].name} · ${CLASS_BY_ID[c.classId].name} · ${c.level}. úroveň`} />
       <main className="content">
         <nav className="panel stepper-nav" aria-label="Kroky průvodce">
           <ol>
@@ -984,9 +1014,10 @@ export function Builder({ id, step: stepParam }: { id?: string; step?: number })
             {step === 2 && <StepBackground c={c} upd={upd} />}
             {step === 3 && <StepClass c={c} upd={upd} />}
             {step === 4 && <StepAbilities c={c} upd={upd} />}
-            {step === 5 && <StepEquipment c={c} upd={upd} />}
-            {step === 6 && <StepDescription c={c} upd={upd} />}
-            {step === 7 && <StepDone c={c} upd={upd} onSave={save} />}
+            {step === 5 && <StepSpells c={c} upd={upd} />}
+            {step === 6 && <StepEquipment c={c} upd={upd} />}
+            {step === 7 && <StepDescription c={c} upd={upd} />}
+            {step === 8 && <StepDone c={c} upd={upd} onSave={save} />}
             {blocked.length > 0 && (
               <div className="step-block" role="alert">
                 <strong>Než budeš pokračovat, doplň:</strong>

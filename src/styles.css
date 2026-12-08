@@ -1213,7 +1213,7 @@ mark {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(8, 1fr);
   gap: 6px;
 }
 .stepper-nav button {
@@ -2146,7 +2146,7 @@ mark {
     display: none;
   }
   .stepper-nav ol {
-    grid-template-columns: repeat(7, minmax(34px, 1fr));
+    grid-template-columns: repeat(8, minmax(34px, 1fr));
   }
   .stepper-nav .lbl {
     display: none;
