@@ -2217,3 +2217,6 @@ mark {
 .spell-detail-head { display: flex; align-items: baseline; gap: .5rem; margin-bottom: .3rem; }
 .spell-detail-head .chip-x { margin-left: auto; }
 .spell-detail .row-btns { align-items: center; margin-top: .5rem; }
+.stepper-nav button.skipped { opacity: .4; cursor: default; }
+.stepper-nav button.skipped .lbl { text-decoration: line-through; }
+.stepper-nav button.skipped:hover { background: none; }

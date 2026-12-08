@@ -595,6 +595,12 @@ function StepAbilities({ c, upd }: { c: Character; upd: Upd }) {
   );
 }
 
+/** Volí postava v kroku Kouzla něco (triky nebo kouzla)? */
+function hasSpellChoices(c: Character): boolean {
+  const lim = spellLimits(c);
+  return !!lim && (lim.cantrips > 0 || lim.spells > 0);
+}
+
 function StepSpells({ c, upd }: { c: Character; upd: Upd }) {
   const cls = CLASS_BY_ID[c.classId];
   const sc = cls.spellcasting;
@@ -605,8 +611,16 @@ function StepSpells({ c, upd }: { c: Character; upd: Upd }) {
       <h2 className="step-title">5 · Kouzla</h2>
       <div className="step-detail">
         <div>
-          {!sc || !lim ? (
-            <p className="muted">{cls.name} nesesílá kouzla – tento krok můžeš přeskočit.</p>
+          {!sc || !lim || !hasSpellChoices(c) ? (
+            <>
+              <p className="muted">{cls.name} na {c.level}. úrovni kouzla nevolí.</p>
+              {c.spells.length > 0 && (
+                <p className="warn small">
+                  Postava má vybraná kouzla, která jí nepatří: {c.spells.map((x) => x.name).join(', ')}.{' '}
+                  <button type="button" className="linkish small" onClick={() => upd({ spells: [] })}>Odebrat je</button>
+                </p>
+              )}
+            </>
           ) : (
             <>
               <p>
@@ -955,7 +969,12 @@ export function Builder({ id, step: stepParam }: { id?: string; step?: number })
   const [blockedStep, setBlockedStep] = useState(0);
   const blocked = blockedStep === step ? stepIssues(c, step) : [];
   // vpřed jen přes kroky, ve kterých je vše vybráno; zpět kdykoli
+  // krok Kouzla se přeskakuje, když postava žádná kouzla ani triky nevolí
+  const skipped = (n: number) => n === 5 && !hasSpellChoices(c) && c.spells.length === 0;
+  const nextStep = step + 1 + (skipped(step + 1) ? 1 : 0);
+  const prevStep = step - 1 - (skipped(step - 1) ? 1 : 0);
   const goTo = (target: number) => {
+    if (skipped(target)) target += target > step ? 1 : -1;
     for (let s = step; s < target; s++) {
       if (stepIssues(c, s).length) {
         setStep(s);
@@ -1001,7 +1020,7 @@ export function Builder({ id, step: stepParam }: { id?: string; step?: number })
           <ol>
             {STEPS.map((s, i) => (
               <li key={s}>
-                <button type="button" className={step === i + 1 ? 'on' : step > i + 1 ? 'done' : ''} aria-current={step === i + 1 ? 'step' : undefined} onClick={() => goTo(i + 1)}>
+                <button type="button" className={`${step === i + 1 ? 'on' : step > i + 1 ? 'done' : ''} ${skipped(i + 1) ? 'skipped' : ''}`} aria-current={step === i + 1 ? 'step' : undefined} disabled={skipped(i + 1)} title={skipped(i + 1) ? `${CLASS_BY_ID[c.classId].name} na ${c.level}. úrovni kouzla nevolí – krok se přeskočí.` : undefined} onClick={() => goTo(i + 1)}>
                   <span className="num">{i + 1}</span> <span className="lbl">{s}</span>
                 </button>
               </li>
@@ -1025,10 +1044,10 @@ export function Builder({ id, step: stepParam }: { id?: string; step?: number })
               </div>
             )}
             <div className="step-nav">
-              <button type="button" className="btn" disabled={step === 1} onClick={() => setStep((s) => s - 1)}>← Zpět</button>
+              <button type="button" className="btn" disabled={step === 1} onClick={() => { setBlockedStep(0); setStep(Math.max(1, prevStep)); }}>← Zpět</button>
               <span className="muted small" role="status">{saved}</span>
               {step < 7 ? (
-                <button type="button" className="btn btn-red" onClick={() => goTo(step + 1)}>Další: {STEPS[step]} →</button>
+                <button type="button" className="btn btn-red" onClick={() => goTo(nextStep)}>Další: {STEPS[nextStep - 1]} →</button>
               ) : (
                 <button type="button" className="btn btn-red" onClick={() => save(true)}>Uložit a otevřít deník</button>
               )}
