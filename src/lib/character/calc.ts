@@ -496,3 +496,46 @@ export function derive(c: Character): Derived {
 export function fmtSpeed(m: number): string {
   return `${String(m).replace('.', ',')} m`;
 }
+
+/* ------------------------------------------------------------------ */
+/* Počty triků a kouzel podle povolání a úrovně                        */
+/* ------------------------------------------------------------------ */
+
+const CANTRIPS_BY_TIER: Partial<Record<ClassId, [number, number, number]>> = {
+  // úrovně 1–3, 4–9, 10+
+  bard: [2, 3, 4], klerik: [3, 4, 5], druid: [2, 3, 4], carodej: [4, 5, 6], cernokneznik: [2, 3, 4], kouzelnik: [3, 4, 5],
+};
+const KNOWN_SPELLS: Partial<Record<ClassId, number[]>> = {
+  bard: [4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 15, 16, 18, 19, 19, 20, 22, 22, 22],
+  carodej: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 12, 13, 13, 14, 14, 15, 15, 15, 15],
+  cernokneznik: [2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15],
+  hranicar: [0, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11],
+};
+
+export interface SpellLimits {
+  cantrips: number;
+  spells: number;
+  /** nejvyšší stupeň kouzla, na který má postava pozice */
+  maxLevel: number;
+  /** true = připravená kouzla (počet závisí na vlastnosti), false = známá kouzla */
+  prepared: boolean;
+}
+
+export function spellLimits(c: Character): SpellLimits | undefined {
+  const cls = CLASS_BY_ID[c.classId];
+  const sc = cls.spellcasting;
+  if (!sc) return undefined;
+  const level = clampLevel(c.level);
+  const mod = mods(finalAbilities(c))[sc.ability];
+  const tier = level >= 10 ? 2 : level >= 4 ? 1 : 0;
+  let cantrips = CANTRIPS_BY_TIER[c.classId]?.[tier] ?? 0;
+  if (c.classId === 'divutepec') cantrips = level >= 14 ? 4 : level >= 10 ? 3 : 2;
+  const slots = spellSlots(sc.type, level);
+  const maxLevel = slots.reduce((m, n, i) => (n > 0 ? i + 1 : m), 0);
+  const known = KNOWN_SPELLS[c.classId];
+  let spells: number;
+  if (known) spells = known[level - 1];
+  else if (sc.type === 'half' || sc.type === 'artificer') spells = maxLevel ? Math.max(1, mod + Math.floor(level / 2)) : 0;
+  else spells = Math.max(1, mod + level);
+  return { cantrips, spells, maxLevel, prepared: !known };
+}

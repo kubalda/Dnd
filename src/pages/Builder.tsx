@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Hero } from '../components/Hero';
 import { RuleLink, RuleMarkdown } from '../components/Links';
 import {
-  abilityMod, allSkillProficiencies, defaultAssign, derive, emptyAssign, extraSkillCount, fixedSkills, fmtSpeed, isWeaponProficient, newCharacter,
+  abilityMod, allSkillProficiencies, defaultAssign, derive, emptyAssign, spellLimits, extraSkillCount, fixedSkills, fmtSpeed, isWeaponProficient, newCharacter,
   pointBuyCost, POINT_BUDGET, POINT_COST, racialBonuses, roll4d6, STANDARD_ARRAY, baseAbilities, clampLevel, type AbilityMethod, type Character,
 } from '../lib/character/calc';
 import {
@@ -227,12 +227,33 @@ function StepBackground({ c, upd }: { c: Character; upd: Upd }) {
 function SpellPicker({ c, upd }: { c: Character; upd: Upd }) {
   const [name, setName] = useState('');
   const [lvl, setLvl] = useState(0);
-  const cls = CLASS_BY_ID[c.classId];
-  const sugg = SPELL_SUGGESTIONS.filter((s) => s.classes.includes(c.classId) && !c.spells.some((x) => x.name === s.name));
-  const add = (n: string, l: number) => n.trim() && upd({ spells: [...c.spells, { name: n.trim(), level: l }].sort((a, b) => a.level - b.level || a.name.localeCompare(b.name, 'cs')) });
+  const lim = spellLimits(c)!;
+  const nCan = c.spells.filter((s) => s.level === 0).length;
+  const nSp = c.spells.filter((s) => s.level > 0).length;
+  const canAdd = (l: number) => (l === 0 ? nCan < lim.cantrips : l <= lim.maxLevel && nSp < lim.spells);
+  const sugg = SPELL_SUGGESTIONS.filter((s) => s.classes.includes(c.classId) && !c.spells.some((x) => x.name === s.name) && (s.level === 0 ? lim.cantrips > 0 : s.level <= lim.maxLevel));
+  const add = (n: string, l: number) => n.trim() && canAdd(l) && upd({ spells: [...c.spells, { name: n.trim(), level: l }].sort((a, b) => a.level - b.level || a.name.localeCompare(b.name, 'cs')) });
+  const levels = [...(lim.cantrips > 0 ? [0] : []), ...Array.from({ length: lim.maxLevel }, (_, i) => i + 1)];
+  const lvlSel = levels.includes(lvl) ? lvl : levels[0] ?? 0;
+  if (lim.cantrips === 0 && lim.spells === 0) {
+    return (
+      <div className="subchoice">
+        <h4>Kouzla</h4>
+        <p className="muted small">Na {c.level}. úrovni ještě kouzla nemáš (od 2. úrovně).</p>
+      </div>
+    );
+  }
   return (
     <div className="subchoice">
-      <h4>Triky a kouzla <span className="muted small">{cls.spellcasting?.cantrips ? `${cls.spellcasting.cantrips} triky, ` : ''}{cls.spellcasting?.known}</span></h4>
+      <h4>
+        Triky a kouzla{' '}
+        <span className="muted small">
+          {lim.cantrips > 0 && <>triky <span className={nCan > lim.cantrips ? 'warn' : ''}>{nCan}/{lim.cantrips}</span> · </>}
+          {lim.prepared ? 'připravená' : 'známá'} kouzla <span className={nSp > lim.spells ? 'warn' : ''}>{nSp}/{lim.spells}</span>
+          {lim.maxLevel > 0 && <> · nejvýš {lim.maxLevel}. stupně</>}
+        </span>
+      </h4>
+      {lim.prepared && <p className="muted small">Počet připravených kouzel závisí na úrovni a opravě sesílací vlastnosti, takže se změní, když upravíš vlastnosti.</p>}
       {c.spells.length > 0 && (
         <ul className="chips">
           {c.spells.map((s, i) => (
@@ -247,19 +268,20 @@ function SpellPicker({ c, upd }: { c: Character; upd: Upd }) {
         <div className="sugg">
           <span className="muted small">Přidat:</span>
           {sugg.map((s) => (
-            <button type="button" key={s.name} className="chip chip-btn" onClick={() => add(s.name, s.level)}>
+            <button type="button" key={s.name} className="chip chip-btn" disabled={!canAdd(s.level)} onClick={() => add(s.name, s.level)}>
               + {s.name} <span className="muted small">{s.level === 0 ? 'trik' : `${s.level}. st.`}</span>
             </button>
           ))}
         </div>
       )}
       <div className="inline-form">
-        <input className="input" placeholder="Jiné kouzlo…" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); add(name, lvl); setName(''); } }} />
-        <select className="input input-inline" value={lvl} onChange={(e) => setLvl(+e.target.value)} aria-label="Stupeň kouzla">
-          {Array.from({ length: 10 }, (_, i) => <option key={i} value={i}>{i === 0 ? 'trik' : `${i}. stupeň`}</option>)}
+        <input className="input" placeholder="Jiné kouzlo…" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); add(name, lvlSel); setName(''); } }} />
+        <select className="input input-inline" value={lvlSel} onChange={(e) => setLvl(+e.target.value)} aria-label="Stupeň kouzla">
+          {levels.map((i) => <option key={i} value={i} disabled={!canAdd(i)}>{i === 0 ? 'trik' : `${i}. stupeň`}</option>)}
         </select>
-        <button type="button" className="btn" onClick={() => { add(name, lvl); setName(''); }}>Přidat</button>
+        <button type="button" className="btn" disabled={!canAdd(lvlSel)} onClick={() => { add(name, lvlSel); setName(''); }}>Přidat</button>
       </div>
+      {!canAdd(0) && !canAdd(1) && lim.maxLevel > 0 && <p className="muted small">Máš vybraný plný počet. Chceš-li jiné kouzlo, nejdřív nějaké odeber.</p>}
     </div>
   );
 }
@@ -667,6 +689,14 @@ function checklist(c: Character): string[] {
   if (c.classId === 'tulak' && c.expertise.length < 2) out.push('Rogue: vyber 2 odbornosti (krok 3).');
   if (c.classId === 'bojovnik' && !c.fightingStyle) out.push('Bojovník: vyber bojový styl (krok 3).');
   if (c.abilityMethod === 'pointbuy' && pointBuyCost(c.pointBuy) > POINT_BUDGET) out.push('Nákup bodů překračuje 27 bodů (krok 4).');
+  const lim = spellLimits(c);
+  if (lim) {
+    const nCan = c.spells.filter((s) => s.level === 0).length;
+    const nSp = c.spells.filter((s) => s.level > 0).length;
+    if (nCan > lim.cantrips) out.push(`Triků je víc, než pravidla dovolují: ${nCan}/${lim.cantrips} (krok 3).`);
+    if (nSp > lim.spells) out.push(`Kouzel je víc, než pravidla dovolují: ${nSp}/${lim.spells} (krok 3).`);
+    if (c.spells.some((s) => s.level > lim.maxLevel)) out.push(lim.maxLevel ? `Některé kouzlo je vyššího stupně, než na jaký máš pozice (nejvýš ${lim.maxLevel}.) (krok 3).` : 'Na této úrovni ještě nemáš pozice kouzel – odeber kouzla (krok 3).');
+  }
   if (c.weapons.length > cls.maxWeapons) out.push(`Zbraní je víc, než dovoluje výchozí výbava: ${c.weapons.length}/${cls.maxWeapons} (krok 5).`);
   if (c.abilityMethod === 'roll' && c.rolls.length < 6) out.push('Hoď vlastnosti (krok 4).');
   if (c.abilityMethod !== 'pointbuy') {

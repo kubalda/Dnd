@@ -2205,3 +2205,4 @@ mark {
   border: 1px solid var(--red); border-left-width: 4px; background: #fff4f2; color: var(--ink, inherit);
 }
 .step-block ul { margin: 4px 0 0; padding-left: 20px; }
+.chip-btn:disabled { opacity: 0.4; cursor: not-allowed; }

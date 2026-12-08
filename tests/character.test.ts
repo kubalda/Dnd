@@ -231,3 +231,17 @@ describe('výchozí zbraně', () => {
     for (const c of CLASSES) expect(c.defaults.weapons.length, c.id).toBeLessThanOrEqual(c.maxWeapons);
   });
 });
+
+describe('počty triků a kouzel', () => {
+  it('odpovídají tabulkám povolání', async () => {
+    const { spellLimits, newCharacter } = await import('../src/lib/character/calc');
+    const mk = (classId: string, level: number) => ({ ...newCharacter('x'), classId, level } as never);
+    expect(spellLimits(mk('carodej', 1))).toMatchObject({ cantrips: 4, spells: 2, maxLevel: 1, prepared: false });
+    expect(spellLimits(mk('bard', 10))).toMatchObject({ cantrips: 4, spells: 14, maxLevel: 5 });
+    expect(spellLimits(mk('cernokneznik', 5))).toMatchObject({ cantrips: 3, spells: 6, maxLevel: 3 });
+    expect(spellLimits(mk('hranicar', 1))).toMatchObject({ cantrips: 0, spells: 0, maxLevel: 0 });
+    expect(spellLimits(mk('paladin', 1))!.spells).toBe(0);
+    expect(spellLimits(mk('klerik', 1))).toMatchObject({ cantrips: 3, prepared: true });
+    expect(spellLimits(mk('bojovnik', 5))).toBeUndefined();
+  });
+});
