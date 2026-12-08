@@ -303,9 +303,10 @@ export function pactSlots(level: number): { count: number; slotLevel: number } {
  * Plní sesilatelé dle tabulky, poloviční od 2. úrovně jako plní s poloviční úrovní (zaokr. nahoru),
  * černokněžník: všechny pozice nejvyššího dostupného stupně.
  */
-export function spellSlots(type: 'full' | 'half' | 'pact' | undefined, level: number): number[] {
+export function spellSlots(type: 'full' | 'half' | 'pact' | 'artificer' | undefined, level: number): number[] {
   const l = clampLevel(level);
   if (type === 'full') return [...FULL_CASTER_SLOTS[l - 1]];
+  if (type === 'artificer') return [...FULL_CASTER_SLOTS[Math.ceil(l / 2) - 1]];
   if (type === 'half') {
     if (l < 2) return [];
     return [...FULL_CASTER_SLOTS[Math.ceil(l / 2) - 1]];

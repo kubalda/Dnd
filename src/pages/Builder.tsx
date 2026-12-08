@@ -661,7 +661,7 @@ function checklist(c: Character): string[] {
   if (chosen.length < Math.min(cls.skillCount, avail)) out.push(`Vyber dovednosti povolání: ${chosen.length}/${cls.skillCount} (krok 3).`);
   const ex = c.extraSkills.filter((x) => !fixed.has(x) && !chosen.includes(x));
   if (ex.length < extraSkillCount(c)) out.push('Vyber náhradní dovednost za překryv (krok 3).');
-  if (c.classId === 'tulak' && c.expertise.length < 2) out.push('Tulák: vyber 2 odbornosti (krok 3).');
+  if (c.classId === 'tulak' && c.expertise.length < 2) out.push('Rogue: vyber 2 odbornosti (krok 3).');
   if (c.classId === 'bojovnik' && !c.fightingStyle) out.push('Bojovník: vyber bojový styl (krok 3).');
   if (c.abilityMethod === 'pointbuy' && pointBuyCost(c.pointBuy) > POINT_BUDGET) out.push('Nákup bodů překračuje 27 bodů (krok 4).');
   if (c.abilityMethod === 'roll' && c.rolls.length < 6) out.push('Hoď vlastnosti (krok 4).');

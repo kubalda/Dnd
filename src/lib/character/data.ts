@@ -1,4 +1,4 @@
-import { RULE_BY_ID } from '../rules';
+import { EXTENDED, RULE_BY_ID } from '../rules';
 
 /**
  * Herní data pro tvorbu postavy (SRD 5.1, volný český převod).
@@ -336,9 +336,12 @@ export const ARMOR_TYPE_LABEL: Record<ArmorType, string> = { light: 'lehká', me
 
 export type ClassId =
   | 'barbar' | 'bard' | 'bojovnik' | 'carodej' | 'cernokneznik' | 'druid'
-  | 'hranicar' | 'klerik' | 'kouzelnik' | 'mnich' | 'paladin' | 'tulak';
+  | 'hranicar' | 'klerik' | 'kouzelnik' | 'mnich' | 'paladin' | 'tulak'
+  /** jen se soukromým rozšířením (mimo SRD) */
+  | 'divutepec';
 
-export type CasterType = 'full' | 'half' | 'pact';
+/** artificer: poloviční sesilatel, ale pozice už od 1. úrovně (polovina úrovně zaokrouhlená nahoru) */
+export type CasterType = 'full' | 'half' | 'pact' | 'artificer';
 
 export interface ClassDef {
   id: ClassId;
@@ -511,7 +514,7 @@ export const CLASSES: ClassDef[] = [
     priority: ['sil', 'cha', 'odl', 'mdr', 'obr', 'int'],
   },
   {
-    id: 'tulak', name: 'Tulák', ruleId: 'povolani-tulak', hitDie: 8, saves: ['obr', 'int'], primary: 'OBR',
+    id: 'tulak', name: 'Rogue', ruleId: 'povolani-tulak', hitDie: 8, saves: ['obr', 'int'], primary: 'OBR',
     armor: ['light'], shields: false, weapons: [SIMPLE, 'rucni-kuse', 'dlouhy-mec', 'rapir', 'kratky-mec'],
     armorText: 'lehké', weaponsText: 'jednoduché, ruční kuše, dlouhý meč, rapír, krátký meč', tools: 'zlodějské náčiní',
     skillCount: 4, skillList: ['akrobacie', 'atletika', 'klamani', 'vhled', 'zastrasovani', 'patrani', 'vnimani', 'vystupovani', 'presvedcovani', 'sikovnost-rukou', 'nenapadnost'],
@@ -523,6 +526,21 @@ export const CLASSES: ClassDef[] = [
     defaults: { armor: 'kozena', shield: false, weapons: ['rapir', 'kratky-luk', 'dyka'], gear: 'rapír, krátký luk s 20 šípy, lupičova výbava, kožená zbroj, 2 dýky, zlodějské náčiní' },
     priority: ['obr', 'odl', 'mdr', 'int', 'cha', 'sil'],
   },
+  ...(EXTENDED
+    ? [{
+        id: 'divutepec', name: 'Divutepec', ruleId: 'povolani-divutepec', hitDie: 8, saves: ['odl', 'int'], primary: 'INT',
+        armor: ['light', 'medium'], shields: true, weapons: [SIMPLE],
+        armorText: 'lehké, střední, štíty', weaponsText: 'jednoduché', tools: 'zlodějské náčiní, kutilské nářadí, jedno řemeslnické nářadí',
+        skillCount: 2, skillList: ['arkana', 'historie', 'lekarstvi', 'patrani', 'priroda', 'sikovnost-rukou', 'vnimani'],
+        features: [
+          { name: 'Magické kutilství', text: 'Akcí dáš drobnému předmětu jednoduchou magickou vlastnost (světlo, nahrávka, zvuk či pach, obrázek).' },
+          { name: 'Sesílání kouzel', text: '2 triky, připravená kouzla = INT + ½ úrovně (INT); ohniskem je nářadí.' },
+        ],
+        spellcasting: { ability: 'int', type: 'artificer', cantrips: 2, known: 'INT + ½ úrovně připravených' },
+        defaults: { armor: 'pobijena-kozena', shield: false, weapons: ['lehka-kuse', 'dyka'], gear: '' },
+        priority: ['int', 'odl', 'obr', 'mdr', 'cha', 'sil'],
+      } satisfies ClassDef]
+    : []),
 ];
 // výchozí výbava se bere přímo z hesla povolání v pravidla-cz.json („**Výchozí výbava:** …“)
 for (const c of CLASSES) {
@@ -555,12 +573,12 @@ export interface SpellSuggestion {
   classes: ClassId[];
 }
 export const SPELL_SUGGESTIONS: SpellSuggestion[] = [
-  { name: 'Ohnivý šíp', level: 0, ruleId: 'kouzlo-ohnivy-sip', classes: ['carodej', 'kouzelnik'] },
-  { name: 'Světlo', level: 0, ruleId: 'kouzlo-svetlo', classes: ['bard', 'klerik', 'carodej', 'kouzelnik'] },
-  { name: 'Mrazivý paprsek', level: 0, classes: ['carodej', 'kouzelnik'] },
-  { name: 'Mágova ruka', level: 0, classes: ['bard', 'carodej', 'cernokneznik', 'kouzelnik'] },
+  { name: 'Ohnivý šíp', level: 0, ruleId: 'kouzlo-ohnivy-sip', classes: ['carodej', 'kouzelnik', 'divutepec'] },
+  { name: 'Světlo', level: 0, ruleId: 'kouzlo-svetlo', classes: ['bard', 'klerik', 'carodej', 'kouzelnik', 'divutepec'] },
+  { name: 'Mrazivý paprsek', level: 0, classes: ['carodej', 'kouzelnik', 'divutepec'] },
+  { name: 'Mágova ruka', level: 0, classes: ['bard', 'carodej', 'cernokneznik', 'kouzelnik', 'divutepec'] },
   { name: 'Posvátný plamen', level: 0, classes: ['klerik'] },
-  { name: 'Vedení', level: 0, classes: ['klerik', 'druid'] },
+  { name: 'Vedení', level: 0, classes: ['klerik', 'druid', 'divutepec'] },
   { name: 'Taumaturgie', level: 0, classes: ['klerik'] },
   { name: 'Tajemný výboj', level: 0, classes: ['cernokneznik'] },
   { name: 'Zlomyslný výsměch', level: 0, classes: ['bard'] },
@@ -569,10 +587,10 @@ export const SPELL_SUGGESTIONS: SpellSuggestion[] = [
   { name: 'Magická střela', level: 1, ruleId: 'kouzlo-magicka-strela', classes: ['carodej', 'kouzelnik'] },
   { name: 'Štít', level: 1, ruleId: 'kouzlo-stit', classes: ['carodej', 'kouzelnik'] },
   { name: 'Uspání', level: 1, ruleId: 'kouzlo-uspani', classes: ['bard', 'carodej', 'kouzelnik'] },
-  { name: 'Léčení zranění', level: 1, ruleId: 'kouzlo-leceni-zraneni', classes: ['bard', 'klerik', 'druid', 'paladin', 'hranicar'] },
+  { name: 'Léčení zranění', level: 1, ruleId: 'kouzlo-leceni-zraneni', classes: ['bard', 'klerik', 'druid', 'paladin', 'hranicar', 'divutepec'] },
   { name: 'Požehnání', level: 1, classes: ['klerik', 'paladin'] },
   { name: 'Okouzlení osoby', level: 1, classes: ['bard', 'carodej', 'cernokneznik', 'druid', 'kouzelnik'] },
-  { name: 'Odhalení magie', level: 1, classes: ['bard', 'klerik', 'druid', 'paladin', 'hranicar', 'carodej', 'kouzelnik'] },
+  { name: 'Odhalení magie', level: 1, classes: ['bard', 'klerik', 'druid', 'paladin', 'hranicar', 'carodej', 'kouzelnik', 'divutepec'] },
   { name: 'Hromová vlna', level: 1, classes: ['bard', 'druid', 'carodej', 'kouzelnik'] },
   { name: 'Pekelné pokárání', level: 1, classes: ['cernokneznik'] },
   { name: 'Kletba', level: 1, classes: ['cernokneznik'] },

@@ -4,7 +4,7 @@ import type { ClassId } from './data';
 /** Úroveň, na které si povolání volí podtřídu (pravidla 5e). */
 export const SUBCLASS_LEVEL: Record<ClassId, number> = {
   barbar: 3, bard: 3, bojovnik: 3, carodej: 1, cernokneznik: 1, druid: 2,
-  hranicar: 3, klerik: 1, kouzelnik: 2, mnich: 3, paladin: 3, tulak: 3,
+  hranicar: 3, klerik: 1, kouzelnik: 2, mnich: 3, paladin: 3, tulak: 3, divutepec: 3,
 };
 
 export interface SubclassOption { id: string; name: string; source: string }
