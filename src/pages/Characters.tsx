@@ -32,6 +32,7 @@ function CharacterCard({ c }: { c: Character }) {
         <div className="row-btns">
           <a className="btn btn-red" href={href.sheet(c.id)}>Deník</a>
           <a className="btn" href={href.editCharacter(c.id)}>Upravit</a>
+          {c.level < 20 && <a className="btn" href={href.levelUp(c.id)}>Postup na {c.level + 1}. úr.</a>}
           <button
             className="btn"
             onClick={() => {

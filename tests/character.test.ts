@@ -292,3 +292,12 @@ describe('seznam kouzel', () => {
     expect(classSpellList('hranicar').some((s) => s.level === 0)).toBe(false);
   });
 });
+
+describe('postup na úroveň', () => {
+  it('hozené životy nahradí průměr jen na dané úrovni', () => {
+    const base = { hitDie: 8, level: 3, conMod: 2 };
+    expect(maxHitPoints(base)).toBe(10 + 7 + 7);
+    expect(maxHitPoints({ ...base, rolls: { 2: 1 } })).toBe(10 + 3 + 7);
+    expect(maxHitPoints({ ...base, conMod: -3, rolls: { 2: 1, 3: 2 } })).toBe(5 + 1 + 1);
+  });
+});

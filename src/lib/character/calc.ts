@@ -63,6 +63,8 @@ export interface Character {
   languages: string;
   /** vybrané jazyky navíc (počet určují rasa a zázemí) */
   langChoices?: string[];
+  /** hozené kostky životů při postupu: úroveň → hodnota na kostce (jinak se bere průměr) */
+  hpRolls?: Record<number, number>;
   /** body zvýšení vlastností (2 za každé zvýšení dle úrovně) */
   asi?: Partial<Abilities>;
 
@@ -232,14 +234,16 @@ export interface HpInput {
   conMod: number;
   /** extra životy za úroveň (trpaslík, dračí čaroděj) */
   perLevelBonus?: number;
+  /** hozené hodnoty na kostce pro úrovně 2+ (úroveň → hodnota) */
+  rolls?: Record<number, number>;
 }
 
 /** 1. úroveň: maximum kostky + ODL; každá další: průměr (zaokr. nahoru) + ODL; minimálně 1 za úroveň. */
-export function maxHitPoints({ hitDie, level, conMod, perLevelBonus = 0 }: HpInput): number {
+export function maxHitPoints({ hitDie, level, conMod, perLevelBonus = 0, rolls }: HpInput): number {
   const l = clampLevel(level);
   const avg = hitDie / 2 + 1;
   let hp = Math.max(1, hitDie + conMod);
-  for (let i = 2; i <= l; i++) hp += Math.max(1, avg + conMod);
+  for (let i = 2; i <= l; i++) hp += Math.max(1, (rolls?.[i] ?? avg) + conMod);
   return hp + perLevelBonus * l;
 }
 
@@ -469,7 +473,7 @@ export function derive(c: Character): Derived {
   const m = mods(abilities);
   const prof = proficiencyBonus(level);
 
-  const hp = maxHitPoints({ hitDie: cls.hitDie, level, conMod: m.odl, perLevelBonus: hpPerLevelBonus(c.race, c.classId) });
+  const hp = maxHitPoints({ hitDie: cls.hitDie, level, conMod: m.odl, perLevelBonus: hpPerLevelBonus(c.race, c.classId), rolls: c.hpRolls });
   const { ac, formula } = armorClass({
     armorId: c.armor, shield: c.shield, classId: c.classId, dexMod: m.obr, conMod: m.odl, wisMod: m.mdr,
     fightingStyle: activeFightingStyle(c),

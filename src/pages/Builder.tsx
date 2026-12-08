@@ -58,7 +58,7 @@ function RuleBox({ id, title, linkOnly }: { id: string; title?: string; linkOnly
   );
 }
 
-function Choice({ selected, onClick, title, sub, children }: { selected: boolean; onClick: () => void; title: ReactNode; sub?: ReactNode; children?: ReactNode }) {
+export function Choice({ selected, onClick, title, sub, children }: { selected: boolean; onClick: () => void; title: ReactNode; sub?: ReactNode; children?: ReactNode }) {
   return (
     <button type="button" className={`choice ${selected ? 'selected' : ''}`} aria-pressed={selected} onClick={onClick}>
       <strong>{title}</strong>
@@ -73,7 +73,7 @@ function bonusText(b: Partial<Record<Ability, number>>) {
   return entries.length === 6 ? '+1 ke všem' : entries.join(', ');
 }
 
-function toggleIn<T>(arr: T[], v: T, max: number): T[] {
+export function toggleIn<T>(arr: T[], v: T, max: number): T[] {
   if (arr.includes(v)) return arr.filter((x) => x !== v);
   if (arr.length >= max) return arr;
   return [...arr, v];
@@ -83,7 +83,7 @@ function toggleIn<T>(arr: T[], v: T, max: number): T[] {
 /* Kroky                                                               */
 /* ------------------------------------------------------------------ */
 
-type Upd = (patch: Partial<Character>) => void;
+export type Upd = (patch: Partial<Character>) => void;
 
 const RACE_BASES = [...new Set(RACES.map((r) => r.base))];
 
@@ -244,7 +244,7 @@ function SpellDetail({ name, selected, canAdd, onToggle, onClose }: { name: stri
   );
 }
 
-function SpellPicker({ c, upd }: { c: Character; upd: Upd }) {
+export function SpellPicker({ c, upd }: { c: Character; upd: Upd }) {
   const [q, setQ] = useState('');
   const [open, setOpen] = useState('');
   const lim = spellLimits(c)!;
@@ -749,13 +749,15 @@ function LanguagePicker({ c, upd }: { c: Character; upd: Upd }) {
       <span>Jazyky {n > 0 && <span className="muted small">vyber {chosen.length}/{n}</span>}</span>
       <p className="small">Umíš: <strong>{[...fixed, ...chosen].join(', ')}</strong></p>
       {n > 0 && (['bezne', 'exoticke'] as const).map((g) => (
-        <div key={g} className="checks">
-          <span className="muted small">{g === 'bezne' ? 'Běžné:' : 'Exotické:'}</span>
+        <div key={g} className="lang-group">
+          <span className="muted small">{g === 'bezne' ? 'Běžné' : 'Exotické'}</span>
+          <div className="checks">
           {LANGUAGES[g].filter((l) => !fixed.includes(l)).map((l) => (
             <label key={l} className={`check ${chosen.includes(l) ? 'on' : ''}`}>
               <input type="checkbox" checked={chosen.includes(l)} disabled={!chosen.includes(l) && chosen.length >= n} onChange={() => toggle(l)} /> {l}
             </label>
           ))}
+          </div>
         </div>
       ))}
       <small className="muted">Počet volitelných jazyků určuje rasa a zázemí. Další zdatnosti ze zázemí: {bg.other}.</small>
@@ -802,7 +804,7 @@ function StepDescription({ c, upd }: { c: Character; upd: Upd }) {
   );
 }
 
-function checklist(c: Character): string[] {
+export function checklist(c: Character): string[] {
   const out: string[] = [];
   const race = RACE_BY_ID[c.race];
   const cls = CLASS_BY_ID[c.classId];
@@ -1046,7 +1048,7 @@ export function Builder({ id, step: stepParam }: { id?: string; step?: number })
             <div className="step-nav">
               <button type="button" className="btn" disabled={step === 1} onClick={() => { setBlockedStep(0); setStep(Math.max(1, prevStep)); }}>← Zpět</button>
               <span className="muted small" role="status">{saved}</span>
-              {step < 7 ? (
+              {step < STEPS.length ? (
                 <button type="button" className="btn btn-red" onClick={() => goTo(nextStep)}>Další: {STEPS[nextStep - 1]} →</button>
               ) : (
                 <button type="button" className="btn btn-red" onClick={() => save(true)}>Uložit a otevřít deník</button>

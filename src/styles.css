@@ -2220,3 +2220,12 @@ mark {
 .stepper-nav button.skipped { opacity: .4; cursor: default; }
 .stepper-nav button.skipped .lbl { text-decoration: line-through; }
 .stepper-nav button.skipped:hover { background: none; }
+.levelup { display: grid; gap: 16px; max-width: 860px; margin: 0 auto; }
+.lu-dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0 0 8px; }
+.lu-dl dt { color: var(--muted, #776); }
+.lu-dl dd { margin: 0; }
+.lu-asi { display: grid; gap: 6px; }
+.lu-asi-row { display: grid; grid-template-columns: 9rem auto auto auto; gap: 10px; align-items: center; justify-content: start; }
+.lu-confirm .row-btns { justify-content: flex-end; }
+@media print { .levelup { display: none; } }
+.lang-group { margin: .3rem 0; } .lang-group > span { display: block; margin-bottom: .2rem; }

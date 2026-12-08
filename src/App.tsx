@@ -7,6 +7,7 @@ import { WorldEditor, WorldEntryView, WorldList } from './pages/World';
 import { SearchPage } from './pages/Search';
 import { CharactersPage } from './pages/Characters';
 import { Builder } from './pages/Builder';
+import { LevelUpPage } from './pages/LevelUp';
 import { SheetPage } from './pages/Sheet';
 import { BackupPage } from './pages/Backup';
 import { useStore } from './store';
@@ -36,6 +37,7 @@ export function App() {
     else if (b === 'nova') page = <Builder key="new" />;
     else if (c === 'upravit') page = ready ? <Builder key={'edit-' + b} id={b} step={Number(route.query.get('krok')) || undefined} /> : null;
     else if (c === 'denik') page = <SheetPage id={b} />;
+    else if (c === 'uroven') page = <LevelUpPage key={'lu-' + b} id={b} />;
     else page = <SheetPage id={b} />;
   } else if (a === 'zaloha') page = <BackupPage />;
   else

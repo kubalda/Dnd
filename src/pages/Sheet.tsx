@@ -126,6 +126,7 @@ export function SheetPage({ id }: { id: string }) {
       <div className="sheet-toolbar no-print">
         <a className="btn" href={href.characters()}>← Postavy</a>
         <a className="btn" href={href.editCharacter(c.id)}>Upravit</a>
+        {c.level < 20 && <a className="btn btn-red" href={href.levelUp(c.id)}>Postup na {c.level + 1}. úroveň</a>}
         <button className="btn btn-red" onClick={() => window.print()}>Tisk</button>
         <span className="muted small">Tip: v dialogu tisku zvolte A4 na výšku a „Uložit jako PDF“, chcete-li soubor.</span>
       </div>
