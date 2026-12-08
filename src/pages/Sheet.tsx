@@ -5,6 +5,8 @@ import {
   type Ability,
 } from '../lib/character/data';
 import { href } from '../lib/router';
+import { getRule } from '../lib/rules';
+import { levelFeatures, SUBCLASS_LEVEL } from '../lib/character/progression';
 import { fmtMod } from '../lib/text';
 import { useStore } from '../store';
 
@@ -62,6 +64,9 @@ function features(c: Character): { name: string; text: string }[] {
     const dice = Math.ceil(Math.min(20, c.level) / 2);
     out.push({ name: 'Zákeřný útok', text: `${dice}k6` });
   }
+  const sub = c.subclass ? getRule(c.subclass) : undefined;
+  if (sub && c.level >= SUBCLASS_LEVEL[c.classId]) out.push({ name: `Podtřída: ${sub.t}`, text: '' });
+  for (const f of levelFeatures(c.classId, c.level)) out.push({ name: `${f.level}. úr.`, text: f.text });
   out.push({ name: `Zázemí – ${bg.feature}`, text: '' });
   return out;
 }

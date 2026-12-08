@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Hero } from '../components/Hero';
-import { RuleMarkdown } from '../components/Links';
+import { RuleLink, RuleMarkdown } from '../components/Links';
 import {
   abilityMod, allSkillProficiencies, defaultAssign, derive, extraSkillCount, fixedSkills, fmtSpeed, isWeaponProficient, newCharacter,
   pointBuyCost, POINT_BUDGET, POINT_COST, racialBonuses, roll4d6, STANDARD_ARRAY, baseAbilities, clampLevel, type AbilityMethod, type Character,
@@ -9,7 +9,8 @@ import {
   ABILITIES, ABILITY_INFO, ALIGNMENTS, ARMOR_TYPE_LABEL, ARMORS, BACKGROUND_BY_ID, BACKGROUNDS, CLASS_BY_ID, CLASSES, DRAGON_ANCESTRIES,
   FIGHTING_STYLES, RACE_BY_ID, RACES, SKILL_BY_ID, SKILLS, SPELL_SUGGESTIONS, WEAPONS, type Ability, type ClassId, type RaceId, type SkillId,
 } from '../lib/character/data';
-import { getRule } from '../lib/rules';
+import { getRule, SOURCES } from '../lib/rules';
+import { levelFeatures, subclassOptions, SUBCLASS_LEVEL } from '../lib/character/progression';
 import { href, navigate } from '../lib/router';
 import { fmtMod } from '../lib/text';
 import { pickScene } from '../scenes/themes';
@@ -262,12 +263,14 @@ function StepClass({ c, upd }: { c: Character; upd: Upd }) {
   const pickClass = (id: ClassId) => {
     const d = CLASS_BY_ID[id].defaults;
     upd({
-      classId: id, classSkills: [], extraSkills: [], expertise: [], spells: [],
+      classId: id, subclass: '', classSkills: [], extraSkills: [], expertise: [], spells: [],
       armor: d.armor, shield: d.shield, weapons: [...d.weapons], gear: d.gear,
       stdAssign: defaultAssign(CLASS_BY_ID[id].priority),
     });
   };
   const sourceLabel = (s: SkillId) => (fixed.get(s) === 'rasa' ? 'z rasy' : 'ze zázemí');
+  const subs = subclassOptions(cls.id);
+  const lvFeats = levelFeatures(cls.id, c.level);
   return (
     <>
       <h2 className="step-title">3 · Povolání</h2>
@@ -288,6 +291,28 @@ function StepClass({ c, upd }: { c: Character; upd: Upd }) {
           </dl>
           <h4>Schopnosti 1. úrovně</h4>
           <ul className="traits">{cls.features.map((f) => <li key={f.name}><strong>{f.name}:</strong> {f.text}</li>)}</ul>
+          {subs.length > 0 && (
+            <div className="subchoice">
+              <h4>
+                Podtřída <span className="muted small">volí se na {SUBCLASS_LEVEL[cls.id]}. úrovni{c.level < SUBCLASS_LEVEL[cls.id] ? ` – tvá postava je zatím na ${c.level}.` : ''}</span>
+              </h4>
+              <div className="choices choices-sub">
+                {subs.map((o) => (
+                  <Choice key={o.id} selected={c.subclass === o.id} onClick={() => upd({ subclass: c.subclass === o.id ? '' : o.id })} title={o.name}
+                    sub={o.source === 'SRD' ? 'SRD 5.1' : <span className="choice-source">{SOURCES[o.source] ?? o.source}</span>} />
+                ))}
+              </div>
+              {c.subclass && getRule(c.subclass) && (
+                <p className="small">Podrobnosti: <RuleLink id={c.subclass} /> · <RuleLink id={`${cls.id}-postup`}>postup 1.–20. úrovně</RuleLink></p>
+              )}
+            </div>
+          )}
+          {lvFeats.length > 0 && (
+            <>
+              <h4>Schopnosti do {c.level}. úrovně</h4>
+              <ul className="traits">{lvFeats.map((f) => <li key={f.level}><strong>{f.level}.:</strong> {f.text}</li>)}</ul>
+            </>
+          )}
 
           <div className="subchoice">
             <h4>

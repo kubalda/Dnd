@@ -42,6 +42,8 @@ export interface Character {
   extraSkills: SkillId[];
   expertise: (SkillId | 'naradi')[];
   fightingStyle: FightingStyle | '';
+  /** id hesla podtřídy (jen se soukromým rozšířením) */
+  subclass?: string;
 
   abilityMethod: AbilityMethod;
   /** standardní sada: vlastnost → index do [15,14,13,12,10,8] */
