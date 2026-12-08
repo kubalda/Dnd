@@ -5,8 +5,8 @@ import { SRD_SPELLS, spellRuleId } from '../src/lib/character/spellTable';
 import { parseBlocks, parseInline, splitTableRow } from '../src/lib/markdown';
 
 describe('pravidla', () => {
-  it('SRD obsahuje 105 hesel a hesla všech kouzel s unikátními id', () => {
-    expect(BASE_RULES.filter((r) => !SPELL_RULES.includes(r)).length).toBe(105);
+  it('SRD obsahuje 106 hesel a hesla všech kouzel s unikátními id', () => {
+    expect(BASE_RULES.filter((r) => !SPELL_RULES.includes(r)).length).toBe(106);
     expect(new Set(BASE_RULES.map((r) => r.id)).size).toBe(BASE_RULES.length);
   });
   it('každé kouzlo SRD má heslo', () => {

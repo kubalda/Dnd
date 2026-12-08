@@ -1,5 +1,6 @@
 import { BACKGROUND_BY_ID, CLASS_BY_ID } from './data';
-import { derive, equipmentList, type Character } from './calc';
+import { derive, equipmentList, finalAbilities, type Character } from './calc';
+import { COIN_KG, guessWeight } from './weights';
 
 /** Mince v pořadí od nejmenší: měďák, stříbrňák, electrum, zlaťák, platiňák. */
 export const COINS = ['md', 'st', 'el', 'zl', 'pl'] as const;
@@ -12,7 +13,10 @@ export interface InventoryItem {
   id: string;
   name: string;
   qty: number;
+  /** popisek (vlastní poznámka k věci) */
   note?: string;
+  /** hmotnost 1 kusu v kg; když chybí, odhadne se podle názvu */
+  weight?: number;
   /** předmět ze světa (záznam typu „předmět“ vytvořený PJ) */
   worldId?: string;
 }
@@ -30,6 +34,10 @@ export interface PlayState {
   slotsUsed: number[];
   coins: Record<Coin, number>;
   items: InventoryItem[];
+  /** zbroj je sundaná (OČ se počítá bez ní) */
+  armorOff?: boolean;
+  /** štít je odložený */
+  shieldOff?: boolean;
 }
 
 export function newItemId(): string {
@@ -114,4 +122,32 @@ export function addItem(p: PlayState, name: string, qty = 1, extra: Partial<Inve
   const same = p.items.find((i) => (extra.worldId ? i.worldId === extra.worldId : !i.worldId && i.name === n));
   if (same) return { ...p, items: p.items.map((i) => (i === same ? { ...i, qty: i.qty + qty } : i)) };
   return { ...p, items: [...p.items, { id: newItemId(), name: n, qty, ...extra }] };
+}
+
+/** Postava tak, jak je právě oblečená (sundaná zbroj / odložený štít). */
+export function wornCharacter(c: Character, p: PlayState): Character {
+  return { ...c, armor: p.armorOff ? '' : c.armor, shield: c.shield && !p.shieldOff };
+}
+
+export function itemWeight(it: InventoryItem): number {
+  return it.weight ?? guessWeight(it.name) ?? 0;
+}
+
+export interface Load {
+  /** nesená hmotnost v kg (věci + mince) */
+  carried: number;
+  /** nosnost: Síla × 7,5 kg */
+  capacity: number;
+  /** volitelné pravidlo zatížení: hranice v kg */
+  encumbered: number;
+  heavy: number;
+  coins: number;
+}
+
+/** Nosnost podle pravidel: Síla × 7,5 kg; zatížení (volitelné) nad Síla × 2,5 kg a × 5 kg. */
+export function load(c: Character, p: PlayState): Load {
+  const str = finalAbilities(c).sil;
+  const coins = COINS.reduce((s, k) => s + (p.coins[k] || 0), 0) * COIN_KG;
+  const items = p.items.reduce((s, it) => s + itemWeight(it) * it.qty, 0);
+  return { carried: Math.round((items + coins) * 100) / 100, capacity: str * 7.5, encumbered: str * 2.5, heavy: str * 5, coins };
 }

@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { derive, fmtSpeed, type Character } from '../lib/character/calc';
-import { ABILITIES, ABILITY_INFO, CLASS_BY_ID, RACE_BY_ID } from '../lib/character/data';
+import { derive, finalAbilities, fmtSpeed, type Character } from '../lib/character/calc';
+import { ABILITIES, ABILITY_INFO, ARMOR_BY_ID, ARMOR_TYPE_LABEL, CLASS_BY_ID, RACE_BY_ID, type Ability } from '../lib/character/data';
 import {
-  addItem, applyDamage, applyHealing, COIN_LABEL, COIN_VALUE, COINS, currentHp, getPlay, longRest, setTemp, shortRest, spendHitDie, totalCopper,
-  type PlayState,
+  addItem, applyDamage, applyHealing, COIN_LABEL, COIN_VALUE, COINS, currentHp, getPlay, itemWeight, load, longRest, setTemp, shortRest, spendHitDie, totalCopper, wornCharacter,
+  type InventoryItem, type PlayState,
 } from '../lib/character/play';
 import { spellRuleId } from '../lib/character/spells';
 import { href } from '../lib/router';
@@ -12,6 +12,9 @@ import { fmtMod, normalize } from '../lib/text';
 import { RuleMarkdown } from '../components/Links';
 import { useStore } from '../store';
 import { features } from './Sheet';
+import { fmtKg, guessWeight } from '../lib/character/weights';
+
+const SKILL_GROUPS: Ability[] = ['sil', 'obr', 'int', 'mdr', 'cha'];
 
 function Pips({ n, used, onSet, label }: { n: number; used: number; onSet: (used: number) => void; label: string }) {
   return (
@@ -49,29 +52,24 @@ function Stepper({ value, onChange, min = 0, label }: { value: number; onChange:
 
 function HpCard({ c, p, set }: { c: Character; p: PlayState; set: (p: PlayState) => void }) {
   const d = derive(c);
-  const [amt, setAmt] = useState('');
-  const n = Math.floor(Number(amt)) || 0;
   const cur = currentHp(c, p);
   const pct = Math.round((cur / d.hp) * 100);
-  const act = (f: (p: PlayState) => PlayState) => {
-    if (!n) return;
-    set(f(p));
-    setAmt('');
-  };
   return (
     <section className="panel play-card play-hp">
       <h2 className="panel-title">Životy</h2>
-      <div className={`hp-bar ${cur === 0 ? 'down' : pct <= 50 ? 'low' : ''}`}>
-        <div className="hp-fill" style={{ width: `${pct}%` }} />
-        <div className="hp-text"><b>{cur}</b> / {d.hp}{p.temp > 0 && <em> +{p.temp}</em>}</div>
+      <div className="hp-row">
+        <button type="button" className="hp-btn hp-minus" aria-label="Zranění 1" disabled={cur === 0 && !p.temp} onClick={() => set(applyDamage(c, p, 1))}>−</button>
+        <div className={`hp-bar ${cur === 0 ? 'down' : pct <= 50 ? 'low' : ''}`} role="status" aria-label={`Životy ${cur} z ${d.hp}`}>
+          <div className="hp-fill" style={{ width: `${pct}%` }} />
+          <div className="hp-text"><b>{cur}</b> / {d.hp}{p.temp > 0 && <em> +{p.temp}</em>}</div>
+        </div>
+        <button type="button" className="hp-btn hp-plus" aria-label="Léčení 1" disabled={cur >= d.hp} onClick={() => set(applyHealing(c, p, 1))}>+</button>
       </div>
-      <div className="hp-input">
-        <input type="number" inputMode="numeric" min={0} placeholder="počet" value={amt} onChange={(e) => setAmt(e.target.value)} aria-label="Počet životů" />
-        <button type="button" className="btn btn-red" disabled={!n} onClick={() => act((q) => applyDamage(c, q, n))}>Zranění</button>
-        <button type="button" className="btn btn-green" disabled={!n} onClick={() => act((q) => applyHealing(c, q, n))}>Léčení</button>
-        <button type="button" className="btn" disabled={!n} onClick={() => act((q) => setTemp(q, Math.max(q.temp, n)))}>Dočasné</button>
+      <div className="hp-tools">
+        <button type="button" className="btn btn-green" disabled={cur >= d.hp} onClick={() => set(applyHealing(c, p, d.hp))}>Plně vyléčit</button>
+        <span className="hp-temp-ctl">Dočasné <Stepper value={p.temp} label="Dočasné životy" onChange={(n) => set(setTemp(p, n))} /></span>
       </div>
-      <p className="play-hint">Zranění ubere nejdřív dočasné životy; dočasné se nesčítají.{p.temp > 0 && <> <button type="button" className="linkish" onClick={() => set(setTemp(p, 0))}>Zrušit dočasné</button></>}</p>
+      <p className="play-hint">− ubere život (nejdřív dočasné), + přidá. Dočasné životy se nesčítají – platí vyšší hodnota.</p>
       {cur === 0 && (
         <div className="death">
           <strong>Hody proti smrti</strong>
@@ -83,6 +81,33 @@ function HpCard({ c, p, set }: { c: Character; p: PlayState; set: (p: PlayState)
           </p>
         </div>
       )}
+    </section>
+  );
+}
+
+function ArmorCard({ c, p, set }: { c: Character; p: PlayState; set: (p: PlayState) => void }) {
+  const armor = c.armor ? ARMOR_BY_ID[c.armor] : undefined;
+  const d = derive(wornCharacter(c, p));
+  const str = finalAbilities(c).sil;
+  const tooWeak = armor?.strReq && !p.armorOff && str < armor.strReq;
+  return (
+    <section className="panel play-card">
+      <h2 className="panel-title">Zbroj a štít</h2>
+      <div className="armor-ac"><b>{d.ac}</b><span>OČ<br /><small>{d.acFormula}</small></span></div>
+      <ul className="armor-list">
+        <li>
+          <span><strong>{armor ? `${armor.name} zbroj` : 'Bez zbroje'}</strong>{armor && <small> · {ARMOR_TYPE_LABEL[armor.type]}, OČ {armor.base}{armor.type === 'light' ? ' + OBR' : armor.type === 'medium' ? ' + OBR (max 2)' : ''}{armor.stealthDis ? ' · nevýhoda na Nenápadnost' : ''}</small>}</span>
+          {armor && <button type="button" className={`toggle ${p.armorOff ? '' : 'on'}`} aria-pressed={!p.armorOff} onClick={() => set({ ...p, armorOff: !p.armorOff })}>{p.armorOff ? 'Sundaná' : 'Na sobě'}</button>}
+        </li>
+        {c.shield && (
+          <li>
+            <span><strong>Štít</strong><small> · +2 k OČ</small></span>
+            <button type="button" className={`toggle ${p.shieldOff ? '' : 'on'}`} aria-pressed={!p.shieldOff} onClick={() => set({ ...p, shieldOff: !p.shieldOff })}>{p.shieldOff ? 'Odložený' : 'V ruce'}</button>
+          </li>
+        )}
+      </ul>
+      {tooWeak && <p className="play-warn">Síla {str} je nižší než {armor!.strReq} – rychlost −3 m.</p>}
+      <p className="play-hint">Obléct zbroj trvá 1–10 minut podle druhu, štít 1 akci. <a href={href.rule('zbroje')}>Zbroje a štíty</a></p>
     </section>
   );
 }
@@ -158,39 +183,109 @@ function SpellsCard({ c, p, set }: { c: Character; p: PlayState; set: (p: PlaySt
   );
 }
 
-function InventoryCard({ p, set }: { p: PlayState; set: (p: PlayState) => void }) {
+function ItemRow({ it, p, set }: { it: InventoryItem; p: PlayState; set: (p: PlayState) => void }) {
+  const { world } = useStore();
+  const [open, setOpen] = useState(false);
+  const w = it.worldId ? world.find((e) => e.id === it.worldId) : undefined;
+  const worldText = w?.text.replace(/\[\[([^\]|]+\|)?([^\]]+)\]\]/g, '$2').trim();
+  const hasText = !!(it.note?.trim() || worldText);
+  const upd = (patch: Partial<InventoryItem>) => set({ ...p, items: p.items.map((i) => (i.id === it.id ? { ...i, ...patch } : i)) });
+  const setQty = (n: number) => (n <= 0 ? set({ ...p, items: p.items.filter((i) => i.id !== it.id) }) : upd({ qty: n }));
+  const kg = itemWeight(it);
+  return (
+    <li className={open ? 'open' : ''}>
+      <button type="button" className={`inv-name ${hasText ? 'has-text' : ''}`} aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span className="inv-caret">{open ? '▾' : '▸'}</span>
+        {w?.name ?? it.name}
+        {it.worldId && <span className="chip-tag">ze světa</span>}
+        {hasText && !open && <span className="inv-has" title="má popisek">✎</span>}
+      </button>
+      <span className="inv-kg">{kg ? fmtKg(kg * it.qty) : ''}</span>
+      <Stepper value={it.qty} min={0} label={`Počet: ${it.name}`} onChange={setQty} />
+      {open && (
+        <div className="inv-detail">
+          {worldText && <p className="pre small">{worldText}</p>}
+          {w && <a className="small" href={href.entry(w.id)}>Celý záznam ve světě →</a>}
+          <label className="inv-field">Popisek
+            <textarea rows={2} value={it.note ?? ''} placeholder="Např. runy na čepeli, od koho je, kolik nábojů zbývá…" onChange={(e) => upd({ note: e.target.value })} />
+          </label>
+          <div className="inv-detail-row">
+            <label className="inv-field inv-field-s">Hmotnost 1 ks (kg)
+              <input type="number" inputMode="decimal" min={0} step={0.1} value={it.weight ?? guessWeight(it.name) ?? 0} onChange={(e) => upd({ weight: Math.max(0, Number(e.target.value) || 0) })} />
+            </label>
+            <button type="button" className="btn" onClick={() => setQty(0)}>Odebrat věc</button>
+          </div>
+        </div>
+      )}
+    </li>
+  );
+}
+
+function LoadBar({ c, p }: { c: Character; p: PlayState }) {
+  const l = load(c, p);
+  const pct = Math.min(100, (l.carried / l.capacity) * 100);
+  const over = l.carried > l.capacity;
+  const state = over ? 'Přetížen – rychlost 1,5 m' : l.carried > l.heavy ? 'Silně zatížený (volitelné pravidlo): −6 m, nevýhoda' : l.carried > l.encumbered ? 'Zatížený (volitelné pravidlo): −3 m' : 'Bez omezení';
+  return (
+    <div className={`load ${over ? 'over' : l.carried > l.encumbered ? 'warn' : ''}`}>
+      <div className="load-head">
+        <span>Neseš <b>{fmtKg(l.carried)}</b> z {fmtKg(l.capacity)}</span>
+        <span>{over ? <>o <b>{fmtKg(l.carried - l.capacity)}</b> víc</> : <>uneseš ještě <b>{fmtKg(l.capacity - l.carried)}</b></>}</span>
+      </div>
+      <div className="load-bar">
+        <div className="load-fill" style={{ width: `${pct}%` }} />
+        <i style={{ left: `${(l.encumbered / l.capacity) * 100}%` }} title="zatížení" />
+        <i style={{ left: `${(l.heavy / l.capacity) * 100}%` }} title="silné zatížení" />
+      </div>
+      <p className="play-hint">{state}. Nosnost = Síla × 7,5 kg{l.coins ? `; mince váží ${fmtKg(l.coins)}` : ''}. <a href={href.rule('nosnost')}>Pravidla nosnosti</a></p>
+    </div>
+  );
+}
+
+function InventoryCard({ c, p, set }: { c: Character; p: PlayState; set: (p: PlayState) => void }) {
   const { world } = useStore();
   const [name, setName] = useState('');
   const [qty, setQty] = useState(1);
+  const [note, setNote] = useState('');
+  const [kg, setKg] = useState('');
+  const [more, setMore] = useState(false);
   const [pick, setPick] = useState('');
   const [q, setQ] = useState('');
   const worldItems = useMemo(() => world.filter((e) => e.type === 'predmet').sort((a, b) => a.name.localeCompare(b.name, 'cs')), [world]);
   const shown = q ? worldItems.filter((e) => normalize(e.name).includes(normalize(q))) : worldItems;
-  const setItemQty = (id: string, n: number) => set({ ...p, items: n <= 0 ? p.items.filter((i) => i.id !== id) : p.items.map((i) => (i.id === id ? { ...i, qty: n } : i)) });
+  const guess = guessWeight(name);
   return (
     <section className="panel play-card">
       <h2 className="panel-title">Inventář</h2>
+      <LoadBar c={c} p={p} />
       {p.items.length ? (
-        <ul className="inv">
-          {p.items.map((it) => {
-            const w = it.worldId ? world.find((e) => e.id === it.worldId) : undefined;
-            return (
-              <li key={it.id}>
-                <span className="inv-name">
-                  {w ? <a className="link-world" href={href.entry(w.id)}>{w.name}</a> : it.name}
-                  {it.worldId && <span className="chip-tag">ze světa</span>}
-                </span>
-                <Stepper value={it.qty} min={0} label={`Počet: ${it.name}`} onChange={(n) => setItemQty(it.id, n)} />
-                <button type="button" className="chip-x" aria-label={`Odebrat ${it.name}`} onClick={() => setItemQty(it.id, 0)}>×</button>
-              </li>
-            );
-          })}
-        </ul>
+        <ul className="inv">{p.items.map((it) => <ItemRow key={it.id} it={it} p={p} set={set} />)}</ul>
       ) : <p className="muted">Inventář je prázdný.</p>}
-      <form className="inv-add" onSubmit={(e) => { e.preventDefault(); set(addItem(p, name, qty)); setName(''); setQty(1); }}>
-        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Nový předmět, např. lano (15 m)" aria-label="Název předmětu" />
-        <input type="number" inputMode="numeric" min={1} value={qty} onChange={(e) => setQty(Math.max(1, Number(e.target.value) || 1))} aria-label="Počet" className="inv-qty" />
-        <button className="btn btn-red" disabled={!name.trim()}>Přidat</button>
+      <form
+        className="inv-add"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const extra: Partial<InventoryItem> = {};
+          if (note.trim()) extra.note = note.trim();
+          if (kg !== '') extra.weight = Math.max(0, Number(kg) || 0);
+          set(addItem(p, name, qty, extra));
+          setName(''); setQty(1); setNote(''); setKg(''); setMore(false);
+        }}
+      >
+        <div className="inv-add-row">
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Nový předmět, např. lano (15 m)" aria-label="Název předmětu" />
+          <input type="number" inputMode="numeric" min={1} value={qty} onChange={(e) => setQty(Math.max(1, Number(e.target.value) || 1))} aria-label="Počet" />
+          <button className="btn btn-red" disabled={!name.trim()}>Přidat</button>
+        </div>
+        {!more && <button type="button" className="linkish small" onClick={() => setMore(true)}>+ popisek a hmotnost</button>}
+        {more && (
+          <div className="inv-add-more">
+            <textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Popisek – co je to zač, odkud to je…" aria-label="Popisek předmětu" />
+            <label className="inv-field inv-field-s">kg / ks
+              <input type="number" inputMode="decimal" min={0} step={0.1} value={kg} placeholder={guess != null ? String(guess) : '0'} onChange={(e) => setKg(e.target.value)} />
+            </label>
+          </div>
+        )}
       </form>
       <div className="inv-world">
         <h3 className="sh-h">Předměty ze světa</h3>
@@ -256,8 +351,8 @@ export function PlayPage({ id }: { id: string }) {
   if (!c) {
     return <main className="content content-plain"><div className="panel">{ready ? <>Postava neexistuje. <a href={href.characters()}>Zpět na postavy</a></> : 'Načítám…'}</div></main>;
   }
-  const d = derive(c);
   const p = getPlay(c);
+  const d = derive(wornCharacter(c, p));
   const set = (next: PlayState) => saveCharacter({ ...c, play: next });
   const cls = CLASS_BY_ID[c.classId];
 
@@ -304,10 +399,23 @@ export function PlayPage({ id }: { id: string }) {
             </div>
           </section>
           <section className="panel play-card">
+            <h2 className="panel-title"><button type="button" className="play-toggle" aria-expanded={showFeat} onClick={() => setShowFeat(!showFeat)}>Schopnosti a rysy <span>{showFeat ? '▴' : '▾'}</span></button></h2>
+            {showFeat && (
+              <ul className="play-features">
+                {features(c).map((f, i) => <li key={i}><strong>{f.name}</strong>{f.text && <>: {f.text}</>}</li>)}
+              </ul>
+            )}
+          </section>
+          <section className="panel play-card">
             <h2 className="panel-title">Dovednosti</h2>
-            <ul className="play-skills">
-              {d.skills.map((s) => <li key={s.id} className={s.proficient ? 'prof' : ''}><span>{s.expertise ? '◆' : s.proficient ? '●' : '○'} {s.name}</span><b>{fmtMod(s.total)}</b></li>)}
-            </ul>
+            {SKILL_GROUPS.map((a) => (
+              <div key={a} className="skill-group">
+                <div className="skill-group-h"><span>{ABILITY_INFO[a].name}</span><b>{fmtMod(d.mods[a])}</b></div>
+                <ul className="play-skills">
+                  {d.skills.filter((s) => s.ability === a).map((s) => <li key={s.id} className={s.proficient ? 'prof' : ''}><span>{s.expertise ? '◆' : s.proficient ? '●' : '○'} {s.name}</span><b>{fmtMod(s.total)}</b></li>)}
+                </ul>
+              </div>
+            ))}
           </section>
         </div>
 
@@ -322,13 +430,14 @@ export function PlayPage({ id }: { id: string }) {
               </tbody>
             </table>
           </section>
+          <ArmorCard c={c} p={p} set={set} />
           <RestCard c={c} p={p} set={set} />
           <CoinsCard p={p} set={set} />
         </div>
 
         <div className="play-col">
           <SpellsCard c={c} p={p} set={set} />
-          <InventoryCard p={p} set={set} />
+          <InventoryCard c={c} p={p} set={set} />
           <section className="panel play-card">
             <h2 className="panel-title">Poznámky</h2>
             <textarea
@@ -339,14 +448,6 @@ export function PlayPage({ id }: { id: string }) {
               onChange={(e) => setNotes(e.target.value)}
               onBlur={() => { if (notes != null && notes !== c.notes) saveCharacter({ ...c, notes }); setNotes(null); }}
             />
-          </section>
-          <section className="panel play-card">
-            <h2 className="panel-title"><button type="button" className="play-toggle" aria-expanded={showFeat} onClick={() => setShowFeat(!showFeat)}>Schopnosti a rysy <span>{showFeat ? '▴' : '▾'}</span></button></h2>
-            {showFeat && (
-              <ul className="play-features">
-                {features(c).map((f, i) => <li key={i}><strong>{f.name}</strong>{f.text && <>: {f.text}</>}</li>)}
-              </ul>
-            )}
           </section>
         </div>
       </div>

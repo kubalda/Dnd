@@ -68,3 +68,24 @@ describe('ukázková postava', () => {
     expect(derive(c).hp).toBeGreaterThan(10);
   });
 });
+
+describe('nosnost a výstroj', () => {
+  it('nosnost = Síla × 7,5 kg a výbava má hmotnost', async () => {
+    const { load, wornCharacter } = await import('../src/lib/character/play');
+    const { finalAbilities } = await import('../src/lib/character/calc');
+    const c = mk({ classId: 'bojovnik', armor: 'dratena', shield: true });
+    const p = initialPlay(c);
+    const l = load(c, p);
+    expect(l.capacity).toBe(finalAbilities(c).sil * 7.5);
+    expect(l.carried).toBeGreaterThan(27.5 + 3); // drátěná + štít
+    const ac = derive(c).ac;
+    expect(derive(wornCharacter(c, { ...p, shieldOff: true })).ac).toBe(ac - 2);
+  });
+  it('odhad hmotnosti podle názvu', async () => {
+    const { guessWeight } = await import('../src/lib/character/weights');
+    expect(guessWeight('Kožená zbroj')).toBe(5);
+    expect(guessWeight('lano (15 m)')).toBe(5);
+    expect(guessWeight('výbava průzkumníka')).toBe(29.5);
+    expect(guessWeight('Meč osudu')).toBeUndefined();
+  });
+});
