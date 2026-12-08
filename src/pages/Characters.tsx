@@ -53,7 +53,7 @@ function CharacterCard({ c }: { c: Character }) {
 }
 
 export function CharactersPage() {
-  const { characters } = useStore();
+  const { characters, loadSampleCharacter } = useStore();
   useEffect(() => {
     document.title = 'Postavy – Kodex';
   }, []);
@@ -64,6 +64,7 @@ export function CharactersPage() {
       <main className="content">
         <div className="list-toolbar">
           <button className="btn btn-red" onClick={() => navigate(href.newCharacter())}>+ Nová postava</button>
+          <button className="btn" onClick={() => navigate(href.play(loadSampleCharacter()))}>Ukázková postava</button>
         </div>
         {list.length ? (
           <ul className="char-cards">{list.map((c) => <CharacterCard key={c.id} c={c} />)}</ul>

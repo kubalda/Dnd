@@ -58,3 +58,13 @@ describe('herní deník', () => {
     expect(totalCopper({ md: 5, st: 1, el: 1, zl: 2, pl: 1 })).toBe(1265);
   });
 });
+
+describe('ukázková postava', () => {
+  it('splňuje všechna pravidla tvorby', async () => {
+    const { SAMPLE_CHARACTER } = await import('../src/lib/sampleCharacter');
+    const { checklist } = await import('../src/pages/Builder');
+    const c = SAMPLE_CHARACTER();
+    expect(checklist(c)).toEqual([]);
+    expect(derive(c).hp).toBeGreaterThan(10);
+  });
+});

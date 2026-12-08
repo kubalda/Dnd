@@ -3,6 +3,7 @@ import { loadValue, saveValue } from './lib/storage';
 import { buildWorldIndex, type WorldEntry, type WorldIndex } from './lib/world';
 import type { Character } from './lib/character/calc';
 import { SAMPLE_WORLD } from './lib/sampleWorld';
+import { SAMPLE_CHARACTER, SAMPLE_CHARACTER_ID } from './lib/sampleCharacter';
 
 interface Store {
   ready: boolean;
@@ -12,6 +13,8 @@ interface Store {
   saveEntry: (e: WorldEntry) => void;
   deleteEntry: (id: string) => void;
   loadSampleWorld: () => number;
+  /** přidá ukázkovou postavu (pokud chybí) a vrátí její id */
+  loadSampleCharacter: () => string;
   saveCharacter: (c: Character) => void;
   deleteCharacter: (id: string) => void;
   replaceAll: (world: WorldEntry[], characters: Character[]) => void;
@@ -26,9 +29,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const loaded = useRef(false);
 
   useEffect(() => {
-    Promise.all([loadValue<WorldEntry[]>('world', []), loadValue<Character[]>('characters', [])]).then(([w, c]) => {
+    Promise.all([loadValue<WorldEntry[]>('world', []), loadValue<Character[]>('characters', []), loadValue<boolean>('ukazka-postava', false)]).then(([w, c, seeded]) => {
       setWorld(Array.isArray(w) ? w : []);
-      setCharacters(Array.isArray(c) ? c : []);
+      const chars = Array.isArray(c) ? c : [];
+      // při prvním spuštění bez postav přidáme jednu ukázkovou, ať je co zkoušet
+      if (!seeded && !chars.length) chars.push(SAMPLE_CHARACTER());
+      if (!seeded) void saveValue('ukazka-postava', true);
+      setCharacters(chars);
       loaded.current = true;
       setReady(true);
     });
@@ -64,6 +71,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     });
     return added || sample.length;
   }, []);
+  const loadSampleCharacter = useCallback(() => {
+    setCharacters((prev) => (prev.some((x) => x.id === SAMPLE_CHARACTER_ID) ? prev : [...prev, SAMPLE_CHARACTER()]));
+    return SAMPLE_CHARACTER_ID;
+  }, []);
   const saveCharacter = useCallback((c: Character) => {
     setCharacters((prev) => {
       const i = prev.findIndex((x) => x.id === c.id);
@@ -81,8 +92,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ ready, world, worldIndex, characters, saveEntry, deleteEntry, loadSampleWorld, saveCharacter, deleteCharacter, replaceAll }),
-    [ready, world, worldIndex, characters, saveEntry, deleteEntry, loadSampleWorld, saveCharacter, deleteCharacter, replaceAll],
+    () => ({ ready, world, worldIndex, characters, saveEntry, deleteEntry, loadSampleWorld, loadSampleCharacter, saveCharacter, deleteCharacter, replaceAll }),
+    [ready, world, worldIndex, characters, saveEntry, deleteEntry, loadSampleWorld, loadSampleCharacter, saveCharacter, deleteCharacter, replaceAll],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
