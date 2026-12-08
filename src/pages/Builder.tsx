@@ -27,10 +27,21 @@ export function newId() {
 /* Pomocné komponenty                                                  */
 /* ------------------------------------------------------------------ */
 
-function RuleBox({ id, title }: { id: string; title?: string }) {
+function RuleBox({ id, title, linkOnly }: { id: string; title?: string; linkOnly?: boolean }) {
   const r = getRule(id);
   const [open, setOpen] = useState(false);
   if (!r) return null;
+  if (linkOnly) {
+    return (
+      <aside className="rule-box rule-box-link">
+        <div className="rule-box-head">
+          <span className="pv-kicker">Z pravidel</span>
+          <strong>{title ?? r.t}</strong>
+          <a className="small" href={href.rule(r.id)} target="_blank" rel="noreferrer">Celé heslo →</a>
+        </div>
+      </aside>
+    );
+  }
   return (
     <aside className={`rule-box ${open ? 'open' : ''}`}>
       <div className="rule-box-head">
@@ -159,7 +170,7 @@ function StepRace({ c, upd }: { c: Character; upd: Upd }) {
             </div>
           )}
         </div>
-        <RuleBox id={race.ruleId} />
+        <RuleBox id={race.ruleId} linkOnly />
       </div>
     </>
   );
@@ -386,7 +397,7 @@ function StepClass({ c, upd }: { c: Character; upd: Upd }) {
 
           {cls.spellcasting && <SpellPicker c={c} upd={upd} />}
         </div>
-        <RuleBox id={cls.ruleId} />
+        <RuleBox id={cls.ruleId} linkOnly />
       </div>
     </>
   );

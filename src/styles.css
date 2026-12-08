@@ -1442,6 +1442,7 @@ mark {
   padding: 12px 14px;
   font-size: 0.93rem;
 }
+.rule-box-link .rule-box-head { margin-bottom: 0; }
 .rule-box-head {
   display: flex;
   flex-wrap: wrap;
