@@ -61,6 +61,10 @@ export interface Character {
   money: string;
   spells: { name: string; level: number }[];
   languages: string;
+  /** vybrané jazyky navíc (počet určují rasa a zázemí) */
+  langChoices?: string[];
+  /** body zvýšení vlastností (2 za každé zvýšení dle úrovně) */
+  asi?: Partial<Abilities>;
 
   trait: string;
   ideal: string;
@@ -156,8 +160,60 @@ export function finalAbilities(c: Character): Abilities {
   const base = baseAbilities(c);
   const bon = racialBonuses(c);
   const out = {} as Abilities;
-  for (const a of ABILITIES) out[a] = base[a] + bon[a];
+  const asi = c.asi ?? {};
+  for (const a of ABILITIES) out[a] = base[a] + bon[a] + (asi[a] ?? 0);
   return out;
+}
+
+/* ------------------------------------------------------------------ */
+/* Schopnosti závislé na úrovni                                        */
+/* ------------------------------------------------------------------ */
+
+/** Úrovně se zvýšením vlastností (bojovník má navíc 6. a 14., tulák 10.). */
+export function asiLevels(classId: ClassId): number[] {
+  const base = [4, 8, 12, 16, 19];
+  if (classId === 'bojovnik') return [4, 6, 8, 12, 14, 16, 19];
+  if (classId === 'tulak') return [4, 8, 10, 12, 16, 19];
+  return base;
+}
+
+/** Počet bodů zvýšení vlastností (2 za každé zvýšení) na dané úrovni. */
+export function asiPoints(c: Pick<Character, 'classId' | 'level'>): number {
+  return asiLevels(c.classId).filter((l) => l <= c.level).length * 2;
+}
+
+export function asiSpent(c: Character): number {
+  return ABILITIES.reduce((n, a) => n + (c.asi?.[a] ?? 0), 0);
+}
+
+/** Bojové styly, ze kterých povolání na dané úrovni vybírá (prázdné = žádný styl). */
+export function fightingStyleOptions(c: Pick<Character, 'classId' | 'level'>): FightingStyle[] {
+  if (c.classId === 'bojovnik') return ['lukostrelba', 'obrana', 'souboj', 'obourucni', 'ochrana', 'dve-zbrane'];
+  if (c.classId === 'paladin' && c.level >= 2) return ['obrana', 'souboj', 'obourucni', 'ochrana'];
+  if (c.classId === 'hranicar' && c.level >= 2) return ['lukostrelba', 'obrana', 'souboj', 'dve-zbrane'];
+  return [];
+}
+
+export function activeFightingStyle(c: Character): FightingStyle | '' {
+  return c.fightingStyle && fightingStyleOptions(c).includes(c.fightingStyle) ? c.fightingStyle : '';
+}
+
+/** Počet odborností: tulák 2 (od 6. úrovně 4), bard od 3. úrovně 2 (od 10. úrovně 4). */
+export function expertiseCount(c: Pick<Character, 'classId' | 'level'>): number {
+  if (c.classId === 'tulak') return c.level >= 6 ? 4 : 2;
+  if (c.classId === 'bard') return c.level >= 10 ? 4 : c.level >= 3 ? 2 : 0;
+  return 0;
+}
+
+/** Počet volitelných jazyků z rasy a zázemí. */
+export function languageChoiceCount(c: Pick<Character, 'race' | 'background'>): number {
+  const race = RACE_BY_ID[c.race].languages.filter((l) => l.includes('další jazyk')).length;
+  return race + BACKGROUND_BY_ID[c.background].langs;
+}
+
+/** Pevné jazyky z rasy. */
+export function fixedLanguages(c: Pick<Character, 'race'>): string[] {
+  return RACE_BY_ID[c.race].languages.filter((l) => !l.includes('další jazyk'));
 }
 
 export function mods(ab: Abilities): Abilities {
@@ -416,7 +472,7 @@ export function derive(c: Character): Derived {
   const hp = maxHitPoints({ hitDie: cls.hitDie, level, conMod: m.odl, perLevelBonus: hpPerLevelBonus(c.race, c.classId) });
   const { ac, formula } = armorClass({
     armorId: c.armor, shield: c.shield, classId: c.classId, dexMod: m.obr, conMod: m.odl, wisMod: m.mdr,
-    fightingStyle: c.classId === 'bojovnik' ? c.fightingStyle : '',
+    fightingStyle: activeFightingStyle(c),
   });
 
   let speed = race.speed;
@@ -434,7 +490,7 @@ export function derive(c: Character): Derived {
   }
 
   const profs = allSkillProficiencies(c);
-  const exp = new Set(c.classId === 'tulak' ? c.expertise.slice(0, 2) : []);
+  const exp = new Set(c.expertise.slice(0, expertiseCount(c)));
   const skills = SKILLS.map((s) => {
     const p = profs.has(s.id);
     const e = p && exp.has(s.id);
@@ -448,7 +504,7 @@ export function derive(c: Character): Derived {
     .map((w) =>
       weaponAttack({
         weapon: w, strMod: m.sil, dexMod: m.obr, prof, proficient: isWeaponProficient(cls, c.race, w),
-        classId: c.classId, fightingStyle: c.classId === 'bojovnik' ? c.fightingStyle : '',
+        classId: c.classId, fightingStyle: activeFightingStyle(c),
       }),
     );
   if (c.classId === 'mnich') {
@@ -538,4 +594,17 @@ export function spellLimits(c: Character): SpellLimits | undefined {
   else if (sc.type === 'half' || sc.type === 'artificer') spells = maxLevel ? Math.max(1, mod + Math.floor(level / 2)) : 0;
   else spells = Math.max(1, mod + level);
   return { cantrips, spells, maxLevel, prepared: !known };
+}
+
+/** Výbava postavy podle pravidel: zbroj, štít, zbraně, balíček povolání (ne při hodu na zlaťáky) a výbava zázemí. */
+export function equipmentList(c: Character): string[] {
+  const cls = CLASS_BY_ID[c.classId];
+  const armor = c.armor ? ARMOR_BY_ID[c.armor] : undefined;
+  return [
+    armor ? `${armor.name.toLowerCase()} zbroj` : '',
+    c.shield ? 'štít' : '',
+    ...c.weapons.map((w) => WEAPON_BY_ID[w]?.name.toLowerCase() ?? ''),
+    c.money ? '' : cls.pack,
+    BACKGROUND_BY_ID[c.background].equipment,
+  ].filter(Boolean);
 }

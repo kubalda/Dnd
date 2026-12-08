@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
-import { derive, fmtSpeed, type Character } from '../lib/character/calc';
+import { activeFightingStyle, asiSpent, derive, equipmentList, expertiseCount, fixedLanguages, fmtSpeed, type Character } from '../lib/character/calc';
 import {
-  ABILITIES, ABILITY_INFO, ARMOR_BY_ID, BACKGROUND_BY_ID, CLASS_BY_ID, DRAGON_ANCESTRIES, FIGHTING_STYLES, RACE_BY_ID, SKILL_BY_ID, WEAPON_BY_ID,
+  ABILITIES, ABILITY_INFO, BACKGROUND_BY_ID, CLASS_BY_ID, DRAGON_ANCESTRIES, FIGHTING_STYLES, RACE_BY_ID, SKILL_BY_ID, WEAPON_BY_ID,
   type Ability,
 } from '../lib/character/data';
 import { href } from '../lib/router';
@@ -54,16 +54,17 @@ function features(c: Character): { name: string; text: string }[] {
     out.push({ name: `Dračí předek: ${anc.name.toLowerCase()}`, text: `odolnost vůči zranění typu ${anc.damage}` });
     out.push({ name: 'Dechová zbraň', text: `${d.breath!.dice} ${d.breath!.damage}, ${d.breath!.area}, záchrana ${ABILITY_INFO[d.breath!.save].short} SO ${d.breath!.dc}; obnova po krátkém odpočinku` });
   }
-  for (const f of cls.features) if (!(f.name === 'Bojový styl' && c.fightingStyle)) out.push(f);
-  if (c.classId === 'bojovnik' && c.fightingStyle) {
-    const fs = FIGHTING_STYLES.find((x) => x.id === c.fightingStyle);
+  const style = activeFightingStyle(c);
+  for (const f of cls.features) if (!(f.name === 'Bojový styl' && style)) out.push(f);
+  if (style) {
+    const fs = FIGHTING_STYLES.find((x) => x.id === style);
     if (fs) out.push({ name: `Bojový styl: ${fs.name}`, text: fs.text });
   }
-  if (c.classId === 'tulak' && c.expertise.length) {
-    out.push({ name: 'Odbornost', text: c.expertise.map((e) => (e === 'naradi' ? 'zlodějské náčiní' : SKILL_BY_ID[e].name)).join(', ') });
-    const dice = Math.ceil(Math.min(20, c.level) / 2);
-    out.push({ name: 'Zákeřný útok', text: `${dice}k6` });
+  if (expertiseCount(c) && c.expertise.length) {
+    out.push({ name: 'Odbornost', text: c.expertise.slice(0, expertiseCount(c)).map((e) => (e === 'naradi' ? 'zlodějské náčiní' : SKILL_BY_ID[e].name)).join(', ') });
   }
+  if (c.classId === 'tulak') out.push({ name: 'Zákeřný útok', text: `${Math.ceil(Math.min(20, c.level) / 2)}k6` });
+  if (asiSpent(c)) out.push({ name: 'Zvýšení vlastností', text: ABILITIES.filter((a) => c.asi?.[a]).map((a) => `${ABILITY_INFO[a].short} +${c.asi![a]}`).join(', ') });
   const sub = c.subclass ? getRule(c.subclass) : undefined;
   if (sub && c.level >= SUBCLASS_LEVEL[c.classId]) out.push({ name: `Podtřída: ${sub.t}`, text: '' });
   for (const f of levelFeatures(c.classId, c.level)) out.push({ name: `${f.level}. úr.`, text: f.text });
@@ -107,13 +108,8 @@ export function SheetPage({ id }: { id: string }) {
   const race = RACE_BY_ID[c.race];
   const cls = CLASS_BY_ID[c.classId];
   const bg = BACKGROUND_BY_ID[c.background];
-  const armor = c.armor ? ARMOR_BY_ID[c.armor] : undefined;
-  // výbava z povolání (text) už zbroj a zbraně obvykle obsahuje; když je prázdná, vypíšeme je
-  const equipment = (c.gear.trim()
-    ? [c.gear, bg.equipment]
-    : [armor ? `${armor.name.toLowerCase()} zbroj` : '', c.shield ? 'štít' : '', ...c.weapons.map((w) => WEAPON_BY_ID[w]?.name.toLowerCase()), bg.equipment]
-  ).filter(Boolean).join(', ');
-  const languages = c.languages.trim() || race.languages.join(', ');
+  const equipment = equipmentList(c).join(', ');
+  const languages = [...fixedLanguages(c), ...(c.langChoices ?? []), ...(c.languages.trim() ? [c.languages.trim()] : [])].join(', ');
   const weaponProfs = [cls.weaponsText, ...race.weapons.map((w) => WEAPON_BY_ID[w]?.name.toLowerCase())].filter(Boolean).join(', ');
   const raceArmor = (race.armor ?? []).filter((t) => !cls.armor.includes(t)).map((t) => ({ light: 'lehké', medium: 'střední', heavy: 'těžké' })[t]);
   const armorProfs = cls.armor.length ? [cls.armorText, ...raceArmor].join(', ') : raceArmor.length ? raceArmor.join(', ') : cls.armorText;

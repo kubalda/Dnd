@@ -238,22 +238,24 @@ export interface Background {
   other: string;
   equipment: string;
   money: number;
+  /** počet jazyků dle volby */
+  langs: number;
   feature: string;
 }
 
 export const BACKGROUNDS: Background[] = [
-  { id: 'akolyta', name: 'Akolyta', skills: ['vhled', 'nabozenstvi'], other: 'dva jazyky dle volby', equipment: 'svatý symbol, modlitební kniha, 5 tyčinek kadidla, roucho, obyčejné šaty', money: 15, feature: 'Útočiště věrných' },
-  { id: 'bavic', name: 'Bavič', skills: ['akrobacie', 'vystupovani'], other: 'maskovací sada, jeden hudební nástroj', equipment: 'hudební nástroj, dárek od obdivovatele, kostým', money: 15, feature: 'Na přání publika' },
-  { id: 'cechovni-remeslnik', name: 'Cechovní řemeslník', skills: ['vhled', 'presvedcovani'], other: 'jedno řemeslné náčiní, jeden jazyk', equipment: 'řemeslné náčiní, doporučující dopis od cechu, cestovní šaty', money: 15, feature: 'Členství v cechu' },
-  { id: 'kriminalnik', name: 'Kriminálník', skills: ['klamani', 'nenapadnost'], other: 'herní sada, zlodějské náčiní', equipment: 'páčidlo, tmavé šaty s kápí', money: 15, feature: 'Kontakt v podsvětí' },
-  { id: 'lidovy-hrdina', name: 'Lidový hrdina', skills: ['ovladani-zvirat', 'preziti'], other: 'řemeslné náčiní, pozemní vozidla', equipment: 'řemeslné náčiní, lopata, železný hrnec, obyčejné šaty', money: 10, feature: 'Venkovská pohostinnost' },
-  { id: 'mudrc', name: 'Mudrc', skills: ['arkana', 'historie'], other: 'dva jazyky dle volby', equipment: 'lahvička inkoustu, brk, nožík, dopis s nezodpovězenou otázkou, obyčejné šaty', money: 10, feature: 'Badatel' },
-  { id: 'namornik', name: 'Námořník', skills: ['atletika', 'vnimani'], other: 'navigátorské náčiní, vodní vozidla', equipment: 'kyj, 15 m hedvábného lana, talisman, obyčejné šaty', money: 10, feature: 'Lodní plavba' },
-  { id: 'poustevnik', name: 'Poustevník', skills: ['lekarstvi', 'nabozenstvi'], other: 'bylinkářská sada, jeden jazyk', equipment: 'pouzdro na svitky s poznámkami, zimní přikrývka, bylinkářská sada, obyčejné šaty', money: 5, feature: 'Objev' },
-  { id: 'slechtic', name: 'Šlechtic', skills: ['historie', 'presvedcovani'], other: 'herní sada, jeden jazyk', equipment: 'jemné šaty, pečetní prsten, rodokmen', money: 25, feature: 'Výsada postavení' },
-  { id: 'ulicnik', name: 'Uličník', skills: ['sikovnost-rukou', 'nenapadnost'], other: 'maskovací sada, zlodějské náčiní', equipment: 'malý nůž, mapa rodného města, ochočená myš, památka na rodiče, obyčejné šaty', money: 10, feature: 'Městská tajemství' },
-  { id: 'vojak', name: 'Voják', skills: ['atletika', 'zastrasovani'], other: 'herní sada, pozemní vozidla', equipment: 'odznak hodnosti, trofej z boje, kostky, obyčejné šaty', money: 10, feature: 'Vojenská hodnost' },
-  { id: 'vlastni', name: 'Vlastní', skills: [], other: 'dva nástroje nebo jazyky dle domluvy', equipment: 'dle domluvy s PJ', money: 10, feature: 'dle domluvy s PJ' },
+  { id: 'akolyta', name: 'Akolyta', skills: ['vhled', 'nabozenstvi'], other: 'dva jazyky dle volby', equipment: 'svatý symbol, modlitební kniha, 5 tyčinek kadidla, roucho, obyčejné šaty', langs: 2, money: 15, feature: 'Útočiště věrných' },
+  { id: 'bavic', name: 'Bavič', skills: ['akrobacie', 'vystupovani'], other: 'maskovací sada, jeden hudební nástroj', equipment: 'hudební nástroj, dárek od obdivovatele, kostým', langs: 0, money: 15, feature: 'Na přání publika' },
+  { id: 'cechovni-remeslnik', name: 'Cechovní řemeslník', skills: ['vhled', 'presvedcovani'], other: 'jedno řemeslné náčiní, jeden jazyk', equipment: 'řemeslné náčiní, doporučující dopis od cechu, cestovní šaty', langs: 1, money: 15, feature: 'Členství v cechu' },
+  { id: 'kriminalnik', name: 'Kriminálník', skills: ['klamani', 'nenapadnost'], other: 'herní sada, zlodějské náčiní', equipment: 'páčidlo, tmavé šaty s kápí', langs: 0, money: 15, feature: 'Kontakt v podsvětí' },
+  { id: 'lidovy-hrdina', name: 'Lidový hrdina', skills: ['ovladani-zvirat', 'preziti'], other: 'řemeslné náčiní, pozemní vozidla', equipment: 'řemeslné náčiní, lopata, železný hrnec, obyčejné šaty', langs: 0, money: 10, feature: 'Venkovská pohostinnost' },
+  { id: 'mudrc', name: 'Mudrc', skills: ['arkana', 'historie'], other: 'dva jazyky dle volby', equipment: 'lahvička inkoustu, brk, nožík, dopis s nezodpovězenou otázkou, obyčejné šaty', langs: 2, money: 10, feature: 'Badatel' },
+  { id: 'namornik', name: 'Námořník', skills: ['atletika', 'vnimani'], other: 'navigátorské náčiní, vodní vozidla', equipment: 'kyj, 15 m hedvábného lana, talisman, obyčejné šaty', langs: 0, money: 10, feature: 'Lodní plavba' },
+  { id: 'poustevnik', name: 'Poustevník', skills: ['lekarstvi', 'nabozenstvi'], other: 'bylinkářská sada, jeden jazyk', equipment: 'pouzdro na svitky s poznámkami, zimní přikrývka, bylinkářská sada, obyčejné šaty', langs: 1, money: 5, feature: 'Objev' },
+  { id: 'slechtic', name: 'Šlechtic', skills: ['historie', 'presvedcovani'], other: 'herní sada, jeden jazyk', equipment: 'jemné šaty, pečetní prsten, rodokmen', langs: 1, money: 25, feature: 'Výsada postavení' },
+  { id: 'ulicnik', name: 'Uličník', skills: ['sikovnost-rukou', 'nenapadnost'], other: 'maskovací sada, zlodějské náčiní', equipment: 'malý nůž, mapa rodného města, ochočená myš, památka na rodiče, obyčejné šaty', langs: 0, money: 10, feature: 'Městská tajemství' },
+  { id: 'vojak', name: 'Voják', skills: ['atletika', 'zastrasovani'], other: 'herní sada, pozemní vozidla', equipment: 'odznak hodnosti, trofej z boje, kostky, obyčejné šaty', langs: 0, money: 10, feature: 'Vojenská hodnost' },
+  { id: 'vlastni', name: 'Vlastní', skills: [], other: 'dva nástroje nebo jazyky dle domluvy', equipment: 'dle domluvy s PJ', langs: 0, money: 10, feature: 'dle domluvy s PJ' },
 ];
 export const BACKGROUND_BY_ID = Object.fromEntries(BACKGROUNDS.map((b) => [b.id, b])) as Record<BackgroundId, Background>;
 
@@ -366,6 +368,8 @@ export interface ClassDef {
   spellcasting?: { ability: Ability; type: CasterType; cantrips?: number; known?: string };
   /** výchozí výbava pro předvyplnění kroku 5 */
   defaults: { armor: string; shield: boolean; weapons: string[]; gear: string };
+  /** výbava z povolání kromě zbroje a zbraní */
+  pack: string;
   /** výrazná přednastavená vlastnost pro rychlý návrh rozdělení */
   priority: Ability[];
 }
@@ -384,6 +388,7 @@ export const CLASSES: ClassDef[] = [
       { name: 'Obrana bez zbroje', text: 'Bez zbroje OČ = 10 + OBR + ODL (štít povolen).' },
     ],
     defaults: { armor: '', shield: false, weapons: ['obourucni-sekera', 'rucni-sekera', 'ostep'], gear: 'obouruční sekera, 2 ruční sekery, výbava průzkumníka, 4 oštěpy' },
+    pack: 'výbava průzkumníka',
     priority: ['sil', 'odl', 'obr', 'mdr', 'cha', 'int'],
   },
   {
@@ -397,6 +402,7 @@ export const CLASSES: ClassDef[] = [
     ],
     spellcasting: { ability: 'cha', type: 'full', cantrips: 2, known: '4 známá kouzla' },
     defaults: { armor: 'kozena', shield: false, weapons: ['rapir', 'dyka'], gear: 'rapír, výbava diplomata, loutna, kožená zbroj, dýka' },
+    pack: 'výbava diplomata, loutna',
     priority: ['cha', 'obr', 'odl', 'mdr', 'int', 'sil'],
   },
   {
@@ -409,6 +415,7 @@ export const CLASSES: ClassDef[] = [
       { name: 'Druhý dech', text: 'Bonusová akce, 1× za krátký odpočinek: obnovíš si 1k10 + úroveň životů.' },
     ],
     defaults: { armor: 'dratena', shield: true, weapons: ['dlouhy-mec', 'lehka-kuse'], gear: 'drátěná zbroj, dlouhý meč a štít, lehká kuše s 20 šipkami, výbava do podzemí' },
+    pack: '20 šipek, výbava do podzemí',
     priority: ['sil', 'odl', 'obr', 'mdr', 'cha', 'int'],
   },
   {
@@ -422,6 +429,7 @@ export const CLASSES: ClassDef[] = [
     ],
     spellcasting: { ability: 'cha', type: 'full', cantrips: 4, known: '2 známá kouzla' },
     defaults: { armor: '', shield: false, weapons: ['lehka-kuse', 'dyka'], gear: 'lehká kuše s 20 šipkami, váček na komponenty, výbava do podzemí, 2 dýky' },
+    pack: '20 šipek, váček na komponenty, výbava do podzemí',
     priority: ['cha', 'odl', 'obr', 'mdr', 'int', 'sil'],
   },
   {
@@ -435,6 +443,7 @@ export const CLASSES: ClassDef[] = [
     ],
     spellcasting: { ability: 'cha', type: 'pact', cantrips: 2, known: '2 známá kouzla' },
     defaults: { armor: 'kozena', shield: false, weapons: ['lehka-kuse', 'dyka'], gear: 'lehká kuše s 20 šipkami, váček na komponenty, učencova výbava, kožená zbroj, 2 dýky' },
+    pack: '20 šipek, váček na komponenty, učencova výbava',
     priority: ['cha', 'odl', 'obr', 'mdr', 'int', 'sil'],
   },
   {
@@ -449,6 +458,7 @@ export const CLASSES: ClassDef[] = [
     ],
     spellcasting: { ability: 'mdr', type: 'full', cantrips: 2, known: 'připravená: MDR + úroveň' },
     defaults: { armor: 'kozena', shield: true, weapons: ['savle'], gear: 'dřevěný štít, šavle, kožená zbroj, výbava průzkumníka, druidské ohnisko' },
+    pack: 'výbava průzkumníka, druidské ohnisko',
     priority: ['mdr', 'odl', 'obr', 'int', 'cha', 'sil'],
   },
   {
@@ -462,6 +472,7 @@ export const CLASSES: ClassDef[] = [
     ],
     spellcasting: { ability: 'mdr', type: 'half', known: 'od 2. úrovně' },
     defaults: { armor: 'supinova', shield: false, weapons: ['kratky-mec', 'dlouhy-luk'], gear: 'šupinová zbroj, 2 krátké meče, výbava průzkumníka, dlouhý luk a toulec s 20 šípy' },
+    pack: 'toulec s 20 šípy, výbava průzkumníka',
     priority: ['obr', 'mdr', 'odl', 'sil', 'int', 'cha'],
   },
   {
@@ -475,6 +486,7 @@ export const CLASSES: ClassDef[] = [
     ],
     spellcasting: { ability: 'mdr', type: 'full', cantrips: 3, known: 'připravená: MDR + úroveň' },
     defaults: { armor: 'supinova', shield: true, weapons: ['palcat', 'lehka-kuse'], gear: 'palcát, šupinová zbroj, lehká kuše s 20 šipkami, výbava kněze, štít, svatý symbol' },
+    pack: '20 šipek, výbava kněze, svatý symbol',
     priority: ['mdr', 'odl', 'sil', 'cha', 'obr', 'int'],
   },
   {
@@ -488,6 +500,7 @@ export const CLASSES: ClassDef[] = [
     ],
     spellcasting: { ability: 'int', type: 'full', cantrips: 3, known: 'kniha: 6 kouzel; připravená: INT + úroveň' },
     defaults: { armor: '', shield: false, weapons: ['hul'], gear: 'hůl, váček na komponenty, učencova výbava, kniha kouzel' },
+    pack: 'váček na komponenty, učencova výbava, kniha kouzel',
     priority: ['int', 'odl', 'obr', 'mdr', 'cha', 'sil'],
   },
   {
@@ -500,6 +513,7 @@ export const CLASSES: ClassDef[] = [
       { name: 'Bojová umění', text: 'S mnišskými zbraněmi OBR místo SIL, beze zbraně k4, bonusový úder beze zbraně.' },
     ],
     defaults: { armor: '', shield: false, weapons: ['kratky-mec', 'sipka'], gear: 'krátký meč, výbava do podzemí, 10 šipek' },
+    pack: 'výbava do podzemí',
     priority: ['obr', 'mdr', 'odl', 'sil', 'int', 'cha'],
   },
   {
@@ -513,6 +527,7 @@ export const CLASSES: ClassDef[] = [
     ],
     spellcasting: { ability: 'cha', type: 'half', known: 'od 2. úrovně' },
     defaults: { armor: 'dratena', shield: true, weapons: ['dlouhy-mec', 'ostep'], gear: 'drátěná zbroj, dlouhý meč a štít, 5 oštěpů, výbava kněze, svatý symbol' },
+    pack: 'výbava kněze, svatý symbol',
     priority: ['sil', 'cha', 'odl', 'mdr', 'obr', 'int'],
   },
   {
@@ -526,6 +541,7 @@ export const CLASSES: ClassDef[] = [
       { name: 'Zlodějská hantýrka', text: 'Tajný jazyk a znamení podsvětí.' },
     ],
     defaults: { armor: 'kozena', shield: false, weapons: ['rapir', 'kratky-luk', 'dyka'], gear: 'rapír, krátký luk s 20 šípy, lupičova výbava, kožená zbroj, 2 dýky, zlodějské náčiní' },
+    pack: '20 šípů, lupičova výbava, zlodějské náčiní',
     priority: ['obr', 'odl', 'mdr', 'int', 'cha', 'sil'],
   },
   ...(EXTENDED
@@ -540,6 +556,7 @@ export const CLASSES: ClassDef[] = [
         ],
         spellcasting: { ability: 'int', type: 'artificer', cantrips: 2, known: 'INT + ½ úrovně připravených' },
         defaults: { armor: 'pobijena-kozena', shield: false, weapons: ['lehka-kuse', 'dyka'], gear: '' },
+        pack: '20 šipek, zlodějské náčiní, výbava do podzemí',
         priority: ['int', 'odl', 'obr', 'mdr', 'cha', 'sil'],
       } satisfies ClassDef]
     : []),
@@ -607,4 +624,10 @@ export const STARTING_WEALTH: Record<ClassId, { dice: number; mult: number }> = 
   hranicar: { dice: 5, mult: 10 }, klerik: { dice: 5, mult: 10 }, kouzelnik: { dice: 4, mult: 10 },
   mnich: { dice: 5, mult: 1 }, paladin: { dice: 5, mult: 10 }, tulak: { dice: 4, mult: 10 },
   divutepec: { dice: 5, mult: 10 },
+};
+
+/** Jazyky k výběru (běžné a exotické). */
+export const LANGUAGES = {
+  bezne: ['obecná řeč', 'elfština', 'gnómština', 'obrština', 'orčtina', 'půlčičtina', 'skřetí řeč', 'trpasličtina'],
+  exoticke: ['démonština', 'drakonština', 'hlubinná řeč', 'infernálština', 'nebeština', 'prvotní řeč', 'sylvánština', 'temnoobecná řeč'],
 };

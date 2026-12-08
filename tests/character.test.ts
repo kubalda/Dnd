@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  abilityMod, armorClass, derive, extraSkillCount, fixedSkills, maxHitPoints, newCharacter, pactSlots, pointBuyCost,
+  abilityMod, armorClass, asiPoints, equipmentList, expertiseCount, fightingStyleOptions, finalAbilities, languageChoiceCount, derive, extraSkillCount, fixedSkills, maxHitPoints, newCharacter, pactSlots, pointBuyCost,
   proficiencyBonus, roll4d6, spellAttackBonus, spellSaveDC, spellSlots, weaponAttack, type Character,
 } from '../src/lib/character/calc';
 import { WEAPON_BY_ID } from '../src/lib/character/data';
@@ -243,5 +243,41 @@ describe('počty triků a kouzel', () => {
     expect(spellLimits(mk('paladin', 1))!.spells).toBe(0);
     expect(spellLimits(mk('klerik', 1))).toMatchObject({ cantrips: 3, prepared: true });
     expect(spellLimits(mk('bojovnik', 5))).toBeUndefined();
+  });
+});
+
+describe('schopnosti podle úrovně', () => {
+  it('zvýšení vlastností: běžně 4., 8.…; bojovník navíc 6. a 14., tulák 10.', () => {
+    expect(asiPoints({ classId: 'kouzelnik', level: 3 })).toBe(0);
+    expect(asiPoints({ classId: 'kouzelnik', level: 4 })).toBe(2);
+    expect(asiPoints({ classId: 'bojovnik', level: 6 })).toBe(4);
+    expect(asiPoints({ classId: 'tulak', level: 10 })).toBe(6);
+    expect(asiPoints({ classId: 'bard', level: 20 })).toBe(10);
+  });
+  it('zvýšení se přičte k vlastnosti', () => {
+    const c = { ...newCharacter('x'), level: 4, asi: { sil: 2 } };
+    expect(finalAbilities(c).sil).toBe(finalAbilities({ ...c, asi: {} }).sil + 2);
+  });
+  it('bojový styl: bojovník od 1., paladin a hraničář od 2. úrovně', () => {
+    expect(fightingStyleOptions({ classId: 'bojovnik', level: 1 })).toHaveLength(6);
+    expect(fightingStyleOptions({ classId: 'paladin', level: 1 })).toHaveLength(0);
+    expect(fightingStyleOptions({ classId: 'paladin', level: 2 })).not.toContain('lukostrelba');
+    expect(fightingStyleOptions({ classId: 'hranicar', level: 2 })).toContain('lukostrelba');
+  });
+  it('odbornost: tulák 2/4, bard od 3. úrovně 2/4', () => {
+    expect(expertiseCount({ classId: 'tulak', level: 1 })).toBe(2);
+    expect(expertiseCount({ classId: 'tulak', level: 6 })).toBe(4);
+    expect(expertiseCount({ classId: 'bard', level: 2 })).toBe(0);
+    expect(expertiseCount({ classId: 'bard', level: 3 })).toBe(2);
+    expect(expertiseCount({ classId: 'bard', level: 10 })).toBe(4);
+  });
+  it('jazyky: člověk 1 + akolyta 2', () => {
+    expect(languageChoiceCount({ race: 'clovek', background: 'akolyta' })).toBe(3);
+    expect(languageChoiceCount({ race: 'trpaslik', background: 'vojak' })).toBe(0);
+  });
+  it('výbava: při hodu na zlaťáky odpadá balíček povolání', () => {
+    const c = newCharacter('x');
+    expect(equipmentList(c).join()).toContain('výbava do podzemí');
+    expect(equipmentList({ ...c, money: '120' }).join()).not.toContain('výbava do podzemí');
   });
 });
