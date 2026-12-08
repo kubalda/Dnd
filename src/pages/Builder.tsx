@@ -665,7 +665,19 @@ function checklist(c: Character): string[] {
   if (c.classId === 'bojovnik' && !c.fightingStyle) out.push('Bojovník: vyber bojový styl (krok 3).');
   if (c.abilityMethod === 'pointbuy' && pointBuyCost(c.pointBuy) > POINT_BUDGET) out.push('Nákup bodů překračuje 27 bodů (krok 4).');
   if (c.abilityMethod === 'roll' && c.rolls.length < 6) out.push('Hoď vlastnosti (krok 4).');
+  if (c.abilityMethod !== 'pointbuy') {
+    const assign = c.abilityMethod === 'roll' ? c.rollAssign : c.stdAssign;
+    const n = c.abilityMethod === 'roll' ? c.rolls.length : STANDARD_ARRAY.length;
+    const miss = ABILITIES.filter((a) => !(assign[a] >= 0 && assign[a] < n));
+    if (n > 0 && miss.length) out.push(`Přiřaď hodnotu: ${miss.map((a) => ABILITY_INFO[a].name).join(', ')} (krok 4).`);
+  }
   return out;
+}
+
+/** Nesplněné povinné volby v daném kroku (texty bez odkazu na krok). */
+function stepIssues(c: Character, step: number): string[] {
+  const tag = ` (krok ${step}).`;
+  return checklist(c).filter((x) => x.endsWith(tag)).map((x) => x.slice(0, -tag.length) + '.');
 }
 
 function StepDone({ c, upd, onSave }: { c: Character; upd: Upd; onSave: (open: boolean) => void }) {
@@ -774,6 +786,21 @@ export function Builder({ id, step: stepParam }: { id?: string; step?: number })
     window.scrollTo({ top: 0 });
   }, [step]);
 
+  const [blockedStep, setBlockedStep] = useState(0);
+  const blocked = blockedStep === step ? stepIssues(c, step) : [];
+  // vpřed jen přes kroky, ve kterých je vše vybráno; zpět kdykoli
+  const goTo = (target: number) => {
+    for (let s = step; s < target; s++) {
+      if (stepIssues(c, s).length) {
+        setStep(s);
+        setBlockedStep(s);
+        return;
+      }
+    }
+    setBlockedStep(0);
+    setStep(target);
+  };
+
   const upd: Upd = (patch) => {
     setSaved('');
     setC((prev) => ({ ...prev, ...patch }));
@@ -808,7 +835,7 @@ export function Builder({ id, step: stepParam }: { id?: string; step?: number })
           <ol>
             {STEPS.map((s, i) => (
               <li key={s}>
-                <button type="button" className={step === i + 1 ? 'on' : step > i + 1 ? 'done' : ''} aria-current={step === i + 1 ? 'step' : undefined} onClick={() => setStep(i + 1)}>
+                <button type="button" className={step === i + 1 ? 'on' : step > i + 1 ? 'done' : ''} aria-current={step === i + 1 ? 'step' : undefined} onClick={() => goTo(i + 1)}>
                   <span className="num">{i + 1}</span> <span className="lbl">{s}</span>
                 </button>
               </li>
@@ -824,11 +851,17 @@ export function Builder({ id, step: stepParam }: { id?: string; step?: number })
             {step === 5 && <StepEquipment c={c} upd={upd} />}
             {step === 6 && <StepDescription c={c} upd={upd} />}
             {step === 7 && <StepDone c={c} upd={upd} onSave={save} />}
+            {blocked.length > 0 && (
+              <div className="step-block" role="alert">
+                <strong>Než budeš pokračovat, doplň:</strong>
+                <ul>{blocked.map((x) => <li key={x}>{x}</li>)}</ul>
+              </div>
+            )}
             <div className="step-nav">
               <button type="button" className="btn" disabled={step === 1} onClick={() => setStep((s) => s - 1)}>← Zpět</button>
               <span className="muted small" role="status">{saved}</span>
               {step < 7 ? (
-                <button type="button" className="btn btn-red" onClick={() => setStep((s) => s + 1)}>Další: {STEPS[step]} →</button>
+                <button type="button" className="btn btn-red" onClick={() => goTo(step + 1)}>Další: {STEPS[step]} →</button>
               ) : (
                 <button type="button" className="btn btn-red" onClick={() => save(true)}>Uložit a otevřít deník</button>
               )}
