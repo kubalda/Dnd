@@ -224,3 +224,10 @@ describe('poddruhy ras', () => {
     expect(drow.attacks.find((a) => a.name === 'Ohnivý šíp')!.ability).toBe('cha');
   });
 });
+
+describe('výchozí zbraně', () => {
+  it('nepřekračují maximum povolání', async () => {
+    const { CLASSES } = await import('../src/lib/character/data');
+    for (const c of CLASSES) expect(c.defaults.weapons.length, c.id).toBeLessThanOrEqual(c.maxWeapons);
+  });
+});

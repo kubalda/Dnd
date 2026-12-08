@@ -565,7 +565,10 @@ function StepEquipment({ c, upd }: { c: Character; upd: Upd }) {
           </div>
           <p className="calc-line">Obranné číslo: <strong>{d.ac}</strong> <span className="muted">({d.acFormula})</span></p>
 
-          <h4>Zbraně <span className="muted small">(útoky se spočítají v panelu a v deníku)</span></h4>
+          <h4>
+            Zbraně: vyber nejvýš {cls.maxWeapons} <span className={`small ${c.weapons.length > cls.maxWeapons ? 'warn' : 'muted'}`}>{c.weapons.length}/{cls.maxWeapons}</span>
+          </h4>
+          <p className="muted small">Počet odpovídá výchozí výbavě povolání ({cls.name.toLowerCase()}): tolik různých zbraní z ní můžeš dostat. Útoky se spočítají v panelu a v deníku.</p>
           <div className="weapon-groups">
             {groups.map((g) => (
               <fieldset key={g.title} className="wgroup">
@@ -574,7 +577,7 @@ function StepEquipment({ c, upd }: { c: Character; upd: Upd }) {
                   const prof = isWeaponProficient(cls, c.race, w);
                   return (
                     <label key={w.id} className={`check ${c.weapons.includes(w.id) ? 'on' : ''} ${prof ? '' : 'dim'}`}>
-                      <input type="checkbox" checked={c.weapons.includes(w.id)} onChange={() => upd({ weapons: c.weapons.includes(w.id) ? c.weapons.filter((x) => x !== w.id) : [...c.weapons, w.id] })} />
+                      <input type="checkbox" checked={c.weapons.includes(w.id)} disabled={!c.weapons.includes(w.id) && c.weapons.length >= cls.maxWeapons} onChange={() => upd({ weapons: c.weapons.includes(w.id) ? c.weapons.filter((x) => x !== w.id) : [...c.weapons, w.id] })} />
                       {w.name} <span className="muted small">{w.damage}</span>
                       {!prof && <span className="tag tag-warn">bez zdatnosti</span>}
                     </label>
@@ -664,6 +667,7 @@ function checklist(c: Character): string[] {
   if (c.classId === 'tulak' && c.expertise.length < 2) out.push('Rogue: vyber 2 odbornosti (krok 3).');
   if (c.classId === 'bojovnik' && !c.fightingStyle) out.push('Bojovník: vyber bojový styl (krok 3).');
   if (c.abilityMethod === 'pointbuy' && pointBuyCost(c.pointBuy) > POINT_BUDGET) out.push('Nákup bodů překračuje 27 bodů (krok 4).');
+  if (c.weapons.length > cls.maxWeapons) out.push(`Zbraní je víc, než dovoluje výchozí výbava: ${c.weapons.length}/${cls.maxWeapons} (krok 5).`);
   if (c.abilityMethod === 'roll' && c.rolls.length < 6) out.push('Hoď vlastnosti (krok 4).');
   if (c.abilityMethod !== 'pointbuy') {
     const assign = c.abilityMethod === 'roll' ? c.rollAssign : c.stdAssign;
