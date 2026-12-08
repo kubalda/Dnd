@@ -302,10 +302,10 @@ function StepClass({ c, upd }: { c: Character; upd: Upd }) {
           </dl>
           <h4>Schopnosti 1. úrovně</h4>
           <ul className="traits">{cls.features.map((f) => <li key={f.name}><strong>{f.name}:</strong> {f.text}</li>)}</ul>
-          {subs.length > 0 && (
+          {subs.length > 0 && c.level >= SUBCLASS_LEVEL[cls.id] && (
             <div className="subchoice">
               <h4>
-                Podtřída <span className="muted small">volí se na {SUBCLASS_LEVEL[cls.id]}. úrovni{c.level < SUBCLASS_LEVEL[cls.id] ? ` – tvá postava je zatím na ${c.level}.` : ''}</span>
+                Podtřída <span className="muted small">od {SUBCLASS_LEVEL[cls.id]}. úrovně</span>
               </h4>
               <div className="choices choices-sub">
                 {subs.map((o) => (
