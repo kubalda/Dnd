@@ -2230,72 +2230,188 @@ mark {
 @media print { .levelup { display: none; } }
 .lang-group { margin: .3rem 0; } .lang-group > span { display: block; margin-bottom: .2rem; }
 
-/* ---------- herní deník (iPad) ---------- */
-.play { max-width: 1200px; }
-.play-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
-.play-top h1 { margin: .2rem 0 0; font-family: var(--font-head); font-size: 2rem; }
-.play-top p { margin: 0; }
-.play-stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 14px; }
-.play-stats > * { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 6px; text-align: center; display: flex; flex-direction: column; gap: 2px; font: inherit; color: inherit; }
-.play-stats b { font-family: var(--font-head); font-size: 1.6rem; line-height: 1.1; }
-.play-stats span { font-size: .8rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
-.play-stats button { cursor: pointer; }
-.play-stats button.on { background: var(--violet); color: #fff; border-color: var(--violet); }
-.play-stats button.on span { color: #ddd; }
-.play-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; align-items: start; }
-.play-card { margin: 0; }
-.play-wide { grid-column: 1 / -1; }
-.hp-big { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.hp-big > span { font-family: var(--font-head); font-size: 3.4rem; line-height: 1; font-weight: 700; }
-.hp-big > span.low { color: #b26a00; }
-.hp-big > span.down { color: var(--red); }
-.hp-big small { font-size: 1.3rem; color: var(--ink-3); }
-.hp-temp { font-style: normal; background: var(--violet-soft); color: var(--violet); border-radius: 999px; padding: 2px 10px; font-weight: 600; }
-.hp-bar { height: 8px; background: var(--line-2); border-radius: 4px; margin: 8px 0 12px; overflow: hidden; }
-.hp-bar > div { height: 100%; background: linear-gradient(90deg, var(--red), #c9482f); transition: width .25s; }
-.hp-input { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-.hp-input input { grid-column: 1 / -1; }
-.hp-input input { font-size: 1.2rem; min-width: 0; padding: 8px; }
-.play .btn { min-height: 44px; }
+/* ---------- herní deník (iPad) – kompaktní RPG vzhled ---------- */
+.play {
+  --gold: #b8913a;
+  --gold-hi: #e6c878;
+  --leather: #2a1a12;
+  --leather-2: #3d261a;
+  --parch: #f7efdc;
+  --parch-2: #efe2c2;
+  max-width: 1240px;
+  font-size: 15px;
+  margin-top: 14px;
+  gap: 10px;
+}
+.play .btn { min-height: 38px; padding: 6px 12px; font-size: .92rem; }
 .btn-green { background: #2f6b3a; border-color: #2f6b3a; color: #fff; }
 .btn-green:hover { background: #3a8048; }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
-.death { margin-top: 10px; padding: 10px; border: 1px dashed var(--red); border-radius: 10px; }
-.death > div { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; }
-.pips { display: inline-flex; gap: 8px; flex-wrap: wrap; }
-.pip { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink-2); background: transparent; cursor: pointer; padding: 0; }
-.pip.used { background: var(--ink-2); }
-.death .pips .pip.used { background: var(--red); border-color: var(--red); }
-.slot-rows { display: grid; gap: 8px; margin: 8px 0; }
-.slot-row { display: grid; grid-template-columns: 90px 1fr auto; align-items: center; gap: 10px; }
-.play .chip-btn { padding: 6px 12px; font-size: 1rem; }
-.stepper { display: inline-flex; align-items: stretch; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
-.stepper button { width: 40px; min-height: 40px; border: 0; background: rgba(17,13,10,.05); font-size: 1.2rem; cursor: pointer; color: inherit; }
-.stepper input { width: 56px; text-align: center; border: 0; font: inherit; font-size: 1.05rem; -moz-appearance: textfield; }
-.stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.inv { list-style: none; padding: 0; margin: 0 0 10px; }
-.inv li { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line-2); }
-.inv-name { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.chip-tag { font-size: .72rem; background: var(--violet-soft); color: var(--violet); border-radius: 999px; padding: 1px 8px; }
-.inv-add { display: grid; grid-template-columns: 1fr 70px auto; gap: 6px; }
-.inv-add input { min-width: 0; padding: 8px; font-size: 1rem; }
-.inv-world { margin-top: 12px; }
-.inv-world input { width: 100%; padding: 8px; margin-bottom: 8px; }
-.coins { display: grid; gap: 8px; }
-.coin { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.play-table { width: 100%; border-collapse: collapse; }
-.play-table td { padding: 6px 4px; border-bottom: 1px solid var(--line-2); }
-.play-abilities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.play-abilities > div { display: flex; flex-direction: column; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 6px; }
-.play-abilities b { font-family: var(--font-head); font-size: 1.5rem; }
-.play-abilities small { font-size: .75rem; color: var(--ink-3); }
-.play-skills { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 16px; }
-.play-skills li { display: flex; justify-content: space-between; break-inside: avoid; padding: 2px 0; color: var(--ink-3); }
+
+/* hlavička jako kožená deska s erbem */
+.play-banner {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 12px 16px; border-radius: 12px;
+  background: radial-gradient(120% 140% at 0% 0%, var(--leather-2), var(--leather));
+  color: var(--parch);
+  border: 1px solid #000;
+  box-shadow: inset 0 0 0 2px rgba(184,145,58,.55), inset 0 0 0 5px var(--leather), inset 0 0 0 6px rgba(184,145,58,.3), var(--shadow);
+}
+.play-crest {
+  position: relative; width: 58px; height: 64px; flex: none;
+  background: linear-gradient(160deg, #a3192b, #5e0b15);
+  clip-path: polygon(50% 0, 100% 12%, 100% 55%, 50% 100%, 0 55%, 0 12%);
+  display: grid; place-items: center;
+}
+.play-crest span { font-family: var(--font-head); font-weight: 800; font-size: 1.35rem; color: var(--gold-hi); text-shadow: 0 1px 2px #000; margin-top: -6px; }
+.play-crest em { position: absolute; bottom: 9px; font-style: normal; font-size: .68rem; font-weight: 700; color: var(--parch); letter-spacing: .05em; }
+.play-id { flex: 1; min-width: 180px; }
+.play-id h1 { margin: 0; font-family: var(--font-head); font-size: 1.6rem; line-height: 1.1; color: var(--gold-hi); letter-spacing: .01em; }
+.play-id p { margin: 2px 0 0; font-size: .9rem; color: #d9c9a6; font-variant: small-caps; letter-spacing: .04em; }
+.play-back { font-size: .78rem; color: #c8b58c; text-decoration: none; }
+.play-back:hover { color: var(--gold-hi); }
+.play-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.play-actions a {
+  padding: 6px 12px; border-radius: 6px; font-size: .85rem; font-weight: 600; text-decoration: none;
+  color: var(--gold-hi); border: 1px solid rgba(184,145,58,.6); background: rgba(0,0,0,.25);
+}
+.play-actions a:hover { background: rgba(184,145,58,.18); }
+.play-actions a.hot { background: linear-gradient(#b3202f, #7d0e1b); color: #fff; border-color: #d24; }
+
+/* medailony bojových hodnot */
+.play-stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.play-stats > * {
+  font: inherit; color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  padding: 6px 4px; min-height: 58px;
+  background: radial-gradient(circle at 50% 30%, var(--parch), var(--parch-2));
+  border: 1px solid var(--gold); border-radius: 10px;
+  box-shadow: inset 0 0 0 2px var(--parch), inset 0 0 0 3px rgba(184,145,58,.45), 0 2px 5px rgba(28,16,8,.18);
+}
+.play-stats b { font-family: var(--font-head); font-size: 1.35rem; line-height: 1.1; }
+.play-stats span { font-size: .66rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .07em; }
+.play-stats .st-shield { clip-path: polygon(0 0, 100% 0, 100% 68%, 50% 100%, 0 68%); border-radius: 0; padding-bottom: 12px; background: linear-gradient(170deg, #a3192b, #5e0b15); border: 0; box-shadow: none; color: var(--gold-hi); }
+.play-stats .st-shield span { color: #f1d9a8; }
+.play-stats button { cursor: pointer; }
+.play-stats button.on { background: radial-gradient(circle at 50% 30%, #5a4a9a, var(--violet)); color: var(--gold-hi); border-color: var(--gold-hi); }
+.play-stats button.on span { color: #e8dcff; }
+
+/* tři sloupce jako na papírovém deníku */
+.play-grid { display: grid; grid-template-columns: 1fr 1.15fr 1.25fr; gap: 10px; align-items: start; }
+.play-col { display: grid; gap: 10px; min-width: 0; }
+.play-card {
+  margin: 0; padding: 10px 12px 12px;
+  background: linear-gradient(180deg, var(--parch), #f3e8cf);
+  border: 1px solid rgba(184,145,58,.7);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 3px var(--parch), inset 0 0 0 4px rgba(184,145,58,.35), 0 3px 10px rgba(28,16,8,.15);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.play-card .panel-title {
+  font-family: var(--font-head); font-size: .82rem; font-weight: 800; text-transform: uppercase; letter-spacing: .14em;
+  color: var(--red-dark); text-align: center; border: 0; margin: 0 0 8px; padding: 0;
+  display: flex; align-items: center; gap: 8px;
+}
+.play-card .panel-title::before, .play-card .panel-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.play-hint { font-size: .75rem; color: var(--ink-3); margin: 6px 0 0; }
+.play .muted.small, .play .small { font-size: .78rem; }
+
+/* vlastnosti */
+.play-abilities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.play-abilities > div {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  padding: 4px 2px 6px; border: 1px solid rgba(184,145,58,.6); border-radius: 8px 8px 22px 22px; background: #fffaf0;
+}
+.play-abilities span { font-size: .66rem; font-weight: 700; letter-spacing: .1em; color: var(--ink-3); }
+.play-abilities b { font-family: var(--font-head); font-size: 1.35rem; line-height: 1.05; }
+.play-abilities small { font-size: .72rem; border: 1px solid rgba(184,145,58,.6); border-radius: 999px; padding: 0 7px; background: var(--parch); }
+.play-abilities i { font-style: normal; font-size: .64rem; color: var(--ink-3); margin-top: 2px; }
+.play-abilities .prof i { color: var(--red-dark); font-weight: 700; }
+
+/* dovednosti */
+.play-skills { list-style: none; padding: 0; margin: 0; font-size: .85rem; }
+.play-skills li { display: flex; justify-content: space-between; padding: 1px 2px; color: var(--ink-3); border-bottom: 1px dotted rgba(184,145,58,.35); }
 .play-skills li.prof { color: var(--ink); font-weight: 600; }
-.play-notes { width: 100%; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line); resize: vertical; box-sizing: border-box; }
-@media (max-width: 700px) {
+.play-skills li span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* životy jako ukazatel z počítačové hry */
+.hp-bar {
+  position: relative; height: 34px; border-radius: 6px; overflow: hidden; margin: 2px 0 8px;
+  background: #2a1410; border: 1px solid #000; box-shadow: inset 0 2px 6px rgba(0,0,0,.6), 0 0 0 2px var(--gold);
+}
+.hp-fill { position: absolute; inset: 0 auto 0 0; background: linear-gradient(#e2453b, #a5121f 55%, #7a0a15); transition: width .3s; }
+.hp-bar.low .hp-fill { background: linear-gradient(#f0a33a, #c46a0c 55%, #8f4a06); }
+.hp-text { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--font-head); font-size: 1.05rem; text-shadow: 0 1px 2px #000; }
+.hp-text b { font-size: 1.4rem; margin-right: 4px; }
+.hp-text em { font-style: normal; color: #b9c8ff; margin-left: 6px; font-weight: 700; }
+.hp-bar.down { box-shadow: inset 0 2px 6px rgba(0,0,0,.6), 0 0 0 2px var(--red), 0 0 12px rgba(200,20,40,.6); }
+.hp-input { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+.hp-input input { grid-column: 1 / -1; font-size: 1rem; min-width: 0; padding: 6px 8px; border: 1px solid rgba(184,145,58,.7); border-radius: 6px; background: #fffaf0; text-align: center; }
+.death { margin-top: 8px; padding: 8px; border: 1px solid var(--red); border-radius: 8px; background: rgba(154,18,34,.06); }
+.death > div { display: flex; justify-content: space-between; align-items: center; margin: 4px 0; font-size: .85rem; }
+
+/* pozice kouzel jako drahokamy: svítí volné, zhasnou použité */
+.pips { display: inline-flex; gap: 7px; flex-wrap: wrap; }
+.pip {
+  width: 20px; height: 20px; padding: 0; cursor: pointer; transform: rotate(45deg); border-radius: 3px;
+  border: 1px solid #2c2257; background: radial-gradient(circle at 35% 35%, #b9a8ff, #5b45c4 60%, #2c2257);
+  box-shadow: 0 0 6px rgba(120,95,230,.6);
+}
+.pip.used { background: #d8cfbb; border-color: #a99d84; box-shadow: none; }
+.death .pip { background: #fffaf0; border-color: var(--ink-3); box-shadow: none; transform: none; border-radius: 50%; }
+.death .pip.used { background: var(--red); border-color: var(--red); }
+.slot-rows { display: grid; gap: 6px; margin: 6px 0; }
+.slot-row { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 8px; font-size: .82rem; }
+.play .spell-level { margin-top: 6px; }
+.play .spell-level .sh-h, .inv-world .sh-h { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 6px 0 4px; text-align: left; }
+.play .chips { gap: 4px; }
+.play .chip-btn { padding: 2px 9px; font-size: .84rem; background: #fffaf0; border-color: rgba(184,145,58,.6); }
+.play .spell-detail { font-size: .88rem; background: #fffaf0; }
+
+/* odpočinek */
+.play-card .row-btns { gap: 5px; }
+
+/* inventář */
+.stepper { display: inline-flex; align-items: stretch; border: 1px solid rgba(184,145,58,.7); border-radius: 6px; overflow: hidden; background: #fffaf0; }
+.stepper button { width: 28px; min-height: 28px; border: 0; background: rgba(184,145,58,.15); font-size: 1rem; cursor: pointer; color: inherit; padding: 0; }
+.stepper input { width: 40px; text-align: center; border: 0; font: inherit; font-size: .9rem; background: transparent; -moz-appearance: textfield; }
+.stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.inv { list-style: none; padding: 0; margin: 0 0 8px; font-size: .9rem; }
+.inv li { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; align-items: center; padding: 3px 0; border-bottom: 1px dotted rgba(184,145,58,.45); }
+.inv-name { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.inv-name::before { content: '◆'; color: var(--gold); font-size: .6rem; }
+.chip-tag { font-size: .66rem; background: var(--violet); color: var(--gold-hi); border-radius: 999px; padding: 0 7px; }
+.inv-add { display: grid; grid-template-columns: 1fr 52px auto; gap: 5px; }
+.inv-add input, .inv-world input { min-width: 0; padding: 6px 8px; font-size: .9rem; border: 1px solid rgba(184,145,58,.7); border-radius: 6px; background: #fffaf0; }
+.inv-world { margin-top: 8px; }
+.inv-world input { width: 100%; margin-bottom: 6px; box-sizing: border-box; }
+
+/* mince */
+.coins { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; }
+.coin { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: .85rem; }
+.coin small { display: none; }
+.coin b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: .66rem; text-transform: uppercase; color: #3a2a10; box-shadow: inset 0 -2px 3px rgba(0,0,0,.25); }
+.coin:nth-child(1) b { background: radial-gradient(circle at 35% 35%, #fff, #cfd6de 60%, #8e98a3); }
+.coin:nth-child(2) b { background: radial-gradient(circle at 35% 35%, #fff3b8, #e0b43c 60%, #a37812); }
+.coin:nth-child(3) b { background: radial-gradient(circle at 35% 35%, #fff8d8, #d6c78a 60%, #9a8a4e); }
+.coin:nth-child(4) b { background: radial-gradient(circle at 35% 35%, #fff, #c9c9c9 60%, #8a8a8a); }
+.coin:nth-child(5) b { background: radial-gradient(circle at 35% 35%, #ffd2b0, #c8743e 60%, #8a4519); }
+
+/* útoky, poznámky, rysy */
+.play-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.play-table td { padding: 4px 3px; border-bottom: 1px dotted rgba(184,145,58,.45); }
+.play-table td small { color: var(--ink-3); font-size: .72rem; }
+.play-table td:nth-child(2) { text-align: center; color: var(--red-dark); }
+.play-notes { width: 100%; font: inherit; font-size: .9rem; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(184,145,58,.7); resize: vertical; box-sizing: border-box; background: #fffaf0 repeating-linear-gradient(transparent 0 23px, rgba(184,145,58,.25) 23px 24px); line-height: 24px; }
+.play-toggle { all: unset; cursor: pointer; display: inline-flex; gap: 6px; }
+.play-features { margin: 0; padding-left: 16px; font-size: .84rem; }
+.play-features li { margin: 3px 0; }
+
+@media (max-width: 1000px) {
+  .play-grid { grid-template-columns: 1fr 1fr; }
+  .play-col:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
   .play-stats { grid-template-columns: repeat(3, 1fr); }
-  .hp-input { grid-template-columns: 1fr 1fr; }
-  .hp-input input { grid-column: 1 / -1; }
   .play-grid { grid-template-columns: 1fr; }
 }

@@ -61,19 +61,17 @@ function HpCard({ c, p, set }: { c: Character; p: PlayState; set: (p: PlayState)
   return (
     <section className="panel play-card play-hp">
       <h2 className="panel-title">Životy</h2>
-      <div className="hp-big">
-        <span className={cur === 0 ? 'down' : pct <= 50 ? 'low' : ''}>{cur}</span>
-        <small>/ {d.hp}</small>
-        {p.temp > 0 && <em className="hp-temp">+{p.temp} dočasných</em>}
+      <div className={`hp-bar ${cur === 0 ? 'down' : pct <= 50 ? 'low' : ''}`}>
+        <div className="hp-fill" style={{ width: `${pct}%` }} />
+        <div className="hp-text"><b>{cur}</b> / {d.hp}{p.temp > 0 && <em> +{p.temp}</em>}</div>
       </div>
-      <div className="hp-bar" aria-hidden="true"><div style={{ width: `${pct}%` }} /></div>
       <div className="hp-input">
         <input type="number" inputMode="numeric" min={0} placeholder="počet" value={amt} onChange={(e) => setAmt(e.target.value)} aria-label="Počet životů" />
         <button type="button" className="btn btn-red" disabled={!n} onClick={() => act((q) => applyDamage(c, q, n))}>Zranění</button>
         <button type="button" className="btn btn-green" disabled={!n} onClick={() => act((q) => applyHealing(c, q, n))}>Léčení</button>
         <button type="button" className="btn" disabled={!n} onClick={() => act((q) => setTemp(q, Math.max(q.temp, n)))}>Dočasné</button>
       </div>
-      <p className="muted small">Zranění ubere nejdřív dočasné životy. Dočasné životy se nesčítají – platí vyšší hodnota.{p.temp > 0 && <> <button type="button" className="linkish" onClick={() => set(setTemp(p, 0))}>Zrušit dočasné</button></>}</p>
+      <p className="play-hint">Zranění ubere nejdřív dočasné životy; dočasné se nesčítají.{p.temp > 0 && <> <button type="button" className="linkish" onClick={() => set(setTemp(p, 0))}>Zrušit dočasné</button></>}</p>
       {cur === 0 && (
         <div className="death">
           <strong>Hody proti smrti</strong>
@@ -108,12 +106,12 @@ function RestCard({ c, p, set }: { c: Character; p: PlayState; set: (p: PlayStat
             setLast(`Padlo ${r} ${fmtMod(mod)} = ${Math.max(0, r + mod)} životů`);
             set(spendHitDie(c, p, r));
           }}
-        >Utratit kostku (hodit k{die})</button>
-        <button type="button" className="btn" onClick={() => { set(shortRest(c, p)); setLast('Krátký odpočinek hotov.'); }}>Krátký odpočinek</button>
-        <button type="button" className="btn btn-violet" onClick={() => { set(longRest(c, p)); setLast('Dlouhý odpočinek: plné životy, obnovené pozice kouzel a polovina kostek životů.'); }}>Dlouhý odpočinek</button>
+        >Kostka (k{die})</button>
+        <button type="button" className="btn" onClick={() => { set(shortRest(c, p)); setLast('Krátký odpočinek hotov.'); }}>Krátký</button>
+        <button type="button" className="btn btn-violet" onClick={() => { set(longRest(c, p)); setLast('Dlouhý odpočinek: plné životy, obnovené pozice kouzel a polovina kostek životů.'); }}>Dlouhý</button>
       </div>
       {last && <p className="muted small" role="status">{last}</p>}
-      <p className="muted small">Při krátkém odpočinku můžeš utratit kostky životů. <a href={href.rule('kratky-odpocinek')}>Pravidla odpočinku</a></p>
+      <p className="play-hint"><a href={href.rule('kratky-odpocinek')}>Pravidla odpočinku</a></p>
     </section>
   );
 }
@@ -126,7 +124,7 @@ function SpellsCard({ c, p, set }: { c: Character; p: PlayState; set: (p: PlaySt
   const levels = [...new Set(c.spells.map((s) => s.level))].sort((a, b) => a - b);
   const rule = open ? getRule(spellRuleId(open)) : undefined;
   return (
-    <section className="panel play-card play-wide">
+    <section className="panel play-card">
       <h2 className="panel-title">Kouzla</h2>
       {d.spell && <p>SO záchrany <strong>{d.spell.dc}</strong> · útok kouzlem <strong>{fmtMod(d.spell.attack)}</strong> · {ABILITY_INFO[d.spell.ability].name}{d.spell.note && <span className="muted small"> · {d.spell.note}</span>}</p>}
       {slots.some(Boolean) && (
@@ -170,7 +168,7 @@ function InventoryCard({ p, set }: { p: PlayState; set: (p: PlayState) => void }
   const shown = q ? worldItems.filter((e) => normalize(e.name).includes(normalize(q))) : worldItems;
   const setItemQty = (id: string, n: number) => set({ ...p, items: n <= 0 ? p.items.filter((i) => i.id !== id) : p.items.map((i) => (i.id === id ? { ...i, qty: n } : i)) });
   return (
-    <section className="panel play-card play-wide">
+    <section className="panel play-card">
       <h2 className="panel-title">Inventář</h2>
       {p.items.length ? (
         <ul className="inv">
@@ -240,7 +238,7 @@ function CoinsCard({ p, set }: { p: PlayState; set: (p: PlayState) => void }) {
           </label>
         ))}
       </div>
-      <p className="muted small">Celkem v hodnotě {(total / COIN_VALUE.zl).toLocaleString('cs', { maximumFractionDigits: 2 })} zl. 1 pl = 10 zl = 20 el = 100 st = 1000 md.</p>
+      <p className="play-hint">Celkem {(total / COIN_VALUE.zl).toLocaleString('cs', { maximumFractionDigits: 2 })} zl. (1 pl = 10 zl = 20 el = 100 st = 1000 md)</p>
     </section>
   );
 }
@@ -263,23 +261,26 @@ export function PlayPage({ id }: { id: string }) {
   const set = (next: PlayState) => saveCharacter({ ...c, play: next });
   const cls = CLASS_BY_ID[c.classId];
 
+  const initials = (c.name || '?').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+
   return (
     <main className="content play">
-      <div className="play-top">
-        <div>
-          <a className="muted small" href={href.characters()}>← Postavy</a>
+      <header className="play-banner">
+        <div className="play-crest" aria-hidden="true"><span>{initials}</span><em>{c.level}</em></div>
+        <div className="play-id">
+          <a className="play-back" href={href.characters()}>← Postavy</a>
           <h1>{c.name || 'Bezejmenný hrdina'}</h1>
-          <p className="muted">{RACE_BY_ID[c.race].name} · {cls.name} {c.level}. úrovně</p>
+          <p>{RACE_BY_ID[c.race].name} · {cls.name} · {c.level}. úroveň</p>
         </div>
-        <div className="row-btns">
-          <a className="btn" href={href.editCharacter(c.id)}>Upravit</a>
-          {c.level < 20 && <a className="btn btn-red" href={href.levelUp(c.id)}>Postup na {c.level + 1}. úroveň</a>}
-          <a className="btn" href={href.sheet(c.id)}>Tisk / PDF</a>
-        </div>
-      </div>
+        <nav className="play-actions">
+          <a href={href.editCharacter(c.id)}>Upravit</a>
+          {c.level < 20 && <a className="hot" href={href.levelUp(c.id)}>▲ {c.level + 1}. úroveň</a>}
+          <a href={href.sheet(c.id)}>Tisk / PDF</a>
+        </nav>
+      </header>
 
       <div className="play-stats">
-        <div><b>{d.ac}</b><span>OČ</span></div>
+        <div className="st-shield"><b>{d.ac}</b><span>OČ</span></div>
         <div><b>{fmtMod(d.initiative)}</b><span>Iniciativa</span></div>
         <div><b>{fmtSpeed(d.speed)}</b><span>Rychlost</span></div>
         <div><b>{fmtMod(d.prof)}</b><span>Zdatnost</span></div>
@@ -288,63 +289,66 @@ export function PlayPage({ id }: { id: string }) {
       </div>
 
       <div className="play-grid">
-        <HpCard c={c} p={p} set={set} />
-        <RestCard c={c} p={p} set={set} />
-
-        <section className="panel play-card">
-          <h2 className="panel-title">Útoky</h2>
-          <table className="play-table">
-            <tbody>
-              {d.attacks.map((a, i) => <tr key={i}><td>{a.name}{a.note && <small className="muted"> ({a.note})</small>}</td><td><b>{fmtMod(a.toHit)}</b></td><td>{a.damage}</td></tr>)}
-              {d.breath && <tr><td>Dechová zbraň</td><td>SO {d.breath.dc}</td><td>{d.breath.dice} {d.breath.damage}</td></tr>}
-            </tbody>
-          </table>
-        </section>
-
-        <section className="panel play-card">
-          <h2 className="panel-title">Vlastnosti a záchrany</h2>
-          <div className="play-abilities">
-            {ABILITIES.map((a) => (
-              <div key={a}>
-                <span className="muted small">{ABILITY_INFO[a].short}</span>
-                <b>{fmtMod(d.mods[a])}</b>
-                <small>{d.abilities[a]} · zách. {fmtMod(d.saves[a].total)}{d.saves[a].proficient ? '●' : ''}</small>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="panel play-card">
-          <h2 className="panel-title">Dovednosti</h2>
-          <ul className="play-skills">
-            {d.skills.map((s) => <li key={s.id} className={s.proficient ? 'prof' : ''}><span>{s.name}{s.expertise ? ' ◆' : s.proficient ? ' ●' : ''}</span><b>{fmtMod(s.total)}</b></li>)}
-          </ul>
-        </section>
-
-        <SpellsCard c={c} p={p} set={set} />
-        <InventoryCard p={p} set={set} />
-        <CoinsCard p={p} set={set} />
-
-        <section className="panel play-card">
-          <h2 className="panel-title">Poznámky</h2>
-          <textarea
-            className="play-notes"
-            rows={8}
-            value={notes ?? c.notes}
-            placeholder="Úkoly, jména, stopy…"
-            onChange={(e) => setNotes(e.target.value)}
-            onBlur={() => { if (notes != null && notes !== c.notes) saveCharacter({ ...c, notes }); setNotes(null); }}
-          />
-        </section>
-
-        <section className="panel play-card play-wide">
-          <h2 className="panel-title"><button type="button" className="linkish" aria-expanded={showFeat} onClick={() => setShowFeat(!showFeat)}>Schopnosti a rysy {showFeat ? '▴' : '▾'}</button></h2>
-          {showFeat && (
-            <ul className="sh-features">
-              {features(c).map((f, i) => <li key={i}><strong>{f.name}</strong>{f.text && <>: {f.text}</>}</li>)}
+        <div className="play-col">
+          <section className="panel play-card">
+            <h2 className="panel-title">Vlastnosti</h2>
+            <div className="play-abilities">
+              {ABILITIES.map((a) => (
+                <div key={a} className={d.saves[a].proficient ? 'prof' : ''}>
+                  <span>{ABILITY_INFO[a].short}</span>
+                  <b>{fmtMod(d.mods[a])}</b>
+                  <small>{d.abilities[a]}</small>
+                  <i title="záchranný hod">zách. {fmtMod(d.saves[a].total)}</i>
+                </div>
+              ))}
+            </div>
+          </section>
+          <section className="panel play-card">
+            <h2 className="panel-title">Dovednosti</h2>
+            <ul className="play-skills">
+              {d.skills.map((s) => <li key={s.id} className={s.proficient ? 'prof' : ''}><span>{s.expertise ? '◆' : s.proficient ? '●' : '○'} {s.name}</span><b>{fmtMod(s.total)}</b></li>)}
             </ul>
-          )}
-        </section>
+          </section>
+        </div>
+
+        <div className="play-col">
+          <HpCard c={c} p={p} set={set} />
+          <section className="panel play-card">
+            <h2 className="panel-title">Útoky</h2>
+            <table className="play-table">
+              <tbody>
+                {d.attacks.map((a, i) => <tr key={i}><td>{a.name}{a.note && <small> {a.note}</small>}</td><td><b>{fmtMod(a.toHit)}</b></td><td>{a.damage}</td></tr>)}
+                {d.breath && <tr><td>Dechová zbraň</td><td>SO {d.breath.dc}</td><td>{d.breath.dice} {d.breath.damage}</td></tr>}
+              </tbody>
+            </table>
+          </section>
+          <RestCard c={c} p={p} set={set} />
+          <CoinsCard p={p} set={set} />
+        </div>
+
+        <div className="play-col">
+          <SpellsCard c={c} p={p} set={set} />
+          <InventoryCard p={p} set={set} />
+          <section className="panel play-card">
+            <h2 className="panel-title">Poznámky</h2>
+            <textarea
+              className="play-notes"
+              rows={5}
+              value={notes ?? c.notes}
+              placeholder="Úkoly, jména, stopy…"
+              onChange={(e) => setNotes(e.target.value)}
+              onBlur={() => { if (notes != null && notes !== c.notes) saveCharacter({ ...c, notes }); setNotes(null); }}
+            />
+          </section>
+          <section className="panel play-card">
+            <h2 className="panel-title"><button type="button" className="play-toggle" aria-expanded={showFeat} onClick={() => setShowFeat(!showFeat)}>Schopnosti a rysy <span>{showFeat ? '▴' : '▾'}</span></button></h2>
+            {showFeat && (
+              <ul className="play-features">
+                {features(c).map((f, i) => <li key={i}><strong>{f.name}</strong>{f.text && <>: {f.text}</>}</li>)}
+              </ul>
+            )}
+          </section>
+        </div>
       </div>
     </main>
   );
