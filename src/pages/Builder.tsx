@@ -520,7 +520,7 @@ function StepAbilities({ c, upd }: { c: Character; upd: Upd }) {
           {unassigned.length > 0 && values.length > 0 && <p className="warn small">Ještě přiřaď hodnotu: {unassigned.map((x) => ABILITY_INFO[x].name).join(', ')}.</p>}
           {RACE_BY_ID[c.race].choice && c.halfElfAbilities.length < 2 && <p className="warn small">Půlelf: v kroku Rasa ještě vyber dvě vlastnosti pro +1.</p>}
         </div>
-        <RuleBox id="urceni-vlastnosti" />
+        <RuleBox id="urceni-vlastnosti" linkOnly />
       </div>
     </>
   );
@@ -596,8 +596,8 @@ function StepEquipment({ c, upd }: { c: Character; upd: Upd }) {
           </div>
         </div>
         <div className="rule-stack">
-          <RuleBox id="zbroje" />
-          <RuleBox id="zbrane" />
+          <RuleBox id="zbroje" linkOnly />
+          <RuleBox id="zbrane" linkOnly />
         </div>
       </div>
     </>
@@ -640,7 +640,7 @@ function StepDescription({ c, upd }: { c: Character; upd: Upd }) {
           {field('backstory', 'Příběh postavy', 5)}
           {field('notes', 'Poznámky', 3)}
         </div>
-        <RuleBox id="presvedceni" />
+        <RuleBox id="presvedceni" linkOnly />
       </div>
     </>
   );
