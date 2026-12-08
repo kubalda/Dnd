@@ -54,15 +54,38 @@ export const ALL_SKILL_IDS = SKILLS.map((s) => s.id);
 /* Rasy                                                                */
 /* ------------------------------------------------------------------ */
 
-export type RaceId = 'clovek' | 'elf' | 'trpaslik' | 'pulcik' | 'gnom' | 'pulelf' | 'pulork' | 'tiefling' | 'drakorozeny';
+export type RaceId =
+  | 'clovek'
+  | 'elf' | 'elf-lesni' | 'elf-drow'
+  | 'trpaslik' | 'trpaslik-horsky' | 'trpaslik-duergar'
+  | 'pulcik' | 'pulcik-statny' | 'pulcik-duchomudr'
+  | 'gnom' | 'gnom-lesni' | 'gnom-svirfneblin'
+  | 'pulelf' | 'pulork' | 'tiefling' | 'drakorozeny';
+
+const PH = 'Příručka hráče';
+const MP = 'Průvodce Mečovým pobřežím';
+const ELF_WEAPONS = ['dlouhy-mec', 'kratky-mec', 'kratky-luk', 'dlouhy-luk'];
+const ELF_TRAITS = ['Bystré smysly', 'Elfí původ: výhoda proti okouzlení, magie tě neuspí', 'Trans (4 h meditace)'];
+const DWARF_WEAPONS = ['valecna-sekera', 'rucni-sekera', 'lehke-kladivo', 'valecne-kladivo'];
+const DWARF_TOOLS = 'jedno řemeslné náčiní dle volby: kovářské, pivovarnické nebo kamenické';
+const DWARF_TRAITS = ['Trpasličí odolnost: výhoda proti jedu, odolnost vůči jedu', 'Znalost kamene'];
+const HALFLING_TRAITS = ['Šťastlivec: přehoď 1 na k20', 'Statečnost: výhoda proti vyděšení', 'Hbitost'];
+const GNOME_TRAITS = ['Gnómí lstivost: výhoda na záchrany INT/MDR/CHA proti magii'];
+const SUN = 'Citlivost na sluneční světlo: nevýhoda na útoky a Vnímání zrakem na přímém slunci';
 
 export interface Race {
   id: RaceId;
   name: string;
-  /** základní rasa a poddruh (SRD 5.1 má u každé rasy nejvýš jeden poddruh) */
+  /** základní rasa a poddruh */
   base: string;
   subrace?: string;
   ruleId: string;
+  /** odkud poddruh je, pokud není ze SRD 5.1 */
+  source?: string;
+  /** zdatnost ve zbrojích (horský trpaslík) */
+  armor?: ArmorType[];
+  /** sesílací vlastnost rasových kouzel a triků */
+  castAbility?: Ability;
   /** zdatnost v nástrojích */
   tools?: string;
   bonuses: Partial<Abilities>;
@@ -91,26 +114,69 @@ export const RACES: Race[] = [
   {
     id: 'elf', name: 'Elf (vznešený)', base: 'Elf', subrace: 'vznešený', ruleId: 'rasa-elf', bonuses: { obr: 2, int: 1 }, speed: 9, size: 'střední',
     skills: ['vnimani'], languages: ['obecná řeč', 'elfština', 'jeden další jazyk'],
-    weapons: ['dlouhy-mec', 'kratky-mec', 'kratky-luk', 'dlouhy-luk'], darkvision: true,
-    traits: ['Vidění ve tmě (18 m)', 'Bystré smysly', 'Elfí původ: výhoda proti okouzlení, magie tě neuspí', 'Trans (4 h meditace)', 'Trik ze seznamu kouzelníka (INT)'],
+    weapons: ELF_WEAPONS, darkvision: true, castAbility: 'int',
+    traits: ['Vidění ve tmě (18 m)', ...ELF_TRAITS, 'Trik ze seznamu kouzelníka (INT)'],
+  },
+  {
+    id: 'elf-lesni', name: 'Elf (lesní)', base: 'Elf', subrace: 'lesní', source: PH, ruleId: 'rasa-elf-lesni', bonuses: { obr: 2, mdr: 1 }, speed: 10.5, size: 'střední',
+    skills: ['vnimani'], languages: ['obecná řeč', 'elfština'],
+    weapons: ELF_WEAPONS, darkvision: true,
+    traits: ['Vidění ve tmě (18 m)', ...ELF_TRAITS, 'Maska divočiny: skrýt se jde i za listím, deštěm, sněhem či mlhou'],
+  },
+  {
+    id: 'elf-drow', name: 'Elf (temný – drow)', base: 'Elf', subrace: 'temný (drow)', source: PH, ruleId: 'rasa-elf-drow', bonuses: { obr: 2, cha: 1 }, speed: 9, size: 'střední',
+    skills: ['vnimani'], languages: ['obecná řeč', 'elfština'],
+    weapons: ['kratky-mec', 'rapir', 'rucni-kuse'], darkvision: true, castAbility: 'cha',
+    traits: ['Vidění ve tmě (36 m)', ...ELF_TRAITS, SUN, 'Drowí magie: Tančící světla (od 3. úr. Vílí oheň, od 5. Tma), CHA'],
   },
   {
     id: 'trpaslik', name: 'Trpaslík (kopcový)', base: 'Trpaslík', subrace: 'kopcový', ruleId: 'rasa-trpaslik', bonuses: { odl: 2, mdr: 1 }, speed: 7.5, size: 'střední',
-    skills: [], languages: ['obecná řeč', 'trpasličtina'], weapons: ['valecna-sekera', 'rucni-sekera', 'lehke-kladivo', 'valecne-kladivo'],
-    hpPerLevel: 1, ignoresHeavyArmorSpeed: true, darkvision: true,
-    tools: 'jedno řemeslné náčiní dle volby: kovářské, pivovarnické nebo kamenické',
-    traits: ['Vidění ve tmě (18 m)', 'Trpasličí odolnost: výhoda proti jedu, odolnost vůči jedu', 'Znalost kamene', 'Trpasličí houževnatost: +1 život za úroveň'],
+    skills: [], languages: ['obecná řeč', 'trpasličtina'], weapons: DWARF_WEAPONS,
+    hpPerLevel: 1, ignoresHeavyArmorSpeed: true, darkvision: true, tools: DWARF_TOOLS,
+    traits: ['Vidění ve tmě (18 m)', ...DWARF_TRAITS, 'Trpasličí houževnatost: +1 život za úroveň'],
+  },
+  {
+    id: 'trpaslik-horsky', name: 'Trpaslík (horský)', base: 'Trpaslík', subrace: 'horský', source: PH, ruleId: 'rasa-trpaslik-horsky', bonuses: { odl: 2, sil: 2 }, speed: 7.5, size: 'střední',
+    skills: [], languages: ['obecná řeč', 'trpasličtina'], weapons: DWARF_WEAPONS, armor: ['light', 'medium'],
+    ignoresHeavyArmorSpeed: true, darkvision: true, tools: DWARF_TOOLS,
+    traits: ['Vidění ve tmě (18 m)', ...DWARF_TRAITS, 'Trpasličí výcvik se zbrojí: lehké a střední zbroje'],
+  },
+  {
+    id: 'trpaslik-duergar', name: 'Trpaslík (šedý – duergar)', base: 'Trpaslík', subrace: 'šedý (duergar)', source: MP, ruleId: 'rasa-trpaslik-duergar', bonuses: { odl: 2, sil: 1 }, speed: 7.5, size: 'střední',
+    skills: [], languages: ['obecná řeč', 'trpasličtina', 'temnoobecná řeč'], weapons: DWARF_WEAPONS,
+    ignoresHeavyArmorSpeed: true, darkvision: true, tools: DWARF_TOOLS, castAbility: 'int',
+    traits: ['Vidění ve tmě (36 m)', ...DWARF_TRAITS, 'Duergarská nezlomnost: výhoda proti iluzím, okouzlení a ochromení', 'Duergarská magie: od 3. úr. Zvětšení, od 5. Neviditelnost (INT)', SUN],
   },
   {
     id: 'pulcik', name: 'Půlčík (lehkonohý)', base: 'Půlčík', subrace: 'lehkonohý', ruleId: 'rasa-pulcik', bonuses: { obr: 2, cha: 1 }, speed: 7.5, size: 'malá',
     skills: [], languages: ['obecná řeč', 'půlčičtina'], weapons: [],
-    traits: ['Šťastlivec: přehoď 1 na k20', 'Statečnost: výhoda proti vyděšení', 'Hbitost', 'Přirozeně nenápadný'],
+    traits: [...HALFLING_TRAITS, 'Přirozeně nenápadný'],
+  },
+  {
+    id: 'pulcik-statny', name: 'Půlčík (statný)', base: 'Půlčík', subrace: 'statný', source: PH, ruleId: 'rasa-pulcik-statny', bonuses: { obr: 2, odl: 1 }, speed: 7.5, size: 'malá',
+    skills: [], languages: ['obecná řeč', 'půlčičtina'], weapons: [],
+    traits: [...HALFLING_TRAITS, 'Nezlomnost statných: výhoda proti jedu, odolnost vůči jedu'],
+  },
+  {
+    id: 'pulcik-duchomudr', name: 'Půlčík (duchomudrý)', base: 'Půlčík', subrace: 'duchomudrý', source: MP, ruleId: 'rasa-pulcik-duchomudr', bonuses: { obr: 2, mdr: 1 }, speed: 7.5, size: 'malá',
+    skills: [], languages: ['obecná řeč', 'půlčičtina'], weapons: [],
+    traits: [...HALFLING_TRAITS, 'Tichá řeč: telepatie k jednomu tvorovi do 9 m'],
   },
   {
     id: 'gnom', name: 'Gnóm (skalní)', base: 'Gnóm', subrace: 'skalní', ruleId: 'rasa-gnom', bonuses: { int: 2, odl: 1 }, speed: 7.5, size: 'malá',
     skills: [], languages: ['obecná řeč', 'gnómština'], weapons: [], darkvision: true,
     tools: 'dráteníkovo náčiní',
-    traits: ['Vidění ve tmě (18 m)', 'Gnómí lstivost: výhoda na záchrany INT/MDR/CHA proti magii', 'Znalost artefaktů', 'Dráteník'],
+    traits: ['Vidění ve tmě (18 m)', ...GNOME_TRAITS, 'Znalost artefaktů', 'Dráteník'],
+  },
+  {
+    id: 'gnom-lesni', name: 'Gnóm (lesní)', base: 'Gnóm', subrace: 'lesní', source: PH, ruleId: 'rasa-gnom-lesni', bonuses: { int: 2, obr: 1 }, speed: 7.5, size: 'malá',
+    skills: [], languages: ['obecná řeč', 'gnómština'], weapons: [], darkvision: true, castAbility: 'int',
+    traits: ['Vidění ve tmě (18 m)', ...GNOME_TRAITS, 'Přirozený iluzionista: trik Drobná iluze (INT)', 'Mluva s malými zvířaty'],
+  },
+  {
+    id: 'gnom-svirfneblin', name: 'Gnóm (hlubinný – svirfneblin)', base: 'Gnóm', subrace: 'hlubinný (svirfneblin)', source: MP, ruleId: 'rasa-gnom-svirfneblin', bonuses: { int: 2, obr: 1 }, speed: 7.5, size: 'malá',
+    skills: [], languages: ['obecná řeč', 'gnómština', 'temnoobecná řeč'], weapons: [], darkvision: true,
+    traits: ['Vidění ve tmě (36 m)', ...GNOME_TRAITS, 'Kamenné maskování: výhoda na Nenápadnost ve skalách'],
   },
   {
     id: 'pulelf', name: 'Půlelf', base: 'Půlelf', ruleId: 'rasa-pulelf', bonuses: { cha: 2 }, speed: 9, size: 'střední',

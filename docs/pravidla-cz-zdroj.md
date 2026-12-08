@@ -471,18 +471,26 @@ Skok se odečítá z [[pohyb-v-boji|pohybu]].
 **Dušení:** dech udržíš 1 + oprava ODL minut (nejméně 30 sekund). Pak vydržíš tolik kol, kolik je oprava ODL (nejméně 1); poté klesneš na 0 [[zivoty|životů]] a začneš umírat ([[nula-zivotu]]).
 
 @@ rasy | Rasy (přehled) | Rasy | Races | rasa, národ, původ
-Rasa určuje bonusy k [[vlastnosti|vlastnostem]], velikost, rychlost, jazyky a zvláštní rysy.
+Rasa určuje bonusy k [[vlastnosti|vlastnostem]], velikost, rychlost, jazyky a zvláštní rysy. Elf, trpaslík, půlčík a gnóm mají poddruhy; postava má rysy rasy i svého poddruhu. SRD 5.1 obsahuje u každé z nich jen jeden poddruh, ostatní jsou doplněné z Příručky hráče (PH) a Průvodce Mečovým pobřežím (MP).
 
-| Rasa | Bonusy | Rychlost |
-| [[rasa-clovek|Člověk]] | +1 ke všem | 9 m |
-| [[rasa-elf|Elf (vznešený)]] | OBR +2, INT +1 | 9 m |
-| [[rasa-trpaslik|Trpaslík (kopcový)]] | ODL +2, MDR +1 | 7,5 m |
-| [[rasa-pulcik|Půlčík (lehkonohý)]] | OBR +2, CHA +1 | 7,5 m |
-| [[rasa-gnom|Gnóm (skalní)]] | INT +2, ODL +1 | 7,5 m |
-| [[rasa-pulelf|Půlelf]] | CHA +2, dvě jiné +1 | 9 m |
-| [[rasa-pulork|Půlork]] | SIL +2, ODL +1 | 9 m |
-| [[rasa-tiefling|Tiefling]] | CHA +2, INT +1 | 9 m |
-| [[rasa-drakorozeny|Drakorozený]] | SIL +2, CHA +1 | 9 m |
+| Rasa | Bonusy | Rychlost | Zdroj |
+| [[rasa-clovek|Člověk]] | +1 ke všem | 9 m | SRD |
+| [[rasa-elf|Elf (vznešený)]] | OBR +2, INT +1 | 9 m | SRD |
+| [[rasa-elf-lesni|Elf (lesní)]] | OBR +2, MDR +1 | 10,5 m | PH |
+| [[rasa-elf-drow|Elf (temný – drow)]] | OBR +2, CHA +1 | 9 m | PH |
+| [[rasa-trpaslik|Trpaslík (kopcový)]] | ODL +2, MDR +1 | 7,5 m | SRD |
+| [[rasa-trpaslik-horsky|Trpaslík (horský)]] | ODL +2, SIL +2 | 7,5 m | PH |
+| [[rasa-trpaslik-duergar|Trpaslík (šedý – duergar)]] | ODL +2, SIL +1 | 7,5 m | MP |
+| [[rasa-pulcik|Půlčík (lehkonohý)]] | OBR +2, CHA +1 | 7,5 m | SRD |
+| [[rasa-pulcik-statny|Půlčík (statný)]] | OBR +2, ODL +1 | 7,5 m | PH |
+| [[rasa-pulcik-duchomudr|Půlčík (duchomudrý)]] | OBR +2, MDR +1 | 7,5 m | MP |
+| [[rasa-gnom|Gnóm (skalní)]] | INT +2, ODL +1 | 7,5 m | SRD |
+| [[rasa-gnom-lesni|Gnóm (lesní)]] | INT +2, OBR +1 | 7,5 m | PH |
+| [[rasa-gnom-svirfneblin|Gnóm (hlubinný – svirfneblin)]] | INT +2, OBR +1 | 7,5 m | MP |
+| [[rasa-pulelf|Půlelf]] | CHA +2, dvě jiné +1 | 9 m | SRD |
+| [[rasa-pulork|Půlork]] | SIL +2, ODL +1 | 9 m | SRD |
+| [[rasa-tiefling|Tiefling]] | CHA +2, INT +1 | 9 m | SRD |
+| [[rasa-drakorozeny|Drakorozený]] | SIL +2, CHA +1 | 9 m | SRD |
 
 @@ rasa-clovek | Člověk | Rasy | Human | lidé, člověk
 Nejrozšířenější a nejpřizpůsobivější národ, ambiciózní a krátkověký.
@@ -503,6 +511,37 @@ Půvabný, dlouhověký národ spjatý s magií a přírodou.
 - **Trik:** jeden [[triky|trik]] ze seznamu [[povolani-kouzelnik|kouzelníka]] (sesílá se INT).
 - **Jazyky:** obecná řeč, elfština a jeden další.
 
+Další poddruhy: [[rasa-elf-lesni|lesní elf]], [[rasa-elf-drow|temný elf (drow)]].
+
+@@ rasa-elf-lesni | Elf (lesní) | Rasy | Wood Elf | lesní elf, divoký elf, hvozdní elf
+Plachý a rychlý elf hlubokých hvozdů, který se umí ztratit v listí.
+
+- **Vlastnosti:** OBR +2, MDR +1. **Velikost:** střední. **Rychlost:** 10,5 m.
+- **[[videni-a-svetlo|Vidění ve tmě]]** do 18 m.
+- **Bystré smysly:** zdatnost ve Vnímání ([[dovednosti]]).
+- **Elfí původ:** [[vyhoda|výhoda]] na záchrany proti [[stav-okouzleny|okouzlení]]; magie tě nemůže uspat.
+- **Trans:** místo spánku 4 hodiny meditace pro [[dlouhy-odpocinek|dlouhý odpočinek]].
+- **Výcvik se zbraněmi:** dlouhý meč, krátký meč, krátký a dlouhý luk.
+- **Maska divočiny:** můžeš se pokusit [[skryvani|skrýt]], i když tě zakrývá jen listí, hustý déšť, sníh, mlha nebo jiný přírodní jev.
+- **Jazyky:** obecná řeč a elfština.
+
+*Zdroj: Příručka hráče, 2. kapitola – mimo SRD 5.1.*
+
+@@ rasa-elf-drow | Elf (temný – drow) | Rasy | Drow (Dark Elf) | drow, drowové, temný elf, temní elfové
+Elf z Temných říší, vychovaný ve stínu pavoučí bohyně Lolth. Drowí dobrodruzi jsou vzácní – zeptej se PJ.
+
+- **Vlastnosti:** OBR +2, CHA +1. **Velikost:** střední. **Rychlost:** 9 m.
+- **[[videni-a-svetlo|Vidění ve tmě]]** do 36 m.
+- **Bystré smysly:** zdatnost ve Vnímání ([[dovednosti]]).
+- **Elfí původ:** [[vyhoda|výhoda]] na záchrany proti [[stav-okouzleny|okouzlení]]; magie tě nemůže uspat.
+- **Trans:** místo spánku 4 hodiny meditace pro [[dlouhy-odpocinek|dlouhý odpočinek]].
+- **Citlivost na sluneční světlo:** [[vyhoda|nevýhoda]] na útoky a ověření Vnímání zrakem, když ty, cíl nebo to, co pozoruješ, je na přímém slunci.
+- **Drowí magie:** znáš trik *Tančící světla*; od 3. úrovně jednou za dlouhý odpočinek *Vílí oheň*, od 5. úrovně *Tma*. Sesílací vlastnost je CHA.
+- **Drowí výcvik se zbraněmi:** krátký meč, rapír a ruční kuše.
+- **Jazyky:** obecná řeč a elfština.
+
+*Zdroj: Příručka hráče, 2. kapitola – mimo SRD 5.1.*
+
 @@ rasa-trpaslik | Trpaslík (kopcový) | Rasy | Hill Dwarf | trpaslík, trpaslíci
 Houževnatý národ horníků, kovářů a válečníků s dlouhou pamětí.
 
@@ -514,7 +553,39 @@ Houževnatý národ horníků, kovářů a válečníků s dlouhou pamětí.
 - **Trpasličí houževnatost:** +1 maximum [[zivoty|životů]] za každou úroveň.
 - **Jazyky:** obecná řeč a trpasličtina.
 
-@@ rasa-pulcik | Půlčík (lehkonohý) | Rasy | Lightfoot Halfling | půlčík, hobit
+Další poddruhy: [[rasa-trpaslik-horsky|horský trpaslík]], [[rasa-trpaslik-duergar|šedý trpaslík (duergar)]].
+
+@@ rasa-trpaslik-horsky | Trpaslík (horský) | Rasy | Mountain Dwarf | horský trpaslík, štítový trpaslík
+Silný a neohrožený trpaslík z drsných hor, zvyklý nosit zbroj.
+
+- **Vlastnosti:** ODL +2, SIL +2. **Velikost:** střední. **Rychlost:** 7,5 m – nesnižuje ji těžká [[zbroje|zbroj]].
+- **[[videni-a-svetlo|Vidění ve tmě]]** do 18 m.
+- **Trpasličí odolnost:** [[vyhoda|výhoda]] na záchrany proti jedu a [[odolnost-a-zranitelnost|odolnost]] proti jedovému zranění.
+- **Bojový výcvik:** válečná sekera, ruční sekera, lehké a válečné kladivo.
+- **Znalost nástrojů:** zdatnost s jedním řemeslným náčiním dle volby: kovářským, pivovarnickým nebo kamenickým.
+- **Znalost kamene:** dvojnásobný zdatnostní bonus na ověření Historie týkající se kamenických prací.
+- **Trpasličí výcvik se zbrojí:** zdatnost v lehkých a středních [[zbroje|zbrojích]].
+- **Jazyky:** obecná řeč a trpasličtina.
+
+*Zdroj: Příručka hráče, 2. kapitola – mimo SRD 5.1.*
+
+@@ rasa-trpaslik-duergar | Trpaslík (šedý – duergar) | Rasy | Gray Dwarf (Duergar) | duergar, duergaři, šedý trpaslík
+Zatrpklý trpaslík z hlubin Temných říší s vrozenou magií. Duergarští dobrodruzi jsou vzácní – zeptej se PJ.
+
+- **Vlastnosti:** ODL +2, SIL +1. **Velikost:** střední. **Rychlost:** 7,5 m – nesnižuje ji těžká [[zbroje|zbroj]].
+- **[[videni-a-svetlo|Vidění ve tmě]]** do 36 m.
+- **Trpasličí odolnost:** [[vyhoda|výhoda]] na záchrany proti jedu a [[odolnost-a-zranitelnost|odolnost]] proti jedovému zranění.
+- **Bojový výcvik:** válečná sekera, ruční sekera, lehké a válečné kladivo.
+- **Znalost nástrojů:** zdatnost s jedním řemeslným náčiním dle volby: kovářským, pivovarnickým nebo kamenickým.
+- **Znalost kamene:** dvojnásobný zdatnostní bonus na ověření Historie týkající se kamenických prací.
+- **Duergarská nezlomnost:** [[vyhoda|výhoda]] na záchrany proti iluzím a proti [[stav-okouzleny|okouzlení]] a [[stav-ochromeny|ochromení]].
+- **Duergarská magie:** od 3. úrovně můžeš na sebe seslat *Zvětšení/zmenšení* (jen zvětšení), od 5. úrovně *Neviditelnost* – každé jednou za [[dlouhy-odpocinek|dlouhý odpočinek]], bez surovin a ne na přímém slunci. Sesílací vlastnost je INT.
+- **Citlivost na sluneční světlo:** [[vyhoda|nevýhoda]] na útoky a ověření Vnímání zrakem, když ty, cíl nebo to, co pozoruješ, je na přímém slunci.
+- **Jazyky:** obecná řeč, trpasličtina a temnoobecná řeč.
+
+*Zdroj: Dobrodruhův průvodce Mečovým pobřežím – mimo SRD 5.1.*
+
+@@ rasa-pulcik | Půlčík (lehkonohý) | Rasy | Lightfoot Halfling | půlčík, hobit, lehkonohý, tichošlápek
 Malý, přátelský a nečekaně odvážný národ, který rád pohodlí domova.
 
 - **Vlastnosti:** OBR +2, CHA +1. **Velikost:** malá. **Rychlost:** 7,5 m.
@@ -523,6 +594,32 @@ Malý, přátelský a nečekaně odvážný národ, který rád pohodlí domova.
 - **Hbitost:** můžeš projít prostorem tvora větší velikosti.
 - **Přirozeně nenápadný:** můžeš se [[skryvani|skrýt]] i za tvorem aspoň o velikost větším.
 - **Jazyky:** obecná řeč a půlčičtina.
+
+Další poddruhy: [[rasa-pulcik-statny|statný půlčík]], [[rasa-pulcik-duchomudr|duchomudrý půlčík]].
+
+@@ rasa-pulcik-statny | Půlčík (statný) | Rasy | Stout Halfling | statný půlčík, pořízek, srdnatec
+Houževnatější půlčík, o kterém se říká, že má v sobě trpasličí krev. V Příručce hráče se jmenuje hobit pořízek.
+
+- **Vlastnosti:** OBR +2, ODL +1. **Velikost:** malá. **Rychlost:** 7,5 m.
+- **Šťastlivec:** když na k20 při útoku, ověření či záchraně padne 1, můžeš hodit znovu a musíš použít nový výsledek.
+- **Statečnost:** [[vyhoda|výhoda]] na záchrany proti [[stav-vydeseny|vyděšení]].
+- **Hbitost:** můžeš projít prostorem tvora větší velikosti.
+- **Nezlomnost statných:** [[vyhoda|výhoda]] na záchrany proti jedu a [[odolnost-a-zranitelnost|odolnost]] proti jedovému zranění.
+- **Jazyky:** obecná řeč a půlčičtina.
+
+*Zdroj: Příručka hráče, 2. kapitola – mimo SRD 5.1.*
+
+@@ rasa-pulcik-duchomudr | Půlčík (duchomudrý) | Rasy | Ghostwise Halfling | duchomudr, duchomudrý půlčík
+Uzavřený lesní půlčík, který umí mluvit myšlenkami. Takoví dobrodruzi jsou vzácní – zeptej se PJ.
+
+- **Vlastnosti:** OBR +2, MDR +1. **Velikost:** malá. **Rychlost:** 7,5 m.
+- **Šťastlivec:** když na k20 při útoku, ověření či záchraně padne 1, můžeš hodit znovu a musíš použít nový výsledek.
+- **Statečnost:** [[vyhoda|výhoda]] na záchrany proti [[stav-vydeseny|vyděšení]].
+- **Hbitost:** můžeš projít prostorem tvora větší velikosti.
+- **Tichá řeč:** můžeš telepaticky mluvit k jednomu tvorovi do 9 m; rozumí ti, jen když máte společný jazyk.
+- **Jazyky:** obecná řeč a půlčičtina.
+
+*Zdroj: Dobrodruhův průvodce Mečovým pobřežím – mimo SRD 5.1.*
 
 @@ rasa-gnom | Gnóm (skalní) | Rasy | Rock Gnome | gnóm, gnomové
 Zvídaví vynálezci a kutilové s nezdolným optimismem.
@@ -533,6 +630,31 @@ Zvídaví vynálezci a kutilové s nezdolným optimismem.
 - **Znalost artefaktů:** dvojnásobný zdatnostní bonus na ověření Historie o magických, alchymistických a technických předmětech.
 - **Dráteník:** umíš sestavit drobné mechanické hračky (strojek na oheň, hrací skříňka…).
 - **Jazyky:** obecná řeč a gnómština.
+
+Další poddruhy: [[rasa-gnom-lesni|lesní gnóm]], [[rasa-gnom-svirfneblin|hlubinný gnóm (svirfneblin)]].
+
+@@ rasa-gnom-lesni | Gnóm (lesní) | Rasy | Forest Gnome | lesní gnóm
+Tajnůstkářský gnóm z hvozdů, přítel zvířat a mistr iluzí.
+
+- **Vlastnosti:** INT +2, OBR +1. **Velikost:** malá. **Rychlost:** 7,5 m.
+- **[[videni-a-svetlo|Vidění ve tmě]]** do 18 m.
+- **Gnómí lstivost:** [[vyhoda|výhoda]] na záchrany na INT, MDR a CHA proti magii.
+- **Přirozený iluzionista:** znáš [[triky|trik]] *Drobná iluze* (sesílá se INT).
+- **Mluva s malými zvířaty:** zvuky a gesty předáš jednoduché myšlenky Malým či menším zvířatům.
+- **Jazyky:** obecná řeč a gnómština.
+
+*Zdroj: Příručka hráče, 2. kapitola – mimo SRD 5.1.*
+
+@@ rasa-gnom-svirfneblin | Gnóm (hlubinný – svirfneblin) | Rasy | Deep Gnome (Svirfneblin) | svirfneblin, svirfneblini, hlubinný gnóm, permoník
+Zamlklý gnóm z podzemních měst, splývající se skálou. Bývá neutrální, dožívá se 200–250 let.
+
+- **Vlastnosti:** INT +2, OBR +1. **Velikost:** malá. **Rychlost:** 7,5 m.
+- **[[videni-a-svetlo|Vidění ve tmě]]** do 36 m.
+- **Gnómí lstivost:** [[vyhoda|výhoda]] na záchrany na INT, MDR a CHA proti magii.
+- **Kamenné maskování:** [[vyhoda|výhoda]] na ověření Nenápadnosti, když se [[skryvani|skrýváš]] ve skalnatém terénu.
+- **Jazyky:** obecná řeč, gnómština a temnoobecná řeč.
+
+*Zdroj: Dobrodruhův průvodce Mečovým pobřežím – mimo SRD 5.1.*
 
 @@ rasa-pulelf | Půlelf | Rasy | Half-Elf | půlelf, míšenec
 Dítě dvou světů – lidské ambice a elfí půvab.

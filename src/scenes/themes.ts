@@ -33,9 +33,10 @@ export const THEME_TABLE: ThemeRow[] = [
   { kind: 'rule', ids: ['kouzlo-svetlo', 'kouzlo-leceni-zraneni'], scene: 'temple' },
   { kind: 'rule', ids: ['kouzlo-uspani', 'stav-bezvedomi'], scene: 'campfire' },
   { kind: 'rule', ids: ['kouzlo-magicka-strela', 'kouzlo-stit', 'seznam-kouzel'], scene: 'arcane' },
-  { kind: 'rule', ids: ['rasa-elf', 'rasa-pulelf'], scene: 'forest' },
-  { kind: 'rule', ids: ['rasa-trpaslik', 'videni-a-svetlo'], scene: 'mountains' },
-  { kind: 'rule', ids: ['rasa-pulcik', 'rasa-gnom'], scene: 'valley' },
+  { kind: 'rule', ids: ['rasa-elf', 'rasa-elf-lesni', 'rasa-pulelf', 'rasa-gnom-lesni', 'rasa-pulcik-duchomudr'], scene: 'forest' },
+  { kind: 'rule', ids: ['rasa-elf-drow', 'rasa-trpaslik-duergar', 'rasa-gnom-svirfneblin'], scene: 'mountains' },
+  { kind: 'rule', ids: ['rasa-trpaslik', 'rasa-trpaslik-horsky', 'videni-a-svetlo'], scene: 'mountains' },
+  { kind: 'rule', ids: ['rasa-pulcik', 'rasa-pulcik-statny', 'rasa-gnom'], scene: 'valley' },
   { kind: 'rule', ids: ['rasa-tiefling'], scene: 'portal' },
   { kind: 'rule', ids: ['rasa-pulork'], scene: 'battle' },
   { kind: 'rule', ids: ['rasa-clovek', 'rasy', 'presvedceni'], scene: 'castle-dawn' },
@@ -71,8 +72,8 @@ export const THEME_TABLE: ThemeRow[] = [
 
   // --- rasa (v tvorbě postavy, dokud není zvolené povolání) ---
   { kind: 'race', ids: ['drakorozeny'], scene: 'dragon' },
-  { kind: 'race', ids: ['elf', 'pulelf'], scene: 'forest' },
-  { kind: 'race', ids: ['trpaslik'], scene: 'mountains' },
+  { kind: 'race', ids: ['elf', 'elf-lesni', 'pulelf', 'gnom-lesni', 'pulcik-duchomudr'], scene: 'forest' },
+  { kind: 'race', ids: ['trpaslik', 'trpaslik-horsky', 'trpaslik-duergar', 'elf-drow', 'gnom-svirfneblin'], scene: 'mountains' },
   { kind: 'race', ids: ['tiefling'], scene: 'portal' },
 
   // --- klíčová slova (název, přezdívky, klíčová slova, text) ---

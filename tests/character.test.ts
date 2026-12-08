@@ -196,3 +196,31 @@ describe('dovednosti a souhrn', () => {
     expect(derive(char({ ...weak, race: 'trpaslik' })).speed).toBe(7.5);
   });
 });
+
+describe('poddruhy ras', () => {
+  it('lesní elf má rychlost 10,5 m a MDR +1', () => {
+    const d = derive(char({ race: 'elf-lesni', armor: '', abilityMethod: 'pointbuy', pointBuy: { sil: 8, obr: 15, odl: 8, int: 8, mdr: 13, cha: 8 } }));
+    expect(d.speed).toBe(10.5);
+    expect(d.abilities.obr).toBe(17);
+    expect(d.abilities.mdr).toBe(14);
+  });
+  it('horský trpaslík: SIL +2, ODL +2, bez +1 života za úroveň', () => {
+    const d = derive(char({ race: 'trpaslik-horsky', classId: 'bojovnik', level: 3, abilityMethod: 'pointbuy', pointBuy: { sil: 15, obr: 8, odl: 14, int: 8, mdr: 8, cha: 8 } }));
+    expect(d.abilities.sil).toBe(17);
+    expect(d.abilities.odl).toBe(16);
+    expect(d.hp).toBe(10 + 3 + 2 * (6 + 3));
+  });
+  it('drow je zdatný s rapírem a ruční kuší', () => {
+    const d = derive(char({ race: 'elf-drow', classId: 'kouzelnik', weapons: ['rapir', 'rucni-kuse'] }));
+    expect(d.attacks).toHaveLength(2);
+    expect(d.attacks.some((a) => a.note?.includes('bez zdatnosti'))).toBe(false);
+  });
+  it('rasové triky útočí sesílací vlastností poddruhu', () => {
+    const spells = [{ name: 'Ohnivý šíp', level: 0 }];
+    const base = { classId: 'bojovnik' as const, abilityMethod: 'pointbuy' as const, pointBuy: { sil: 8, obr: 8, odl: 8, int: 14, mdr: 8, cha: 8 } };
+    const high = derive(char({ ...base, race: 'elf', spells }));
+    expect(high.attacks.find((a) => a.name === 'Ohnivý šíp')!.ability).toBe('int');
+    const drow = derive(char({ ...base, race: 'elf-drow', spells }));
+    expect(drow.attacks.find((a) => a.name === 'Ohnivý šíp')!.ability).toBe('cha');
+  });
+});

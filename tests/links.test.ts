@@ -3,9 +3,9 @@ import { brokenRuleLinks, RULES } from '../src/lib/rules';
 import { parseBlocks, parseInline, splitTableRow } from '../src/lib/markdown';
 
 describe('pravidla', () => {
-  it('obsahují 105 hesel s unikátními id', () => {
-    expect(RULES.length).toBe(105);
-    expect(new Set(RULES.map((r) => r.id)).size).toBe(105);
+  it('obsahují 113 hesel s unikátními id (105 původních + 8 poddruhů ras)', () => {
+    expect(RULES.length).toBe(113);
+    expect(new Set(RULES.map((r) => r.id)).size).toBe(113);
   });
   it('všechny odkazy [[…]] vedou na existující hesla', () => {
     expect(brokenRuleLinks()).toEqual([]);
@@ -39,5 +39,26 @@ describe('návaznost dat průvodce na pravidla', () => {
       expect(RULE_BY_ID.has(c.ruleId)).toBe(true);
       expect(RULE_BY_ID.get(c.ruleId)!.b).toContain(c.defaults.gear);
     }
+  });
+  it('bonusy, rychlost a velikost ras odpovídají heslům', async () => {
+    const { RACES, ABILITY_INFO } = await import('../src/lib/character/data');
+    const { RULE_BY_ID } = await import('../src/lib/rules');
+    for (const r of RACES) {
+      const b = RULE_BY_ID.get(r.ruleId)!.b;
+      const head = /\*\*Vlastnosti:\*\*\s*([^.]+)\./.exec(b)![1];
+      if (r.id === 'clovek') expect(head).toContain('+1 ke všem');
+      else for (const [a, v] of Object.entries(r.bonuses)) expect(head, r.id).toContain(`${ABILITY_INFO[a as keyof typeof ABILITY_INFO].short} +${v}`);
+      expect(b, r.id).toContain(`**Rychlost:** ${String(r.speed).replace('.', ',')} m`);
+      expect(b, r.id).toContain(`**Velikost:** ${r.size}`);
+      if (r.source) expect(b, r.id).toContain('mimo SRD 5.1');
+    }
+  });
+  it('každá základní rasa s poddruhy má všechny poddruhy v pravidlech i v průvodci', async () => {
+    const { RACES } = await import('../src/lib/character/data');
+    const count = (base: string) => RACES.filter((r) => r.base === base).length;
+    expect(count('Elf')).toBe(3);
+    expect(count('Trpaslík')).toBe(3);
+    expect(count('Půlčík')).toBe(3);
+    expect(count('Gnóm')).toBe(3);
   });
 });

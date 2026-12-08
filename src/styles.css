@@ -1303,6 +1303,30 @@ mark {
   color: var(--red);
   font-weight: 600;
 }
+.choice-source {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: rgba(58, 47, 107, 0.1);
+  color: var(--violet, #3a2f6b);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+.subrace-pick {
+  margin: -4px 0 18px;
+  padding: 12px 14px 2px;
+  border-left: 3px solid var(--red);
+  background: rgba(154, 18, 34, 0.04);
+  border-radius: 0 10px 10px 0;
+}
+.subrace-title {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+.choices-sub {
+  margin-bottom: 10px;
+}
 .choice:hover {
   border-color: rgba(154, 18, 34, 0.5);
 }

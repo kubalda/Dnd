@@ -7,7 +7,7 @@ import {
 } from '../lib/character/calc';
 import {
   ABILITIES, ABILITY_INFO, ALIGNMENTS, ARMOR_TYPE_LABEL, ARMORS, BACKGROUND_BY_ID, BACKGROUNDS, CLASS_BY_ID, CLASSES, DRAGON_ANCESTRIES,
-  FIGHTING_STYLES, RACE_BY_ID, RACES, SKILL_BY_ID, SKILLS, SPELL_SUGGESTIONS, WEAPONS, type Ability, type ClassId, type SkillId,
+  FIGHTING_STYLES, RACE_BY_ID, RACES, SKILL_BY_ID, SKILLS, SPELL_SUGGESTIONS, WEAPONS, type Ability, type ClassId, type RaceId, type SkillId,
 } from '../lib/character/data';
 import { getRule } from '../lib/rules';
 import { href, navigate } from '../lib/router';
@@ -72,20 +72,41 @@ function toggleIn<T>(arr: T[], v: T, max: number): T[] {
 
 type Upd = (patch: Partial<Character>) => void;
 
+const RACE_BASES = [...new Set(RACES.map((r) => r.base))];
+
 function StepRace({ c, upd }: { c: Character; upd: Upd }) {
   const race = RACE_BY_ID[c.race];
+  const subraces = RACES.filter((r) => r.base === race.base);
   return (
     <>
       <h2 className="step-title">1 · Rasa</h2>
       <div className="choices">
-        {RACES.map((r) => (
-          <Choice key={r.id} selected={c.race === r.id} onClick={() => upd({ race: r.id, halfElfAbilities: [], halfElfSkills: [] })} title={r.base} sub={<>{r.subrace && <span className="choice-subrace">poddruh: {r.subrace}</span>}{`${bonusText(r.bonuses)}${r.choice ? ' a +1 ke dvěma' : ''} · ${fmtSpeed(r.speed)}`}</>} />
-        ))}
+        {RACE_BASES.map((base) => {
+          const subs = RACES.filter((r) => r.base === base);
+          const pick = (id: RaceId) => upd({ race: id, halfElfAbilities: [], halfElfSkills: [] });
+          return (
+            <Choice key={base} selected={race.base === base} onClick={() => race.base !== base && pick(subs[0].id)} title={base}
+              sub={subs.length > 1
+                ? <><span className="choice-subrace">{subs.length} poddruhy</span>{subs.map((r) => r.subrace).join(', ')}</>
+                : `${bonusText(subs[0].bonuses)}${subs[0].choice ? ' a +1 ke dvěma' : ''} · ${fmtSpeed(subs[0].speed)}`} />
+          );
+        })}
       </div>
+      {subraces.length > 1 && (
+        <div className="subrace-pick">
+          <h3 className="subrace-title">Poddruh – {race.base.toLowerCase()}</h3>
+          <div className="choices choices-sub">
+            {subraces.map((r) => (
+              <Choice key={r.id} selected={c.race === r.id} onClick={() => upd({ race: r.id, halfElfAbilities: [], halfElfSkills: [] })} title={r.subrace}
+                sub={<>{`${bonusText(r.bonuses)} · ${fmtSpeed(r.speed)}`}{r.source && <span className="choice-source">mimo SRD</span>}</>} />
+            ))}
+          </div>
+        </div>
+      )}
       <div className="step-detail">
         <div>
           <h3>{race.base}{race.subrace && <span className="muted"> · poddruh {race.subrace}</span>}</h3>
-          {race.subrace && <p className="muted small">SRD 5.1 uvádí u této rasy jediný poddruh; hodnoty níže jsou rasa a poddruh dohromady.</p>}
+          {race.subrace && <p className="muted small">Hodnoty níže jsou rysy rasy i poddruhu dohromady. {race.source ? `Zdroj poddruhu: ${race.source} (mimo SRD 5.1).` : 'Poddruh je ze SRD 5.1.'}</p>}
           <dl className="dl">
             <dt>Vlastnosti</dt><dd>{bonusText(race.bonuses)}{race.choice ? ' + dvě další dle volby +1' : ''}</dd>
             <dt>Velikost</dt><dd>{race.size}</dd>
@@ -460,7 +481,7 @@ function StepEquipment({ c, upd }: { c: Character; upd: Upd }) {
     { title: 'Válečné na dálku', filter: (w) => w.cat === 'martial' && w.ranged },
   ];
   const armor = c.armor ? ARMORS.find((a) => a.id === c.armor) : undefined;
-  const armorProf = !armor || cls.armor.includes(armor.type);
+  const armorProf = !armor || cls.armor.includes(armor.type) || !!RACE_BY_ID[c.race].armor?.includes(armor.type);
   return (
     <>
       <h2 className="step-title">5 · Výbava</h2>

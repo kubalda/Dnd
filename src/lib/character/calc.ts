@@ -450,7 +450,7 @@ export function derive(c: Character): Derived {
   }
   // útočné triky, pokud je postava zná
   const knows = (n: string) => c.spells.some((s) => s.name.trim().toLowerCase() === n.toLowerCase());
-  const castAb = cls.spellcasting?.ability ?? (c.race === 'elf' ? 'int' : 'cha');
+  const castAb = cls.spellcasting?.ability ?? race.castAbility ?? 'cha';
   const cantripDice = level >= 17 ? 4 : level >= 11 ? 3 : level >= 5 ? 2 : 1;
   if (knows('Tajemný výboj')) {
     attacks.push({ name: 'Tajemný výboj', toHit: m[castAb] + prof, damage: `${cantripDice}× 1k10 silové`, ability: castAb, note: 'trik, 36 m' });

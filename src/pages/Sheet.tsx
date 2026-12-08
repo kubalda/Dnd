@@ -110,6 +110,8 @@ export function SheetPage({ id }: { id: string }) {
   ).filter(Boolean).join(', ');
   const languages = c.languages.trim() || race.languages.join(', ');
   const weaponProfs = [cls.weaponsText, ...race.weapons.map((w) => WEAPON_BY_ID[w]?.name.toLowerCase())].filter(Boolean).join(', ');
+  const raceArmor = (race.armor ?? []).filter((t) => !cls.armor.includes(t)).map((t) => ({ light: 'lehké', medium: 'střední', heavy: 'těžké' })[t]);
+  const armorProfs = cls.armor.length ? [cls.armorText, ...raceArmor].join(', ') : raceArmor.length ? raceArmor.join(', ') : cls.armorText;
   const toolProfs = [race.tools, cls.tools, bg.other].filter(Boolean).join('; ');
   const feats = features(c);
   const spellsByLevel = new Map<number, string[]>();
@@ -199,7 +201,7 @@ export function SheetPage({ id }: { id: string }) {
               </div>
               <div className="sh-pill sh-pill-wide"><span className="sh-pill-val">{d.passivePerception}</span><span>Pasivní Moudrost (Vnímání)</span></div>
               <Box label="Zdatnosti a jazyky" className="sh-grow">
-                <p><strong>Zbroje:</strong> {cls.armorText}</p>
+                <p><strong>Zbroje:</strong> {armorProfs}</p>
                 <p><strong>Zbraně:</strong> {weaponProfs}</p>
                 {toolProfs && <p><strong>Nástroje:</strong> {toolProfs}</p>}
                 <p><strong>Jazyky:</strong> {languages}</p>
