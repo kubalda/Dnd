@@ -2212,3 +2212,8 @@ mark {
 .chip-warn { border-color: #c77d00; background: #fff4dc; }
 .spell-level { margin-top: .6rem; }
 .spell-level h5 { margin: 0 0 .3rem; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted, #776); }
+.chip-btn.open { outline: 2px solid var(--red); outline-offset: 1px; }
+.spell-detail { margin: .5rem 0 .2rem; padding: .7rem .9rem; border: 1px solid var(--line, #d8cfc0); border-left: 3px solid var(--red); border-radius: 8px; background: var(--paper, #fffdf8); }
+.spell-detail-head { display: flex; align-items: baseline; gap: .5rem; margin-bottom: .3rem; }
+.spell-detail-head .chip-x { margin-left: auto; }
+.spell-detail .row-btns { align-items: center; margin-top: .5rem; }

@@ -10,7 +10,7 @@ import {
   FIGHTING_STYLES, RACE_BY_ID, RACES, SKILL_BY_ID, SKILLS, STARTING_WEALTH, LANGUAGES, WEAPONS, type Ability, type ArmorType, type ClassId, type RaceId, type SkillId,
 } from '../lib/character/data';
 import { getRule, SOURCES } from '../lib/rules';
-import { classSpellList } from '../lib/character/spells';
+import { classSpellList, spellRuleId } from '../lib/character/spells';
 import { levelFeatures, subclassOptions, SUBCLASS_LEVEL } from '../lib/character/progression';
 import { href, navigate } from '../lib/router';
 import { fmtMod, normalize } from '../lib/text';
@@ -225,8 +225,28 @@ function StepBackground({ c, upd }: { c: Character; upd: Upd }) {
   );
 }
 
+function SpellDetail({ name, selected, canAdd, onToggle, onClose }: { name: string; selected: boolean; canAdd: boolean; onToggle: () => void; onClose: () => void }) {
+  const r = getRule(spellRuleId(name));
+  return (
+    <div className="spell-detail" role="region" aria-label={name}>
+      <div className="spell-detail-head">
+        <strong>{name}</strong>
+        {r && <span className="muted small">{r.en}</span>}
+        <button type="button" className="chip-x" aria-label="Zavřít popis" onClick={onClose}>×</button>
+      </div>
+      {r ? <RuleMarkdown src={r.b} /> : <p className="muted small">Popis tohoto kouzla v kodexu zatím není.</p>}
+      <div className="row-btns">
+        <button type="button" className={selected ? 'btn' : 'btn btn-red'} disabled={!selected && !canAdd} onClick={onToggle}>{selected ? 'Odebrat kouzlo' : 'Vybrat kouzlo'}</button>
+        {r && <a className="small" href={href.rule(r.id)} target="_blank" rel="noreferrer">Celé heslo →</a>}
+        {!selected && !canAdd && <span className="muted small">Máš plný počet – nejdřív nějaké odeber.</span>}
+      </div>
+    </div>
+  );
+}
+
 function SpellPicker({ c, upd }: { c: Character; upd: Upd }) {
   const [q, setQ] = useState('');
+  const [open, setOpen] = useState('');
   const lim = spellLimits(c)!;
   const list = classSpellList(c.classId);
   const nCan = c.spells.filter((s) => s.level === 0).length;
@@ -277,11 +297,14 @@ function SpellPicker({ c, upd }: { c: Character; upd: Upd }) {
             <h5>{l === 0 ? 'Triky' : `${l}. stupeň`}</h5>
             <div className="sugg">
               {items.map((s) => (
-                <button type="button" key={s.name} className={`chip chip-btn ${has(s.name) ? 'on' : ''}`} aria-pressed={has(s.name)} disabled={!has(s.name) && !canAdd(l)} title={s.en || undefined} onClick={() => toggle(s.name, l)}>
-                  {has(s.name) ? '✓' : '+'} {s.name}
+                <button type="button" key={s.name} className={`chip chip-btn ${has(s.name) ? 'on' : ''} ${open === s.name ? 'open' : ''}`} aria-expanded={open === s.name} title={s.en || undefined} onClick={() => setOpen(open === s.name ? '' : s.name)}>
+                  {has(s.name) ? '✓ ' : ''}{s.name}
                 </button>
               ))}
             </div>
+            {items.some((s) => s.name === open) && (
+              <SpellDetail name={open} selected={has(open)} canAdd={canAdd(l)} onToggle={() => toggle(open, l)} onClose={() => setOpen('')} />
+            )}
           </div>
         );
       })}

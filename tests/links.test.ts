@@ -1,11 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { BASE_RULES, brokenRuleLinks, mergeRules, RULES } from '../src/lib/rules';
+import { SPELL_RULES } from '../src/lib/spellRules';
+import { SRD_SPELLS, spellRuleId } from '../src/lib/character/spellTable';
 import { parseBlocks, parseInline, splitTableRow } from '../src/lib/markdown';
 
 describe('pravidla', () => {
-  it('SRD obsahuje 105 hesel s unikátními id', () => {
-    expect(BASE_RULES.length).toBe(105);
-    expect(new Set(BASE_RULES.map((r) => r.id)).size).toBe(105);
+  it('SRD obsahuje 105 hesel a hesla všech kouzel s unikátními id', () => {
+    expect(BASE_RULES.filter((r) => !SPELL_RULES.includes(r)).length).toBe(105);
+    expect(new Set(BASE_RULES.map((r) => r.id)).size).toBe(BASE_RULES.length);
+  });
+  it('každé kouzlo SRD má heslo', () => {
+    const ids = new Set(BASE_RULES.map((r) => r.id));
+    expect(SRD_SPELLS.filter((s) => !ids.has(spellRuleId(s.name))).map((s) => s.name)).toEqual([]);
   });
   it('rozšíření nemá duplicitní id', () => {
     expect(new Set(RULES.map((r) => r.id)).size).toBe(RULES.length);

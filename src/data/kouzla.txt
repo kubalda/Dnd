@@ -1,0 +1,932 @@
+@ Kyselinová stříkanka | pri | 1 akce | 18 m | V, P | okamžité
+Vrhneš bublinu kyseliny na jednoho tvora v dosahu, nebo na dva tvory, kteří stojí do 1,5 m od sebe. Každý cíl uspěje v [[zachranny-hod|záchraně]] na OBR, jinak utrpí 1k6 kyselinového [[zraneni|zranění]]. Zranění roste na 2k6 (5. úr.), 3k6 (11.) a 4k6 (17.).
+
+@ Mrazivý dotek | nek | 1 akce | 36 m | V, P | 1 kolo
+Kolem tvora v dosahu se zjeví přízračná kostlivá ruka. Proveď útok kouzlem na dálku; při zásahu cíl utrpí 1k8 nekrotického zranění a do začátku tvého příštího tahu si nemůže doplňovat životy. Je-li cílem nemrtvý, má navíc do konce tvého příštího tahu nevýhodu k útokům proti tobě. Zranění roste na 2k8 (5. úr.), 3k8 (11.) a 4k8 (17.).
+
+@ Tančící světla | pri | 1 akce | 36 m | V, P, M (kousek fosforu, dřevomoru nebo světlušky) | S 1 minuta
+Vytvoříš až čtyři světla velikosti pochodně, nebo je spojíš v jednu zářící humanoidní postavu střední velikosti. Každé světlo vrhá matné světlo do 3 m. Bonusovou akcí je můžeš přesunout až o 18 m; musí zůstat do 6 m od sebe a v dosahu kouzla, jinak zhasne.
+
+@ Druidské řemeslo | pre | 1 akce | 9 m | V, P | okamžité
+Šeptem přírodě vyvoláš jeden drobný efekt: předpověď počasí na příštích 24 hodin, rozkvetení květu či rozevření poupěte, neškodný smyslový efekt v krychli 1,5 m (padající listí, vánek, vůně květin), nebo okamžité zapálení či uhašení svíčky, pochodně nebo malého ohně.
+
+@ Tajemný výboj | zak | 1 akce | 36 m | V, P | okamžité
+Paprsek praskající energie míří na tvora v dosahu. Proveď útok kouzlem na dálku; při zásahu 1k10 silového zranění. Od 5. úrovně vystřelíš dva paprsky, od 11. tři a od 17. čtyři; každý může mířit na jiný cíl a má vlastní útok.
+
+@ Vedení | ves | 1 akce | dotyk | V, P | S 1 minuta
+Dotkneš se ochotného tvora. Jednou, než kouzlo skončí, si může k jednomu [[overeni-vlastnosti|ověření vlastnosti]] přičíst 1k4 – před hodem i po něm. Pak kouzlo končí.
+
+@ Mágova ruka | pri | 1 akce | 9 m | V, P | 1 minuta
+V dosahu se objeví přízračná vznášející se ruka. Akcí s ní můžeš manipulovat s předměty, otevírat nezamčené dveře a nádoby, ukládat a vyndávat věci nebo vylít lahvičku. Každou akcí ji můžeš posunout až o 9 m. Nemůže útočit, aktivovat kouzelné předměty ani nést víc než 5 kg. Zmizí, když se od tebe vzdálí víc než 9 m.
+
+@ Spravení | pre | 1 minuta | dotyk | V, P, M (dva magnety) | okamžité
+Opravíš jedno zlomení či trhlinu v předmětu, kterého se dotkneš, pokud není v žádném rozměru větší než 30 cm – roztržený řetěz, rozbitý klíč, natržený plášť. Kouzelnému předmětu magii nevrátí.
+
+@ Zpráva | pre | 1 akce | 36 m | V, P, M (kousek měděného drátu) | 1 kolo
+Ukážeš na tvora v dosahu a pošeptáš zprávu. Slyší ji jen on a může ti stejně šeptem odpovědět. Kouzlo projde i překážkami, pokud znáš cílovou polohu; zastaví ho 30 cm kamene, 2,5 cm kovu, tenký plech olova nebo 90 cm dřeva.
+
+@ Menší iluze | ilu | 1 akce | 9 m | P, M (kousek rouna) | 1 minuta
+Vytvoříš zvuk, nebo obraz předmětu v dosahu. Zvuk může být od šepotu po křik. Obraz (předmět, ne tvor) se vejde do krychle 1,5 m, nevydává světlo ani zvuk a fyzický dotek jím projde. Tvor, který iluzi zkoumá, ji akcí odhalí úspěšným ověřením INT ([[dovednosti|Pátrání]]) proti tvému [[sesilani-kouzel|SO kouzla]].
+
+@ Jedovatý sprej | pri | 1 akce | 3 m | V, P | okamžité
+Vychrlíš oblak jedovatého plynu na tvora v dosahu. Neuspěje-li v záchraně na ODL, utrpí 1k12 jedového zranění. Zranění roste na 2k12 (5. úr.), 3k12 (11.) a 4k12 (17.).
+
+@ Kejklířství | pre | 1 akce | 3 m | V, P | až 1 hodina
+Drobný kouzelnický trik: neškodný smyslový efekt (jiskry, závan větru, tichá hudba), zapálení či uhašení svíčky nebo malého ohně, očištění či ušpinění předmětu do 0,03 m³, ochlazení, ohřátí nebo ochucení jídla, barevná značka či symbol na předmětu na 1 hodinu, nebo drobná iluzorní cetka, která zmizí na konci tvého příštího tahu. Najednou můžeš mít až tři trvalé efekty.
+
+@ Vyvolání plamene | pri | 1 akce | sebe | V, P | 10 minut
+V dlani ti vzplane plamen, který tě nepálí a svítí jasně do 3 m a matně dalších 3 m. Kouzlo skončí, když ho akcí zrušíš nebo sešleš znovu. Plamen můžeš i hodit (součást seslání nebo pozdější akce) na tvora do 9 m: útok kouzlem na dálku, při zásahu 1k8 ohnivého zranění. Zranění roste na 2k8 (5. úr.), 3k8 (11.) a 4k8 (17.).
+
+@ Mrazivý paprsek | zak | 1 akce | 18 m | V, P | okamžité
+Proveď útok kouzlem na dálku. Při zásahu cíl utrpí 1k8 chladného zranění a jeho rychlost se do začátku tvého příštího tahu sníží o 3 m. Zranění roste na 2k8 (5. úr.), 3k8 (11.) a 4k8 (17.).
+
+@ Odolání | odv | 1 akce | dotyk | V, P, M (miniaturní plášť) | S 1 minuta
+Dotkneš se ochotného tvora. Jednou, než kouzlo skončí, si může k jedné záchraně přičíst 1k4 – před hodem i po něm. Pak kouzlo končí.
+
+@ Posvátný plamen | zak | 1 akce | 18 m | V, P | okamžité
+Na tvora, kterého vidíš, sestoupí záře jako plamen. Neuspěje-li v záchraně na OBR, utrpí 1k8 zářivého zranění; [[kryt]] mu proti této záchraně nepomáhá. Zranění roste na 2k8 (5. úr.), 3k8 (11.) a 4k8 (17.).
+
+@ Kouzelná hůl | pre | 1 bonusová akce | dotyk | V, P, M (jmelí, trojlístek a kyj nebo hůl) | 1 minuta
+Dřevo kyje nebo hole, kterou držíš, prostoupí síla přírody. Útočíš-li jí, používáš místo Síly svou sesílací vlastnost a kostka zranění se změní na k8. Zbraň je kouzelná. Kouzlo skončí, když ji pustíš nebo ho sešleš znovu.
+
+@ Šokující stisk | zak | 1 akce | dotyk | V, P | okamžité
+Z ruky ti vyšlehne blesk. Proveď útok kouzlem na blízko s výhodou, pokud cíl nosí kovovou zbroj. Při zásahu 1k8 bleskového zranění a cíl nemůže do začátku svého příštího tahu použít reakci. Zranění roste na 2k8 (5. úr.), 3k8 (11.) a 4k8 (17.).
+
+@ Ušetření umírajícího | nek | 1 akce | dotyk | V, P | okamžité
+Dotkneš se živého tvora, který má 0 životů. Tvor se [[stabilizace|stabilizuje]]. Na nemrtvé a konstrukty nepůsobí.
+
+@ Taumaturgie | pre | 1 akce | 9 m | V | až 1 minuta
+Projevíš drobný div jako znamení nadpřirozené moci: hlas ti na minutu zesílí trojnásobně, plameny zablikají či změní barvu, neškodně se zachvěje země, z ničeho zazní zvuk, otevřou se či zabouchnou nezamčené dveře nebo okno, nebo se ti změní vzhled očí. Najednou můžeš mít až tři efekty s trváním 1 minuta.
+
+@ Jistý zásah | ves | 1 akce | 9 m | P | S 1 kolo
+Ukážeš na tvora v dosahu a krátce nahlédneš do jeho obrany. Ve svém příštím tahu máš k prvnímu útoku proti němu [[vyhoda|výhodu]], pokud kouzlo do té doby neskončí.
+
+@ Zlomyslný výsměch | oca | 1 akce | 18 m | V | okamžité
+Zasypeš tvora, který tě slyší (nemusí ti rozumět), urážkami protkanými magií. Neuspěje-li v záchraně na MDR, utrpí 1k4 psychického zranění a má nevýhodu k dalšímu útoku před koncem svého příštího tahu. Zranění roste na 2k4 (5. úr.), 3k4 (11.) a 4k4 (17.).
+
+@ Poplach | odv | 1 minuta R | 9 m | V, P, M (zvoneček a stříbrný drátek) | 8 hodin
+Ohlídáš dveře, okno nebo oblast do krychle 6 m. Když hranici překročí nebo se jí dotkne tvor velikosti alespoň drobné, spustí se poplach. Při seslání určíš tvory, kteří ho nespustí, a zvolíš, zda je poplach slyšitelný (zvonění do 18 m po dobu 10 sekund), nebo tichý – pak tě, pokud jsi do 1,6 km, mentálně probudí či upozorní.
+
+@ Přátelství se zvířaty | oca | 1 akce | 9 m | V, P, M (kousek jídla) | 24 hodin
+Přesvědčíš zvíře, že mu nechceš ublížit. Zvíře, které vidíš a slyší tě, uspěje v záchraně na MDR, jinak je po dobu kouzla [[stav-okouzleny|okouzlené]]. Zvíře s INT 4 a vyšší není ovlivněno. Kouzlo skončí, když ty nebo tvůj společník zvířeti ublížíte. **Na vyšších stupních:** jedno zvíře navíc za každý stupeň nad 1.
+
+@ Zhouba | oca | 1 akce | 9 m | V, P, M (kapka krve) | S 1 minuta
+Až tři tvorové v dosahu, které vidíš, si hodí záchranu na CHA. Kdo neuspěje, odečte si po dobu kouzla 1k4 od každého [[utocny-hod|útoku]] a záchrany. **Na vyšších stupních:** jeden cíl navíc za každý stupeň nad 1.
+
+@ Požehnání | oca | 1 akce | 9 m | V, P, M (kropení svěcenou vodou) | S 1 minuta
+Požehnáš až třem tvorům v dosahu. Po dobu kouzla si ke každému útoku a záchraně přičítají 1k4. **Na vyšších stupních:** jeden cíl navíc za každý stupeň nad 1.
+
+@ Hořící ruce | zak | 1 akce | sebe (kužel 4,5 m) | V, P | okamžité
+Z roztažených prstů vyšlehne tenká clona plamenů. Každý tvor v kuželu si hodí záchranu na OBR; při neúspěchu utrpí 3k6 ohnivého zranění, při úspěchu polovinu. Hořlavé nedržené předměty v oblasti vzplanou. **Na vyšších stupních:** +1k6 za každý stupeň nad 1.
+
+@ Okouzlení osoby | oca | 1 akce | 9 m | V, P | 1 hodina
+Humanoid v dosahu, kterého vidíš, si hodí záchranu na MDR (s výhodou, pokud s ním ty nebo tví společníci bojujete). Při neúspěchu je tebou [[stav-okouzleny|okouzlený]], dokud kouzlo neskončí nebo mu neublížíš. Bere tě jako přátelského známého. Když kouzlo skončí, ví, že byl okouzlen. **Na vyšších stupních:** jeden humanoid navíc za každý stupeň nad 1 (musí být do 9 m od sebe).
+
+@ Barevná sprška | ilu | 1 akce | sebe (kužel 4,5 m) | V, P, M (špetka barevného písku) | 1 kolo
+Z ruky ti vytryskne oslnivý vějíř barev. Hoď 6k10 – tolik životů tvorů v kuželu je do konce tvého příštího tahu [[stav-oslepeny|oslepeno]], počínaje tvorem s nejnižšími aktuálními životy. Tvorové v bezvědomí a ti, kteří nevidí, nejsou ovlivněni. **Na vyšších stupních:** +2k10 za každý stupeň nad 1.
+
+@ Rozkaz | oca | 1 akce | 18 m | V | 1 kolo
+Vyslovíš jednoslovný rozkaz tvorovi, který tě slyší a rozumí ti. Neuspěje-li v záchraně na MDR, ve svém příštím tahu ho splní: *Přistup* (přijde co nejblíž k tobě), *Upusť* (pustí, co drží), *Uteč* (vzdaluje se od tebe), *Lehni* (padne [[stav-srazeny|na zem]]) nebo *Stůj* (nehne se a nic nedělá). Nemrtví a rozkaz, který by cíli přímo ublížil, nefungují. **Na vyšších stupních:** jeden tvor navíc za každý stupeň nad 1.
+
+@ Porozumění jazykům | ves | 1 akce R | sebe | V, P, M (špetka sazí a soli) | 1 hodina
+Rozumíš doslovnému významu každého mluveného jazyka, který slyšíš, a čteš jakýkoli psaný jazyk, pokud se textu dotýkáš (1 minuta na stránku). Šifry a tajné zprávy nerozluštíš, pokud nejsou součástí samotného jazyka.
+
+@ Vytvoření či zničení vody | pre | 1 akce | 9 m | V, P, M (kapka vody nebo zrnko písku) | okamžité
+Buď vytvoříš až 40 litrů čisté vody v nádobě nebo jako déšť v krychli 9 m (uhasí otevřený oheň), nebo zničíš stejné množství vody v nádobě či mlhu v krychli 9 m. **Na vyšších stupních:** +40 litrů a krychle o 1,5 m větší za každý stupeň nad 1.
+
+@ Odhalení zla a dobra | ves | 1 akce | sebe | V, P | S 10 minut
+Víš, zda je do 9 m od tebe aberace, nebešťan, elementál, víla, běs nebo nemrtvý, a kde přesně je. Stejně tak cítíš místo či předmět do 9 m, který byl magicky posvěcen či znesvěcen. Kouzlo projde většinou překážek; zastaví ho 30 cm kamene, 2,5 cm kovu, olověný plech nebo 90 cm dřeva či hlíny.
+
+@ Odhalení magie | ves | 1 akce R | sebe | V, P | S 10 minut
+Cítíš přítomnost magie do 9 m od sebe. Akcí můžeš uvidět slabou auru kolem viditelného tvora či předmětu s magií a poznat její školu, pokud nějakou má. Kouzlo projde většinou překážek; zastaví ho 30 cm kamene, 2,5 cm kovu, olověný plech nebo 90 cm dřeva či hlíny.
+
+@ Odhalení jedu a nemoci | ves | 1 akce R | sebe | V, P, M (list tisu) | S 10 minut
+Cítíš přítomnost a polohu jedů, jedovatých tvorů a nemocí do 9 m od sebe a poznáš jejich druh. Kouzlo projde většinou překážek; zastaví ho 30 cm kamene, 2,5 cm kovu, olověný plech nebo 90 cm dřeva či hlíny.
+
+@ Převlek | ilu | 1 akce | sebe | V, P | 1 hodina
+Změníš svůj vzhled včetně oblečení, zbroje, zbraní a výbavy. Můžeš vypadat až o 30 cm vyšší či menší, hubenější, tlustší nebo jinak stavěný, ale stále jako tvor s podobnou stavbou těla. Iluze neobstojí při fyzickém zkoumání (ruka projde kloboukem). Tvor, který tě akcí zkoumá, iluzi odhalí úspěšným ověřením INT ([[dovednosti|Pátrání]]) proti tvému SO kouzla.
+
+@ Božská přízeň | zak | 1 bonusová akce | sebe | V, P | S 1 minuta
+Modlitba ti prostoupí zbraň zářivou silou. Po dobu kouzla způsobí tvé útoky zbraní při zásahu navíc 1k4 zářivého zranění.
+
+@ Zapletení | pri | 1 akce | 27 m | V, P | S 1 minuta
+Ze země vyrazí chytavé šlahouny ve čtverci 6 m. Oblast je po dobu kouzla [[pohyb-v-boji|těžkým terénem]]. Tvor v oblasti, když kouzlo sešleš, si hodí záchranu na SIL; při neúspěchu je [[stav-zadrzeny|zadržený]]. Akcí se může pokusit vyprostit ověřením SIL proti tvému SO kouzla.
+
+@ Rychlý ústup | pre | 1 bonusová akce | sebe | V, P | S 10 minut
+Můžeš se pohybovat neuvěřitelně rychle. Když kouzlo sešleš, a pak každým tahem bonusovou akcí, můžeš provést akci [[akce-v-boji|Sprint]].
+
+@ Vílí oheň | zak | 1 akce | 18 m | V | S 1 minuta
+Každý předmět a tvor v krychli 6 m je obrysován modrým, zeleným nebo fialovým světlem (podle tvé volby). Tvor, který neuspěje v záchraně na OBR, svítí matně do 3 m a útoky proti němu mají [[vyhoda|výhodu]], pokud ho útočník vidí. Ovlivnění tvorové a předměty nemohou těžit z [[stav-neviditelny|neviditelnosti]].
+
+@ Falešný život | nek | 1 akce | sebe | V, P, M (kapka lihu) | 1 hodina
+Posílíš se nekromantickou silou: získáš 1k4 + 4 [[docasne-zivoty|dočasných životů]] na dobu kouzla. **Na vyšších stupních:** +5 dočasných životů za každý stupeň nad 1.
+
+@ Pírkový pád | pre | 1 reakce (když ty nebo tvor do 18 m padáš) | 18 m | V, M (malé pírko) | 1 minuta
+Vyber až pět padajících tvorů v dosahu. Jejich pád se zpomalí na 18 m za kolo, dokud kouzlo neskončí. Pokud doletí na zem dřív, neutrpí žádné zranění pádem, dopadnou na nohy a kouzlo pro ně končí.
+
+@ Přivolání chowance | pri | 1 hodina R | 3 m | V, P, M (dřevěné uhlí, kadidlo a byliny za 10 zl, které se spálí) | okamžité
+Získáš ducha, který slouží jako tvůj chowanec v podobě zvířete dle tvé volby (netopýr, kočka, krab, žába, jestřáb, ještěrka, chobotnice, sova, had, ryba, krysa, havran, mořský koník, pavouk nebo lasička). Je to nebešťan, víla nebo běs (volíš ty). Jedná samostatně, ale poslouchá tě; nemůže útočit. Telepaticky s ním komunikuješ do 30 m a akcí můžeš vnímat jeho smysly. Když sešleš kouzlo s dosahem dotyk, může ho doručit chowanec. Klesne-li na 0 životů, zmizí; znovu ho přivoláš tímto kouzlem.
+
+@ Plovoucí disk | pri | 1 akce R | 9 m | V, P, M (kapka rtuti) | 1 hodina
+Vytvoříš vodorovný kruhový disk silového pole o průměru 90 cm, který se vznáší 90 cm nad zemí a unese až 250 kg. Zůstává do 6 m od tebe a pohybuje se s tebou. Nepřekoná výškový rozdíl větší než 3 m; když se od něj vzdálíš na víc než 30 m, zmizí.
+
+@ Mlžný oblak | pri | 1 akce | 36 m | V, P | S 1 hodina
+Vytvoříš kouli mlhy o poloměru 6 m. Oblast je [[videni-a-svetlo|zcela zastřená]]. Mlha vydrží do konce kouzla, nebo ji rozptýlí vítr (alespoň 15 km/h). **Na vyšších stupních:** poloměr +6 m za každý stupeň nad 1.
+
+@ Dobrobobule | pre | 1 akce | dotyk | V, P, M (snítka jmelí) | okamžité
+V ruce se ti objeví až deset kouzelných bobulí. Tvor může akcí sníst jednu bobuli: doplní si 1 život a nasytí se na celý den. Bobule ztratí moc, nesní-li se do 24 hodin.
+
+@ Mazivo | pri | 1 akce | 18 m | V, P, M (kousek vepřové kůže nebo másla) | 1 minuta
+Čtverec 3 m pokryje kluzký tuk a stane se těžkým terénem. Tvor, který v oblasti stojí při seslání, vstoupí do ní nebo v ní končí tah, uspěje v záchraně na OBR, jinak upadne [[stav-srazeny|na zem]].
+
+@ Naváděný blesk | zak | 1 akce | 36 m | V, P | 1 kolo
+Na tvora vyšleš záblesk světla. Proveď útok kouzlem na dálku; při zásahu cíl utrpí 4k6 zářivého zranění a další útok proti němu do konce tvého příštího tahu má výhodu. **Na vyšších stupních:** +1k6 za každý stupeň nad 1.
+
+@ Léčivé slovo | zak | 1 bonusová akce | 18 m | V | okamžité
+Tvor v dosahu, kterého vidíš, si doplní životy ve výši 1k4 + tvá oprava sesílací vlastnosti. Na nemrtvé a konstrukty nepůsobí. **Na vyšších stupních:** +1k4 za každý stupeň nad 1.
+
+@ Pekelné pokárání | zak | 1 reakce (když ti tvor do 18 m způsobí zranění) | 18 m | V, P | okamžité
+Ukážeš na tvora, který ti ublížil, a ten je zahalen pekelnými plameny. Hodí si záchranu na OBR; při neúspěchu utrpí 2k10 ohnivého zranění, při úspěchu polovinu. **Na vyšších stupních:** +1k10 za každý stupeň nad 1.
+
+@ Hrdinství | oca | 1 akce | dotyk | V, P | S 1 minuta
+Ochotný tvor, kterého se dotkneš, je naplněn odvahou: nemůže být [[stav-vydeseny|vyděšený]] a na začátku každého svého tahu získá dočasné životy rovné tvé opravě sesílací vlastnosti. Když kouzlo skončí, zbylé dočasné životy ztratí. **Na vyšších stupních:** jeden tvor navíc za každý stupeň nad 1.
+
+@ Strašlivý smích | oca | 1 akce | 9 m | V, P, M (dortíček a pírko) | S 1 minuta
+Tvor v dosahu (s INT alespoň 5) si hodí záchranu na MDR. Při neúspěchu se svalí [[stav-srazeny|na zem]] v záchvatu smíchu, je [[stav-neschopny|neschopný]] a nemůže vstát. Na konci každého svého tahu a pokaždé, když utrpí zranění, opakuje záchranu (po zranění s výhodou); úspěch kouzlo ukončí.
+
+@ Lovcovo znamení | ves | 1 bonusová akce | 27 m | V | S 1 hodina
+Označíš si tvora jako svou kořist. Tvé útoky zbraní mu při zásahu způsobí navíc 1k6 zranění a máš výhodu na ověření MDR ([[dovednosti|Vnímání]] a [[dovednosti|Přežití]]), kterými ho hledáš. Klesne-li cíl na 0 životů, můžeš v dalším tahu bonusovou akcí označit jiného tvora. **Na vyšších stupních:** na 3. či 4. stupni soustředění až 8 hodin, na 5. stupni a výš až 24 hodin.
+
+@ Identifikace | ves | 1 minuta R | dotyk | V, P, M (perla za 100 zl a soví pero) | okamžité
+Zjistíš vlastnosti kouzelného předmětu, kterého se dotýkáš, včetně toho, jak ho použít, zda vyžaduje sladění a kolik má nábojů. Také zjistíš, jaká kouzla na předmět působí. Dotýkáš-li se tvora, zjistíš, jaká kouzla na něj působí.
+
+@ Iluzorní písmo | ilu | 1 minuta R | dotyk | P, M (inkoust na bázi olova za 10 zl, který se spotřebuje) | 10 dní
+Napíšeš zprávu na pergamen či papír. Pro tebe a tvory, které určíš, vypadá normálně; ostatním připadá jako nesrozumitelné písmo nebo jako úplně jiná zpráva, kterou si vymyslíš. Kouzlo skončí, když ho rozptýlíš. Tvor s pravým viděním skrytou zprávu přečte.
+
+@ Způsobení zranění | nek | 1 akce | dotyk | V, P | okamžité
+Proveď útok kouzlem na blízko proti tvorovi, na kterého dosáhneš. Při zásahu utrpí 3k10 nekrotického zranění. **Na vyšších stupních:** +1k10 za každý stupeň nad 1.
+
+@ Skok | pre | 1 akce | dotyk | V, P, M (kobylčí noha) | 1 minuta
+Tvor, kterého se dotkneš, má po dobu kouzla trojnásobnou délku [[skakani|skoku]].
+
+@ Dlouhý krok | pre | 1 akce | dotyk | V, P, M (špetka hlíny) | 1 hodina
+Rychlost tvora, kterého se dotkneš, se po dobu kouzla zvýší o 3 m. **Na vyšších stupních:** jeden tvor navíc za každý stupeň nad 1.
+
+@ Mágova zbroj | odv | 1 akce | dotyk | V, P, M (kousek vydělané kůže) | 8 hodin
+Ochotného tvora bez zbroje obklopí ochranné silové pole. Jeho základní [[obranne-cislo|OČ]] bude 13 + oprava OBR. Kouzlo skončí, když si tvor oblékne zbroj nebo když ho akcí zrušíš.
+
+@ Ochrana před zlem a dobrem | odv | 1 akce | dotyk | V, P, M (svěcená voda nebo stříbrný a železný prášek, který se spotřebuje) | S 10 minut
+Ochotný tvor je chráněn před aberacemi, nebešťany, elementály, vílami, běsy a nemrtvými. Tito tvorové proti němu útočí s nevýhodou a nemohou ho okouzlit, vyděsit ani posednout. Pokud už takovým účinkem trpí, má proti němu při nové záchraně výhodu.
+
+@ Očištění jídla a pití | pre | 1 akce R | 3 m | V, P | okamžité
+Všechno nekouzelné jídlo a pití v kouli o poloměru 1,5 m v dosahu se zbaví jedu a nemocí.
+
+@ Útočiště | odv | 1 bonusová akce | 9 m | V, P, M (malé stříbrné zrcátko) | 1 minuta
+Ochráníš tvora v dosahu. Kdo na něj chce zaútočit nebo na něj seslat škodlivé kouzlo, musí nejdřív uspět v záchraně na MDR, jinak si musí vybrat jiný cíl, nebo útok či kouzlo ztratí. Plošné účinky (výbuch ohnivé koule) chráněného neminou. Kouzlo skončí, když chráněný zaútočí, sešle kouzlo na nepřítele nebo mu ublíží.
+
+@ Štít víry | odv | 1 bonusová akce | 18 m | V, P, M (kousek svatého textu) | S 10 minut
+Tvora v dosahu obklopí třpytivé pole: po dobu kouzla má +2 k [[obranne-cislo|OČ]].
+
+@ Tichý obraz | ilu | 1 akce | 18 m | V, P, M (kousek rouna) | S 10 minut
+Vytvoříš obraz předmětu, tvora či jiného jevu, který se vejde do krychle 4,5 m. Nevydává zvuk, pach ani teplo. Akcí ho můžeš pohnout a nechat jednat jakkoli přirozeně. Fyzický dotek jím projde a iluzi prozradí. Tvor, který ji akcí zkoumá, ji odhalí úspěšným ověřením INT ([[dovednosti|Pátrání]]) proti tvému SO kouzla.
+
+@ Mluvení se zvířaty | ves | 1 akce R | sebe | V, P | 10 minut
+Po dobu kouzla rozumíš zvířatům a můžeš s nimi verbálně mluvit. Jejich znalosti a vnímání jsou omezené jejich inteligencí, ale mohou ti říct o okolních místech a nestvůrách nebo o tom, co viděla za poslední den. Někdy je můžeš přemluvit k drobné laskavosti (na uvážení PJ).
+
+@ Hromová vlna | zak | 1 akce | sebe (krychle 4,5 m) | V, P | okamžité
+Vyšleš od sebe vlnu hromové síly. Každý tvor v krychli si hodí záchranu na ODL; při neúspěchu utrpí 2k8 hromového zranění a je odhozen o 3 m od tebe, při úspěchu utrpí polovinu a odhozen není. Nepřipevněné předměty v oblasti jsou odhozeny také. Rána je slyšet do 90 m. **Na vyšších stupních:** +1k8 za každý stupeň nad 1.
+
+@ Neviditelný sluha | pri | 1 akce R | 18 m | V, P, M (kousek provázku a dřeva) | 1 hodina
+Vytvoříš neviditelnou, beztvarou sílu střední velikosti (OČ 10, 1 život, SIL 2), která plní jednoduché úkoly: nosí věci, uklízí, spravuje, skládá oblečení, zapaluje ohně, obsluhuje u stolu. Bonusovou akcí jí přikážeš, kam se má přesunout (až 4,5 m) a co dělat. Nemůže útočit. Když se od tebe vzdálí víc než 18 m, zmizí.
+
+@ Kyselinový šíp | zak | 1 akce | 27 m | V, P, M (rozdrcený list reveně a žaludek zmije) | okamžité
+K cíli vyletí zelený šíp a rozstříkne se kyselinou. Proveď útok kouzlem na dálku. Při zásahu cíl utrpí hned 4k4 kyselinového zranění a na konci svého příštího tahu dalších 2k4. Při minutí utrpí polovinu počátečního zranění a nic dalšího. **Na vyšších stupních:** počáteční i pozdější zranění +1k4 za každý stupeň nad 2.
+
+@ Pomoc | odv | 1 akce | 9 m | V, P, M (proužek bílé látky) | 8 hodin
+Posílíš odhodlání až tří tvorů v dosahu: každému se na dobu kouzla zvýší maximum i aktuální životy o 5. **Na vyšších stupních:** +5 za každý stupeň nad 2.
+
+@ Změna podoby | pre | 1 akce | sebe | V, P | S 1 hodina
+Akcí si zvolíš jednu proměnu (další akcí ji můžeš vyměnit): *Vodní přizpůsobení* – vyrostou ti žábry a blány, dýcháš pod vodou a máš rychlost plavání rovnou chůzi. *Změna vzhledu* – změníš výšku, váhu, rysy, hlas, vlasy a další vzhled, ale stále jsi stejný druh tvora. *Přirozené zbraně* – narostou ti drápy, tesáky nebo rohy; zásah způsobí 1k6 zranění, útok je kouzelný a máš k němu +1.
+
+@ Zvířecí posel | oca | 1 akce R | 9 m | V, P, M (kousek jídla) | 24 hodin
+Drobné zvíře v dosahu, které vidíš, doručí tvou zprávu (až 25 slov) na místo, které popíšeš a které už znáš. Zvíře cestuje 40 km denně (pták 80 km). Na místě vyhledá popsaného tvora a zprávu mu tvým hlasem vyřídí. **Na vyšších stupních:** trvání +48 hodin za každý stupeň nad 2.
+
+@ Tajemný zámek | odv | 1 akce | dotyk | V, P, M (zlatý prach za 25 zl, který se spotřebuje) | dokud není rozptýleno
+Zamkneš magií dveře, okno, bránu, truhlu či jiný vstup. Ty a tvorové, které určíš, ho otevřete normálně; můžeš nastavit i heslo, které ho na minutu odemkne. Jinak je neprůchodný, dokud ho někdo nerozbije nebo kouzlo nerozptýlí či nepotlačí. Kouzlo [[kouzlo-otevreni|Otevření]] ho potlačí na 10 minut. SO k vylomení nebo vypáčení se zvýší o 10.
+
+@ Magická aura | ilu | 1 akce | dotyk | V, P, M (kousek hedvábí) | 24 hodin
+Na tvorovi nebo předmětu, kterého se dotkneš, zfalšuješ, jak se jeví věštecké magii: předmět se může jevit jako kouzelný či nekouzelný nebo s jinou školou magie; tvor se může jevit jako jiný typ tvora (nemrtvý, nebešťan…). Sesláváš-li kouzlo 30 dní každý den na stejný cíl, platí trvale.
+
+@ Věštba | ves | 1 minuta R | sebe | V, P, M (kostky, hůlky či karty za 25 zl) | okamžité
+Zeptáš se, jak dopadne čin, který chceš v příštích 30 minutách provést. PJ odpoví znamením: *zdar* (dobrý výsledek), *nezdar* (špatný), *zdar i nezdar* nebo *nic*. Sešleš-li kouzlo před dlouhým odpočinkem znovu, je stále větší šance (25 % za seslání navíc) na náhodnou odpověď.
+
+@ Kůra | pre | 1 akce | dotyk | V, P, M (hrst dubové kůry) | S 1 hodina
+Kůže ochotného tvora zdrsní jako kůra stromu: jeho [[obranne-cislo|OČ]] nemůže klesnout pod 16, ať nosí jakoukoli zbroj.
+
+@ Oslepení/ohlušení | nek | 1 akce | 9 m | V | 1 minuta
+Nepřítel v dosahu, kterého vidíš, si hodí záchranu na ODL. Při neúspěchu je po dobu kouzla [[stav-oslepeny|oslepený]], nebo [[stav-hluchy|hluchý]] (podle tvé volby). Na konci každého svého tahu záchranu opakuje; úspěch kouzlo ukončí. **Na vyšších stupních:** jeden cíl navíc za každý stupeň nad 2.
+
+@ Rozmazání | ilu | 1 akce | sebe | V | S 1 minuta
+Tvé tělo se rozmaže a chvěje. Každý, kdo na tebe útočí, má nevýhodu. Útočník, který nevnímá pomocí zraku (slepecké vidění) nebo vidí iluze (pravé vidění), je imunní.
+
+@ Uklidnění emocí | oca | 1 akce | 18 m | V, P | S 1 minuta
+Každý humanoid v kouli o poloměru 6 m si hodí záchranu na CHA (může se dobrovolně vzdát). U neúspěšných zvolíš jedno: buď potlačíš účinky, kvůli nimž je [[stav-okouzleny|okouzlený]] nebo [[stav-vydeseny|vyděšený]] (po skončení kouzla se vrátí), nebo cíl přestane být nepřátelský vůči komukoli dle tvé volby. Lhostejnost skončí, když na cíl někdo zaútočí nebo mu ublíží.
+
+@ Věčný plamen | zak | 1 akce | dotyk | V, P, M (rubínový prach za 50 zl, který se spotřebuje) | dokud není rozptýleno
+Z předmětu, kterého se dotkneš, vyšlehne plamen jasný jako pochodeň. Nehřeje a nespotřebovává kyslík; nedá se uhasit, ale dá se zakrýt nebo schovat.
+
+@ Tma | zak | 1 akce | 18 m | V, M (netopýří srst a kapka smůly nebo kousek uhlí) | S 10 minut
+Z bodu v dosahu se rozprostře magická tma v kouli o poloměru 4,5 m. Ani tvor s viděním ve tmě jí neprohlédne a nekouzelné světlo ji neosvětlí. Zvolíš-li za bod předmět, který držíš nebo nikdo nenese, tma se pohybuje s ním; zakryješ-li ho, tma zmizí. Tma rozptýlí světlo kouzla 2. stupně nebo nižšího, které zasahuje do stejné oblasti.
+
+@ Vidění ve tmě | pre | 1 akce | dotyk | V, P, M (sušená mrkev nebo achát) | 8 hodin
+Ochotný tvor, kterého se dotkneš, získá na dobu kouzla [[videni-a-svetlo|vidění ve tmě]] na 18 m.
+
+@ Odhalení myšlenek | ves | 1 akce | sebe | V, P, M (měděná mince) | S 1 minuta
+Akcí se zaměříš na tvora do 9 m, kterého vidíš (INT alespoň 4), a poznáš jeho povrchní myšlenky. Další akcí můžeš pátrat hlouběji: cíl si hodí záchranu na MDR; při neúspěchu poznáš jeho úvahy, emoce a to, co ho trápí. Při úspěchu kouzlo končí a cíl ví, že jsi mu četl myšlenky. Akcí můžeš také hledat myslící tvory do 9 m, i za překážkami.
+
+@ Posílení vlastnosti | pre | 1 akce | dotyk | V, P, M (chlup nebo pírko zvířete) | S 1 hodina
+Dotkneš se tvora a dáš mu jedno požehnání: *Býčí síla* (výhoda na ověření SIL, nosnost dvojnásobná), *Kočičí ladnost* (výhoda na ověření OBR, nebere zranění z pádu do 6 m), *Medvědí odolnost* (výhoda na ověření ODL, 2k6 dočasných životů), *Orlí vznešenost* (výhoda na ověření CHA), *Liščí důvtip* (výhoda na ověření INT), *Soví moudrost* (výhoda na ověření MDR). **Na vyšších stupních:** jeden tvor navíc za každý stupeň nad 2.
+
+@ Zvětšení/zmenšení | pre | 1 akce | 9 m | V, P, M (špetka práškového železa) | S 1 minuta
+Tvor nebo předmět v dosahu (nedržený jiným tvorem) se zvětší, nebo zmenší. Nechtějící tvor si hodí záchranu na ODL. *Zvětšení:* velikost o kategorii větší, výhoda na ověření a záchrany SIL, zbraně způsobují +1k4 zranění. *Zmenšení:* velikost o kategorii menší, nevýhoda na ověření a záchrany SIL, zbraně způsobují −1k4 zranění (nejméně 1).
+
+@ Uchvácení | oca | 1 akce | 18 m | V, P | 1 minuta
+Spustíš strhující proslov. Tvorové v dosahu, kteří tě slyší a vidí, si hodí záchranu na MDR (s výhodou, pokud s nimi bojuješ). Při neúspěchu mají nevýhodu na ověření MDR ([[dovednosti|Vnímání]]) k vnímání jiných tvorů než tebe, dokud kouzlo neskončí nebo tě přestanou slyšet. Kouzlo skončí, když nemůžeš mluvit.
+
+@ Nalezení oře | pri | 10 minut | 9 m | V, P | okamžité
+Přivoláš ducha v podobě věrného, neobvykle inteligentního oře (válečný kůň, pony, velbloud, los nebo mastif). Je to nebešťan, víla nebo běs (volíš ty) s INT 6 a rozumí jednomu tvému jazyku. Jako jezdec s ním můžeš telepaticky komunikovat do 1,6 km. Když na sebe sešleš kouzlo s cílem jen ty, můžeš nechat zasáhnout i oře. Klesne-li na 0 životů, zmizí; nové seslání přivolá znovu tohoto oře.
+
+@ Nalezení pastí | ves | 1 akce | 36 m | V, P | okamžité
+Vycítíš přítomnost pastí v dosahu, na které vidíš. Past je cokoli s cílem nečekaně ublížit (včetně ochranných glyfů), přirozené nebezpečí ne. Poznáš, že nějaká past je, a její obecnou povahu, ale ne přesné umístění.
+
+@ Plamenná čepel | zak | 1 bonusová akce | sebe | V, P, M (list škumpy) | S 10 minut
+V ruce ti vzplane ohnivá čepel podobná šavli. Akcí s ní útočíš: útok kouzlem na blízko, při zásahu 3k6 ohnivého zranění. Čepel svítí jasně do 3 m a matně dalších 3 m. Pustíš-li ji, zmizí, ale bonusovou akcí ji můžeš vyvolat znovu. **Na vyšších stupních:** +1k6 za každé dva stupně nad 2.
+
+@ Planoucí koule | pri | 1 akce | 18 m | V, P, M (lůj, síra a železný prach) | S 1 minuta
+V prázdném prostoru vytvoříš ohnivou kouli o průměru 1,5 m. Každý tvor, který skončí tah do 1,5 m od ní, si hodí záchranu na OBR; při neúspěchu 2k6 ohnivého zranění, při úspěchu polovinu. Bonusovou akcí kouli posuneš až o 9 m; narazí-li do tvora, ten si hodí záchranu a koule se zastaví. Svítí jasně do 6 m. **Na vyšších stupních:** +1k6 za každý stupeň nad 2.
+
+@ Pokojný odpočinek | nek | 1 akce R | dotyk | V, P, M (špetka soli a měděná mince na každé oko mrtvého) | 10 dní
+Ochráníš mrtvolu před rozkladem a před tím, aby se stala nemrtvou. Doba trvání kouzla se nezapočítává do lhůty pro kouzla, která oživují mrtvé (např. [[kouzlo-vzkriseni-mrtveho|Vzkříšení mrtvého]]).
+
+@ Poryv větru | zak | 1 akce | sebe (čára 18 m × 3 m) | V, P, M (luskové semínko) | S 1 minuta
+Od tebe vyrazí silný vítr v čáře. Tvor, který v ní začne tah, si hodí záchranu na SIL; při neúspěchu je odtlačen o 4,5 m po směru větru. Pohyb proti větru stojí dvojnásobek. Vítr rozfouká plyny a mlhu a uhasí svíčky a pochodně. Bonusovou akcí můžeš změnit směr větru.
+
+@ Rozžhavení kovu | pre | 1 akce | 18 m | V, P, M (kousek železa a plamen) | S 1 minuta
+Kovový předmět (zbraň, zbroj) v dosahu rozžhavíš doruda. Tvor, který se ho dotýká, utrpí při seslání 2k8 ohnivého zranění. V dalších tazích mu ho můžeš bonusovou akcí způsobit znovu. Drží-li tvor předmět v ruce a může ho pustit, musí uspět v záchraně na ODL, jinak ho upustí; nepustí-li ho, má nevýhodu k útokům a ověřením do začátku tvého příštího tahu. **Na vyšších stupních:** +1k8 za každý stupeň nad 2.
+
+@ Znehybnění osoby | oca | 1 akce | 18 m | V, P, M (rovný kousek železa) | S 1 minuta
+Humanoid v dosahu, kterého vidíš, si hodí záchranu na MDR. Při neúspěchu je po dobu kouzla [[stav-ochromeny|ochromený]]. Na konci každého svého tahu záchranu opakuje; úspěch kouzlo ukončí. **Na vyšších stupních:** jeden humanoid navíc za každý stupeň nad 2 (do 9 m od sebe).
+
+@ Neviditelnost | ilu | 1 akce | dotyk | V, P, M (řasa zalitá v gumě) | S 1 hodina
+Tvor, kterého se dotkneš, je [[stav-neviditelny|neviditelný]], dokud kouzlo neskončí. Neviditelné je i vše, co nese. Kouzlo pro něj skončí, jakmile zaútočí nebo sešle kouzlo. **Na vyšších stupních:** jeden tvor navíc za každý stupeň nad 2.
+
+@ Otevření | pre | 1 akce | 18 m | V | okamžité
+Vyber předmět v dosahu, který je zamčený, zaseknutý nebo zatarasený (dveře, truhla, okovy, visací zámek). Odemkne se, uvolní nebo odjistí. Je-li zamčený více zámky, otevře se jen jeden. Na předmět zamčený [[kouzlo-tajemny-zamek|Tajemným zámkem]] kouzlo zruší jeho účinek na 10 minut. Seslání vydá hlasité klepnutí slyšitelné do 90 m.
+
+@ Menší navrácení | odv | 1 akce | dotyk | V, P | okamžité
+Dotkneš se tvora a ukončíš jednu nemoc nebo jeden stav: [[stav-oslepeny|oslepený]], [[stav-hluchy|hluchý]], [[stav-ochromeny|ochromený]] nebo [[stav-otraveny|otrávený]].
+
+@ Levitace | pre | 1 akce | 18 m | V, P, M (kožené poutko nebo zlatý drátek) | S 10 minut
+Tvor nebo nepřipevněný předmět do 250 kg v dosahu se vznese až 6 m nad zem. Nechtějící tvor si hodí záchranu na ODL. Cíl se může pohybovat jen tak, že se odráží od pevných věcí; ty ho každým tahem můžeš posunout nahoru či dolů až o 6 m. Když kouzlo skončí, cíl se snese k zemi.
+
+@ Nalezení zvířat či rostlin | ves | 1 akce R | sebe | V, P, M (chlup lovecného psa) | okamžité
+Popíšeš nebo pojmenuješ druh zvířete nebo rostliny. Zjistíš směr a vzdálenost k nejbližšímu takovému tvoru či rostlině do 8 km, pokud nějaký je.
+
+@ Nalezení předmětu | ves | 1 akce | sebe | V, P, M (rozeklaná větvička) | S 10 minut
+Popíšeš nebo pojmenuješ předmět, který znáš. Cítíš směr k němu, pokud je do 300 m. Pohybuje-li se, víš kam. Můžeš hledat i nejbližší předmět určitého druhu (zbraň, šaty), pokud jsi alespoň jeden zblízka viděl. Kouzlo zastaví vrstva olova.
+
+@ Magická ústa | ilu | 1 minuta R | 9 m | V, P, M (voštinový kousek a nefritový prach za 10 zl, který se spotřebuje) | dokud není rozptýleno
+Na předmět vložíš zprávu (až 25 slov), kterou ústa vysloví, když nastane podmínka, kterou určíš (např. když se někdo přiblíží na 9 m). Spouštěč se může týkat jen viditelných a slyšitelných okolností. Ústa se na předmětu objeví a promluví tvým hlasem.
+
+@ Magická zbraň | pre | 1 bonusová akce | dotyk | V, P | S 1 hodina
+Nekouzelná zbraň, které se dotkneš, se stane kouzelnou s bonusem +1 k útoku i zranění. **Na vyšších stupních:** na 4. stupni bonus +2, na 6. stupni a výš +3.
+
+@ Zrcadlový obraz | ilu | 1 akce | sebe | V, P | 1 minuta
+Objeví se kolem tebe tři iluzorní dvojníci. Když na tebe někdo zaútočí, hoď k20 a zjisti, zda zasáhne dvojníka: se třemi dvojníky stačí 6+, se dvěma 8+, s jedním 11+. Dvojník má OČ 10 + oprava OBR; když ho útok zasáhne, zmizí. Útočníci, kteří nevidí nebo vidí iluze, jsou imunní.
+
+@ Mlžný krok | pri | 1 bonusová akce | sebe | V | okamžité
+Krátce tě obklopí stříbřitá mlha a ty se teleportuješ až o 9 m na volné místo, které vidíš.
+
+@ Měsíční paprsek | zak | 1 akce | 36 m | V, P, M (semínka měsíčnice a kousek živce) | S 1 minuta
+Na bod v dosahu sestoupí válec stříbrného světla o poloměru 1,5 m a výšce 12 m. Tvor, který do něj poprvé v tahu vstoupí nebo v něm začne tah, si hodí záchranu na ODL; při neúspěchu 2k10 zářivého zranění, při úspěchu polovinu. Měňavec má k záchraně nevýhodu a při neúspěchu se vrátí do původní podoby. Akcí můžeš paprsek posunout až o 18 m. **Na vyšších stupních:** +1k10 za každý stupeň nad 2.
+
+@ Bez stopy | odv | 1 akce | sebe | V, P, M (popel z jmelí a jedlové jehličí) | S 1 hodina
+Ty a tvorové dle tvé volby do 9 m od tebe máte +10 k ověřením OBR ([[dovednosti|Nenápadnost]]) a nezanecháváte stopy. Nelze vás vystopovat jinak než magií.
+
+@ Modlitba léčení | zak | 10 minut | 9 m | V | okamžité
+Až šest tvorů v dosahu, které vidíš, si doplní životy ve výši 2k8 + tvá oprava sesílací vlastnosti. Na nemrtvé a konstrukty nepůsobí. **Na vyšších stupních:** +1k8 za každý stupeň nad 2.
+
+@ Ochrana před jedem | odv | 1 akce | dotyk | V, P | 1 hodina
+Dotkneš se tvora. Je-li [[stav-otraveny|otrávený]], neutralizuješ jeden jed. Po dobu kouzla má cíl výhodu na záchrany proti otrávení a odolnost vůči jedovému zranění.
+
+@ Paprsek oslabení | nek | 1 akce | 18 m | V, P | S 1 minuta
+Na tvora vyšleš černý paprsek vysilující energie. Proveď útok kouzlem na dálku; při zásahu způsobí cíl útoky zbraní, které používají Sílu, jen poloviční zranění. Na konci každého svého tahu si cíl hodí záchranu na ODL; úspěch kouzlo ukončí.
+
+@ Provazový trik | pre | 1 akce | dotyk | V, P, M (prášek z kukuřice a smyčka pergamenu) | 1 hodina
+Dotkneš se provazu dlouhého až 18 m. Jeden konec vystoupá do vzduchu a na jeho vrcholu se otevře neviditelný vstup do mimoprostorového úkrytu, kam se vejde až osm středních tvorů. Provaz lze vytáhnout dovnitř. Útoky a kouzla nemohou vstupem projít ven ani dovnitř, ale ven je vidět. Když kouzlo skončí, vše uvnitř vypadne.
+
+@ Spalující paprsek | zak | 1 akce | 36 m | V, P | okamžité
+Vytvoříš tři ohnivé paprsky a vrhneš je na cíle v dosahu (na jeden nebo na více). Za každý paprsek proveď útok kouzlem na dálku; při zásahu 2k6 ohnivého zranění. **Na vyšších stupních:** jeden paprsek navíc za každý stupeň nad 2.
+
+@ Spatření neviditelného | ves | 1 akce | sebe | V, P, M (špetka mastku a stříbrného prachu) | 1 hodina
+Po dobu kouzla vidíš [[stav-neviditelny|neviditelné]] tvory a předměty, jako by byly viditelné, a vidíš i do Éterické roviny. Éterické věci vypadají průsvitně.
+
+@ Roztříštění | zak | 1 akce | 18 m | V, P, M (úlomek slídy) | okamžité
+Z bodu v dosahu vybuchne bolestivě hlasitý zvuk. Každý tvor v kouli o poloměru 3 m si hodí záchranu na ODL; při neúspěchu 3k8 hromového zranění, při úspěchu polovinu. Tvorové z kamene, krystalu nebo kovu mají k záchraně nevýhodu. Nedržené nekouzelné předměty v oblasti utrpí zranění také. **Na vyšších stupních:** +1k8 za každý stupeň nad 2.
+
+@ Ticho | ilu | 1 akce R | 36 m | V, P | S 10 minut
+V kouli o poloměru 6 m nevzniká ani tudy neprojde žádný zvuk. Tvor nebo předmět zcela uvnitř je imunní vůči hromovému zranění a tvorové uvnitř jsou [[stav-hluchy|hluší]]. Uvnitř nelze sesílat kouzla s verbální komponentou.
+
+@ Pavoučí šplh | pre | 1 akce | dotyk | V, P, M (kapka asfaltu a pavouk) | S 1 hodina
+Ochotný tvor, kterého se dotkneš, může lézt po svislých plochách i po stropě hlavou dolů a má volné ruce. Získá rychlost šplhání rovnou rychlosti chůze.
+
+@ Ostnatý porost | pre | 1 akce | 45 m | V, P, M (sedm trnů) | S 10 minut
+Země v kruhu o poloměru 6 m vyraší tvrdými trny a ostny. Oblast je těžkým terénem. Tvor, který se v ní pohybuje, utrpí 2k4 bodného zranění za každých 1,5 m. Proměna je maskovaná: tvor, který oblast neviděl před sesláním, ji pozná jen úspěšným ověřením MDR ([[dovednosti|Vnímání]]) proti tvému SO kouzla.
+
+@ Duchovní zbraň | zak | 1 bonusová akce | 18 m | V, P | 1 minuta
+V dosahu se objeví vznášející se přízračná zbraň. Při seslání můžeš provést útok kouzlem na blízko proti tvorovi do 1,5 m od zbraně; při zásahu 1k8 + oprava sesílací vlastnosti silového zranění. Každým dalším tahem ji bonusovou akcí posuneš až o 6 m a zopakuješ útok. **Na vyšších stupních:** +1k8 za každé dva stupně nad 2.
+
+@ Sugesce | oca | 1 akce | 9 m | V, M (hadí jazyk a kousek medové plástve nebo kapka sladkého oleje) | S 8 hodin
+Navrhneš tvorovi, který tě slyší a rozumí ti, rozumně znějící postup (jednu až dvě věty). Neuspěje-li v záchraně na MDR, pokusí se ho provést. Návrh nesmí cíl nutit k ublížení sobě. Splní-li úkol dřív, kouzlo končí. Tvor imunní vůči okouzlení není ovlivněn.
+
+@ Ochranné pouto | odv | 1 akce | dotyk | V, P, M (pár platinových prstenů za 50 zl, které nosíte ty i cíl) | 1 hodina
+Spojíš se s ochotným tvorem. Dokud je do 18 m od tebe, má +1 k OČ a záchranám a odolnost vůči všemu zranění. Pokaždé, když utrpí zranění, utrpíš stejné zranění i ty. Kouzlo skončí, když klesneš na 0 životů nebo když se vzdálíte na víc než 18 m.
+
+@ Pavučina | pri | 1 akce | 18 m | V, P, M (kousek pavučiny) | S 1 hodina
+Vytvoříš krychli 6 m hustých lepkavých pavučin, které musí být ukotveny mezi dvěma pevnými body. Oblast je těžkým terénem a [[videni-a-svetlo|slabě zastřená]]. Tvor, který v ní začne tah nebo do ní vstoupí, uspěje v záchraně na OBR, jinak je [[stav-zadrzeny|zadržený]]; vyprostí se akcí ověřením SIL proti SO kouzla. Pavučiny jsou hořlavé: krychle 1,5 m shoří za 1 kolo a způsobí 2k4 ohnivého zranění tvorům v ohni.
+
+@ Zóna pravdy | oca | 1 akce | 18 m | V, P | 10 minut
+Vytvoříš kouzelnou zónu – kouli o poloměru 4,5 m. Tvor, který do ní poprvé v tahu vstoupí nebo v ní začne tah, si hodí záchranu na CHA. Při neúspěchu nemůže v zóně úmyslně lhát. Víš, kdo v záchraně uspěl a kdo ne. Ovlivněný tvor ví, že je pod účinkem kouzla, a může se vyhýbat odpovědím.
+
+@ Oživení mrtvých | nek | 1 minuta | 3 m | V, P, M (kapka krve, kousek masa a špetka kostního prachu) | okamžité
+Z hromady kostí nebo mrtvoly středního či malého humanoida v dosahu vytvoříš nemrtvého služebníka – kostlivce z kostí, zombii z mrtvoly. Bonusovou akcí mu (a všem svým takto vytvořeným tvorům do 18 m) dáváš rozkazy. Bez rozkazu se jen brání. Kontrolu udržíš 24 hodin; prodloužíš ji tím, že kouzlo na tvora sešleš znovu, než doba uplyne. **Na vyšších stupních:** dva nemrtví navíc za každý stupeň nad 3.
+
+@ Maják naděje | odv | 1 akce | 9 m | V, P | S 1 minuta
+Libovolný počet tvorů v dosahu má po dobu kouzla výhodu na záchrany na MDR a [[hody-proti-smrti|hody proti smrti]] a z každého léčení si doplní maximální možný počet životů.
+
+@ Uvalení kletby | nek | 1 akce | dotyk | V, P | S 1 minuta
+Dotkneš se tvora, který si hodí záchranu na MDR. Při neúspěchu ho prokleješ jedním z účinků: nevýhoda na ověření a záchrany jedné vlastnosti; nevýhoda k útokům proti tobě; v každém tahu si hodí záchranu na MDR, jinak promarní akci; nebo tvé útoky a kouzla mu způsobují navíc 1k8 nekrotického zranění. **Na vyšších stupních:** na 4. stupni trvání 10 minut, na 5. stupni 8 hodin, na 7. stupni 24 hodin, na 9. stupni dokud není rozptýleno; od 5. stupně bez soustředění.
+
+@ Mžik | pre | 1 akce | sebe | V, P | 1 minuta
+Na konci každého tvého tahu hoď k20. Při 11+ zmizíš do Éterické roviny až do začátku svého příštího tahu (tam vidíš a slyšíš do 18 m, ale působit můžeš jen na éterické tvory). Na začátku tahu se vrátíš na volné místo do 3 m od místa, kde jsi zmizel.
+
+@ Přivolání blesku | pri | 1 akce | 36 m | V, P | S 10 minut
+Nad tebou se vytvoří bouřkový mrak. Akcí (i při seslání) svoláš blesk na bod pod mrakem: každý tvor do 1,5 m si hodí záchranu na OBR; při neúspěchu 3k10 bleskového zranění, při úspěchu polovinu. Venku za bouřky způsobí blesk +1k10. **Na vyšších stupních:** +1k10 za každý stupeň nad 3.
+
+@ Jasnozřivost | ves | 10 minut | 1,6 km | V, P, M (ohnisko za 100 zl – drahokam nebo roh) | S 10 minut
+Vytvoříš neviditelný smyslový orgán na místě v dosahu, které znáš nebo jsi viděl. Zvolíš, zda skrze něj vidíš, nebo slyšíš; akcí můžeš přepnout. Tvor, který vidí neviditelné, ho vidí jako svítící kouli velikosti pěsti.
+
+@ Vyvolání zvířat | pri | 1 akce | 18 m | V, P | S 1 hodina
+Vyvoláš duchy ve zvířecí podobě: jedno zvíře s ND 2, dvě s ND 1, čtyři s ND 1/2 nebo osm s ND 1/4. Jsou vůči tobě a tvým společníkům přátelská, jednají ve vlastní iniciativě a plní tvé slovní rozkazy. Klesnou-li na 0 životů nebo kouzlo skončí, zmizí. **Na vyšších stupních:** na 5. stupni dvojnásobek tvorů, na 7. trojnásobek, na 9. čtyřnásobek.
+
+@ Protikouzlo | odv | 1 reakce (když vidíš tvora do 18 m sesílat kouzlo) | 18 m | P | okamžité
+Pokusíš se přerušit seslání kouzla. Je-li kouzlo 3. stupně nebo nižší, selže. Je-li vyššího stupně, proveď ověření sesílací vlastnosti se SO 10 + stupeň kouzla; při úspěchu kouzlo selže. **Na vyšších stupních:** automaticky přerušíš kouzlo do stupně pozice, kterou použiješ.
+
+@ Vytvoření jídla a vody | pri | 1 akce | 9 m | V, P | okamžité
+Vytvoříš 20 kg jídla a 120 litrů vody na zemi nebo v nádobách. Stačí to pro patnáct humanoidů nebo pět jezdeckých zvířat na 24 hodin. Jídlo je nevýrazné, ale výživné, a zkazí se po 24 hodinách.
+
+@ Denní světlo | zak | 1 akce | 18 m | V, P | 1 hodina
+Z bodu v dosahu se rozlije světlo: jasné v kouli o poloměru 18 m a matné dalších 18 m. Zvolíš-li za bod předmět, světlo se pohybuje s ním; zakrytí neprůhledným předmětem ho zastíní. Rozptýlí magickou tmu 3. stupně nebo nižšího, která se s ním překrývá.
+
+@ Rozptýlení magie | odv | 1 akce | 36 m | V, P | okamžité
+Vyber tvora, předmět nebo magický efekt v dosahu. Každé kouzlo 3. stupně nebo nižšího na cíli skončí. U každého vyššího kouzla proveď ověření sesílací vlastnosti se SO 10 + stupeň kouzla; při úspěchu skončí. **Na vyšších stupních:** automaticky ukončíš kouzla do stupně pozice, kterou použiješ.
+
+@ Strach | ilu | 1 akce | sebe (kužel 9 m) | V, P, M (bílé pírko nebo slepičí srdce) | S 1 minuta
+Promítneš přízračný obraz nejhlubších obav. Každý tvor v kuželu si hodí záchranu na MDR, jinak upustí, co drží, a je [[stav-vydeseny|vyděšený]]. Vyděšený tvor musí v každém tahu provést Sprint a utíkat od tebe nejbezpečnější cestou. Když skončí tah tam, kde tě nevidí, opakuje záchranu; úspěch kouzlo pro něj ukončí.
+
+@ Let | pre | 1 akce | dotyk | V, P, M (brk z ptačího křídla) | S 10 minut
+Ochotný tvor, kterého se dotkneš, získá rychlost létání 18 m. Když kouzlo skončí a tvor je stále ve vzduchu, spadne, pokud se nijak nezachytí. **Na vyšších stupních:** jeden tvor navíc za každý stupeň nad 3.
+
+@ Plynná podoba | pre | 1 akce | dotyk | V, P, M (kousek gázy a obláček kouře) | S 1 hodina
+Ochotný tvor se i se vším, co nese, promění v mlžný obláček. Má rychlost létání 3 m, odolnost vůči nekouzelnému zranění a výhodu na záchrany na SIL, OBR a ODL. Projde i malými škvírami, ne však vodou. Nemůže mluvit, útočit, sesílat kouzla ani manipulovat s předměty.
+
+@ Ochranný glyf | odv | 1 hodina | dotyk | V, P, M (kadidlo a diamantový prach za 200 zl, který se spotřebuje) | dokud není rozptýleno nebo spuštěno
+Vepíšeš na povrch nebo do zavřeného předmětu téměř neviditelný glyf a určíš, co ho spustí. Najde ho úspěšné ověření INT ([[dovednosti|Pátrání]]) proti tvému SO kouzla. Zvolíš *Výbušné runy* (tvorové v kouli o poloměru 6 m: záchrana na OBR, 5k8 kyselinového, ohnivého, bleskového, chladného nebo hromového zranění, při úspěchu polovina) nebo *Kouzelný glyf* (uložíš do něj kouzlo do 3. stupně, které se spustí). Pokud se předmět s glyfem pohne o víc než 3 m, glyf se zničí. **Na vyšších stupních:** zranění runy +1k8 a stupeň uloženého kouzla +1 za každý stupeň nad 3.
+
+@ Zrychlení | pre | 1 akce | 9 m | V, P, M (kousek lékořice) | S 1 minuta
+Ochotný tvor v dosahu má dvojnásobnou rychlost, +2 k OČ, výhodu na záchrany na OBR a v každém tahu jednu akci navíc (jen útok jednou zbraní, Sprint, Odpoutání, Skrytí nebo Použití předmětu). Když kouzlo skončí, nemůže se cíl až do konce svého příštího tahu hýbat ani jednat.
+
+@ Hypnotický vzorec | ilu | 1 akce | 36 m | P, M (žhnoucí tyčinka kadidla nebo krystal s fosforem) | S 1 minuta
+V krychli 9 m se objeví spletitý vzorec barev. Každý tvor, který ho vidí, si hodí záchranu na MDR. Při neúspěchu je [[stav-okouzleny|okouzlený]]: je [[stav-neschopny|neschopný]] a má rychlost 0. Kouzlo pro něj skončí, když utrpí zranění nebo když s ním někdo akcí zatřese.
+
+@ Blesk | zak | 1 akce | sebe (čára 30 m × 1,5 m) | V, P, M (kousek srsti a jantarová, skleněná nebo křišťálová tyčinka) | okamžité
+Od tebe vyšlehne blesk. Každý tvor v čáře si hodí záchranu na OBR; při neúspěchu utrpí 8k6 bleskového zranění, při úspěchu polovinu. Hořlavé nedržené předměty vzplanou. **Na vyšších stupních:** +1k6 za každý stupeň nad 3.
+
+@ Magický kruh | odv | 1 minuta | 3 m | V, P, M (svěcená voda nebo stříbrný prach a železný prášek za 100 zl, který se spotřebuje) | 1 hodina
+Vytvoříš válec o poloměru 3 m a výšce 6 m. Zvolíš typy tvorů (nebešťané, elementálové, víly, běsi nebo nemrtví). Takový tvor nemůže dobrovolně vstoupit do válce nemagicky a útočí s nevýhodou na cíle v něm; tvorové v něm nemohou být jím okouzleni, vyděšeni ani posednuti. Kruh můžeš otočit naruby – pak brání tvorovi zvoleného typu uvnitř vyjít ven. **Na vyšších stupních:** trvání +1 hodina za každý stupeň nad 3.
+
+@ Větší obraz | ilu | 1 akce | 36 m | V, P, M (kousek rouna) | S 10 minut
+Vytvoříš obraz předmětu, tvora či jevu do krychle 6 m. Působí naprosto skutečně včetně zvuku, pachu a teploty (ne však dost na zranění). Akcí ho můžeš pohnout a ovládat. Fyzický dotek iluzi prozradí; tvor, který ji akcí zkoumá, ji odhalí ověřením INT ([[dovednosti|Pátrání]]) proti SO kouzla. **Na vyšších stupních:** na 6. stupni a výš trvá kouzlo bez soustředění, dokud není rozptýleno.
+
+@ Hromadné léčivé slovo | zak | 1 bonusová akce | 18 m | V | okamžité
+Až šest tvorů v dosahu, které vidíš, si doplní životy ve výši 1k4 + tvá oprava sesílací vlastnosti. Na nemrtvé a konstrukty nepůsobí. **Na vyšších stupních:** +1k4 za každý stupeň nad 3.
+
+@ Splynutí s kamenem | pre | 1 akce R | dotyk | V, P | 8 hodin
+Vstoupíš do kamenného předmětu nebo povrchu, který je dost velký, aby tě pojal. Uvnitř tě nikdo nevidí a zvenčí nic nevidíš; zvuky slyšíš s nevýhodou na Vnímání. Můžeš sesílat kouzla jen na sebe. Kdyby byl kámen zničen nebo změněn, jsi vyhozen a utrpíš 6k6 drtivého zranění.
+
+@ Neodhalitelnost | odv | 1 akce | dotyk | V, P, M (diamantový prach za 25 zl, který se spotřebuje) | 8 hodin
+Ukryješ tvora nebo předmět před věšteckou magií. Na cíl nelze zamířit věšteckým kouzlem a nelze ho vnímat magickými senzory.
+
+@ Přízračný oř | ilu | 1 minuta R | 9 m | V, P | 1 hodina
+Vytvoříš polohmotného koně velké velikosti s rychlostí 30 m, který unese tebe nebo tvora, kterého určíš. Kouzlo skončí, když ho zraní útok, nebo když ho akcí zrušíš.
+
+@ Růst rostlin | pre | 1 akce nebo 8 hodin | 45 m | V, P | okamžité
+Seslání akcí: rostliny v kruhu o poloměru 30 m zbují – pohyb oblastí stojí 6 m za každých 1,5 m (můžeš vynechat místa). Seslání za 8 hodin: rostliny v okruhu 800 m budou po celý rok dvojnásobně úrodné.
+
+@ Ochrana před energií | odv | 1 akce | dotyk | V, P | S 1 hodina
+Ochotný tvor získá odolnost vůči jednomu druhu zranění dle tvé volby: kyselinovému, chladnému, ohnivému, bleskovému nebo hromovému.
+
+@ Sejmutí kletby | odv | 1 akce | dotyk | V, P | okamžité
+Všechny kletby na tvorovi či předmětu, kterého se dotkneš, skončí. Je-li předmět prokletý kouzelný předmět, kletba zůstane, ale přeruší se jeho sladění s majitelem, takže se ho lze zbavit.
+
+@ Oživení | nek | 1 akce | dotyk | V, P, M (diamanty za 300 zl, které se spotřebují) | okamžité
+Dotkneš se tvora, který zemřel nejdéle před minutou. Vrátí se k životu s 1 životem. Nepůsobí na tvory zemřelé stářím a neobnoví chybějící části těla.
+
+@ Poselství | ves | 1 akce | neomezený | V, P, M (krátký kus měděného drátu) | 1 kolo
+Pošleš zprávu o nejvýš 25 slovech tvorovi, kterého znáš. Uslyší ji v mysli, pozná tě (pokud tě zná) a může hned odpovědět. Zpráva dorazí na libovolnou vzdálenost; do jiné roviny je 5% šance, že nedorazí.
+
+@ Plískanice | pri | 1 akce | 45 m | V, P, M (špetka prachu a kapky vody) | S 1 minuta
+Ve válci o poloměru 12 m a výšce 6 m padá mrznoucí déšť a sníh. Oblast je slabě zastřená a těžkým terénem; otevřené plameny zhasnou. Tvor, který v oblasti začne tah nebo do ní poprvé vstoupí, uspěje v záchraně na OBR, jinak upadne [[stav-srazeny|na zem]]. Tvor, který se soustředí, musí v takovém tahu uspět v záchraně na ODL, jinak soustředění ztratí.
+
+@ Zpomalení | pre | 1 akce | 36 m | V, P, M (kapka melasy) | S 1 minuta
+Až šest tvorů v krychli 12 m si hodí záchranu na MDR. Při neúspěchu mají poloviční rychlost, −2 k OČ a záchranám na OBR, nemohou použít reakce a v tahu mají jen akci, nebo bonusovou akci. Nemohou provést víc než jeden útok. Kouzlo, které sesílají, se s 50% šancí zpozdí o tah. Na konci každého svého tahu záchranu opakují.
+
+@ Mluvení s mrtvými | nek | 1 akce | 3 m | V, P, M (hořící kadidlo) | 10 minut
+Mrtvola v dosahu, která má ústa, odpoví až na pět tvých otázek. Ví jen to, co věděla zaživa, a nemusí mluvit pravdu ani se tě vůbec nechce bavit. Na tutéž mrtvolu nelze kouzlo seslat znovu dříve než za 10 dní.
+
+@ Mluvení s rostlinami | pre | 1 akce | sebe | V, P | 10 minut
+Rostliny do 9 m od tebe získají omezené vnímání a ty se s nimi můžeš domluvit. Řeknou ti o tom, co se v okolí za poslední den dělo. Můžeš je také přimět, aby ti uvolnily či zatarasily cestu (těžký terén se stane normálním a naopak).
+
+@ Duchovní strážci | pri | 1 akce | sebe (poloměr 4,5 m) | V, P, M (svatý symbol) | S 10 minut
+Kolem tebe krouží ochranní duchové. Nepřátelé v oblasti mají poloviční rychlost. Tvor, který do oblasti poprvé v tahu vstoupí nebo v ní začne tah, si hodí záchranu na MDR; při neúspěchu utrpí 3k8 zářivého (nebo nekrotického, jsi-li zlý) zranění, při úspěchu polovinu. Při seslání můžeš určit tvory, kterých se to netýká. **Na vyšších stupních:** +1k8 za každý stupeň nad 3.
+
+@ Páchnoucí oblak | pri | 1 akce | 27 m | V, P, M (zkažené vejce nebo listy zelí) | S 1 minuta
+Vytvoříš kouli žlutého dusivého plynu o poloměru 6 m. Oblast je zcela zastřená. Tvor, který v oblaku začne tah, si hodí záchranu na ODL; při neúspěchu promarní tah dávením. Imunní jsou tvorové, kteří nedýchají nebo jsou imunní vůči jedu.
+
+@ Malá chýše | odv | 1 minuta R | sebe (polokoule 3 m) | V, P, M (malý křišťálový korálek) | 8 hodin
+Kolem tebe vznikne nehybná kopule. Vejde se do ní devět středních tvorů. Kouzla a magické účinky kopulí neprojdou; tvorové a předměty, kteří byli uvnitř při seslání, mohou volně procházet. Uvnitř je sucho a příjemná teplota. Zvenčí je kopule neprůhledná, zevnitř průhledná. Kouzlo skončí, když odejdeš.
+
+@ Jazyky | ves | 1 akce | dotyk | V, M (malý hliněný model zikkuratu) | 1 hodina
+Tvor, kterého se dotkneš, rozumí každému mluvenému jazyku, který slyší. Když promluví, každý tvor, který umí aspoň jeden jazyk, mu rozumí.
+
+@ Upíří dotek | nek | 1 akce | sebe | V, P | S 1 minuta
+Tvůj dotek vysává život. Proveď útok kouzlem na blízko; při zásahu 3k6 nekrotického zranění a ty si doplníš životy ve výši poloviny způsobeného zranění. Útok můžeš opakovat každým tahem akcí. **Na vyšších stupních:** +1k6 za každý stupeň nad 3.
+
+@ Dýchání pod vodou | pre | 1 akce R | 9 m | V, P, M (rákos nebo stéblo slámy) | 24 hodin
+Až deset ochotných tvorů v dosahu může po dobu kouzla dýchat pod vodou. Normálně dýchat mohou dál.
+
+@ Chůze po vodě | pre | 1 akce R | 9 m | V, P, M (kousek korku) | 1 hodina
+Až deset ochotných tvorů v dosahu může chodit po hladině kapaliny (i kyseliny, bahna, sněhu, písku nebo lávy) jako po pevné zemi. Po žhavé lávě chodí, ale stále utrpí zranění horkem. Ponořený tvor vyplave nahoru rychlostí 18 m za kolo.
+
+@ Větrná stěna | zak | 1 akce | 36 m | V, P, M (malý vějíř a pírko) | S 1 minuta
+Ze země vyrazí stěna silného větru až 15 m dlouhá, 4,5 m vysoká a 30 cm silná. Tvorové v ní při vzniku si hodí záchranu na SIL; při neúspěchu utrpí 3k8 drtivého zranění, při úspěchu polovinu. Vítr odfoukne mlhu, kouř a plyny. Malí létající tvorové a střely (šípy, šipky) stěnou neprojdou; větší vrhané předměty (balvany od obrů) ano.
+
+@ Tajemné oko | ves | 1 akce | 9 m | V, P, M (netopýří srst) | S 1 hodina
+V dosahu vytvoříš neviditelné vznášející se oko, které vidí normálně a ve tmě na 9 m a rozhlíží se všemi směry. Akcí ho posuneš až o 9 m v libovolném směru. Pevnou překážkou neprojde, ale protáhne se otvorem o průměru 2,5 cm.
+
+@ Vypuzení | odv | 1 akce | 18 m | V, P, M (předmět, který cíl odpuzuje) | S 1 minuta
+Tvor v dosahu si hodí záchranu na CHA. Při neúspěchu zmizí: je-li z této roviny, ocitne se v neškodné polosféře, kde je [[stav-neschopny|neschopný]], a když kouzlo skončí, vrátí se. Je-li z jiné roviny, vrátí se domů; pokud kouzlo trvá celou minutu, už se nevrátí. **Na vyšších stupních:** jeden tvor navíc za každý stupeň nad 4.
+
+@ Černá chapadla | pri | 1 akce | 27 m | V, P, M (kousek chapadla obří chobotnice) | S 1 minuta
+Čtverec 6 m pokryjí svíjející se černá chapadla; oblast je těžkým terénem. Tvor, který do ní poprvé v tahu vstoupí nebo v ní začne tah, uspěje v záchraně na OBR, jinak utrpí 3k6 drtivého zranění a je [[stav-zadrzeny|zadržený]]. Zadržený tvor utrpí 3k6 na začátku každého svého tahu. Vyprostí se akcí ověřením SIL nebo OBR proti SO kouzla.
+
+@ Uvadnutí | nek | 1 akce | 9 m | V, P | okamžité
+Nekromantická energie vysaje z tvora vláhu a životní sílu. Hodí si záchranu na ODL; při neúspěchu utrpí 8k8 nekrotického zranění, při úspěchu polovinu. Na nemrtvé a konstrukty nepůsobí. Rostlinní tvorové mají k záchraně nevýhodu a utrpí maximální zranění; nekouzelná rostlina rovnou uschne. **Na vyšších stupních:** +1k8 za každý stupeň nad 4.
+
+@ Nutkání | oca | 1 akce | 9 m | V, P | S 1 minuta
+Tvorové v dosahu, kteří tě slyší a vidí a nejsou imunní vůči okouzlení, si hodí záchranu na MDR. Ty, kdo neuspějí, můžeš každým tahem bonusovou akcí přinutit, aby se pohybovali zvoleným směrem (pokud je to bezpečné). Cíl na konci pohybu záchranu opakuje; úspěch kouzlo pro něj ukončí.
+
+@ Zmatení | oca | 1 akce | 27 m | V, P, M (tři skořápky ořechů) | S 1 minuta
+Každý tvor v kouli o poloměru 3 m si hodí záchranu na MDR. Ten, kdo neuspěje, nemůže použít reakce a na začátku každého tahu hodí k10: 1 – jde náhodným směrem; 2–6 – nehne se a nic nedělá; 7–8 – zaútočí na náhodného tvora vedle sebe; 9–10 – jedná normálně. Na konci tahu záchranu opakuje. **Na vyšších stupních:** poloměr +1,5 m za každý stupeň nad 4.
+
+@ Vyvolání menších elementálů | pri | 1 minuta | 27 m | V, P | S 1 hodina
+Vyvoláš elementály: jednoho s ND 2, dva s ND 1, čtyři s ND 1/2 nebo osm s ND 1/4. Jsou k tobě přátelští, jednají ve vlastní iniciativě a plní tvé rozkazy. **Na vyšších stupních:** na 6. stupni dvojnásobek, na 8. stupni trojnásobek tvorů.
+
+@ Vyvolání lesních bytostí | pri | 1 akce | 18 m | V, P, M (bobule cesmíny) | S 1 hodina
+Vyvoláš vílí tvory: jednoho s ND 2, dva s ND 1, čtyři s ND 1/2 nebo osm s ND 1/4. Jsou k tobě přátelští, jednají ve vlastní iniciativě a plní tvé rozkazy. **Na vyšších stupních:** na 6. stupni dvojnásobek, na 8. stupni trojnásobek tvorů.
+
+@ Ovládání vody | pre | 1 akce | 90 m | V, P, M (kapka vody a prach) | S 10 minut
+Ovládáš vodu v krychli 30 m. Zvolíš účinek (akcí ho můžeš měnit): *Záplava* – hladina stoupne o 6 m nebo vznikne vlna, která převrací lodě; *Rozdělení vody* – voda se rozestoupí a vznikne příkop; *Změna proudu* – voda teče zvoleným směrem; *Vír* – ve vodě o rozměrech alespoň 15 m vznikne vír, který tvory stahuje dolů (záchrana na SIL, 2k8 drtivého zranění).
+
+@ Ochrana před smrtí | odv | 1 akce | dotyk | V, P | 8 hodin
+Když by tvor, kterého se dotkneš, poprvé během trvání klesl na 0 životů, klesne místo toho na 1 život a kouzlo skončí. Pokud by ho zasáhl účinek, který zabíjí okamžitě bez zranění, je místo toho zrušen a kouzlo skončí.
+
+@ Dimenzionální dveře | pri | 1 akce | 150 m | V | okamžité
+Teleportuješ se na místo v dosahu, které vidíš, popíšeš nebo určíš směrem a vzdáleností. Můžeš vzít s sebou předměty, které uneseš, a jednoho ochotného tvora své velikosti či menšího, kterého se dotýkáš. Bylo-li by cílové místo obsazené, utrpíte oba 4k6 silového zranění a teleport selže.
+
+@ Věštění | ves | 1 akce R | sebe | V, P, M (kadidlo a obětina za 25 zl, které se spotřebují) | okamžité
+Položíš svému bohu či jeho služebníkům jednu otázku o cíli, události nebo činnosti, které nastanou do 7 dní. PJ ti odpoví pravdivě – krátkou větou, hádankou nebo znamením. Každé další seslání před dlouhým odpočinkem má 25% šanci na náhodnou odpověď.
+
+@ Ovládnutí zvířete | oca | 1 akce | 18 m | V, P | S 1 minuta
+Zvíře v dosahu si hodí záchranu na MDR (s výhodou, pokud s ním bojuješ). Při neúspěchu je tebou [[stav-okouzleny|okouzlené]] a máte telepatické spojení. Dáváš mu obecné rozkazy; akcí ho můžeš ovládat přesně. Pokaždé, když utrpí zranění, záchranu opakuje. **Na vyšších stupních:** na 5. stupni soustředění až 10 minut, na 6. až 1 hodina, na 7. a výš až 8 hodin.
+
+@ Výroba | pre | 10 minut | 36 m | V, P | okamžité
+Přeměníš suroviny na výrobky ze stejného materiálu – dřevo na most, len na oděv, kov na zbraně. Můžeš vyrobit předměty velké až do krychle 3 m (z kovu, kamene či minerálů do krychle 1,5 m). Kvalita odpovídá kvalitě surovin. Na zbroje, šperky a další jemné předměty potřebuješ zdatnost s odpovídajícím náčiním.
+
+@ Věrný pes | pri | 1 akce | 9 m | V, P, M (stříbrná píšťalka, kost a provázek) | 8 hodin
+Vyvoláš neviditelného přízračného hlídacího psa. Kdykoli se k němu na 9 m přiblíží tvor, kterého jsi neurčil, začne hlasitě štěkat. Vidí neviditelné a do Éterické roviny. Na začátku tvého tahu se pokusí kousnout nepřátelského tvora do 1,5 m: útok s bonusem rovným tvé opravě sesílací vlastnosti + tvé zdatnosti, při zásahu 4k8 bodného zranění. Kouzlo skončí, když se od něj vzdálíš na víc než 30 m.
+
+@ Ohnivý štít | zak | 1 akce | sebe | V, P, M (kousek fosforu nebo světluška) | 10 minut
+Obklopí tě tenké plameny, které svítí jasně do 3 m. Zvolíš *teplý štít* (odolnost vůči chladnému zranění) nebo *chladný štít* (odolnost vůči ohnivému zranění). Kdykoli tě tvor do 1,5 m zasáhne útokem na blízko, vyšlehnou plameny a způsobí mu 2k8 ohnivého (teplý) nebo chladného (chladný) zranění.
+
+@ Volnost pohybu | odv | 1 akce | dotyk | V, P, M (kožený pásek) | 1 hodina
+Pohyb ochotného tvora nesnižuje těžký terén a kouzla ani magie nemohou snížit jeho rychlost ani ho [[stav-ochromeny|ochromit]] či [[stav-zadrzeny|zadržet]]. Za 1,5 m pohybu se vymaní z nemagických pout či sevření. Pod vodou se pohybuje i útočí bez postihů.
+
+@ Obří hmyz | pre | 1 akce | 9 m | V, P | S 10 minut
+Promění až deset stonožek, tři pavouky, pět vos nebo jednoho štíra v dosahu v obří verze. Jsou k tobě přátelské, jednají ve vlastní iniciativě a poslouchají tvé rozkazy. Když kouzlo skončí nebo klesnou na 0 životů, vrátí se do původní velikosti.
+
+@ Větší neviditelnost | ilu | 1 akce | dotyk | V, P | S 1 minuta
+Tvor, kterého se dotkneš, je [[stav-neviditelny|neviditelný]], dokud kouzlo neskončí. Neviditelné je i vše, co nese. Na rozdíl od obyčejné Neviditelnosti zůstane neviditelný, i když útočí nebo sesílá kouzla.
+
+@ Strážce víry | pri | 1 akce | 9 m | V | 8 hodin
+Na volném místě v dosahu se objeví velký přízračný strážce. Nepřítel, který se k němu poprvé v tahu přiblíží na 3 m, si hodí záchranu na OBR; při neúspěchu utrpí 20 zářivého zranění, při úspěchu polovinu. Strážce zmizí, když způsobí celkem 60 zranění.
+
+@ Halucinační terén | ilu | 10 minut | 90 m | V, P, M (kámen, větvička a kousek zelené rostliny) | 24 hodin
+Krajina v krychli 45 m vypadá, zní a voní jako jiný přírodní terén – pole jako bažina, cesta jako propast. Stavby, výbava a tvorové se nezmění. Fyzický dotek iluzi neprozradí; tvor, který ji akcí zkoumá, ji odhalí ověřením INT ([[dovednosti|Pátrání]]) proti SO kouzla.
+
+@ Ledová bouře | zak | 1 akce | 90 m | V, P, M (špetka prachu a kapka vody) | okamžité
+Ve válci o poloměru 6 m a výšce 12 m se snese krupobití. Každý tvor ve válci si hodí záchranu na OBR; při neúspěchu utrpí 2k8 drtivého a 4k6 chladného zranění, při úspěchu polovinu. Oblast je do konce tvého příštího tahu těžkým terénem. **Na vyšších stupních:** drtivé zranění +1k8 za každý stupeň nad 4.
+
+@ Nalezení tvora | ves | 1 akce | sebe | V, P, M (chlup lovecného psa) | S 1 hodina
+Popíšeš nebo pojmenuješ tvora, kterého znáš. Cítíš směr k němu, pokud je do 300 m. Můžeš hledat i nejbližšího tvora určitého druhu, pokud jsi nějakého zblízka viděl. Nefunguje, je-li cíl v jiné podobě (např. proměněný). Zastaví ho tekoucí voda široká alespoň 3 m.
+
+@ Přízračný zabiják | ilu | 1 akce | 36 m | V, P | S 1 minuta
+Prohrabeš se nočními můrami tvora a vytvoříš jeho největší strach, viditelný jen pro něj. Cíl si hodí záchranu na MDR; při neúspěchu je [[stav-vydeseny|vyděšený]]. Na konci každého svého tahu záchranu opakuje; při neúspěchu utrpí 4k10 psychického zranění, při úspěchu kouzlo končí. **Na vyšších stupních:** +1k10 za každý stupeň nad 4.
+
+@ Proměna | pre | 1 akce | 18 m | V, P, M (kokon housenky) | S 1 hodina
+Proměníš tvora v dosahu v nové zvíře. Nechtějící tvor si hodí záchranu na MDR. Nová podoba může být jakékoli zvíře s ND nejvýš rovným ND (nebo úrovni) cíle. Cíl převezme jeho herní vlastnosti včetně duševních a životů; když klesne na 0, vrátí se do původní podoby s životy, které měl předtím. Nemůže mluvit ani sesílat kouzla. Kouzlo nepůsobí na měňavce ani na tvory s 0 životy.
+
+@ Soukromá svatyně | odv | 10 minut | 36 m | V, P, M (tenký olověný plech, sklo, vata a chryzolitový prach) | 24 hodin
+Zabezpečíš oblast až do krychle 30 m. Můžeš zvolit libovolné z ochran: zvuk neprochází hranicí; hranice je tmavá a mlhavá; věštecké senzory dovnitř nevidí; tvorové nemohou být věštbou zaměřeni; nelze se dovnitř ani ven teleportovat; nelze cestovat mezi rovinami. Sesíláš-li ho na stejné místo 365 dní, platí trvale.
+
+@ Odolná koule | odv | 1 akce | 9 m | V, P, M (polokoule z křišťálu a gumy) | S 1 minuta
+Tvora nebo předmět velké či menší velikosti uzavřeš do třpytivé koule. Nechtějící tvor si hodí záchranu na OBR. Nic – předměty, tvorové, kouzla – nemůže koulí projít dovnitř ani ven. Tvor uvnitř může kutálet koulí rychlostí poloviny své rychlosti. Koule je imunní vůči zranění; zničí ji [[kouzlo-rozpad|Rozpad]].
+
+@ Tajná truhla | pri | 1 akce | dotyk | V, P, M (truhla za 5 000 zl a její malá kopie za 50 zl) | okamžité
+Ukryješ truhlu (až 0,35 m³) do Éterické roviny. Dokud máš miniaturní kopii, můžeš ji akcí přivolat zpět a znovu odeslat. Po 60 dnech je 5% šance za den, že se truhla ztratí natrvalo.
+
+@ Tvarování kamene | pre | 1 akce | dotyk | V, P, M (měkká hlína) | okamžité
+Kamenný předmět střední velikosti nebo menší, nebo kus kamene do 1,5 m v každém rozměru, vytvaruješ do libovolné podoby – zbraň, sochu, truhlu, průchod ve zdi nebo zapečetěné dveře. Pohyblivé části a zámky jsou jen hrubé.
+
+@ Kamenná kůže | odv | 1 akce | dotyk | V, P, M (diamantový prach za 100 zl, který se spotřebuje) | S 1 hodina
+Kůže ochotného tvora ztvrdne jako kámen. Do konce kouzla má odolnost vůči nekouzelnému bodnému, sečnému a drtivému zranění.
+
+@ Ohnivá stěna | zak | 1 akce | 36 m | V, P, M (kousek fosforu) | S 1 minuta
+Vytvoříš ohnivou stěnu až 18 m dlouhou, 6 m vysokou a 30 cm silnou, nebo prstenec o průměru až 6 m. Tvorové v ní při vzniku si hodí záchranu na OBR; při neúspěchu utrpí 5k8 ohnivého zranění, při úspěchu polovinu. Jedna strana stěny (podle tvé volby) pálí: tvor, který skončí tah do 3 m od ní nebo uvnitř, utrpí 5k8 ohnivého zranění. **Na vyšších stupních:** +1k8 za každý stupeň nad 4.
+
+@ Oživení předmětů | pre | 1 akce | 36 m | V, P | S 1 minuta
+Oživíš až deset nekouzelných nedržených předmětů v dosahu. Malý předmět se počítá za jeden, střední za dva, velký za čtyři a obrovský za osm. Stanou se tvory, kteří tě poslouchají; bonusovou akcí jim dáváš rozkazy. Jejich síla a útok závisí na velikosti (malý: 20 životů, OČ 18, útok +8, 1k4 + 4).
+
+@ Štít proti životu | odv | 1 akce | sebe (poloměr 3 m) | V, P | S 1 hodina
+Kolem tebe se rozprostře bariéra, která se pohybuje s tebou. Brání průchodu všem tvorům kromě nemrtvých a konstruktů. Kouzla a útoky na dálku či zbraněmi s dlouhým dosahem jí projdou. Pokud ji přitlačíš na tvora, kouzlo skončí.
+
+@ Tajemná ruka | zak | 1 akce | 36 m | V, P, M (vaječná skořápka a hadí kůže) | S 1 minuta
+Vytvoříš velkou zářivou ruku ze síly (OČ 20, životy rovné tvému maximu). Bonusovou akcí ji posuneš až o 18 m a zvolíš: *Sevřená pěst* (útok kouzlem na blízko, 4k8 silového zranění), *Silová ruka* (odtlačí tvora), *Svírající ruka* (uchopí tvora, každým tahem 2k6 + oprava drtivého zranění) nebo *Zastiňující ruka* (poskytne ti poloviční kryt). **Na vyšších stupních:** pěst +2k8 a sevření +2k6 za každý stupeň nad 5.
+
+@ Probuzení | pre | 8 hodin | dotyk | V, P, M (achát za 1 000 zl, který se spotřebuje) | okamžité
+Zvíře nebo rostlinu s INT 3 nebo méně obdaříš inteligencí 10 a schopností mluvit jedním tvým jazykem. Rostlina se může pohybovat a vnímá. Probuzený tvor je tebou na 30 dní okouzlen; pak se sám rozhodne, zda ti zůstane přítelem.
+
+@ Smrtící oblak | pri | 1 akce | 36 m | V, P | S 10 minut
+Vytvoříš kouli žlutozeleného jedovatého mlžného oblaku o poloměru 6 m. Oblast je zcela zastřená. Tvor, který do oblaku poprvé v tahu vstoupí nebo v něm začne tah, si hodí záchranu na ODL; při neúspěchu utrpí 5k8 jedového zranění, při úspěchu polovinu. Oblak se každým tvým tahem posune o 3 m od tebe. **Na vyšších stupních:** +1k8 za každý stupeň nad 5.
+
+@ Rozmluva s božstvem | ves | 1 minuta R | sebe | V, P, M (kadidlo a lahvička svěcené či znesvěcené vody) | 1 minuta
+Spojíš se se svým bohem nebo jeho vyslancem a položíš až tři otázky, na které lze odpovědět ano či ne. Odpovědi jsou pravdivé, ale bůh nemusí být vševědoucí, takže může odpovědět „nejasné“. Každé další seslání před dlouhým odpočinkem má 25% šanci, že nedostaneš odpověď.
+
+@ Rozmluva s přírodou | ves | 1 minuta R | sebe | V, P | okamžité
+Na chvíli se staneš jedním s přírodou a dozvíš se o okolí do 4,8 km (v podzemí 90 m). Odpovíš si až na tři otázky typu: terén a vodní toky, rostliny, minerály, zvířata a tvorové, silné nadpřirozené síly, osídlení.
+
+@ Mrazivý kužel | zak | 1 akce | sebe (kužel 18 m) | V, P, M (malý křišťálový nebo skleněný kužel) | okamžité
+Z rukou ti vyrazí závan ledového vzduchu. Každý tvor v kuželu si hodí záchranu na ODL; při neúspěchu utrpí 8k8 chladného zranění, při úspěchu polovinu. Tvor zabitý tímto kouzlem se promění ve zmrzlou sochu. **Na vyšších stupních:** +1k8 za každý stupeň nad 5.
+
+@ Vyvolání elementála | pri | 1 minuta | 27 m | V, P, M (hořící kadidlo pro vzduch, hlína pro zemi, síra a fosfor pro oheň, písek a voda pro vodu) | S 1 hodina
+Vyvoláš elementála s ND 5 nebo nižším z krychle 3 m odpovídajícího živlu v dosahu. Je k tobě přátelský a plní tvé rozkazy. Přerušíš-li soustředění, elementál nezmizí, ale stane se nepřátelským a ovládání ztratíš. **Na vyšších stupních:** ND +1 za každý stupeň nad 5.
+
+@ Spojení s jinou sférou | ves | 1 minuta R | sebe | V | 1 minuta
+Spojíš svou mysl s nadpozemskou bytostí a položíš až pět otázek. Nejdřív si hodíš záchranu na INT se SO 15; při neúspěchu utrpíš 6k6 psychického zranění a do dlouhého odpočinku jsi šílený (nemůžeš jednat ani rozumět). Při úspěchu dostaneš odpovědi jedním slovem („ano“, „ne“, „možná“, „nikdy“, „nepodstatné“ nebo „nejasné“).
+
+@ Nákaza | nek | 1 akce | dotyk | V, P | 7 dní
+Proveď útok kouzlem na blízko; při zásahu je cíl [[stav-otraveny|otrávený]]. Na konci každého svého tahu si hodí záchranu na ODL. Tři úspěchy ho uzdraví, tři neúspěchy znamenají, že ho zasáhne zvolená nemoc na 7 dní (např. oslepující nemoc, mozková horečka, masožravá hniloba – každá dává nevýhody k určité vlastnosti).
+
+@ Stvoření | ilu | 1 minuta | 9 m | V, P, M (kousek materiálu podobného tomu, co vytvoříš) | zvláštní
+Ze stínového materiálu vytvoříš nekouzelný předmět z rostlinné hmoty (látka, provaz, dřevo) do krychle 1,5 m. Může být i z minerálu (kámen, krystal, kov), ale pak vydrží kratší dobu – rostlinná hmota 1 den, kámen 12 hodin, drahé kovy 1 hodinu, drahokamy 10 minut, adamantin 1 minutu. **Na vyšších stupních:** krychle +1,5 m za každý stupeň nad 5.
+
+@ Zahnání zla a dobra | odv | 1 akce | sebe | V, P, M (svěcená voda nebo stříbrný a železný prach) | S 1 minuta
+Obklopí tě zářivá energie, která tě chrání před nebešťany, elementály, vílami, běsy a nemrtvými: útočí na tebe s nevýhodou. Kouzlo můžeš předčasně ukončit zvláštní akcí: *Zrušení očarování* (dotykem ukončíš okouzlení, vyděšení či posednutí jedním z těchto tvorů) nebo *Vypovězení* (dotykem pošleš takového tvora zpět do jeho roviny, neuspěje-li v záchraně na CHA).
+
+@ Ovládnutí osoby | oca | 1 akce | 18 m | V, P | S 1 minuta
+Humanoid v dosahu si hodí záchranu na MDR (s výhodou, pokud s ním bojuješ). Při neúspěchu je [[stav-okouzleny|okouzlený]] a máte telepatické spojení. Dáváš mu rozkazy, které se snaží plnit; akcí ho můžeš ovládat přesně. Pokaždé, když utrpí zranění, záchranu opakuje. **Na vyšších stupních:** na 6. stupni až 10 minut, na 7. až 1 hodina, na 8. a výš až 8 hodin.
+
+@ Sen | ilu | 1 minuta | zvláštní | V, P, M (hrst písku, kapka inkoustu a brk) | 8 hodin
+Vstoupíš do snů tvora, kterého znáš a který je na stejné rovině. Když spí, můžeš s ním ve snu mluvit a on si to po probuzení pamatuje. Můžeš sen udělat děsivým: cíl si hodí záchranu na MDR; při neúspěchu se nevyspí, neodpočine si a utrpí 3k6 psychického zranění.
+
+@ Plamenný úder | zak | 1 akce | 18 m | V, P, M (špetka síry) | okamžité
+Z nebe sestoupí sloup božího ohně ve válci o poloměru 3 m a výšce 12 m. Každý tvor ve válci si hodí záchranu na OBR; při neúspěchu utrpí 4k6 ohnivého a 4k6 zářivého zranění, při úspěchu polovinu. **Na vyšších stupních:** ohnivé nebo zářivé zranění (podle volby) +1k6 za každý stupeň nad 5.
+
+@ Úkol | oca | 1 minuta | 18 m | V | 30 dní
+Uložíš tvorovi, který ti rozumí, magický příkaz, aby vykonal nějakou službu nebo se zdržel nějakého činu. Neuspěje-li v záchraně na MDR, je okouzlený. Pokaždé, když jedná přímo proti příkazu, utrpí 5k10 psychického zranění (nejvýš jednou za den). Kouzlo ukončí [[kouzlo-sejmuti-kletby|Sejmutí kletby]], [[kouzlo-vetsi-navraceni|Větší navrácení]] nebo [[kouzlo-prani|Přání]]. **Na vyšších stupních:** na 7. a 8. stupni trvá 1 rok, na 9. stupni dokud není rozptýleno.
+
+@ Větší navrácení | odv | 1 akce | dotyk | V, P, M (diamantový prach za 100 zl, který se spotřebuje) | okamžité
+Dotkneš se tvora a ukončíš jedno: úroveň [[vycerpani|vyčerpání]], okouzlení či zkamenění, kletbu (včetně sladění s prokletým předmětem), snížení vlastnosti nebo snížení maxima životů.
+
+@ Posvěcení | zak | 24 hodin | dotyk | V, P, M (byliny, oleje a kadidlo za 1 000 zl, které se spotřebují) | dokud není rozptýleno
+Posvětíš oblast do poloměru 18 m. Nebešťané, elementálové, víly, běsi a nemrtví do ní nemohou vstoupit a nemohou v ní nikoho okouzlit, vyděsit ani posednout. Navíc do oblasti vložíš jeden účinek: odvaha, tma, denní světlo, energetická ochrana nebo zranitelnost, nadpřirozený klid, rušení cest, jazyky či strach.
+
+@ Znehybnění nestvůry | oca | 1 akce | 27 m | V, P, M (rovný kousek železa) | S 1 minuta
+Tvor v dosahu si hodí záchranu na MDR. Při neúspěchu je [[stav-ochromeny|ochromený]]. Na nemrtvé nepůsobí. Na konci každého svého tahu záchranu opakuje; úspěch kouzlo ukončí. **Na vyšších stupních:** jeden tvor navíc za každý stupeň nad 5.
+
+@ Hmyzí mor | pri | 1 akce | 90 m | V, P, M (kousek cukru, zrnka obilí a kapka tuku) | S 10 minut
+V kouli o poloměru 6 m se vyrojí kousavé kobylky. Oblast je slabě zastřená a těžkým terénem. Tvor, který do ní poprvé v tahu vstoupí nebo v ní začne tah, si hodí záchranu na ODL; při neúspěchu utrpí 4k10 bodného zranění, při úspěchu polovinu. **Na vyšších stupních:** +1k10 za každý stupeň nad 5.
+
+@ Vědění legend | ves | 10 minut | sebe | V, P, M (kadidlo za 250 zl a čtyři slonovinové destičky za 50 zl) | okamžité
+Pojmenuj nebo popiš osobu, místo či předmět. Dozvíš se o něm nejvýznamnější vědění: příběhy, pověsti a legendy. Čím je cíl slavnější, tím jasnější informace dostaneš; o bezvýznamném cíli se nedozvíš nic.
+
+@ Hromadné léčení zranění | zak | 1 akce | 18 m | V, P | okamžité
+Z bodu v dosahu se rozlije vlna léčivé energie. Až šest tvorů v kouli o poloměru 9 m si doplní životy ve výši 3k8 + tvá oprava sesílací vlastnosti. Na nemrtvé a konstrukty nepůsobí. **Na vyšších stupních:** +1k8 za každý stupeň nad 5.
+
+@ Oklamání | ilu | 1 akce | sebe | P | S 1 hodina
+Staneš se [[stav-neviditelny|neviditelným]] a na tvém místě se objeví iluzorní dvojník. Akcí ho můžeš přesouvat a mluvit jeho hlasem; bonusovou akcí můžeš přepnout na jeho smysly. Neviditelnost skončí, když zaútočíš nebo sešleš kouzlo.
+
+@ Úprava paměti | oca | 1 akce | 9 m | V, P | S 1 minuta
+Tvor v dosahu si hodí záchranu na MDR (s výhodou, pokud s ním bojuješ). Při neúspěchu je okouzlený a [[stav-neschopny|neschopný]]. Během trvání můžeš upravit jeho vzpomínky na událost z posledních 24 hodin, trvající nejvýš 10 minut – vymazat ji, změnit podrobnosti nebo vytvořit novou. **Na vyšších stupních:** sáhneš dál do minulosti (6. stupeň 7 dní, 7. stupeň 30 dní, 8. stupeň 1 rok, 9. stupeň kdykoli).
+
+@ Průchod zdí | pre | 1 akce | 9 m | V, P, M (špetka sezamových semínek) | 1 hodina
+V dřevěné, omítkové nebo kamenné stěně či stropu se otevře průchod velký 1,5 m na šířku, 2,4 m na výšku a hluboký až 6 m. Když kouzlo skončí, tvorové v průchodu jsou bezpečně vytlačeni ven.
+
+@ Sférické spoutání | odv | 1 hodina | 18 m | V, P, M (drahokam za 1 000 zl, který se spotřebuje) | 24 hodin
+Pokusíš se spoutat nebešťana, elementála, vílu nebo běsa v dosahu, který si hodí záchranu na CHA. Při neúspěchu ti musí sloužit po dobu kouzla a plnit tvé příkazy. **Na vyšších stupních:** na 6. stupni 10 dní, na 7. stupni 30 dní, na 8. stupni 180 dní, na 9. stupni 1 rok a 1 den.
+
+@ Vzkříšení mrtvého | nek | 1 hodina | dotyk | V, P, M (diamant za 500 zl, který se spotřebuje) | okamžité
+Vrátíš k životu tvora, který zemřel před nejvýš 10 dny, pokud jeho duše chce a může. Vrátí se s 1 životem; nevyléčí nemoci ani nevrátí chybějící části těla. Má −4 ke všem útokům, záchranám a ověřením; postih se po každém dlouhém odpočinku sníží o 1.
+
+@ Převtělení | pre | 1 hodina | dotyk | V, P, M (vzácné oleje za 1 000 zl, které se spotřebují) | okamžité
+Dotkneš se humanoida mrtvého nejvýš 10 dní. Duše dostane nové tělo náhodně určené rasy (hoď k100: elf, trpaslík, člověk, tiefling…). Tvor si pamatuje svůj život, má stejné schopnosti, ale fyzické vlastnosti a rasové rysy získá podle nového těla.
+
+@ Sledování | ves | 10 minut | sebe | V, P, M (ohnisko za 1 000 zl – křišťálová koule, stříbrné zrcadlo nebo nádoba se svěcenou vodou) | S 10 minut
+Vidíš a slyšíš konkrétního tvora na stejné rovině. Cíl si hodí záchranu na MDR, upravenou podle toho, jak dobře ho znáš (−5 až +5) a jaké máš spojení (kus těla, oblečení). Při neúspěchu kolem něj vznikne neviditelný senzor, který se pohybuje s ním. Při úspěchu ho nelze 24 hodin tímto kouzlem sledovat.
+
+@ Zdání | ilu | 1 akce | 9 m | V, P | 8 hodin
+Změníš vzhled libovolného počtu tvorů v dosahu, které vidíš – jak u [[kouzlo-prevlek|Převleku]]. Nechtějící tvor si hodí záchranu na CHA. Iluze neobstojí při fyzickém zkoumání a tvor, který ji akcí zkoumá, ji odhalí ověřením INT ([[dovednosti|Pátrání]]) proti SO kouzla.
+
+@ Telekineze | pre | 1 akce | 18 m | V, P | S 10 minut
+Pohybuješ tvory a předměty myslí. Akcí působíš na tvora (proti tvé sesílací vlastnosti hází ověření SIL; prohraje-li, přesuneš ho až o 9 m a do konce tvého příštího tahu je zadržený), nebo na předmět do 500 kg (přesuneš ho až o 9 m, s jemnou kontrolou jako rukou).
+
+@ Telepatické pouto | ves | 1 akce R | 9 m | V, P, M (dvě vaječné skořápky) | 1 hodina
+Vytvoříš telepatické spojení mezi až osmi ochotnými tvory. Mohou spolu telepaticky komunikovat na jakoukoli vzdálenost na stejné rovině, i když nemají společný jazyk.
+
+@ Teleportační kruh | pri | 1 minuta | 3 m | V, M (vzácné křídy a inkousty za 50 zl, které se spotřebují) | 1 kolo
+Nakreslíš kruh o průměru 3 m, propojený s trvalým teleportačním kruhem, jehož znaky znáš, na stejné rovině. Do konce tvého příštího tahu se otevře portál: kdo do kruhu vstoupí, ocitne se v cílovém kruhu. Sesíláš-li kouzlo rok na stejné místo, vznikne trvalý kruh.
+
+@ Chůze stromy | pri | 1 akce | sebe | V, P | S 1 minuta
+Můžeš vstoupit do živého stromu a vystoupit z jiného stromu stejného druhu do 150 m. Oba stromy musí být alespoň tak velké jako ty. Pohyb stojí 1,5 m. Každým tahem to můžeš udělat jednou.
+
+@ Silová stěna | zak | 1 akce | 36 m | V, P, M (prášek z čirého drahokamu) | S 10 minut
+Vytvoříš neviditelnou stěnu ze síly – plochu až z deseti dílců 3 × 3 m, nebo kopuli či kouli o poloměru až 3 m. Nic jí fyzicky neprojde, je imunní vůči zranění a nelze ji rozptýlit. Zničí ji [[kouzlo-rozpad|Rozpad]]. Zasahuje i do Éterické roviny.
+
+@ Kamenná stěna | zak | 1 akce | 36 m | V, P, M (malý kamenný blok) | S 10 minut
+Vytvoříš nemagickou kamennou stěnu silnou 15 cm z deseti dílců 3 × 3 m (nebo 30 cm silnou z dílců 3 × 6 m). Tvor uvězněný při vzniku může uspět v záchraně na OBR a uskočit. Stěna může tvořit mosty, rampy či hradby; každý dílec má OČ 15 a 30 životů na každých 2,5 cm tloušťky. Udržíš-li soustředění celou dobu, stěna zůstane trvale.
+
+@ Bariéra čepelí | zak | 1 akce | 27 m | V, P | S 10 minut
+Vytvoříš svislou stěnu vířících čepelí až 30 m dlouhou, 6 m vysokou a 1,5 m silnou (nebo prstenec o průměru až 18 m). Poskytuje tříčtvrteční kryt a je těžkým terénem. Tvor, který do ní poprvé v tahu vstoupí nebo v ní začne tah, si hodí záchranu na OBR; při neúspěchu utrpí 6k10 sečného zranění, při úspěchu polovinu.
+
+@ Řetězový blesk | zak | 1 akce | 45 m | V, P, M (kousek srsti, jantar nebo skleněná tyčinka a tři stříbrné jehlice) | okamžité
+Vrhneš blesk na cíl v dosahu, odkud přeskočí až na tři další cíle do 9 m od prvního. Každý cíl si hodí záchranu na OBR; při neúspěchu utrpí 10k8 bleskového zranění, při úspěchu polovinu. **Na vyšších stupních:** jeden skok navíc za každý stupeň nad 6.
+
+@ Kruh smrti | nek | 1 akce | 45 m | V, P, M (prášek z rozdrcené černé perly za 500 zl) | okamžité
+Z bodu v dosahu se rozšíří koule negativní energie o poloměru 18 m. Každý tvor v ní si hodí záchranu na ODL; při neúspěchu utrpí 8k6 nekrotického zranění, při úspěchu polovinu. **Na vyšších stupních:** +2k6 za každý stupeň nad 6.
+
+@ Vyvolání víl | pri | 1 minuta | 27 m | V, P | S 1 hodina
+Vyvoláš vílího tvora s ND 6 nebo nižším, nebo vílího ducha ve zvířecí podobě. Je k tobě přátelský a plní tvé rozkazy. Přerušíš-li soustředění, tvor nezmizí, ale stane se nepřátelským. **Na vyšších stupních:** ND +1 za každý stupeň nad 6.
+
+@ Pojistka | ves | 10 minut | sebe | V, P, M (soška tebe ze slonoviny za 1 500 zl) | 10 dní
+Vybereš kouzlo 5. stupně nebo nižší, které můžeš seslat a které cílí na tebe, a sešleš ho jako součást Pojistky. Určíš podmínku; když nastane, kouzlo se okamžitě sešle na tebe. Najednou můžeš mít jen jednu Pojistku.
+
+@ Vytvoření nemrtvého | nek | 1 minuta | 3 m | V, P, M (hliněná nádoba s hrobovou hlínou, slanou vodou a černé onyxy za 150 zl každý) | okamžité
+Kouzlo lze seslat jen v noci. Až tři mrtvoly středních či malých humanoidů promění v ghúly pod tvou vládou. Bonusovou akcí jim dáváš rozkazy; kontrolu udržíš 24 hodin a prodloužíš ji novým sesláním. **Na vyšších stupních:** na 7. stupni čtyři ghúlové, na 8. pět ghastů či ghúlů, na 9. šest ghastů či ghúlů, nebo dvě mumie.
+
+@ Rozpad | pre | 1 akce | 18 m | V, P, M (magnetovec a špetka prachu) | okamžité
+Na cíl vyšleš tenký zelený paprsek. Tvor si hodí záchranu na OBR; při neúspěchu utrpí 10k6 + 40 silového zranění. Klesne-li tím na 0 životů, rozpadne se na prach (vrátit ho lze jen [[kouzlo-prave-zmrtvychvstani|Pravým zmrtvýchvstáním]] nebo [[kouzlo-prani|Přáním]]). Nekouzelný předmět nebo výtvor magické síly (např. [[kouzlo-silova-stena|Silová stěna]]) do krychle 3 m se rozpadne. **Na vyšších stupních:** +3k6 za každý stupeň nad 6.
+
+@ Zlý pohled | nek | 1 akce | sebe | V, P | S 1 minuta
+Tvé oči zčernají. Akcí (i při seslání) zvolíš tvora do 18 m, který si hodí záchranu na MDR; při neúspěchu na něj působí jeden účinek: *Spánek* (upadne do bezvědomí, dokud ho někdo neprobudí nebo neutrpí zranění), *Panika* (je vyděšený a utíká od tebe) nebo *Nevolnost* (nevýhoda k útokům a ověřením; na konci tahu opakuje záchranu).
+
+@ Nalezení cesty | ves | 1 minuta | sebe | V, P, M (věštecké nástroje za 100 zl a předmět z cílového místa) | S 1 den
+Pojmenuj místo, které znáš, na stejné rovině. Po dobu kouzla víš, kudy k němu vede nejkratší a nejpřímější fyzická cesta, a když se rozhoduješ, kudy jít, víš, která volba je správná.
+
+@ Zkamenění | pre | 1 akce | 18 m | V, P, M (špetka vápna, voda a hlína) | S 1 minuta
+Tvor v dosahu si hodí záchranu na ODL. Při neúspěchu je [[stav-zadrzeny|zadržený]], jak mu tuhne maso. Na konci každého svého tahu záchranu opakuje; tři úspěchy kouzlo ukončí, tři neúspěchy znamenají, že je [[stav-zkameneny|zkamenělý]]. Udržíš-li soustředění celou minutu, je zkamenění trvalé.
+
+@ Zákaz | odv | 10 minut R | dotyk | V, P, M (svěcená voda, kadidlo a rubínový prach za 1 000 zl) | 1 den
+Ochráníš oblast až 3 700 m² proti magickému cestování: nikdo se do ní ani z ní nemůže teleportovat ani tam přecházet mezi rovinami. Navíc zvolíš typy tvorů (nebešťané, elementálové, víly, běsi, nemrtví); takový tvor utrpí 5k10 zářivého nebo nekrotického zranění, když do oblasti poprvé v tahu vstoupí nebo v ní začne tah. Seslání na stejné místo 30 dní v řadě ho učiní trvalým.
+
+@ Mrazivá koule | zak | 1 akce | 90 m | V, P, M (malá křišťálová koule) | okamžité
+Vrhneš kouli mrazivé energie, která v bodě dopadu vybuchne v kouli o poloměru 18 m. Každý tvor v ní si hodí záchranu na ODL; při neúspěchu utrpí 10k6 chladného zranění, při úspěchu polovinu. Zasáhne-li vodu, zamrzne hladina v okruhu 9 m. Kouli můžeš také držet a hodit později (do 1 minuty). **Na vyšších stupních:** +1k6 za každý stupeň nad 6.
+
+@ Sféra nezranitelnosti | odv | 1 akce | sebe (poloměr 3 m) | V, P, M (skleněná nebo křišťálová kulička) | S 1 minuta
+Kolem tebe vznikne nehybná třpytivá bariéra. Žádné kouzlo 5. stupně nebo nižšího seslané zvenčí nemůže působit na tvory a předměty uvnitř. Kouzla seslaná zevnitř fungují normálně. **Na vyšších stupních:** blokuje kouzla o stupeň vyšší za každý stupeň nad 6.
+
+@ Stráže a ochrany | odv | 10 minut | dotyk | V, P, M (hořící kadidlo, síra, olej, provázek s uzlíky, krev umber hulka a stříbrná hůlka za 10 zl) | 24 hodin
+Ochráníš budovu nebo podzemí až 230 m². Chodby se zaplní mlhou, dveře budou zamčené magií, jedny dveře můžeš zakrýt iluzí zdi, schodiště zaplní pavučiny a odbočky zmatou návštěvníky (50% šance, že půjdou jinam). Navíc můžeš vložit tančící světla, magická ústa, páchnoucí oblak, poryv větru nebo sugesci. Seslání rok v řadě je učiní trvalými.
+
+@ Ublížení | nek | 1 akce | 18 m | V, P | okamžité
+Zasadíš tvorovi v dosahu virulentní nemoc. Hodí si záchranu na ODL; při neúspěchu utrpí 14k6 nekrotického zranění, při úspěchu polovinu. Zranění nesníží jeho životy pod 1. Při neúspěchu se mu navíc na 1 hodinu sníží maximum životů o způsobené zranění.
+
+@ Uzdravení | zak | 1 akce | 18 m | V, P | okamžité
+Tvor v dosahu si doplní 70 životů. Kouzlo také ukončí oslepení, hluchotu a jakékoli nemoci. Na nemrtvé a konstrukty nepůsobí. **Na vyšších stupních:** +10 životů za každý stupeň nad 6.
+
+@ Hostina hrdinů | pri | 10 minut | 9 m | V, P, M (pohár s drahokamy za 1 000 zl, který se spotřebuje) | okamžité
+Vytvoříš velkolepou hostinu pro až dvanáct tvorů. Hodování trvá hodinu. Kdo se nají, je vyléčen ze všech nemocí a jedů, stane se imunním vůči jedu a vyděšení a má výhodu na záchrany na MDR. Jeho maximum i aktuální životy se zvýší o 2k10. Účinky trvají 24 hodin.
+
+@ Okamžité přivolání | pri | 1 minuta R | dotyk | V, P, M (safír za 1 000 zl) | dokud není rozptýleno
+Dotkneš se předmětu do 5 kg a označíš ho neviditelnou runou. Rozdrtíš-li pak safír, předmět se okamžitě objeví v tvé ruce, ať je kdekoli na stejné rovině. Drží-li ho jiný tvor, nepřiletí, ale dozvíš se, kdo ho má a zhruba kde.
+
+@ Neodolatelný tanec | oca | 1 akce | 9 m | V | S 1 minuta
+Tvor v dosahu, kterého vidíš, začne komicky tancovat: šoupe nohama a podupává na místě. Tvorové imunní vůči okouzlení nejsou ovlivněni. Tančící tvor musí použít veškerý pohyb na tanec, má nevýhodu na záchrany na OBR a k útokům, ostatní na něj útočí s výhodou. Akcí si může hodit záchranu na MDR; úspěch kouzlo ukončí.
+
+@ Magická nádoba | nek | 1 minuta | sebe | V, P, M (drahokam, křišťál nebo relikvie za 500 zl) | dokud není rozptýleno
+Tvá duše opustí tělo a vstoupí do nádoby. Odtud se můžeš pokusit posednout humanoida do 30 m (záchrana na CHA). Při úspěchu ovládáš jeho tělo a jeho duše je uvězněna v nádobě. Když tělo zemře, vrátíš se do nádoby. Zničením nádoby kouzlo končí.
+
+@ Hromadná sugesce | oca | 1 akce | 18 m | V, M (hadí jazyk a kousek medové plástve) | 24 hodin
+Jako [[kouzlo-sugesce|Sugesce]], ale ovlivníš až dvanáct tvorů v dosahu, kteří tě slyší a rozumí ti. Každý si hodí záchranu na MDR. Soustředění není potřeba. **Na vyšších stupních:** na 7. stupni trvá 10 dní, na 8. stupni 30 dní, na 9. stupni rok a den.
+
+@ Pohyb země | pre | 1 akce | 36 m | V, P, M (železná čepel a sáček hlíny) | S 2 hodiny
+Přetváříš hlínu, písek nebo jíl ve čtverci až 12 m. Každých 10 minut můžeš oblast přetvořit – zvednout či snížit terén, vytvořit nebo zasypat příkop, postavit val. Proměna trvá 10 minut a je pomalá, takže tvorové nejsou zachyceni. Kámen a stavby kouzlo nehne, ale mohou se zřítit.
+
+@ Sférický spojenec | pri | 10 minut | 18 m | V, P | okamžité
+Požádáš o pomoc nadpozemskou bytost. Pošle ti služebníka (nebešťana, elementála nebo běsa), který ti pomůže výměnou za odměnu – peníze, kouzelné předměty nebo službu. Délka a obtížnost úkolu určují cenu; bytost může nesmyslnou žádost odmítnout.
+
+@ Naprogramovaná iluze | ilu | 1 akce | 36 m | V, P, M (kousek rouna a nefritový prach za 25 zl) | dokud není rozptýleno
+Vytvoříš iluzi předmětu, tvora či jevu do krychle 9 m, která se objeví a odehraje své vystoupení (až 5 minut), když nastane podmínka, kterou určíš. Obsahuje i zvuky. Fyzický dotek iluzi prozradí; tvor, který ji akcí zkoumá, ji odhalí ověřením INT ([[dovednosti|Pátrání]]) proti SO kouzla. Po vystoupení se iluze může znovu spustit za 10 minut.
+
+@ Sluneční paprsek | zak | 1 akce | sebe (čára 18 m × 1,5 m) | V, P, M (zvětšovací sklo) | S 1 minuta
+Z ruky ti vyrazí paprsek oslnivého světla. Každý tvor v čáře si hodí záchranu na ODL; při neúspěchu utrpí 6k8 zářivého zranění a je do tvého příštího tahu [[stav-oslepeny|oslepený]], při úspěchu polovinu a oslepen není. Nemrtví a sliznatci mají k záchraně nevýhodu. Každým tahem můžeš akcí vyslat nový paprsek. V ruce ti po dobu kouzla svítí jasné světlo do 9 m.
+
+@ Přesun rostlinami | pri | 1 akce | 3 m | V, P | 1 kolo
+Propojíš velkou živou rostlinu v dosahu s jinou velkou rostlinou na stejné rovině, kterou jsi aspoň jednou viděl nebo se jí dotkl. Ty i další tvorové můžete pohybem 1,5 m vstoupit do první rostliny a vystoupit z druhé.
+
+@ Pravé vidění | ves | 1 akce | dotyk | V, P, M (mast z houbového prachu, šafránu a tuku za 25 zl, která se spotřebuje) | 1 hodina
+Ochotný tvor, kterého se dotkneš, vidí věci takové, jaké jsou. Má do 36 m pravé vidění: vidí v magické i obyčejné tmě, neviditelné tvory a předměty, automaticky odhalí iluze, pozná skutečnou podobu měňavců a vidí do Éterické roviny.
+
+@ Ledová stěna | zak | 1 akce | 36 m | V, P, M (kousek křemene) | S 10 minut
+Vytvoříš ledovou stěnu silnou 30 cm z deseti dílců 3 × 3 m, nebo kopuli či kouli o poloměru až 3 m. Tvorové v ní při vzniku si hodí záchranu na OBR; při neúspěchu 10k6 chladného zranění, při úspěchu polovinu. Každý dílec má OČ 12 a 30 životů; je zranitelný ohněm. Když se dílec rozbije, zůstane po něm mrazivý vzduch: tvor, který jím prochází, si hodí záchranu na ODL a při neúspěchu utrpí 5k6 chladného zranění. **Na vyšších stupních:** zranění +2k6 a mrazivý vzduch +1k6 za každý stupeň nad 6.
+
+@ Trnitá stěna | pri | 1 akce | 36 m | V, P, M (hrst trní) | S 10 minut
+Vytvoříš stěnu trnitého houští až 18 m dlouhou, 3 m vysokou a 1,5 m silnou (nebo kruh). Zakrývá výhled. Tvorové v ní při vzniku si hodí záchranu na OBR; při neúspěchu utrpí 7k8 bodného zranění, při úspěchu polovinu. Pohyb stěnou stojí 1,2 m na každých 30 cm a tvor, který do ní vstoupí nebo v ní skončí tah, si hodí stejnou záchranu (7k8 sečného zranění). **Na vyšších stupních:** +1k8 za každý stupeň nad 6.
+
+@ Chůze větrem | pre | 1 minuta | 9 m | V, P, M (oheň a svěcená voda) | 8 hodin
+Ty a až deset ochotných tvorů v dosahu se proměníte v obláčky mlhy. Máte rychlost létání 90 m a odolnost vůči nekouzelnému zranění. Nemůžete mluvit, útočit ani sesílat kouzla. Proměna zpět (nebo do mlhy) trvá 1 minutu, během níž jste neschopní.
+
+@ Slovo návratu | pri | 1 akce | 1,5 m | V | okamžité
+Ty a až pět ochotných tvorů do 1,5 m se okamžitě teleportujete do svatyně, kterou jsi předem určil. Svatyni musíš zasvětit tak, že na ní kouzlo sešleš; ta musí být místem zasvěceným tvému bohu.
+
+@ Tajemný meč | zak | 1 akce | 18 m | V, P, M (miniaturní platinový meč za 250 zl) | S 1 minuta
+Vytvoříš vznášející se meč ze síly. Při seslání provedeš útok kouzlem na blízko proti cíli do 1,5 m od meče; při zásahu 3k10 silového zranění. Každým dalším tahem ho bonusovou akcí posuneš až o 6 m a útok zopakuješ.
+
+@ Vyvolání nebešťana | pri | 1 minuta | 27 m | V, P | S 1 hodina
+Vyvoláš nebešťana s ND 4 nebo nižším. Je k tobě přátelský, jedná ve vlastní iniciativě a plní tvé rozkazy. **Na vyšších stupních:** na 9. stupni nebešťan s ND 5 nebo nižším.
+
+@ Opožděná ohnivá koule | zak | 1 akce | 45 m | V, P, M (kulička netopýřího trusu a síry) | S 1 minuta
+Z prstu ti vyletí žhnoucí kulička a zastaví se v bodě v dosahu. Když kouzlo skončí (i přerušením soustředění), vybuchne v kouli o poloměru 6 m: záchrana na OBR, 12k6 ohnivého zranění, při úspěchu polovina. Za každý tvůj tah, kdy kouzlo trvá, se zranění zvýší o 1k6. Dotkne-li se kuličky tvor, může ji hodit dál. **Na vyšších stupních:** +1k6 za každý stupeň nad 7.
+
+@ Božské slovo | zak | 1 bonusová akce | 9 m | V | okamžité
+Vyslovíš slovo moci. Každý tvor dle tvé volby v dosahu, který tě slyší, si hodí záchranu na CHA. Při neúspěchu ho zasáhne účinek podle aktuálních životů: 50 a méně – hluchý na 1 minutu; 40 a méně – hluchý a oslepený na 10 minut; 30 a méně – oslepený, hluchý a omráčený na hodinu; 20 a méně – okamžitě zemře. Nebešťané, elementálové, víly a běsi jsou navíc vyhnáni do své roviny.
+
+@ Éteričnost | pre | 1 akce | sebe | V, P | až 8 hodin
+Vstoupíš do pohraničí Éterické roviny. Vidíš a slyšíš do 18 m do své roviny (vše v šedi), pohybuješ se všemi směry a procházíš předměty. Na tvory, kteří nejsou éteričtí, nepůsobíš a oni nepůsobí na tebe. Když kouzlo skončí, vrátíš se. **Na vyšších stupních:** tři tvorové navíc za každý stupeň nad 7.
+
+@ Prst smrti | nek | 1 akce | 18 m | V, P | okamžité
+Na tvora v dosahu vyšleš negativní energii. Hodí si záchranu na ODL; při neúspěchu utrpí 7k8 + 30 nekrotického zranění, při úspěchu polovinu. Humanoid zabitý tímto kouzlem povstane na začátku tvého příštího tahu jako zombie, která tě trvale poslouchá.
+
+@ Ohnivá bouře | zak | 1 akce | 45 m | V, P | okamžité
+Vznikne bouře plamenů z deseti krychlí 3 m, které uspořádáš libovolně (každá sousedí s jinou). Každý tvor v oblasti si hodí záchranu na OBR; při neúspěchu utrpí 7k10 ohnivého zranění, při úspěchu polovinu. Můžeš zvolit, že rostliny v oblasti nebudou zasaženy.
+
+@ Silová klec | zak | 1 akce | 30 m | V, P, M (rubínový prach za 1 500 zl) | 1 hodina
+Vytvoříš nehybnou neviditelnou klec ze síly – mříž (krychle 6 m) nebo pevnou krabici (krychle 3 m). Tvor uvnitř nemůže ven nemagicky; pokusí-li se teleportovat, musí uspět v záchraně na CHA. Kouzlo nelze rozptýlit Rozptýlením magie.
+
+@ Velkolepé sídlo | pri | 1 minuta | 90 m | V, P, M (miniaturní portál ze slonoviny, mramor a stříbrná lžička za 5 zl) | 24 hodin
+Vytvoříš vstup do mimoprostorového sídla – až 50 krychlí 3 m s nábytkem dle tvé volby, jídlem pro sto osob a stovkou průsvitných sluhů. Vstoupit mohou jen tebou určení tvorové. Když kouzlo skončí, vše uvnitř se objeví venku.
+
+@ Tajemná fata morgána | ilu | 10 minut | dohled | V, P | 10 dní
+Krajina až do čtverce 1,6 km vypadá, zní, voní a na dotek působí jako jiný terén. Na rozdíl od halucinačního terénu může iluze měnit i stavby – tvorové mohou chodit po iluzorních mostech, ale skutečný terén se nemění. Tvor s pravým viděním iluzí prohlédne.
+
+@ Přesun sférou | pri | 1 akce | dotyk | V, P, M (rozvidlená kovová tyčka za 250 zl naladěná na rovinu) | okamžité
+Ty a až osm ochotných tvorů, kteří se drží za ruce, se přenesete do jiné roviny existence (na místo, které znáš, nebo blízko). Můžeš kouzlo použít i proti nechtějícímu tvorovi: útok kouzlem na blízko a záchrana na CHA – při neúspěchu je přenesen do náhodného místa zvolené roviny.
+
+@ Duhová sprška | zak | 1 akce | sebe (kužel 18 m) | V, P | okamžité
+Z dlaně vyrazí osm paprsků světla. Každý tvor v kuželu si hodí záchranu na OBR a k8 určí, který paprsek ho zasáhne: červený (ohnivé), oranžový (kyselinové), žlutý (bleskové), zelený (jedové), modrý (chladné) – 10k6 zranění, při úspěchu polovina; indigový – zadržení a postupné zkamenění; fialový – oslepení a přenesení na jinou rovinu; 8 – dva paprsky.
+
+@ Promítnutý obraz | ilu | 1 akce | 800 km | V, P, M (tvá soška za 5 zl) | S 1 den
+Vytvoříš iluzorní kopii sebe na místě, které jsi viděl, na stejné rovině. Vypadá, zní a pohybuje se jako ty. Akcí ji můžeš přesunout a vidět i slyšet jejíma očima a ušima. Fyzický dotek prozradí, že jde o iluzi.
+
+@ Regenerace | pre | 1 minuta | dotyk | V, P, M (modlitební korálky a svěcená voda) | 1 hodina
+Tvor, kterého se dotkneš, si hned doplní 4k8 + 15 životů a po dobu kouzla 1 život na začátku každého svého tahu. Uťaté končetiny mu dorostou za 2 minuty (nebo se přirostou okamžitě, máš-li je).
+
+@ Zmrtvýchvstání | nek | 1 hodina | dotyk | V, P, M (diamant za 1 000 zl, který se spotřebuje) | okamžité
+Vrátíš k životu tvora mrtvého nejvýš 100 let, který nezemřel stářím a jehož duše chce a může. Vrátí se s plnými životy, vyléčený z jedů a nemocí, s obnovenými částmi těla. Má −4 ke všem útokům, záchranám a ověřením; postih se po každém dlouhém odpočinku sníží o 1. Seslání tě vyčerpá: do dlouhého odpočinku máš nevýhodu na útoky, ověření a záchrany.
+
+@ Obrácení gravitace | pre | 1 akce | 30 m | V, P, M (magnetovec a železné piliny) | S 1 minuta
+Ve válci o poloměru 15 m a výšce 30 m se obrátí gravitace. Všichni tvorové a nepřipevněné předměty padají vzhůru až k vrcholu válce, nebo dokud nenarazí na strop. Tvor si může hodit záchranu na OBR, aby se zachytil něčeho pevného. Když kouzlo skončí, vše spadne zpět.
+
+@ Ukrytí | pre | 1 akce | dotyk | V, P, M (prášek z diamantu, smaragdu, rubínu a safíru za 5 000 zl) | dokud není rozptýleno
+Tvor nebo předmět, kterého se dotkneš, je ukryt před věštbou a je neviditelný. Tvor upadne do strnulosti, nestárne a nepotřebuje jídlo, vodu ani vzduch. Můžeš určit podmínku, která kouzlo ukončí.
+
+@ Simulakrum | ilu | 12 hodin | dotyk | V, P, M (sníh nebo led do tvé velikosti, vlasy cíle a rubínový prach za 1 500 zl) | dokud není rozptýleno
+Vytvoříš iluzorní kopii zvířete nebo humanoida, který je v dosahu po celou dobu seslání. Je to přátelský tvor s polovičními životy originálu, bez vybavení, který poslouchá tvé rozkazy. Nemůže si obnovovat pozice kouzel. Vytvoříš-li nové simulakrum, staré zanikne.
+
+@ Symbol | odv | 1 minuta | dotyk | V, P, M (rtuť, fosfor, prášek z diamantu a opálu za 1 000 zl) | dokud není rozptýleno nebo spuštěno
+Vepíšeš na povrch nebo předmět škodlivý glyf, který se spustí podle podmínky. Najde ho ověření INT ([[dovednosti|Pátrání]]) proti SO kouzla. Při spuštění zaplní kouli o poloměru 18 m na 10 minut a zvolíš účinek: smrt, nesvár, strach, beznaděj, šílenství, bolest, spánek nebo omráčení (každý se záchranou).
+
+@ Teleport | pri | 1 akce | 3 m | V | okamžité
+Okamžitě přeneseš sebe a až osm ochotných tvorů (nebo jeden předmět) na místo na stejné rovině. Přesnost závisí na tom, jak dobře cíl znáš: trvalý teleportační kruh je jistý, místo, které dobře znáš, je spolehlivé, popsané místo je riskantní. Při neúspěchu skončíte jinde, nebo utrpíte silové zranění.
+
+@ Zvířecí podoby | pre | 1 akce | 9 m | V, P | S 24 hodin
+Proměníš libovolný počet ochotných tvorů v dosahu ve zvířata velké velikosti nebo menší s ND 4 nebo nižším. Převezmou herní vlastnosti zvířete včetně životů; když klesnou na 0, vrátí se do původní podoby. Akcí můžeš proměnu změnit na jiné zvíře.
+
+@ Antimagické pole | odv | 1 akce | sebe (koule o poloměru 3 m) | V, P, M (špetka železných pilin) | S 1 hodina
+Kolem tebe vznikne koule, v níž nefunguje magie. Kouzla v ní nelze sesílat, kouzelné předměty jsou nekouzelné, vyvolaní tvorové dočasně zmizí, teleportace dovnitř ani ven nefunguje. Účinky z kouzel 9. stupně a božstev nejsou ovlivněny.
+
+@ Antipatie/sympatie | oca | 1 hodina | 18 m | V, P, M (kousek kamence v octu nebo kapka medu) | 10 dní
+Zvolíš tvora nebo předmět a druh tvorů (nebo jednu rasu). *Antipatie:* takoví tvorové pociťují nutkání od cíle utéct (záchrana na MDR, jinak jsou vyděšení). *Sympatie:* takoví tvorové jsou k cíli přitahováni a nechtějí odejít (záchrana na MDR, jinak jsou okouzleni).
+
+@ Klon | nek | 1 hodina | dotyk | V, P, M (diamant za 1 000 zl, krychle masa a nádoba za 2 000 zl) | okamžité
+Vyrostí ti v nádobě netečný dvojník živého tvora. Dospěje za 120 dní. Když originál zemře, jeho duše se přesune do klonu (chce-li to), a ten se probudí s jeho vzpomínkami, schopnostmi a vybavením. Ostatky originálu zůstanou.
+
+@ Ovládání počasí | pre | 10 minut | sebe (okruh 8 km) | V, P, M (kadidlo, hlína a voda) | S 8 hodin
+Převezmeš kontrolu nad počasím do 8 km (musíš být venku). Změníš srážky, teplotu a vítr o jeden stupeň (např. z jasna na zataženo, z bouře na déšť). Změna trvá 1k4 × 10 minut a pak se vyvíjí dál.
+
+@ Polosféra | pri | 1 akce | 18 m | P | 1 hodina
+Na rovné ploše v dosahu se objeví stínové dveře do prázdné místnosti 9 × 9 × 9 m v polosféře. Když kouzlo skončí, dveře zmizí a vše uvnitř tam zůstane. Při dalším seslání se můžeš připojit ke stejné polosféře, nebo ke polosféře jiného sesilatele, kterou znáš.
+
+@ Ovládnutí nestvůry | oca | 1 akce | 18 m | V, P | S 1 hodina
+Jako [[kouzlo-ovladnuti-osoby|Ovládnutí osoby]], ale na jakéhokoli tvora. Cíl si hodí záchranu na MDR (s výhodou, pokud s ním bojuješ); při neúspěchu je okouzlený a plní tvé rozkazy. Pokaždé, když utrpí zranění, záchranu opakuje. **Na vyšších stupních:** na 9. stupni soustředění až 8 hodin.
+
+@ Zemětřesení | zak | 1 minuta | 150 m | V, P, M (špetka hlíny, kámen a hrouda jílu) | S 1 minuta
+V kruhu o poloměru 30 m se otřásá země. Oblast je těžkým terénem; tvorové, kteří se soustředí, si musí hodit záchranu na ODL. Na konci každého tvého tahu si tvorové na zemi hodí záchranu na OBR, jinak upadnou na zem. Mohou se otevřít trhliny, které tvory pohltí, a stavby utrpí 50 drtivého zranění za kolo; zřícené budovy zraňují ty uvnitř.
+
+@ Pomatení mysli | oca | 1 akce | 45 m | V, P, M (hrst hliněných, skleněných či křišťálových kuliček) | okamžité
+Zaútočíš na mysl tvora v dosahu. Utrpí 4k6 psychického zranění a hodí si záchranu na INT. Při neúspěchu klesne jeho INT a CHA na 1: nemůže sesílat kouzla, používat kouzelné předměty, rozumět řeči ani se dorozumívat. Každých 30 dní záchranu opakuje. Vyléčí ho [[kouzlo-vetsi-navraceni|Větší navrácení]], [[kouzlo-uzdraveni|Uzdravení]] nebo [[kouzlo-prani|Přání]].
+
+@ Výmluvnost | pre | 1 akce | sebe | V | 1 hodina
+Když hážeš ověření CHA, můžeš místo hozeného čísla použít 15. Navíc ať řekneš cokoli, magie, která odhaluje lži, ukáže, že mluvíš pravdu.
+
+@ Svatá aura | odv | 1 akce | sebe | V, P, M (relikvie za 1 000 zl) | S 1 minuta
+Z tebe vyzařuje svaté světlo v okruhu 9 m. Tvorové dle tvé volby v něm mají výhodu na všechny záchrany a ostatní na ně útočí s nevýhodou. Běs nebo nemrtvý, který chráněného zasáhne útokem na blízko, si hodí záchranu na ODL, jinak je oslepený, dokud kouzlo neskončí.
+
+@ Žhavý oblak | pri | 1 akce | 45 m | V, P | S 1 minuta
+Vytvoříš kouli kouře a žhavých uhlíků o poloměru 6 m. Oblast je zcela zastřená. Tvor, který do ní poprvé v tahu vstoupí nebo v ní začne tah, si hodí záchranu na OBR; při neúspěchu utrpí 10k8 ohnivého zranění, při úspěchu polovinu. Oblak se každým tvým tahem posune o 3 m směrem, který zvolíš.
+
+@ Bludiště | pri | 1 akce | 18 m | V, P | S 10 minut
+Pošleš tvora v dosahu do labyrintu v polosféře. Akcí se z něj může pokusit najít cestu ověřením INT se SO 20; při úspěchu unikne. Když kouzlo skončí, vrátí se na místo, odkud zmizel. Minotauři a démoni goristro jsou proti tomu imunní.
+
+@ Prázdná mysl | odv | 1 akce | dotyk | V, P | 24 hodin
+Ochotný tvor je imunní vůči psychickému zranění, jakékoli magii, která čte emoce či myšlenky, věštecké magii a okouzlení. Nelze ho najít ani sledovat magií (ani kouzlem [[kouzlo-prani|Přání]]).
+
+@ Mocné slovo omráčení | oca | 1 akce | 18 m | V | okamžité
+Vyslovíš slovo moci, které zahltí mysl tvora v dosahu. Má-li 150 životů nebo méně, je [[stav-omraceny|omráčený]]. Na konci každého svého tahu si hodí záchranu na ODL; úspěch omráčení ukončí.
+
+@ Sluneční výbuch | zak | 1 akce | 45 m | V, P, M (oheň a kousek slunečního kamene) | okamžité
+Z bodu v dosahu se rozprostře oslnivé sluneční světlo v kouli o poloměru 18 m. Každý tvor v ní si hodí záchranu na ODL; při neúspěchu utrpí 12k6 zářivého zranění a je na 1 minutu oslepený, při úspěchu polovinu bez oslepení. Nemrtví a sliznatci mají k záchraně nevýhodu. Oslepený tvor opakuje záchranu na konci každého tahu. Kouzlo rozptýlí magickou tmu.
+
+@ Astrální projekce | nek | 1 hodina | 3 m | V, P, M (pro každého hyacint za 1 000 zl a stříbrná tyčinka za 100 zl) | zvláštní
+Ty a až osm ochotných tvorů v dosahu promítnete svá astrální těla do Astrální roviny. Hmotná těla zůstanou v bezvědomí. Astrální tělo je s hmotným spojeno stříbrnou šňůrou; přetne-li se, zemřeš. Kouzlo skončí, když ho ukončíš, nebo když hmotné tělo či astrální podoba klesne na 0 životů.
+
+@ Předvídavost | ves | 1 minuta | dotyk | V, P, M (kolibří pírko) | 8 hodin
+Ochotný tvor získá omezené vědomí blízké budoucnosti. Nemůže být překvapen a má výhodu k útokům, ověřením a záchranám. Ostatní na něj útočí s nevýhodou.
+
+@ Brána | pri | 1 akce | 18 m | V, P, M (diamant za 5 000 zl) | S 1 minuta
+Otevřeš portál do jiné roviny existence – kruhový otvor o průměru 1,5 až 6 m. Kdo jím projde, ocitne se v cílové rovině. Pokud zavoláš jménem konkrétního tvora v cílové rovině, přenese ho portál k tobě (nemáš ho však pod kontrolou).
+
+@ Uvěznění | odv | 1 minuta | 9 m | V, P, M (pergamen nebo soška cíle a speciální komponenta podle druhu vězení, nejméně 500 zl za úroveň) | dokud není rozptýleno
+Uvězníš tvora v dosahu, který si hodí záchranu na MDR. Při neúspěchu je uvězněn jedním způsobem dle tvé volby: pohřbení hluboko pod zemí, spoutání řetězy, uzavření do polosféry, uvěznění v drahokamu nebo věčný spánek. Nestárne a nepotřebuje jíst. Určíš podmínku, za které se osvobodí.
+
+@ Hromadné uzdravení | zak | 1 akce | 18 m | V, P | okamžité
+Rozdělíš až 700 životů mezi libovolný počet tvorů v dosahu, které vidíš. Uzdravení tvorové jsou také vyléčeni z nemocí a oslepení a hluchoty. Na nemrtvé a konstrukty nepůsobí.
+
+@ Meteorický roj | zak | 1 akce | 1,6 km | V, P | okamžité
+Z nebe spadnou čtyři hořící koule a každá vybuchne v kouli o poloměru 12 m. Každý tvor v oblasti si hodí záchranu na OBR; při neúspěchu utrpí 20k6 ohnivého a 20k6 drtivého zranění, při úspěchu polovinu. Tvor v oblasti více koulí je zasažen jen jednou.
+
+@ Mocné slovo smrti | oca | 1 akce | 18 m | V | okamžité
+Vyslovíš slovo moci, které okamžitě zabije tvora v dosahu, kterého vidíš, pokud má 100 životů nebo méně. Jinak kouzlo nemá účinek.
+
+@ Duhová stěna | odv | 1 akce | 18 m | V, P | 10 minut
+Vytvoříš zářící mnohobarevnou stěnu (až 27 × 9 m) nebo kouli. Tvorové do 6 m, kteří se na ni podívají, si hodí záchranu na ODL, jinak jsou oslepeni. Stěna má sedm vrstev (červená až fialová); každá při průchodu způsobí jiný účinek – ohnivé, kyselinové, bleskové, jedové a chladné zranění 10k6, zkamenění, nebo vyhnání do jiné roviny. Každou vrstvu lze zrušit jen určitým způsobem.
+
+@ Změna tvaru | pre | 1 akce | sebe | V, P, M (nefritový kroužek za 1 500 zl) | S 1 hodina
+Proměníš se v tvora s ND nejvýš rovným tvé úrovni, kterého jsi alespoň jednou viděl (ne konstrukt ani nemrtvý). Převezmeš jeho herní vlastnosti a životy, ale zachováš si svou povahu, INT, MDR, CHA, dovednosti a zdatnosti a můžeš sesílat kouzla. Každým tahem se akcí můžeš proměnit znovu.
+
+@ Bouře pomsty | pri | 1 akce | dohled | V, P | S 1 minuta
+Nad bodem, který vidíš, se vytvoří bouřkový mrak o poloměru 110 m. Tvorové pod ním si hodí záchranu na ODL, jinak utrpí 2k6 hromového zranění a jsou na 5 minut hluší. V dalších kolech bouře postupně sesílá kyselý déšť (4k6 kyselinového zranění), blesky (10k6 bleskového), krupobití (2k6 drtivého) a mrazivý vítr s deštěm; oblast je těžkým terénem a útoky na dálku jsou nemožné.
+
+@ Zastavení času | pre | 1 akce | sebe | V | okamžité
+Zastavíš na okamžik čas pro všechny kromě sebe. Získáš 1k4 + 1 tahů za sebou, během nichž můžeš normálně jednat. Kouzlo skončí, když tvůj čin ovlivní jiného tvora nebo předmět, který nese, nebo když se vzdálíš víc než 300 m od místa seslání.
+
+@ Pravá proměna | pre | 1 akce | 9 m | V, P, M (kapka rtuti, kus arabské gumy a kouř) | S 1 hodina
+Proměníš tvora nebo nekouzelný předmět v jiného tvora, tvora v předmět, nebo předmět v tvora. Nechtějící tvor si hodí záchranu na MDR. Udržíš-li soustředění celou hodinu, proměna je trvalá, dokud není rozptýlena. Nový tvor nesmí mít vyšší ND než původní tvor (nebo jeho úroveň).
+
+@ Pravé zmrtvýchvstání | nek | 1 hodina | dotyk | V, P, M (diamanty za 25 000 zl, které se spotřebují) | okamžité
+Vrátíš k životu tvora mrtvého nejvýš 200 let, který nezemřel stářím. Vrátí se s plnými životy, vyléčen ze všeho a s obnoveným tělem. Nemusíš mít ani jeho tělo – stačí ho jménem jmenovat; pak dostane nové tělo.
+
+@ Přízračný děs | ilu | 1 akce | 36 m | V, P | S 1 minuta
+Vyčaruješ nejhlubší strachy tvorů v kouli o poloměru 9 m. Každý tvor si hodí záchranu na MDR; při neúspěchu je [[stav-vydeseny|vyděšený]]. Na konci každého svého tahu si hodí záchranu znovu; při neúspěchu utrpí 4k10 psychického zranění, při úspěchu kouzlo pro něj skončí.
+
+@ Přání | pri | 1 akce | sebe | V | okamžité
+Nejmocnější kouzlo smrtelníka. Bez rizika můžeš zopakovat účinek libovolného kouzla 8. stupně nebo nižšího (bez komponent), nebo zvolit jeden ze základních účinků: vytvořit předmět do 25 000 zl, až deset tvorů plně uzdravit, dát až deseti tvorům odolnost vůči jednomu druhu zranění, dát jim imunitu vůči jednomu kouzlu, nebo vrátit poslední kolo. O jiném přání rozhoduje PJ a může se zvrtnout. Po seslání pro jiný účel jsi zesláblý a je 33% šance, že kouzlo už nikdy nesešleš.

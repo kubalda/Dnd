@@ -2,6 +2,7 @@ import raw from '../../pravidla-cz.json';
 import ext from 'virtual:kodex-rozsireni';
 import { extractLinks, toPlainText } from './markdown';
 import { normalize } from './text';
+import { SPELL_RULES } from './spellRules';
 
 export interface Rule {
   id: string;
@@ -34,7 +35,11 @@ export const SOURCES: Record<string, string> = {
 };
 
 /** Hesla SRD z pravidla-cz.json, bez rozšíření. */
-export const BASE_RULES: Rule[] = raw as Rule[];
+export const BASE_RULES: Rule[] = (() => {
+  const base = raw as Rule[];
+  const have = new Set(base.map((r) => r.id));
+  return [...base, ...SPELL_RULES.filter((r) => !have.has(r.id))];
+})();
 
 export function mergeRules(base: Rule[], extra: RuleExt[]): Rule[] {
   const out = [...base];
