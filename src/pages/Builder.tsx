@@ -2,12 +2,12 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Hero } from '../components/Hero';
 import { RuleLink, RuleMarkdown } from '../components/Links';
 import {
-  abilityMod, allSkillProficiencies, defaultAssign, derive, emptyAssign, spellLimits, extraSkillCount, fixedSkills, fmtSpeed, isWeaponProficient, newCharacter,
+  abilityMod, allSkillProficiencies, defaultAssign, derive, emptyAssign, finalAbilities, spellLimits, extraSkillCount, fixedSkills, fmtSpeed, isWeaponProficient, newCharacter,
   pointBuyCost, POINT_BUDGET, POINT_COST, racialBonuses, roll4d6, STANDARD_ARRAY, baseAbilities, clampLevel, type AbilityMethod, type Character,
 } from '../lib/character/calc';
 import {
   ABILITIES, ABILITY_INFO, ALIGNMENTS, ARMOR_TYPE_LABEL, ARMORS, BACKGROUND_BY_ID, BACKGROUNDS, CLASS_BY_ID, CLASSES, DRAGON_ANCESTRIES,
-  FIGHTING_STYLES, RACE_BY_ID, RACES, SKILL_BY_ID, SKILLS, SPELL_SUGGESTIONS, WEAPONS, type Ability, type ClassId, type RaceId, type SkillId,
+  FIGHTING_STYLES, RACE_BY_ID, RACES, SKILL_BY_ID, SKILLS, SPELL_SUGGESTIONS, WEAPONS, type Ability, type ArmorType, type ClassId, type RaceId, type SkillId,
 } from '../lib/character/data';
 import { getRule, SOURCES } from '../lib/rules';
 import { levelFeatures, subclassOptions, SUBCLASS_LEVEL } from '../lib/character/progression';
@@ -559,7 +559,8 @@ function StepEquipment({ c, upd }: { c: Character; upd: Upd }) {
     { title: 'Válečné na dálku', filter: (w) => w.cat === 'martial' && w.ranged },
   ];
   const armor = c.armor ? ARMORS.find((a) => a.id === c.armor) : undefined;
-  const armorProf = !armor || cls.armor.includes(armor.type) || !!RACE_BY_ID[c.race].armor?.includes(armor.type);
+  const canWear = (t: ArmorType) => cls.armor.includes(t) || !!RACE_BY_ID[c.race].armor?.includes(t);
+  const armorProf = !armor || canWear(armor.type);
   return (
     <>
       <h2 className="step-title">5 · Výbava</h2>
@@ -571,18 +572,21 @@ function StepEquipment({ c, upd }: { c: Character; upd: Upd }) {
               <select className="input" value={c.armor} onChange={(e) => upd({ armor: e.target.value })}>
                 <option value="">bez zbroje</option>
                 {(['light', 'medium', 'heavy'] as const).map((t) => (
-                  <optgroup key={t} label={`${ARMOR_TYPE_LABEL[t]}${cls.armor.includes(t) ? '' : ' (bez zdatnosti)'}`}>
+                  <optgroup key={t} label={`${ARMOR_TYPE_LABEL[t]}${canWear(t) ? '' : ' – nedostupné (bez zdatnosti)'}`}>
                     {ARMORS.filter((a) => a.type === t).map((a) => (
-                      <option key={a.id} value={a.id}>{a.name} – OČ {a.base}{t === 'light' ? ' + OBR' : t === 'medium' ? ' + OBR (max 2)' : ''}{a.strReq ? `, SIL ${a.strReq}` : ''}</option>
+                      <option key={a.id} value={a.id} disabled={!canWear(t)}>{a.name} – OČ {a.base}{t === 'light' ? ' + OBR' : t === 'medium' ? ' + OBR (max 2)' : ''}{a.strReq ? `, SIL ${a.strReq}` : ''}</option>
                     ))}
                   </optgroup>
                 ))}
               </select>
-              {!armorProf && <small className="warn">{cls.name} není zdatný v této zbroji: nevýhoda na SIL a OBR, nemůže sesílat kouzla.</small>}
+              <small className="muted">Dostupné jen zbroje, ve kterých je postava zdatná: {cls.armorText || 'žádné'}{RACE_BY_ID[c.race].armor?.length ? ` + z rasy ${RACE_BY_ID[c.race].armor!.map((t) => ARMOR_TYPE_LABEL[t]).join(', ')}` : ''}.</small>
+              {!armorProf && <small className="warn">{cls.name} není zdatný v této zbroji – vyber jinou.</small>}
+              {armor?.strReq && !RACE_BY_ID[c.race].ignoresHeavyArmorSpeed && finalAbilities(c).sil < armor.strReq && <small className="warn">Síla {finalAbilities(c).sil} je pod požadavkem {armor.strReq}: rychlost −3 m.</small>}
             </label>
             <label className="field field-check">
-              <input type="checkbox" checked={c.shield} onChange={(e) => upd({ shield: e.target.checked })} /> <span>Štít (+2 OČ)</span>
-              {c.shield && !cls.shields && <small className="warn">Bez zdatnosti ve štítech.</small>}
+              <input type="checkbox" checked={c.shield} disabled={!cls.shields && !c.shield} onChange={(e) => upd({ shield: e.target.checked })} /> <span>Štít (+2 OČ)</span>
+              {!cls.shields && <small className="muted">{cls.name} není zdatný se štíty.</small>}
+              {c.shield && !cls.shields && <small className="warn">Bez zdatnosti ve štítech – odeber štít.</small>}
             </label>
           </div>
           <p className="calc-line">Obranné číslo: <strong>{d.ac}</strong> <span className="muted">({d.acFormula})</span></p>
@@ -697,6 +701,9 @@ function checklist(c: Character): string[] {
     if (nSp > lim.spells) out.push(`Kouzel je víc, než pravidla dovolují: ${nSp}/${lim.spells} (krok 3).`);
     if (c.spells.some((s) => s.level > lim.maxLevel)) out.push(lim.maxLevel ? `Některé kouzlo je vyššího stupně, než na jaký máš pozice (nejvýš ${lim.maxLevel}.) (krok 3).` : 'Na této úrovni ještě nemáš pozice kouzel – odeber kouzla (krok 3).');
   }
+  const arm = c.armor ? ARMORS.find((a) => a.id === c.armor) : undefined;
+  if (arm && !cls.armor.includes(arm.type) && !race.armor?.includes(arm.type)) out.push(`${cls.name} není zdatný ve zbroji ${arm.name.toLowerCase()} (krok 5).`);
+  if (c.shield && !cls.shields) out.push(`${cls.name} není zdatný se štíty (krok 5).`);
   if (c.weapons.length > cls.maxWeapons) out.push(`Zbraní je víc, než dovoluje výchozí výbava: ${c.weapons.length}/${cls.maxWeapons} (krok 5).`);
   if (c.abilityMethod === 'roll' && c.rolls.length < 6) out.push('Hoď vlastnosti (krok 4).');
   if (c.abilityMethod !== 'pointbuy') {
