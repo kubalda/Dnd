@@ -46,3 +46,43 @@ export function subclassOptions(classId: ClassId): SubclassOption[] {
   }
   return out;
 }
+
+export interface FeatureDetail { level: number; name: string; text: string; sub?: boolean }
+
+/** Odrážky „- **N. Název:** popis“ z hesla postupu nebo podtřídy. */
+function bullets(r: Rule | undefined, sub = false): FeatureDetail[] {
+  if (!r) return [];
+  const out: FeatureDetail[] = [];
+  for (const line of r.b.split('\n')) {
+    const m = /^- \*\*(\d+)\.\s*([^:*]+?):\*\*\s*(.*)$/.exec(line.trim());
+    if (m) out.push({ level: +m[1], name: m[2].trim(), text: m[3].trim(), sub });
+  }
+  return out;
+}
+
+const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+
+/**
+ * Schopnosti 2.–level. úrovně s popisem: z tabulky postupu, doplněné o text z odrážek
+ * a o konkrétní schopnosti zvolené podtřídy (místo obecného „Schopnost tradice“ apod.).
+ */
+export function featureDetails(classId: ClassId, subclass: string | undefined, level: number): FeatureDetail[] {
+  const table = levelFeatures(classId, level);
+  const cls = bullets(progressionRule(classId));
+  const sub = subclass && level >= SUBCLASS_LEVEL[classId] ? bullets(getRule(subclass), true) : [];
+  const out: FeatureDetail[] = [];
+  for (let L = 2; L <= level; L++) {
+    const subHere = sub.filter((b) => b.level === L);
+    for (const f of table.filter((t) => t.level === L)) {
+      for (const raw of f.text.split(/,\s*(?![^()]*\))/)) {
+        const name = raw.trim();
+        if (!name) continue;
+        if (subHere.length && /^schopnost\b/i.test(name)) continue;
+        const det = cls.find((b) => b.level === L && norm(b.name) === norm(name.replace(/\[\[[^|\]]*\|?|\]\]/g, '')));
+        out.push({ level: L, name, text: det?.text ?? '' });
+      }
+    }
+    out.push(...subHere);
+  }
+  return out;
+}

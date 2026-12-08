@@ -6,7 +6,7 @@ import {
 } from '../lib/character/data';
 import { href } from '../lib/router';
 import { getRule } from '../lib/rules';
-import { levelFeatures, SUBCLASS_LEVEL } from '../lib/character/progression';
+import { featureDetails, SUBCLASS_LEVEL } from '../lib/character/progression';
 import { fmtMod } from '../lib/text';
 import { useStore } from '../store';
 
@@ -67,7 +67,10 @@ export function features(c: Character): { name: string; text: string }[] {
   if (asiSpent(c)) out.push({ name: 'Zvýšení vlastností', text: ABILITIES.filter((a) => c.asi?.[a]).map((a) => `${ABILITY_INFO[a].short} +${c.asi![a]}`).join(', ') });
   const sub = c.subclass ? getRule(c.subclass) : undefined;
   if (sub && c.level >= SUBCLASS_LEVEL[c.classId]) out.push({ name: `Podtřída: ${sub.t}`, text: '' });
-  for (const f of levelFeatures(c.classId, c.level)) out.push({ name: `${f.level}. úr.`, text: f.text });
+  for (const f of featureDetails(c.classId, c.subclass, c.level)) {
+    if (/^zvýšení hodnot vlastností$/i.test(f.name)) continue; // souhrnně výše
+    out.push({ name: `${f.level}. úr. – ${f.name.replace(/\[\[[^|\]]*\|?|\]\]/g, '')}`, text: f.text });
+  }
   out.push({ name: `Zázemí – ${bg.feature}`, text: '' });
   return out;
 }

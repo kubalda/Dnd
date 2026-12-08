@@ -6,7 +6,7 @@ import {
   finalAbilities, spellLimits, type Character,
 } from '../lib/character/calc';
 import { ABILITIES, ABILITY_INFO, CLASS_BY_ID, FIGHTING_STYLES, SKILL_BY_ID } from '../lib/character/data';
-import { levelFeatures, subclassOptions, SUBCLASS_LEVEL } from '../lib/character/progression';
+import { featureDetails, subclassOptions, SUBCLASS_LEVEL } from '../lib/character/progression';
 import { getRule, SOURCES } from '../lib/rules';
 import { href, navigate } from '../lib/router';
 import { fmtMod } from '../lib/text';
@@ -62,7 +62,7 @@ export function LevelUpPage({ id }: { id: string }) {
   const after = derive(next);
 
   // co se na této úrovni mění
-  const feats = levelFeatures(c.classId, L).filter((f) => f.level === L);
+  const feats = featureDetails(c.classId, c.subclass, L).filter((f) => f.level === L);
   const subs = subclassOptions(c.classId);
   const needSub = subs.length > 0 && L >= SUBCLASS_LEVEL[c.classId] && !orig.subclass;
   const newAsi = asiPoints(next) - asiPoints(orig);
@@ -125,7 +125,7 @@ export function LevelUpPage({ id }: { id: string }) {
             {feats.length > 0 ? (
               <>
                 <h4>Schopnosti {L}. úrovně</h4>
-                <ul className="traits">{feats.map((f) => <li key={f.text}><RuleMarkdown src={f.text} /></li>)}</ul>
+                <ul className="traits">{feats.map((f) => <li key={f.name}><RuleMarkdown src={`**${f.name}**${f.sub ? ' *(podtřída)*' : ''}${f.text ? ': ' + f.text : ''}`} /></li>)}</ul>
                 <p className="muted small">
                   Podrobnosti: <RuleLink id={`${c.classId}-postup`}>postup povolání</RuleLink>
                   {c.subclass && getRule(c.subclass) && <> · <RuleLink id={c.subclass} /></>}
