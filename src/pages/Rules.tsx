@@ -3,6 +3,7 @@ import { Hero } from '../components/Hero';
 import { RuleLink, RuleMarkdown, WorldLink } from '../components/Links';
 import { MentionSnippet } from '../components/Snippet';
 import { SOURCES, BACKLINKS, CATEGORIES, getRule, neighbours, RULES_BY_CATEGORY, type Rule } from '../lib/rules';
+import { groupedItems } from '../lib/items';
 import { href } from '../lib/router';
 import { pickScene } from '../scenes/themes';
 import { useStore } from '../store';
@@ -41,13 +42,16 @@ function RuleIndex({ current }: { current?: Rule }) {
               </button>
               {isOpen && (
                 <ul>
-                  {RULES_BY_CATEGORY[c].map((r) => (
-                    <li key={r.id}>
-                      <a href={href.rule(r.id)} className={current?.id === r.id ? 'current' : ''} aria-current={current?.id === r.id ? 'page' : undefined}>
-                        {r.t}
-                      </a>
-                    </li>
-                  ))}
+                  {(c === 'Předměty' ? groupedItems(RULES_BY_CATEGORY[c]) : [['', RULES_BY_CATEGORY[c]] as [string, Rule[]]]).map(([g, list]) => [
+                    g ? <li key={`g-${g}`} className="index-sub">{g}</li> : null,
+                    ...list.map((r) => (
+                      <li key={r.id}>
+                        <a href={href.rule(r.id)} className={current?.id === r.id ? 'current' : ''} aria-current={current?.id === r.id ? 'page' : undefined}>
+                          {r.t}
+                        </a>
+                      </li>
+                    )),
+                  ])}
                 </ul>
               )}
             </div>

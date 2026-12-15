@@ -1,4 +1,5 @@
 import { normalize } from '../text';
+import { itemByName } from '../items';
 
 /**
  * Hmotnosti běžných věcí v kg (pravidla uvádějí libry; 1 lb ≈ 0,5 kg).
@@ -40,6 +41,8 @@ const KEYS = [...TABLE.keys()].sort((a, b) => b.length - a.length);
 
 /** Odhad hmotnosti 1 kusu podle názvu; neznámá věc = undefined. */
 export function guessWeight(name: string): number | undefined {
+  const cat = itemByName(name);
+  if (cat?.kg != null) return cat.kg;
   const n = normalize(name).replace(/\(.*?\)/g, '').trim();
   if (TABLE.has(n)) return TABLE.get(n);
   const k = KEYS.find((key) => key.length > 2 && n.includes(key));

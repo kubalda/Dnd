@@ -18,6 +18,12 @@ export interface Rule {
   b: string;
   /** zdroj mimo SRD (zkratka knihy), u hesel z rozšíření */
   z?: string;
+  /** předměty z balíčku: druh, cena, hmotnost 1 ks v kg, vzácnost, sladění */
+  druh?: string;
+  cena?: string;
+  kg?: number;
+  vz?: string;
+  sl?: string;
 }
 
 /** Heslo z balíčku rozšíření: stejné id nahradí heslo SRD, nové se zařadí za `po`. */
@@ -123,8 +129,10 @@ export function neighbours(id: string): { prev?: Rule; next?: Rule } {
 const BY_NAME = (() => {
   const m = new Map<string, Rule>();
   for (const r of RULES) {
-    m.set(normalize(r.t), r);
-    for (const en of r.en.split(',')) m.set(normalize(en.trim()), r);
+    // první výskyt vyhrává (např. kouzlo Štít před předmětem Štít)
+    const add = (k: string) => { if (k && !m.has(k)) m.set(k, r); };
+    add(normalize(r.t));
+    for (const en of r.en.split(',')) add(normalize(en.trim()));
   }
   return m;
 })();

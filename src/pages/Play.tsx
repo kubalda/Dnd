@@ -13,6 +13,7 @@ import { RuleMarkdown } from '../components/Links';
 import { useStore } from '../store';
 import { features } from './Sheet';
 import { fmtKg, guessWeight } from '../lib/character/weights';
+import { ITEMS, itemBody, itemByName, itemFacts, searchItems } from '../lib/items';
 
 const SKILL_GROUPS: Ability[] = ['sil', 'obr', 'int', 'mdr', 'cha'];
 
@@ -188,7 +189,8 @@ function ItemRow({ it, p, set }: { it: InventoryItem; p: PlayState; set: (p: Pla
   const [open, setOpen] = useState(false);
   const w = it.worldId ? world.find((e) => e.id === it.worldId) : undefined;
   const worldText = w?.text.replace(/\[\[([^\]|]+\|)?([^\]]+)\]\]/g, '$2').trim();
-  const hasText = !!(it.note?.trim() || worldText);
+  const rule = w ? undefined : it.ruleId ? getRule(it.ruleId) : itemByName(it.name);
+  const hasText = !!(it.note?.trim() || worldText || rule);
   const upd = (patch: Partial<InventoryItem>) => set({ ...p, items: p.items.map((i) => (i.id === it.id ? { ...i, ...patch } : i)) });
   const setQty = (n: number) => (n <= 0 ? set({ ...p, items: p.items.filter((i) => i.id !== it.id) }) : upd({ qty: n }));
   const kg = itemWeight(it);
@@ -198,6 +200,7 @@ function ItemRow({ it, p, set }: { it: InventoryItem; p: PlayState; set: (p: Pla
         <span className="inv-caret">{open ? '▾' : '▸'}</span>
         {w?.name ?? it.name}
         {it.worldId && <span className="chip-tag">ze světa</span>}
+        {rule?.vz && <span className="chip-tag chip-magic">kouzelný</span>}
         {hasText && !open && <span className="inv-has" title="má popisek">✎</span>}
       </button>
       <span className="inv-kg">{kg ? fmtKg(kg * it.qty) : ''}</span>
@@ -206,12 +209,19 @@ function ItemRow({ it, p, set }: { it: InventoryItem; p: PlayState; set: (p: Pla
         <div className="inv-detail">
           {worldText && <p className="pre small">{worldText}</p>}
           {w && <a className="small" href={href.entry(w.id)}>Celý záznam ve světě →</a>}
+          {rule && (
+            <div className="inv-rule">
+              <p className="inv-rule-facts small">{[rule.druh, itemFacts(rule)].filter(Boolean).join(' · ')}{rule.sl ? ` · sladění${rule.sl === 'ano' ? '' : `: ${rule.sl}`}` : ''}</p>
+              <RuleMarkdown src={itemBody(rule)} />
+              <a className="small" href={href.rule(rule.id)}>Heslo v kodexu →</a>
+            </div>
+          )}
           <label className="inv-field">Popisek
             <textarea rows={2} value={it.note ?? ''} placeholder="Např. runy na čepeli, od koho je, kolik nábojů zbývá…" onChange={(e) => upd({ note: e.target.value })} />
           </label>
           <div className="inv-detail-row">
             <label className="inv-field inv-field-s">Hmotnost 1 ks (kg)
-              <input type="number" inputMode="decimal" min={0} step={0.1} value={it.weight ?? guessWeight(it.name) ?? 0} onChange={(e) => upd({ weight: Math.max(0, Number(e.target.value) || 0) })} />
+              <input type="number" inputMode="decimal" min={0} step={0.1} value={it.weight ?? rule?.kg ?? guessWeight(it.name) ?? 0} onChange={(e) => upd({ weight: Math.max(0, Number(e.target.value) || 0) })} />
             </label>
             <button type="button" className="btn" onClick={() => setQty(0)}>Odebrat věc</button>
           </div>
@@ -254,6 +264,16 @@ function InventoryCard({ c, p, set }: { c: Character; p: PlayState; set: (p: Pla
   const worldItems = useMemo(() => world.filter((e) => e.type === 'predmet').sort((a, b) => a.name.localeCompare(b.name, 'cs')), [world]);
   const shown = q ? worldItems.filter((e) => normalize(e.name).includes(normalize(q))) : worldItems;
   const guess = guessWeight(name);
+  const hits = useMemo(() => searchItems(name, 6), [name]);
+  const addRule = (id: string) => {
+    const r = getRule(id);
+    if (!r) return;
+    const extra: Partial<InventoryItem> = { ruleId: r.id };
+    if (note.trim()) extra.note = note.trim();
+    if (kg !== '') extra.weight = Math.max(0, Number(kg) || 0);
+    set(addItem(p, r.t, qty, extra));
+    setName(''); setQty(1); setNote(''); setKg(''); setMore(false);
+  };
   return (
     <section className="panel play-card">
       <h2 className="panel-title">Inventář</h2>
@@ -273,10 +293,22 @@ function InventoryCard({ c, p, set }: { c: Character; p: PlayState; set: (p: Pla
         }}
       >
         <div className="inv-add-row">
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Nový předmět, např. lano (15 m)" aria-label="Název předmětu" />
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder={ITEMS.length ? 'Hledej v kodexu nebo napiš vlastní…' : 'Nový předmět, např. lano (15 m)'} aria-label="Název předmětu" />
           <input type="number" inputMode="numeric" min={1} value={qty} onChange={(e) => setQty(Math.max(1, Number(e.target.value) || 1))} aria-label="Počet" />
           <button className="btn btn-red" disabled={!name.trim()}>Přidat</button>
         </div>
+        {hits.length > 0 && (
+          <ul className="inv-suggest" aria-label="Předměty z kodexu">
+            {hits.map((r) => (
+              <li key={r.id}>
+                <button type="button" onClick={() => addRule(r.id)}>
+                  <span>{r.t}{r.vz && <span className="chip-tag chip-magic">kouzelný</span>}</span>
+                  <small className="muted">{itemFacts(r)}</small>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
         {!more && <button type="button" className="linkish small" onClick={() => setMore(true)}>+ popisek a hmotnost</button>}
         {more && (
           <div className="inv-add-more">

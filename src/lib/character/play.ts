@@ -1,6 +1,7 @@
 import { BACKGROUND_BY_ID, CLASS_BY_ID } from './data';
 import { derive, equipmentList, finalAbilities, type Character } from './calc';
 import { COIN_KG, guessWeight } from './weights';
+import { RULE_BY_ID } from '../rules';
 
 /** Mince v pořadí od nejmenší: měďák, stříbrňák, electrum, zlaťák, platiňák. */
 export const COINS = ['md', 'st', 'el', 'zl', 'pl'] as const;
@@ -19,6 +20,8 @@ export interface InventoryItem {
   weight?: number;
   /** předmět ze světa (záznam typu „předmět“ vytvořený PJ) */
   worldId?: string;
+  /** předmět z katalogu kodexu (id hesla) */
+  ruleId?: string;
 }
 
 /** Proměnlivý stav postavy během hry. */
@@ -119,7 +122,9 @@ export function totalCopper(coins: Record<Coin, number>): number {
 export function addItem(p: PlayState, name: string, qty = 1, extra: Partial<InventoryItem> = {}): PlayState {
   const n = name.trim();
   if (!n) return p;
-  const same = p.items.find((i) => (extra.worldId ? i.worldId === extra.worldId : !i.worldId && i.name === n));
+  const same = p.items.find((i) =>
+    extra.worldId ? i.worldId === extra.worldId : extra.ruleId ? i.ruleId === extra.ruleId && !i.note : !i.worldId && !i.ruleId && i.name === n,
+  );
   if (same) return { ...p, items: p.items.map((i) => (i === same ? { ...i, qty: i.qty + qty } : i)) };
   return { ...p, items: [...p.items, { id: newItemId(), name: n, qty, ...extra }] };
 }
@@ -130,7 +135,7 @@ export function wornCharacter(c: Character, p: PlayState): Character {
 }
 
 export function itemWeight(it: InventoryItem): number {
-  return it.weight ?? guessWeight(it.name) ?? 0;
+  return it.weight ?? (it.ruleId ? RULE_BY_ID.get(it.ruleId)?.kg : undefined) ?? guessWeight(it.name) ?? 0;
 }
 
 export interface Load {
