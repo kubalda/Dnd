@@ -2642,3 +2642,12 @@ mark {
 .inv-head { margin: 6px 0 2px; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-family: var(--font-body); }
 .inv-gear { margin-bottom: 4px; }
 .inv-sep { border: 0; height: 2px; margin: 8px 0 4px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+/* temná malovaná postava */
+.dark-stage { height: auto; aspect-ratio: 2 / 3; max-height: 420px; background: #080605; border-color: #1a120e; }
+.dark-stage::after { content: none; }
+.hero-sprite-stage.dark-stage svg { height: 100%; width: 100%; margin: 0; image-rendering: auto; filter: none; }
+.dark-figure .dark-breath { transform-box: fill-box; transform-origin: 50% 100%; animation: dark-breath 3.4s ease-in-out infinite; }
+@keyframes dark-breath { 50% { transform: scaleY(1.012); } }
+@media (prefers-reduced-motion: reduce) { .dark-figure .dark-breath { animation: none; } }
+.dark-figure.is-down svg { transform: none; filter: grayscale(.9) brightness(.6); }

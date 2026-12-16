@@ -135,7 +135,7 @@ class Canvas {
 /* Povolání a zbraně                                                */
 /* --------------------------------------------------------------- */
 
-type WeaponKind = 'sword' | 'shortsword' | 'greatsword' | 'rapier' | 'axe' | 'greataxe' | 'hammer' | 'mace' | 'club' | 'staff' | 'spear' | 'bow' | 'longbow' | 'crossbow' | 'dagger' | 'sickle' | 'sling' | 'orb' | 'tome' | 'lute' | 'none';
+export type WeaponKind = 'sword' | 'shortsword' | 'greatsword' | 'rapier' | 'axe' | 'greataxe' | 'hammer' | 'mace' | 'club' | 'staff' | 'spear' | 'bow' | 'longbow' | 'crossbow' | 'dagger' | 'sickle' | 'sling' | 'orb' | 'tome' | 'lute' | 'none';
 
 const WEAPON_KIND: Record<string, WeaponKind> = {
   dyka: 'dagger', hul: 'staff', kopi: 'spear', kyj: 'club', 'lehke-kladivo': 'hammer', ostep: 'spear',
@@ -145,7 +145,7 @@ const WEAPON_KIND: Record<string, WeaponKind> = {
   'valecne-kladivo': 'hammer', 'dlouhy-luk': 'longbow', 'rucni-kuse': 'crossbow',
 };
 
-interface ClassStyle {
+export interface ClassStyle {
   cloth: string;
   accent: string;
   trim: string;
@@ -185,8 +185,8 @@ const LEATHER_DK = '#3e2a1c';
 /* Hlavní funkce                                                    */
 /* --------------------------------------------------------------- */
 
-export function buildSprite(c: Character, opts: { armorOn?: boolean; shieldOn?: boolean } = {}): SpriteResult {
-  const cv = new Canvas();
+/** Co z deníku se projeví na vzhledu postavy (sdílí pixelová i malovaná postavička). */
+export function describeHero(c: Character, opts: { armorOn?: boolean; shieldOn?: boolean } = {}) {
   const traits: string[] = [];
   const race = String(c.race);
   const raceInfo = RACE_BY_ID[c.race];
@@ -242,6 +242,14 @@ export function buildSprite(c: Character, opts: { armorOn?: boolean; shieldOn?: 
     }
   }
   if (look.bald) look.hair = null;
+  return { traits, race, raceInfo, cls, armor, shield, weaponId, weapon, isElf, isDwarf, isHalfling, isGnome, isSmall, isOrc, isTief, isDragon, look };
+}
+
+export type HeroLook = ReturnType<typeof describeHero>;
+
+export function buildSprite(c: Character, opts: { armorOn?: boolean; shieldOn?: boolean } = {}): SpriteResult {
+  const cv = new Canvas();
+  const { traits, cls, armor, shield, weapon, isElf, isDwarf, isHalfling, isGnome, isSmall, isOrc, isTief, isDragon, look } = describeHero(c, opts);
   const skin = look.skin;
   const skinDk = shade(skin, -0.22);
 
