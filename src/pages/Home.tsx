@@ -1,6 +1,6 @@
 import { Hero } from '../components/Hero';
 import { SearchBox } from '../components/SearchBox';
-import { RULES, CATEGORIES } from '../lib/rules';
+import { RULES, CATEGORIES, RULES_BY_CATEGORY } from '../lib/rules';
 import { href } from '../lib/router';
 import { WORLD_TYPE_LABEL } from '../lib/world';
 import { useStore } from '../store';
@@ -11,6 +11,7 @@ const QUICK = ['Ohnivá koule', 'Fireball', 'výhoda', 'uchopení', 'hody proti 
 
 export function Home() {
   const { world, characters, loadSampleWorld } = useStore();
+  const customCount = world.filter((e) => e.type === 'bytost' && e.bytost).length;
   const recent = [...world].sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 5);
   return (
     <>
@@ -26,7 +27,7 @@ export function Home() {
         </div>
       </Hero>
       <main className="content">
-        <div className="cards3">
+        <div className="cards4">
           <a className="panel card-link" href={href.rules()}>
             <div className="card-kicker">1 · Pravidla</div>
             <h2>Provázaná pravidla</h2>
@@ -46,6 +47,14 @@ export function Home() {
             <h2>Tvorba postavy</h2>
             <p>Průvodce v sedmi krocích s průběžným výpočtem a deníkem k tisku na A4. {characters.length ? `Uloženo: ${plural(characters.length, 'postava', 'postavy', 'postav')}.` : ''}</p>
             <span className="more">{characters.length ? 'Moje postavy →' : 'Vytvořit postavu →'}</span>
+          </a>
+          <a className="panel card-link card-bestiary" href={href.bestiary()}>
+            <div className="card-kicker">4 · Bestiář</div>
+            <h2>Bestiář bytostí</h2>
+            <p>
+              {(RULES_BY_CATEGORY['Bestiář']?.length ?? 0) + customCount} bytostí se statbloky a ilustracemi, filtry podle typu, nebezpečnosti a knihy. Vlastní bytosti si vytvoříte s výpočtem podle pravidel.
+            </p>
+            <span className="more">Otevřít bestiář →</span>
           </a>
         </div>
 

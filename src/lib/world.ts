@@ -1,7 +1,8 @@
 import { findRule, type Rule } from './rules';
+import type { CreatureDraft } from './creature';
 import { nameWordMatch, normalize, tokenize } from './text';
 
-export type WorldType = 'misto' | 'postava' | 'frakce' | 'predmet' | 'udalost' | 'pribeh' | 'jine';
+export type WorldType = 'misto' | 'postava' | 'frakce' | 'predmet' | 'udalost' | 'pribeh' | 'bytost' | 'jine';
 
 export const WORLD_TYPES: { id: WorldType; label: string; plural: string; icon: string }[] = [
   { id: 'misto', label: 'Místo', plural: 'Místa', icon: '⛰' },
@@ -10,6 +11,7 @@ export const WORLD_TYPES: { id: WorldType; label: string; plural: string; icon: 
   { id: 'predmet', label: 'Předmět', plural: 'Předměty', icon: '⚱' },
   { id: 'udalost', label: 'Událost', plural: 'Události', icon: '✦' },
   { id: 'pribeh', label: 'Příběh / zápis ze sezení', plural: 'Příběhy a zápisy', icon: '✎' },
+  { id: 'bytost', label: 'Bytost', plural: 'Bytosti', icon: '☠' },
   { id: 'jine', label: 'Jiné', plural: 'Jiné', icon: '◇' },
 ];
 export const WORLD_TYPE_LABEL = Object.fromEntries(WORLD_TYPES.map((t) => [t.id, t.label])) as Record<WorldType, string>;
@@ -21,6 +23,8 @@ export interface WorldEntry {
   /** další jména / přezdívky */
   aliases: string[];
   text: string;
+  /** statistiky vlastní bytosti (jen u typu „bytost“) */
+  bytost?: CreatureDraft;
   createdAt: number;
   updatedAt: number;
 }

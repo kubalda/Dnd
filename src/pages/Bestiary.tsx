@@ -6,13 +6,17 @@ import { RULES_BY_CATEGORY, SOURCES, type Rule } from '../lib/rules';
 import { href } from '../lib/router';
 import { normalize } from '../lib/text';
 import { pickScene } from '../scenes/themes';
+import { creatureToMonster } from '../lib/creature';
+import { useStore } from '../store';
 
 const MONSTERS: Rule[] = (RULES_BY_CATEGORY['Bestiář'] ?? []).filter((r) => r.mon);
 const GROUPS = groupedMonsters(MONSTERS).map(([g, l]) => [g, l.length] as const);
 const SOURCE_KEYS = Array.from(new Set(MONSTERS.map((r) => r.z ?? 'SRD'))).sort((a, b) =>
   a === 'SRD' ? -1 : b === 'SRD' ? 1 : (SOURCES[a] ?? a).localeCompare(SOURCES[b] ?? b, 'cs'),
 );
-const SOURCE_LABEL = (k: string) => (k === 'SRD' ? 'Základní pravidla (SRD)' : SOURCES[k] ?? k);
+const SOURCE_LABEL = (k: string) => (k === 'SRD' ? 'Základní pravidla (SRD)' : k === VLASTNI ? 'Vlastní bytosti' : SOURCES[k] ?? k);
+/** zdroj vlastních bytostí ze záznamů světa */
+const VLASTNI = 'VL';
 const CR_STEPS: [number, string][] = (() => {
   const m = new Map<number, string>();
   for (const r of MONSTERS) if (r.mon!.pb > 0) m.set(r.mon!.crn, r.mon!.cr);
@@ -52,6 +56,16 @@ function Thumb({ r }: { r: Rule }) {
 }
 
 export function BestiaryPage() {
+  const { world } = useStore();
+  const custom = useMemo<Rule[]>(
+    () =>
+      world
+        .filter((e) => e.type === 'bytost' && e.bytost)
+        .map((e) => ({ id: e.id, t: e.name, en: e.aliases.join(', '), c: 'Bestiář', k: '', b: '', z: VLASTNI, mon: creatureToMonster(e.bytost!) }) as unknown as Rule),
+    [world],
+  );
+  const all = useMemo(() => [...custom, ...MONSTERS], [custom]);
+  const sources = custom.length ? [VLASTNI, ...SOURCE_KEYS] : SOURCE_KEYS;
   const [f, setF] = useState<Filters>(remembered);
   const [shown, setShown] = useState(rememberedShown);
   useEffect(() => {
@@ -72,12 +86,12 @@ export function BestiaryPage() {
     const lo = f.crMin === '' ? -1 : Number(f.crMin);
     const hi = f.crMax === '' ? Infinity : Number(f.crMax);
     const crFilter = f.crMin !== '' || f.crMax !== '';
-    const out = MONSTERS.filter((r) => {
+    const out = all.filter((r) => {
       const m = r.mon!;
       if (f.group && m.sk !== f.group) return false;
       if (f.source && (r.z ?? 'SRD') !== f.source) return false;
       if (crFilter && (m.pb === 0 || m.crn < lo || m.crn > hi)) return false;
-      if (q && !SEARCH_TEXT.get(r.id)!.includes(q)) return false;
+      if (q && !(SEARCH_TEXT.get(r.id) ?? normalize(`${r.t} ${r.en} ${m.typ}`)).includes(q)) return false;
       return true;
     });
     const byName = (a: Rule, b: Rule) => a.t.localeCompare(b.t, 'cs');
@@ -87,7 +101,7 @@ export function BestiaryPage() {
     else if (f.sort === 'cr') out.sort((a, b) => crOf(a) - crOf(b) || byName(a, b));
     else out.sort((a, b) => (b.mon!.pb === 0 ? -1 : b.mon!.crn) - (a.mon!.pb === 0 ? -1 : a.mon!.crn) || byName(a, b));
     return out;
-  }, [f]);
+  }, [f, all]);
 
   const active = JSON.stringify(f) !== JSON.stringify({ ...EMPTY, sort: f.sort });
 
@@ -97,8 +111,12 @@ export function BestiaryPage() {
         scene={pickScene({ page: 'bestiar' })}
         kicker="Bytosti D&D 5e"
         title="Bestiář"
-        subtitle={`${MONSTERS.length} bytostí: statbloky, ilustrace a odkazy na původní stránky.`}
-      />
+        subtitle={`${all.length} bytostí: statbloky, ilustrace a odkazy na původní stránky.`}
+      >
+        <div className="row-btns">
+          <a className="btn btn-red" href={href.newCreature()}>+ Vytvořit bytost</a>
+        </div>
+      </Hero>
       <main className="content content-plain bestiary">
         <section className="panel bx-filters" aria-label="Filtry bestiáře">
           <label className="bx-field bx-q">
@@ -128,12 +146,12 @@ export function BestiaryPage() {
               {CR_STEPS.map(([n, t]) => <option key={n} value={n}>{t}</option>)}
             </select>
           </label>
-          {SOURCE_KEYS.length > 1 && (
+          {sources.length > 1 && (
             <label className="bx-field">
               <span>Kniha</span>
               <select className="input" value={f.source} onChange={(e) => set('source', e.target.value)}>
                 <option value="">Všechny knihy</option>
-                {SOURCE_KEYS.map((k) => <option key={k} value={k}>{SOURCE_LABEL(k)}</option>)}
+                {sources.map((k) => <option key={k} value={k}>{SOURCE_LABEL(k)}</option>)}
               </select>
             </label>
           )}
@@ -149,7 +167,7 @@ export function BestiaryPage() {
 
         <div className="bx-summary">
           <span>
-            {list.length === MONSTERS.length ? `Všech ${list.length} bytostí` : `Nalezeno ${list.length} z ${MONSTERS.length}`}
+            {list.length === all.length ? `Všech ${list.length} bytostí` : `Nalezeno ${list.length} z ${all.length}`}
           </span>
           {active && (
             <button className="linkish" onClick={() => { setF({ ...EMPTY, sort: f.sort }); setShown(PAGE); }}>
@@ -164,7 +182,7 @@ export function BestiaryPage() {
               const m = r.mon!;
               return (
                 <li key={r.id}>
-                  <a className="bx-card" href={href.rule(r.id)}>
+                  <a className={`bx-card${r.z === VLASTNI ? ' bx-custom' : ''}`} href={r.z === VLASTNI ? href.entry(r.id) : href.rule(r.id)}>
                     <Thumb r={r} />
                     <span className="bx-body">
                       <span className="bx-name">{r.t}</span>
@@ -175,7 +193,7 @@ export function BestiaryPage() {
                           {m.pb === 0 ? 'vyvolaný' : `Neb. ${m.cr}`}
                         </span>
                         {m.pb > 0 && <span className="bx-xp">{m.xp.toLocaleString('cs-CZ')} ZK</span>}
-                        {r.z && <span className="bx-src" title={SOURCES[r.z] ?? r.z}>{r.z}</span>}
+                        {r.z === VLASTNI ? <span className="bx-src bx-own">vlastní</span> : r.z && <span className="bx-src" title={SOURCES[r.z] ?? r.z}>{r.z}</span>}
                       </span>
                     </span>
                   </a>

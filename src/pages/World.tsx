@@ -10,6 +10,9 @@ import { findRule } from '../lib/rules';
 import { pickScene } from '../scenes/themes';
 import { useStore } from '../store';
 import { addItem, getPlay } from '../lib/character/play';
+import { CreatureForm } from '../components/CreatureForm';
+import { EmblemSvg, StatBlock } from '../components/StatBlock';
+import { creatureToMonster, newCreature, type CreatureDraft } from '../lib/creature';
 
 export function sceneForEntry(e: Pick<WorldEntry, 'name' | 'aliases' | 'type' | 'text'>) {
   // u míst rozhoduje i text (řeka, les, město, hrad…), u ostatních typů jen název a typ
@@ -171,12 +174,25 @@ export function WorldEntryView({ id }: { id: string }) {
     <>
       <Hero
         scene={sceneForEntry(entry)}
-        kicker={<><a href={href.world()}>Svět</a> · <a href={href.world(entry.type)}>{WORLD_TYPE_LABEL[entry.type]}</a></>}
+        kicker={entry.bytost ? <><a href={href.bestiary()}>Bestiář</a> · vlastní bytost</> : <><a href={href.world()}>Svět</a> · <a href={href.world(entry.type)}>{WORLD_TYPE_LABEL[entry.type]}</a></>}
         title={entry.name}
         subtitle={entry.aliases.length ? `Též: ${entry.aliases.join(', ')}` : undefined}
       />
       <main className="content entry-layout">
-        <article className="panel article article-world">
+        <article className={`panel article article-world${entry.bytost ? ' article-monster' : ''}`}>
+          {entry.bytost && (() => {
+            const m = creatureToMonster(entry.bytost);
+            return (
+              <div className="sb-wrap">
+                <StatBlock m={m} name={entry.name} />
+                <figure className="sb-portrait sb-emblem" aria-label={`Znak typu: ${m.sk}`}>
+                  <EmblemSvg group={m.sk} />
+                  <strong>{m.sk}</strong>
+                  <figcaption>Vlastní bytost</figcaption>
+                </figure>
+              </div>
+            );
+          })()}
           {entry.text.trim() ? <WorldMarkdown src={entry.text} selfId={entry.id} /> : <p className="muted">Záznam zatím nemá žádný text.</p>}
           <div className="row-btns">
             <a className="btn btn-violet" href={href.editEntry(entry.id)}>Upravit</a>
@@ -233,11 +249,12 @@ export function WorldEntryView({ id }: { id: string }) {
 /* Formulář                                                            */
 /* ------------------------------------------------------------------ */
 
-export function WorldEditor({ id, presetName }: { id?: string; presetName?: string }) {
+export function WorldEditor({ id, presetName, presetType }: { id?: string; presetName?: string; presetType?: string }) {
   const { world, saveEntry, ready } = useStore();
   const existing = id ? world.find((e) => e.id === id) : undefined;
   const [name, setName] = useState(existing?.name ?? presetName ?? '');
-  const [type, setType] = useState<WorldType>(existing?.type ?? 'misto');
+  const [type, setType] = useState<WorldType>(existing?.type ?? (WORLD_TYPES.some((t) => t.id === presetType) ? (presetType as WorldType) : 'misto'));
+  const [creature, setCreature] = useState<CreatureDraft>(() => existing?.bytost ?? newCreature());
   const [aliases, setAliases] = useState(existing?.aliases.join(', ') ?? '');
   const [text, setText] = useState(existing?.text ?? '');
   const [preview, setPreview] = useState(false);
@@ -251,11 +268,12 @@ export function WorldEditor({ id, presetName }: { id?: string; presetName?: stri
       setType(existing.type);
       setAliases(existing.aliases.join(', '));
       setText(existing.text);
+      setCreature(existing.bytost ?? newCreature());
     }
   }, [existing]);
   useEffect(() => {
-    document.title = `${existing ? 'Upravit' : 'Nový'} záznam – Kodex`;
-  }, [existing]);
+    document.title = `${existing ? 'Upravit' : type === 'bytost' ? 'Nová bytost' : 'Nový záznam'}${existing ? ' záznam' : ''} – Kodex`;
+  }, [existing, type]);
 
   if (id && !existing && ready) {
     return (
@@ -279,6 +297,7 @@ export function WorldEditor({ id, presetName }: { id?: string; presetName?: stri
       type,
       aliases: aliasList,
       text,
+      ...(type === 'bytost' ? { bytost: creature } : {}),
       createdAt: existing?.createdAt ?? now,
       updatedAt: now,
     };
@@ -299,7 +318,11 @@ export function WorldEditor({ id, presetName }: { id?: string; presetName?: stri
 
   return (
     <>
-      <Hero scene={sceneForEntry(draft)} kicker={<a href={href.world()}>Svět</a>} title={existing ? `Upravit: ${existing.name}` : name.trim() ? `Nový záznam: ${name}` : 'Nový záznam'} />
+      <Hero
+        scene={sceneForEntry(draft)}
+        kicker={type === 'bytost' ? <><a href={href.bestiary()}>Bestiář</a> · vlastní bytost</> : <a href={href.world()}>Svět</a>}
+        title={existing ? `Upravit: ${existing.name}` : type === 'bytost' ? (name.trim() ? `Nová bytost: ${name}` : 'Nová bytost') : name.trim() ? `Nový záznam: ${name}` : 'Nový záznam'}
+      />
       <main className="content">
         <form
           className="panel form"
@@ -311,7 +334,7 @@ export function WorldEditor({ id, presetName }: { id?: string; presetName?: stri
           <div className="form-grid">
             <label className="field">
               <span>Název *</span>
-              <input className="input" value={name} onChange={(e) => setName(e.target.value)} required autoFocus={!existing} placeholder="např. Vranov" />
+              <input className="input" value={name} onChange={(e) => setName(e.target.value)} required autoFocus={!existing} placeholder={type === 'bytost' ? 'např. Bažinný škrkal' : 'např. Vranov'} />
               {dupWarn && <small className="warn">Záznam s tímto jménem už existuje: <a href={href.entry(dup!.id)}>{dup!.name}</a></small>}
             </label>
             <label className="field">
@@ -327,9 +350,23 @@ export function WorldEditor({ id, presetName }: { id?: string; presetName?: stri
               <input className="input" value={aliases} onChange={(e) => setAliases(e.target.value)} placeholder="např. Vraní město, Hnízdo" />
             </label>
           </div>
+          {type === 'bytost' && (
+            <CreatureForm
+              value={creature}
+              onChange={setCreature}
+              name={name}
+              onInsert={(line) => {
+                setPreview(false);
+                setText((t) => {
+                  const base = t.trimEnd();
+                  return base.includes('### Akce') ? `${base}\n\n${line}\n` : `${base ? base + '\n\n' : ''}### Akce\n\n${line}\n`;
+                });
+              }}
+            />
+          )}
           <div className="field">
             <div className="field-head">
-              <span>Text</span>
+              <span>{type === 'bytost' ? 'Zvláštní schopnosti, akce a popis' : 'Text'}</span>
               <div className="seg" role="tablist">
                 <button type="button" role="tab" aria-selected={!preview} className={!preview ? 'on' : ''} onClick={() => setPreview(false)}>Psát</button>
                 <button type="button" role="tab" aria-selected={preview} className={preview ? 'on' : ''} onClick={() => setPreview(true)}>Náhled</button>
@@ -338,7 +375,7 @@ export function WorldEditor({ id, presetName }: { id?: string; presetName?: stri
             {preview ? (
               <div className="preview-box">{text.trim() ? <WorldMarkdown src={text} selfId={existing?.id ?? '__draft__'} /> : <p className="muted">Nic k zobrazení.</p>}</div>
             ) : (
-              <textarea className="input textarea" rows={14} value={text} onChange={(e) => setText(e.target.value)} placeholder={'Popis, historie, poznámky…\n\nOdkazy: [[Název záznamu]], [[Ohnivá koule]] nebo [[Název|vlastní text]].'} />
+              <textarea className="input textarea" rows={14} value={text} onChange={(e) => setText(e.target.value)} placeholder={type === 'bytost' ? '**Ostré smysly.** Bytost má výhodu na ověření Moudrosti (Vnímání) založená na čichu.\n\n### Akce\n\nÚtoky vložíte pomocníkem výše.' : 'Popis, historie, poznámky…\n\nOdkazy: [[Název záznamu]], [[Ohnivá koule]] nebo [[Název|vlastní text]].'} />
             )}
             <details className="help">
               <summary>Jak psát odkazy a formátování</summary>
@@ -353,7 +390,7 @@ export function WorldEditor({ id, presetName }: { id?: string; presetName?: stri
           </div>
           <div className="row-btns">
             <button className="btn btn-violet" type="submit" disabled={!name.trim()}>Uložit</button>
-            <a className="btn" href={existing ? href.entry(existing.id) : href.world()}>Zrušit</a>
+            <a className="btn" href={existing ? href.entry(existing.id) : type === 'bytost' ? href.bestiary() : href.world()}>Zrušit</a>
           </div>
         </form>
       </main>

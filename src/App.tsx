@@ -29,7 +29,7 @@ export function App() {
   else if (a === 'bestiar') page = b ? <RulesPage id={b} /> : <BestiaryPage />;
   else if (a === 'svet') {
     if (!b) page = <WorldList typeFilter={route.query.get('typ')} />;
-    else if (b === 'novy') page = <WorldEditor key={'new-' + (route.query.get('nazev') ?? '')} presetName={route.query.get('nazev') ?? ''} />;
+    else if (b === 'novy') page = <WorldEditor key={'new-' + route.raw} presetName={route.query.get('nazev') ?? ''} presetType={route.query.get('typ') ?? undefined} />;
     else if (c === 'upravit') page = ready ? <WorldEditor key={'edit-' + b} id={b} /> : null;
     else page = <WorldEntryView id={b} />;
   } else if (a === 'hledat') {

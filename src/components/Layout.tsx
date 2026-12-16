@@ -3,6 +3,7 @@ import { Logo } from './Logo';
 import { SearchBox } from './SearchBox';
 import { href, type Route } from '../lib/router';
 import { EXTENDED } from '../lib/rules';
+import { useStore } from '../store';
 
 const NAV = [
   { to: href.rules(), label: 'Pravidla', key: 'pravidla' },
@@ -13,7 +14,12 @@ const NAV = [
 
 export function Layout({ route, children }: { route: Route; children: ReactNode }) {
   const [menu, setMenu] = useState(false);
-  const section = route.path[0] === 'pravidla' && route.path[1]?.startsWith('bytost-') ? 'bestiar' : route.path[0] ?? '';
+  const { world } = useStore();
+  const [p0, p1] = route.path;
+  const isCreature =
+    (p0 === 'pravidla' && p1?.startsWith('bytost-')) ||
+    (p0 === 'svet' && (p1 === 'novy' ? route.query.get('typ') === 'bytost' : !!p1 && world.some((e) => e.id === p1 && e.type === 'bytost')));
+  const section = isCreature ? 'bestiar' : p0 ?? '';
   const q = section === 'hledat' ? route.query.get('q') ?? '' : '';
   useEffect(() => setMenu(false), [route.raw]);
   return (

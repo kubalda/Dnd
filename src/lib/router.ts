@@ -45,7 +45,11 @@ export const href = {
   world: (type?: string) => (type ? `#/svet?typ=${type}` : '#/svet'),
   entry: (id: string) => `#/svet/${encodeURIComponent(id)}`,
   editEntry: (id: string) => `#/svet/${encodeURIComponent(id)}/upravit`,
-  newEntry: (name?: string) => (name ? `#/svet/novy?nazev=${encodeURIComponent(name)}` : '#/svet/novy'),
+  newEntry: (name?: string, type?: string) => {
+    const q = [name ? `nazev=${encodeURIComponent(name)}` : '', type ? `typ=${type}` : ''].filter(Boolean).join('&');
+    return q ? `#/svet/novy?${q}` : '#/svet/novy';
+  },
+  newCreature: () => '#/svet/novy?typ=bytost',
   search: (q: string, f?: string) => `#/hledat?q=${encodeURIComponent(q)}${f && f !== 'vse' ? `&f=${f}` : ''}`,
   characters: () => '#/postavy',
   newCharacter: () => '#/postavy/nova',

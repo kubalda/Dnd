@@ -100,6 +100,7 @@ export const THEME_TABLE: ThemeRow[] = [
   { kind: 'worldType', ids: ['predmet'], scene: 'forge' },
   { kind: 'worldType', ids: ['udalost'], scene: 'battle' },
   { kind: 'worldType', ids: ['pribeh'], scene: 'campfire' },
+  { kind: 'worldType', ids: ['bytost'], scene: 'swamp' },
   { kind: 'worldType', ids: ['jine'], scene: 'swamp' },
 
   // --- kategorie pravidel ---
