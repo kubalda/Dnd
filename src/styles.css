@@ -2643,11 +2643,11 @@ mark {
 .inv-gear { margin-bottom: 4px; }
 .inv-sep { border: 0; height: 2px; margin: 8px 0 4px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
 
-/* temná malovaná postava */
-.dark-stage { height: auto; aspect-ratio: 2 / 3; max-height: 420px; background: #080605; border-color: #1a120e; }
-.dark-stage::after { content: none; }
-.hero-sprite-stage.dark-stage svg { height: 100%; width: 100%; margin: 0; image-rendering: auto; filter: none; }
-.dark-figure .dark-breath { transform-box: fill-box; transform-origin: 50% 100%; animation: dark-breath 3.4s ease-in-out infinite; }
-@keyframes dark-breath { 50% { transform: scaleY(1.012); } }
-@media (prefers-reduced-motion: reduce) { .dark-figure .dark-breath { animation: none; } }
-.dark-figure.is-down svg { transform: none; filter: grayscale(.9) brightness(.6); }
+/* skládací malovaná postava */
+.painted-stage { height: auto; aspect-ratio: 200 / 330; max-height: 440px; background: #100c09; border-color: #2a2018; }
+.painted-stage::after { content: none; }
+.hero-sprite-stage.painted-stage svg { height: 100%; width: 100%; margin: 0; image-rendering: auto; filter: none; }
+.painted-figure .paint-breath { transform-box: fill-box; transform-origin: 50% 100%; animation: paint-breath 3.6s ease-in-out infinite; }
+@keyframes paint-breath { 50% { transform: scaleY(1.008); } }
+@media (prefers-reduced-motion: reduce) { .painted-figure .paint-breath { animation: none; } }
+.painted-figure.is-down svg { transform: none; filter: grayscale(.85) brightness(.6); }
