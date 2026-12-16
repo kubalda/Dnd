@@ -83,12 +83,20 @@ const EMBLEM: Record<string, ReactElement> = {
   Slizy: <path d="M32 6c8 14 20 24 20 36 0 9-9 16-20 16S12 51 12 42c0-12 12-22 20-36z" />,
 };
 
-function TypeEmblem({ m }: { m: MonsterInfo }) {
+function TypeEmblem({ m, blocked }: { m: MonsterInfo; blocked?: boolean }) {
   return (
     <figure className="sb-portrait sb-emblem" aria-label={`Znak typu: ${m.sk}`}>
       <svg viewBox="0 0 64 64" aria-hidden="true">{EMBLEM[m.sk] ?? EMBLEM.Zrůdy}</svg>
       <strong>{m.sk}</strong>
-      <figcaption>aidedd.org pro tuto bytost ilustraci nemá</figcaption>
+      <figcaption>
+        {blocked && m.vo && m.obr ? (
+          <a href={aideddUrl(m.vo)} target="_blank" rel="noopener noreferrer">
+            Ilustraci tu nejde načíst, zobrazit na aidedd.org ↗
+          </a>
+        ) : (
+          'aidedd.org pro tuto bytost ilustraci nemá'
+        )}
+      </figcaption>
     </figure>
   );
 }
@@ -97,7 +105,7 @@ function TypeEmblem({ m }: { m: MonsterInfo }) {
  *  Bez ilustrace (nebo když se nenačte) se ukáže znak typu bytosti. */
 export function MonsterPortrait({ m, name }: { m: MonsterInfo; name: string }) {
   const [failed, setFailed] = useState(false);
-  if (!m.vo || !m.obr || failed) return <TypeEmblem m={m} />;
+  if (!m.vo || !m.obr || failed) return <TypeEmblem m={m} blocked={failed} />;
   return (
     <figure className="sb-portrait">
       <a href={aideddUrl(m.vo)} target="_blank" rel="noopener noreferrer" title="Otevřít původní statblok na aidedd.org">
