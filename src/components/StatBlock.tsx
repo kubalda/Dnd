@@ -111,7 +111,7 @@ export function MonsterPortrait({ m, name }: { m: MonsterInfo; name: string }) {
       <a href={aideddUrl(m.vo)} target="_blank" rel="noopener noreferrer" title="Otevřít původní statblok na aidedd.org">
         <img src={aideddImage(m.obr)} alt={`Ilustrace: ${name}`} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
       </a>
-      <figcaption>Ilustrace © Wizards of the Coast, zobrazeno z aidedd.org</figcaption>
+      <figcaption>Ilustrace © Wizards of the Coast, zdroj aidedd.org</figcaption>
     </figure>
   );
 }

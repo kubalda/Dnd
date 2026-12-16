@@ -38,7 +38,12 @@ export function abilityMod(score: number): string {
   return m >= 0 ? `+${m}` : `−${-m}`;
 }
 
+/** Soukromá sestavení mohou přibalit vlastní kopie ilustrací (mapa název → adresa v globální proměnné). */
+const LOCAL_IMAGES: Record<string, string> =
+  (globalThis as { __KODEX_OBRAZKY?: Record<string, string> }).__KODEX_OBRAZKY ?? {};
+
 export function aideddImage(vo: string): string {
+  if (LOCAL_IMAGES[vo]) return LOCAL_IMAGES[vo];
   return `https://www.aidedd.org/dnd/images/${encodeURIComponent(vo)}.jpg`;
 }
 
