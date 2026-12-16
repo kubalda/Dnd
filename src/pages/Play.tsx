@@ -11,6 +11,7 @@ import { getRule } from '../lib/rules';
 import { fmtMod, normalize } from '../lib/text';
 import { RuleMarkdown } from '../components/Links';
 import { useStore } from '../store';
+import { HeroSprite } from '../components/HeroSprite';
 import { features } from './Sheet';
 import { fmtKg, guessWeight } from '../lib/character/weights';
 import { ITEMS, itemBody, itemByName, itemFacts, searchItems } from '../lib/items';
@@ -417,6 +418,14 @@ export function PlayPage({ id }: { id: string }) {
 
       <div className="play-grid">
         <div className="play-col">
+          <section className={`panel play-card figure-card${p.hideFigure ? ' is-off' : ''}`}>
+            <h2 className="panel-title">
+              <button type="button" className="play-toggle" aria-expanded={!p.hideFigure} onClick={() => set({ ...p, hideFigure: !p.hideFigure })}>
+                Ukázka postavy <span>{p.hideFigure ? 'zapnout ▾' : 'vypnout ▴'}</span>
+              </button>
+            </h2>
+            {!p.hideFigure && <HeroSprite c={c} armorOn={!p.armorOff} shieldOn={!p.shieldOff} down={p.hp === 0} />}
+          </section>
           <section className="panel play-card">
             <h2 className="panel-title">Vlastnosti</h2>
             <div className="play-abilities">

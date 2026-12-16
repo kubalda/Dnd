@@ -531,7 +531,7 @@ export const CLASSES: ClassDef[] = [
     priority: ['sil', 'cha', 'odl', 'mdr', 'obr', 'int'],
   },
   {
-    id: 'tulak', name: 'Rogue', ruleId: 'povolani-tulak', hitDie: 8, maxWeapons: 3, saves: ['obr', 'int'], primary: 'OBR',
+    id: 'tulak', name: 'Tulák', ruleId: 'povolani-tulak', hitDie: 8, maxWeapons: 3, saves: ['obr', 'int'], primary: 'OBR',
     armor: ['light'], shields: false, weapons: [SIMPLE, 'rucni-kuse', 'dlouhy-mec', 'rapir', 'kratky-mec'],
     armorText: 'lehké', weaponsText: 'jednoduché, ruční kuše, dlouhý meč, rapír, krátký meč', tools: 'zlodějské náčiní',
     skillCount: 4, skillList: ['akrobacie', 'atletika', 'klamani', 'vhled', 'zastrasovani', 'patrani', 'vnimani', 'vystupovani', 'presvedcovani', 'sikovnost-rukou', 'nenapadnost'],

@@ -2618,3 +2618,22 @@ mark {
   .cf-abilities { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cf-wide { grid-column: 1 / -1; }
 }
+
+/* Ukázka postavy (pixelová postavička) */
+.figure-card .play-toggle span { font-size: .72rem; font-weight: 700; color: var(--ink-3); text-transform: none; letter-spacing: 0; }
+.figure-card.is-off { padding-bottom: 6px; }
+.hero-sprite { margin: 0; display: grid; gap: 8px; }
+.hero-sprite-stage {
+  position: relative; display: grid; place-items: center; height: 250px; border-radius: 10px; overflow: hidden;
+  border: 2px solid #2a1d3a;
+  background:
+    radial-gradient(ellipse at 50% 88%, rgba(255,255,255,.28), transparent 45%),
+    repeating-conic-gradient(from 0deg at 50% 60%, rgba(255,255,255,.10) 0 6deg, transparent 6deg 16deg),
+    linear-gradient(160deg, #3b2a7a 0%, #8a2f8f 45%, #d0457a 75%, #f0a04a 100%);
+}
+.hero-sprite-stage::after { content: ''; position: absolute; inset: auto 0 0; height: 34px; background: repeating-linear-gradient(90deg, #4a3a5a 0 16px, #3e3050 16px 32px); border-top: 2px solid #2a1d3a; }
+.hero-sprite-stage svg { position: relative; z-index: 1; height: 236px; width: auto; image-rendering: pixelated; filter: drop-shadow(0 3px 0 rgba(0,0,0,.25)); margin-top: 6px; }
+.hero-sprite.is-down svg { filter: grayscale(.85) brightness(.8); transform: rotate(-90deg) translateX(-30px); }
+.hero-sprite figcaption { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.hero-sprite figcaption span { font-size: .72rem; padding: 1px 8px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--ink-2); }
+@media print { .figure-card { display: none; } }

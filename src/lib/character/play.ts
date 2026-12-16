@@ -41,6 +41,8 @@ export interface PlayState {
   armorOff?: boolean;
   /** štít je odložený */
   shieldOff?: boolean;
+  /** skrytá ukázka postavičky v herním deníku */
+  hideFigure?: boolean;
 }
 
 export function newItemId(): string {
