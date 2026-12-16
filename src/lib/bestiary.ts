@@ -20,7 +20,7 @@ export interface MonsterInfo {
   cr: string;
   crn: number;
   xp: number;
-  /** zdatnostní bonus */
+  /** zdatnostní bonus; 0 = vyvolaný tvor, platí bonus vyvolávajícího */
   pb: number;
   /** identifikátor stránky na aidedd.org */
   vo?: string;

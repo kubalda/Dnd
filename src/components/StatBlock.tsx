@@ -15,10 +15,10 @@ export function StatBlock({ m, name }: { m: MonsterInfo; name: string }) {
     <section className="statblock" aria-label={`Statistiky: ${name}`}>
       <div className="sb-top">
         <p className="sb-type">{m.typ}</p>
-        <div className="sb-cr" title={`Zdatnostní bonus +${m.pb}`}>
+        <div className="sb-cr" title={m.pb ? `Zdatnostní bonus +${m.pb}` : 'Vyvolaný tvor: zdatnostní bonus vyvolávajícího'}>
           <span className="sb-cr-label">Nebezpečnost</span>
           <strong>{m.cr}</strong>
-          <span className="sb-cr-xp">{m.xp.toLocaleString('cs-CZ')} ZK</span>
+          {m.pb > 0 && <span className="sb-cr-xp">{m.xp.toLocaleString('cs-CZ')} ZK</span>}
         </div>
       </div>
       <div className="sb-vitals">
@@ -53,7 +53,7 @@ export function StatBlock({ m, name }: { m: MonsterInfo; name: string }) {
         ))}
         <div className="sb-row">
           <dt>Zdatnostní bonus</dt>
-          <dd>+{m.pb}</dd>
+          <dd>{m.pb ? `+${m.pb}` : 'stejný jako u vyvolávajícího (ZB)'}</dd>
         </div>
       </dl>
       {m.vo && (

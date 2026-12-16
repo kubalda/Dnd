@@ -42,6 +42,11 @@ export const SOURCES: Record<string, string> = {
   MP: 'Dobrodruhův průvodce Mečovým pobřežím',
   DT: 'Divutepec',
   MM: 'Bestiář (Monster Manual)',
+  MV: 'Mordenkainenovy příšery multivesmíru',
+  FD: 'Fizbanova pokladnice draků',
+  GG: 'Sláva obrů',
+  DG: 'Průvodce Pána jeskyně',
+  DB: 'Dobrodružství',
 };
 
 /** Hesla SRD z pravidla-cz.json, bez rozšíření. */
