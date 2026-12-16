@@ -359,10 +359,10 @@ export function buildSprite(c: Character, opts: { armorOn?: boolean; shieldOn?: 
     } else {
       cv.dots(kx, kneeY, lw, 1, shade(pants, -0.25));
     }
-    // boty vytočené ven (půlčík bos, s chlupatými nárty)
+    // boty špičkami dopředu (půlčík bos, s chlupatými nárty)
     cv.part = name + 'b';
     const ax = ankleX - Math.floor((lw - 1) / 2);
-    const bx = dir < 0 ? ax - 2 : ax;
+    const bx = ax - 1; // špičky dopředu
     if (isHalfling && !heavy) {
       cv.rect(ax, FOOT - 2, lw, 1, skin);
       cv.rect(bx, FOOT - 1, lw + 2, 1, skin);
@@ -519,11 +519,12 @@ export function buildSprite(c: Character, opts: { armorOn?: boolean; shieldOn?: 
   cv.clear(hl, headTop); cv.clear(hr, headTop); cv.clear(hl, headBot); cv.clear(hr, headBot);
   if (isOrc) { cv.rect(hl - 1, eyeY + 1, HW + 2, 2, skin); }
   // světlo zleva: pravá tvář ve stínu
-  cv.dots(hr - 1, headTop + 1, 2, 5, shade(skin, -0.18));
+  cv.dots(hr, headTop + 1, 1, 5, shade(skin, -0.12));
   const brow = look.hair ? shade(look.hair, -0.15) : skinDk;
   for (const dx of [1, 2]) { cv.dot(hl + dx, eyeY - 1, isOrc ? shade(skin, -0.4) : brow); cv.dot(mir(dx), eyeY - 1, isOrc ? shade(skin, -0.4) : brow); }
-  cv.dot(hl + 2, eyeY, look.eyes); cv.dot(mir(2), eyeY, shade(look.eyes, -0.15));
-  cv.dot(hl + 1, eyeY, '#f2ece0'); cv.dot(mir(1), eyeY, shade('#f2ece0', -0.2));
+  // oči hledí přímo dopředu: bělmo na vnější straně, zornice blíž ke středu
+  cv.dot(hl + 2, eyeY, look.eyes); cv.dot(mir(2), eyeY, look.eyes);
+  cv.dot(hl + 1, eyeY, '#f2ece0'); cv.dot(mir(1), eyeY, '#f2ece0');
   cv.dot(hl + 4, eyeY + 1, skinDk); // nos
   cv.dots(hl + 3, eyeY + 2, 2, 1, isOrc ? '#3a2a22' : shade(skin, -0.35));
   if (isGnome) { cv.dots(hl + 3, eyeY + 1, 2, 1, shade(skin, 0.1)); cv.dot(hl + 4, eyeY + 1, skinDk); }
@@ -688,7 +689,7 @@ export function buildSprite(c: Character, opts: { armorOn?: boolean; shieldOn?: 
   {
     const wc = new Canvas();
     drawWeapon(wc, weapon, hxL, handY - 1, cls.accent);
-    const lean = ['bow', 'longbow', 'crossbow', 'tome', 'lute', 'orb', 'none'].includes(weapon) ? 0 : 0.4;
+    const lean = 0; // zbraň svisle před tělem
     wc.g.forEach((row, y) => row.forEach((cell, x) => {
       if (!cell) return;
       const nx = x + Math.round((y - (handY - 1)) * lean);
@@ -877,7 +878,7 @@ function shadeCells(g: (Cell | null)[][]): Px[][] {
       else if (partAt(x - 1, y) !== p || partAt(x, y - 1) !== p) f = 0.2;
       else {
         const [a, b] = extent[y].get(p)!;
-        if (b - a >= 4 && x > a + (b - a) * 0.58) f = -0.2;
+        if (b - a >= 4 && x > a + (b - a) * 0.75) f = -0.12;
       }
       return grit(f ? shade(cell.c, f) : cell.c);
     }),
