@@ -22,7 +22,7 @@ export function HeroSprite({ c, armorOn, shieldOn, down }: { c: Character; armor
     <figure className={`hero-sprite${down ? ' is-down' : ''}`}>
       <div className="hero-sprite-stage">
         <svg viewBox={`0 0 ${SPRITE_W} ${SPRITE_H}`} shapeRendering="crispEdges" role="img" aria-label={`Postavička: ${traits.join(', ')}`}>
-          <ellipse cx={SPRITE_W / 2} cy={SPRITE_H - 3.5} rx={11} ry={1.6} fill="rgba(0,0,0,.35)" />
+          <ellipse cx={SPRITE_W / 2} cy={SPRITE_H - 3.5} rx={9} ry={1.4} fill="rgba(0,0,0,.35)" />
           {rects.map((r, i) => <rect key={i} x={r.x} y={r.y} width={r.w} height={1} fill={r.c} />)}
         </svg>
       </div>
