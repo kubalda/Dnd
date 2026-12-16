@@ -255,7 +255,7 @@ export function buildSprite(c: Character, opts: { armorOn?: boolean; shieldOn?: 
   const legTop = FOOT - P.legH;
   const torsoTop = legTop - torsoH;
   const headBot = torsoTop - 2;
-  const headTop = headBot - 6; // hlava 7 × 7, natočená doleva
+  const headTop = headBot - 6; // hlava 8 × 7, zepředu
   const hl = CX - 4;
   const eyeY = headTop + 3;
   const rowW = (i: number) => P.rows[Math.max(0, Math.min(torsoH - 1, i))];
@@ -313,9 +313,8 @@ export function buildSprite(c: Character, opts: { armorOn?: boolean; shieldOn?: 
   }
   if (look.hair && look.longHair && !fullHelm && cls.head !== 'hood') {
     cv.part = 'hairback';
-    cv.rect(hl + 3, headTop + 1, 5, 9, look.hair);
-    cv.clear(hl + 7, headTop + 9);
-    for (let y = headTop + 3; y < headTop + 10; y += 2) cv.dot(hl + 6, y, shade(look.hair, -0.3));
+    cv.rect(hl - 1, headTop + 1, 10, 9, look.hair);
+    for (let y = headTop + 3; y < headTop + 10; y += 2) { cv.dot(hl - 1, y, shade(look.hair, 0.25)); cv.dot(hl + 8, y + 1, shade(look.hair, -0.3)); }
   }
   if (isTief) {
     cv.part = 'tail';
@@ -509,160 +508,157 @@ export function buildSprite(c: Character, opts: { armorOn?: boolean; shieldOn?: 
     }
   }
 
-  /* ============ vrstva 5: hlava ============ */
+  /* ============ vrstva 5: hlava zepředu ============ */
+  const HW = 8; // hlava 8 × 7, souměrná
+  const hr = hl + HW - 1;
+  const mir = (dx: number) => hl + HW - 1 - dx; // zrcadlový sloupec
   cv.part = 'neck';
-  cv.rect(CX - 2, headBot + 1, 3, 1, skinDk);
+  cv.rect(CX - 2, headBot + 1, 4, 1, skinDk);
   cv.part = 'head';
-  cv.rect(hl, headTop, 7, 7, skin);
-  cv.clear(hl, headTop); cv.clear(hl + 6, headTop); cv.clear(hl + 6, headBot); cv.clear(hl + 5, headBot);
-  cv.set(hl - 1, eyeY + 1, skin); // nos z profilu
-  // odvrácená tvář ve stínu
-  cv.dots(hl + 4, headTop + 1, 2, 5, shade(skin, -0.2));
+  cv.rect(hl, headTop, HW, 7, skin);
+  cv.clear(hl, headTop); cv.clear(hr, headTop); cv.clear(hl, headBot); cv.clear(hr, headBot);
+  if (isOrc) { cv.rect(hl - 1, eyeY + 1, HW + 2, 2, skin); }
+  // světlo zleva: pravá tvář ve stínu
+  cv.dots(hr - 1, headTop + 1, 2, 5, shade(skin, -0.18));
   const brow = look.hair ? shade(look.hair, -0.15) : skinDk;
-  cv.dot(hl + 1, eyeY - 1, isOrc ? shade(skin, -0.4) : brow); cv.dot(hl + 3, eyeY - 1, isOrc ? shade(skin, -0.4) : brow);
-  cv.dot(hl + 1, eyeY, look.eyes); cv.dot(hl + 3, eyeY, shade(look.eyes, -0.15));
-  cv.dot(hl + 2, eyeY + 1, skinDk);
-  cv.dots(hl, eyeY + 2, 2, 1, isOrc ? '#3a2a22' : shade(skin, -0.35));
-  if (isGnome) { cv.part = 'head'; cv.set(hl - 1, eyeY, skin); cv.set(hl - 2, eyeY + 1, shade(skin, -0.05)); }
-  if (isOrc) {
-    cv.rect(hl - 1, eyeY + 1, 6, 2, skin);
-    cv.dots(hl - 1, eyeY + 2, 3, 1, '#3a2a22');
-    cv.dot(hl - 1, eyeY + 1, '#f6f1e2'); cv.dot(hl + 2, eyeY + 1, '#f6f1e2');
-    traits.push('kly');
-  }
-  if (cls.paint) { cv.dot(hl + 1, eyeY + 1, '#3c5cb8'); cv.dot(hl + 3, eyeY + 1, '#3c5cb8'); }
-  if (look.scar) { cv.dot(hl + 3, eyeY - 2, '#9a3a32'); cv.dot(hl + 4, eyeY - 1, '#9a3a32'); cv.dot(hl + 4, eyeY + 1, '#9a3a32'); cv.dot(hl + 3, eyeY + 2, '#9a3a32'); }
+  for (const dx of [1, 2]) { cv.dot(hl + dx, eyeY - 1, isOrc ? shade(skin, -0.4) : brow); cv.dot(mir(dx), eyeY - 1, isOrc ? shade(skin, -0.4) : brow); }
+  cv.dot(hl + 2, eyeY, look.eyes); cv.dot(mir(2), eyeY, shade(look.eyes, -0.15));
+  cv.dot(hl + 1, eyeY, '#f2ece0'); cv.dot(mir(1), eyeY, shade('#f2ece0', -0.2));
+  cv.dot(hl + 4, eyeY + 1, skinDk); // nos
+  cv.dots(hl + 3, eyeY + 2, 2, 1, isOrc ? '#3a2a22' : shade(skin, -0.35));
+  if (isGnome) { cv.dots(hl + 3, eyeY + 1, 2, 1, shade(skin, 0.1)); cv.dot(hl + 4, eyeY + 1, skinDk); }
+  if (isOrc) { cv.dot(hl + 2, eyeY + 1, '#f6f1e2'); cv.dot(mir(2), eyeY + 1, '#f6f1e2'); traits.push('kly'); }
+  if (cls.paint) { cv.dot(hl + 1, eyeY + 1, '#3c5cb8'); cv.dot(mir(1), eyeY + 1, '#3c5cb8'); }
+  if (look.scar) { cv.dot(mir(2), eyeY - 2, '#9a3a32'); cv.dot(mir(1), eyeY - 1, '#9a3a32'); cv.dot(mir(1), eyeY + 1, '#9a3a32'); cv.dot(mir(2), eyeY + 2, '#9a3a32'); }
   if (isDragon) {
     cv.part = 'snout';
-    cv.rect(hl - 2, eyeY + 1, 5, 3, shade(skin, 0.15));
-    cv.dot(hl - 2, eyeY + 1, OUTLINE);
-    cv.dots(hl - 2, eyeY + 3, 4, 1, shade(skin, -0.35));
+    cv.rect(hl + 2, eyeY + 1, 4, 3, shade(skin, 0.15));
+    cv.dot(hl + 3, eyeY + 1, OUTLINE); cv.dot(hl + 4, eyeY + 1, OUTLINE);
+    cv.dots(hl + 2, eyeY + 3, 4, 1, shade(skin, -0.35));
     cv.part = 'horns';
-    for (let i = 0; i < 4; i++) cv.set(hl + 5 + i, headTop + 1 - Math.floor(i / 2), '#e8dcc0');
+    for (let i = 0; i < 3; i++) { cv.set(hl - 1 - Math.floor(i / 2), headTop + 1 - i, '#e8dcc0'); cv.set(hr + 1 + Math.floor(i / 2), headTop + 1 - i, '#e8dcc0'); }
     cv.part = 'crest';
-    for (let x = hl + 1; x < hl + 6; x += 2) { cv.set(x, headTop - 1, shade(skin, -0.25)); cv.set(x + 1, headTop - 2, shade(skin, -0.25)); }
+    for (let x = hl + 2; x < hr - 1; x += 2) { cv.set(x, headTop - 1, shade(skin, -0.25)); cv.set(x + 1, headTop - 2, shade(skin, -0.25)); }
   }
-  // vlasy (zezadu a nahoře, tvář zůstává volná)
+  // uši po obou stranách
+  cv.part = 'ears';
+  if (isElf) {
+    for (let i = 0; i < 3; i++) { cv.set(hl - 1 - i, eyeY - i, skin); cv.set(hr + 1 + i, eyeY - i, skin); }
+    cv.set(hl - 1, eyeY + 1, skin); cv.set(hr + 1, eyeY + 1, skin);
+    traits.push('špičaté uši');
+  } else if (!isDragon) {
+    cv.rect(hl - 1, eyeY, 1, 2, skin); cv.rect(hr + 1, eyeY, 1, 2, skin);
+    if (isGnome) { cv.set(hl - 2, eyeY - 1, skin); cv.set(hr + 2, eyeY - 1, skin); }
+  }
+  // vlasy
   if (look.hair && !fullHelm) {
     cv.part = 'hair';
     const h = look.hair, hi = shade(h, 0.3), dk = shade(h, -0.3);
-    cv.rect(hl, headTop - 1, 7, 2, h);
-    cv.clear(hl, headTop - 1);
-    cv.rect(hl + 4, headTop + 1, 3, 3, h);
-    cv.set(hl + 5, headTop + 4, h); cv.set(hl + 6, headTop + 4, h);
-    cv.set(hl, headTop + 1, h); cv.set(hl + 2, headTop + 1, h);
-    cv.dots(hl + 1, headTop - 1, 3, 1, hi); cv.dot(hl + 5, headTop + 2, dk); cv.dot(hl + 3, headTop, dk);
-    if (isHalfling) for (let x = hl + 1; x < hl + 7; x += 2) cv.set(x, headTop - 2, h);
+    cv.rect(hl, headTop - 1, HW, 2, h);
+    cv.clear(hl, headTop - 1); cv.clear(hr, headTop - 1);
+    cv.rect(hl - 1, headTop, 1, 3, h); cv.rect(hr + 1, headTop, 1, 3, h);
+    for (const dx of [0, 1, 3, 6, 7]) cv.set(hl + dx, headTop + 1, h); // ofina v pramenech
+    cv.set(hl, headTop + 2, h); cv.set(hr, headTop + 2, h);
+    cv.dots(hl + 1, headTop - 1, 3, 1, hi); cv.dot(hl + 5, headTop, dk);
+    if (isHalfling) for (let x = hl; x <= hr; x += 2) cv.set(x, headTop - 2, h);
   } else if (!look.hair && !fullHelm && !isDragon) {
     cv.dots(hl + 1, headTop + 1, 2, 1, shade(skin, 0.35));
-  }
-  // uši (vzadu na hlavě)
-  cv.part = 'ears';
-  if (isElf) {
-    cv.set(hl + 4, eyeY, skin); cv.set(hl + 5, eyeY - 1, skin); cv.set(hl + 6, eyeY - 2, skin); cv.set(hl + 7, eyeY - 3, skin);
-    cv.set(hl + 4, eyeY + 1, skin);
-    traits.push('špičaté uši');
-  } else if (!isDragon) {
-    cv.rect(hl + 4, eyeY, 1, 2, skin); cv.dot(hl + 4, eyeY + 1, skinDk);
-    if (isGnome) cv.set(hl + 5, eyeY - 1, skin);
   }
   if (look.beard) {
     cv.part = 'beard';
     const bc = look.hair ?? '#8a6a4a';
     const len = isDwarf ? 6 : 0;
-    cv.rect(hl, eyeY + 2, 5, 2, bc);
-    cv.rect(hl + 3, eyeY, 2, 2, bc);
-    for (let i = 0; i < len; i++) { const w = 5 - Math.floor(i / 2); cv.rect(hl + 1 + Math.floor(i / 3), eyeY + 4 + i, w, 1, bc); }
+    cv.rect(hl, eyeY + 1, 1, 3, bc); cv.rect(hr, eyeY + 1, 1, 3, bc);
+    cv.rect(hl + 1, eyeY + 2, HW - 2, 2, bc);
+    for (let i = 0; i < len; i++) { const w = HW - 2 - Math.floor(i / 2) * 2; cv.rect(CX - Math.ceil(w / 2), eyeY + 4 + i, Math.max(2, w), 1, bc); }
     cv.part = 'stache';
-    cv.rect(hl - 1, eyeY + 1, 4, 1, shade(bc, 0.12));
-    cv.dots(hl, eyeY + 2, 2, 1, shade(skin, -0.45));
-    for (let y = eyeY + 4; y < eyeY + 4 + len; y += 2) cv.dot(hl + 2, y, shade(bc, -0.25));
-    if (isDwarf) { cv.part = 'beardclasp'; cv.rect(hl + 2, eyeY + 2 + len, 2, 2, GOLD); }
+    cv.rect(hl + 2, eyeY + 1, 4, 1, shade(bc, 0.12));
+    cv.dots(hl + 3, eyeY + 2, 2, 1, shade(skin, -0.45));
+    for (let y = eyeY + 4; y < eyeY + 4 + len; y += 2) { cv.dot(CX - 2, y, shade(bc, -0.25)); cv.dot(CX + 1, y + 1, shade(bc, 0.25)); }
+    if (isDwarf) { cv.part = 'beardclasp'; cv.rect(CX - 1, eyeY + 2 + len, 2, 2, GOLD); }
   }
   if (isTief) {
     cv.part = 'horns';
     const hc = '#4a3434';
-    for (const [dx, dy] of [[1, -1], [1, -2], [2, -3], [3, -3]] as const) cv.set(hl + dx, headTop + dy, hc);
-    for (const [dx, dy] of [[4, -1], [5, -2], [5, -3], [6, -4]] as const) cv.set(hl + dx, headTop + dy, shade(hc, -0.2));
-    cv.dot(hl + 3, headTop - 3, '#7a5a5a');
+    for (const [dx, dy] of [[1, -1], [0, -2], [0, -3], [1, -4]] as const) { cv.set(hl + dx, headTop + dy, hc); cv.set(mir(dx), headTop + dy, shade(hc, -0.15)); }
+    cv.dot(hl + 1, headTop - 4, '#7a5a5a');
   }
 
   /* ============ vrstva 6: pokrývka hlavy ============ */
   if (fullHelm) {
     cv.part = 'helm';
-    cv.rect(hl - 1, headTop - 2, 9, 9, STEEL);
-    cv.clear(hl - 1, headTop - 2); cv.clear(hl + 7, headTop - 2); cv.clear(hl + 7, headBot);
-    cv.dots(hl, headTop - 2, 6, 1, STEEL_HI); cv.dots(hl - 1, headTop - 1, 1, 4, STEEL_HI);
-    cv.dots(hl + 2, headTop - 2, 1, 5, STEEL_HI);
-    cv.dots(hl - 1, eyeY, 5, 1, '#1d1714'); cv.dots(hl, eyeY - 1, 4, 1, STEEL_DK);
-    cv.dot(hl, eyeY + 2, '#1d1714'); cv.dot(hl + 2, eyeY + 2, '#1d1714');
-    cv.dot(hl + 5, eyeY + 1, GOLD);
+    cv.rect(hl - 1, headTop - 2, HW + 2, 9, STEEL);
+    cv.clear(hl - 1, headTop - 2); cv.clear(hr + 1, headTop - 2);
+    cv.dots(hl, headTop - 2, HW, 1, STEEL_HI); cv.dots(hl - 1, headTop - 1, 1, 5, STEEL_HI);
+    cv.dots(CX - 1, headTop - 2, 1, 5, STEEL_HI); cv.dots(CX, headTop - 2, 1, 5, STEEL_DK);
+    cv.dots(hl, eyeY, HW, 1, '#1d1714'); cv.dots(hl, eyeY - 1, HW, 1, STEEL_DK);
+    for (let x = hl + 1; x < hr; x += 2) cv.dot(x, eyeY + 2, '#1d1714');
+    cv.dot(hl - 1, eyeY + 1, GOLD); cv.dot(hr + 1, eyeY + 1, GOLD);
     if (c.classId === 'paladin' || c.classId === 'bojovnik') {
       cv.part = 'plume';
       const pc = c.classId === 'paladin' ? '#b0283a' : '#d8c8a0';
-      for (let i = 0; i < 4; i++) cv.rect(hl + 3 + Math.floor(i / 2), headTop - 3 - i, 2, 1, pc);
-      cv.rect(hl + 5, headTop - 6, 3, 1, pc); cv.rect(hl + 7, headTop - 5, 2, 1, pc);
-      cv.dot(hl + 4, headTop - 5, shade(pc, 0.3));
+      for (let i = 0; i < 4; i++) cv.rect(CX - 1 + Math.floor(i / 2), headTop - 3 - i, 2, 1, pc);
+      cv.rect(CX + 1, headTop - 6, 3, 1, pc); cv.rect(CX + 3, headTop - 5, 2, 1, pc);
+      cv.dot(CX, headTop - 5, shade(pc, 0.3));
     }
     traits.push('helmice');
   } else if (heavy) {
     cv.part = 'coif';
-    cv.rect(hl - 1, headTop - 2, 9, 3, STEEL);
-    cv.clear(hl - 1, headTop - 2);
-    cv.rect(hl + 4, headTop, 4, 8, STEEL); cv.rect(hl - 1, headTop + 1, 1, 3, STEEL);
-    cv.rect(hl, headBot, 7, 2, STEEL);
-    for (let y = headTop - 2; y < headBot + 2; y++) for (let x = hl - 1; x < hl + 8; x++) if ((x + y) % 2 === 0 && cv.g[y]?.[x]?.part === 'coif') cv.dot(x, y, STEEL_DK);
+    cv.rect(hl - 1, headTop - 2, HW + 2, 3, STEEL);
+    cv.clear(hl - 1, headTop - 2); cv.clear(hr + 1, headTop - 2);
+    cv.rect(hl - 1, headTop + 1, 1, 6, STEEL); cv.rect(hr + 1, headTop + 1, 1, 6, STEEL);
+    cv.rect(hl, headBot, HW, 2, STEEL);
+    for (let y = headTop - 2; y < headBot + 2; y++) for (let x = hl - 1; x <= hr + 1; x++) if ((x + y) % 2 === 0 && cv.g[y]?.[x]?.part === 'coif') cv.dot(x, y, STEEL_DK);
     traits.push('helmice');
   } else if (cls.head === 'wizard') {
     cv.part = 'hat';
-    cv.rect(hl - 3, headTop - 1, 12, 2, cls.cloth);
-    for (let i = 0; i < 8; i++) { const w = Math.max(1, 7 - Math.floor(i * 0.85)); cv.rect(hl + Math.floor(i / 2), headTop - 2 - i, w, 1, cls.cloth); }
-    cv.rect(hl + 4, headTop - 10, 2, 1, cls.cloth); cv.set(hl + 6, headTop - 9, cls.cloth);
-    cv.dots(hl - 1, headTop - 2, 8, 1, cls.accent);
-    cv.dot(hl + 2, headTop - 5, GOLD_HI); cv.dot(hl + 4, headTop - 7, GOLD_HI);
+    cv.rect(hl - 3, headTop - 1, HW + 6, 2, cls.cloth);
+    for (let i = 0; i < 8; i++) { const w = Math.max(1, HW - Math.floor(i * 0.9)); cv.rect(CX - Math.ceil(w / 2) + Math.floor(i / 3), headTop - 2 - i, w, 1, cls.cloth); }
+    cv.rect(CX + 2, headTop - 10, 2, 1, cls.cloth); cv.set(CX + 4, headTop - 9, cls.cloth);
+    cv.dots(hl - 1, headTop - 2, HW + 2, 1, cls.accent);
+    cv.dot(CX - 2, headTop - 5, GOLD_HI); cv.dot(CX + 1, headTop - 7, GOLD_HI);
     traits.push('čarodějný klobouk');
   } else if (cls.head === 'hood') {
     cv.part = 'hood';
     const hc = cls.cloak ?? cls.cloth;
-    cv.rect(hl - 1, headTop - 2, 9, 3, hc);
-    cv.clear(hl - 1, headTop - 2);
-    cv.rect(hl + 4, headTop, 4, 8, hc);
-    cv.rect(hl - 1, headTop, 1, 3, hc);
-    cv.rect(hl - 1, headBot, 10, 2, hc);
-    cv.set(hl + 7, headTop - 3, hc); cv.set(hl + 8, headTop - 2, hc);
-    cv.dots(hl, headTop + 1, 4, 1, shade(skin, -0.45)); cv.dots(hl, headTop + 2, 4, 1, shade(skin, -0.25));
-    cv.dots(hl, headTop - 2, 5, 1, shade(hc, 0.22));
+    cv.rect(hl - 1, headTop - 2, HW + 2, 3, hc);
+    cv.clear(hl - 1, headTop - 2); cv.clear(hr + 1, headTop - 2);
+    cv.rect(hl - 2, headTop, 2, 7, hc); cv.rect(hr + 1, headTop, 2, 7, hc);
+    cv.rect(hl - 2, headBot, HW + 4, 2, hc);
+    cv.set(CX - 1, headTop - 3, hc); cv.set(CX, headTop - 3, hc);
+    cv.dots(hl, headTop + 1, HW, 1, shade(skin, -0.45)); cv.dots(hl, headTop + 2, HW, 1, shade(skin, -0.25));
+    cv.dots(hl, headTop - 2, HW - 2, 1, shade(hc, 0.22));
     traits.push('kápě');
   } else if (cls.head === 'bard') {
     cv.part = 'hat';
     const hat = '#6b2a3a';
-    cv.rect(hl - 2, headTop - 1, 11, 1, hat);
-    cv.rect(hl, headTop - 3, 7, 2, hat);
-    cv.dots(hl, headTop - 2, 7, 1, GOLD);
+    cv.rect(hl - 2, headTop - 1, HW + 4, 1, hat);
+    cv.rect(hl, headTop - 3, HW, 2, hat);
+    cv.dots(hl, headTop - 2, HW, 1, GOLD);
     cv.part = 'feather';
-    for (let i = 0; i < 6; i++) cv.set(hl + 6 + Math.floor(i / 2), headTop - 3 - i, i < 3 ? '#f2ead0' : '#e8c84a');
+    for (let i = 0; i < 6; i++) cv.set(hr + Math.floor(i / 2), headTop - 3 - i, i < 3 ? '#f2ead0' : '#e8c84a');
     traits.push('klobouk s perem');
   } else if (cls.head === 'leaves') {
     cv.part = 'leaves';
-    for (let x = hl - 1; x <= hl + 7; x++) cv.set(x, headTop - 1, x % 2 ? '#5aa13a' : '#3f7a2a');
-    for (let x = hl - 1; x <= hl + 7; x += 3) cv.set(x, headTop - 2, '#8bbf4a');
-    cv.dot(hl + 2, headTop - 1, '#e04a6a');
+    for (let x = hl - 1; x <= hr + 1; x++) cv.set(x, headTop - 1, x % 2 ? '#5aa13a' : '#3f7a2a');
+    for (let x = hl - 1; x <= hr + 1; x += 3) cv.set(x, headTop - 2, '#8bbf4a');
+    cv.dot(CX - 1, headTop - 1, '#e04a6a');
     traits.push('věnec z listí');
   } else if (cls.head === 'band') {
     cv.part = 'band';
-    cv.rect(hl - 1, headTop + 1, 8, 1, cls.accent);
-    cv.rect(hl + 7, headTop + 2, 2, 1, cls.accent); cv.rect(hl + 8, headTop + 3, 2, 1, cls.accent);
+    cv.rect(hl - 1, headTop + 1, HW + 2, 1, cls.accent);
+    cv.rect(hr + 2, headTop + 2, 1, 2, cls.accent); cv.rect(hr + 3, headTop + 3, 1, 2, cls.accent);
   } else if (cls.head === 'goggles') {
     cv.part = 'goggles';
-    cv.rect(hl - 1, headTop + 1, 8, 1, '#4a3426');
-    cv.rect(hl - 1, headTop - 1, 3, 2, '#b07028'); cv.rect(hl + 2, headTop - 1, 3, 2, '#b07028');
-    cv.dot(hl, headTop - 1, '#9fe0f0'); cv.dot(hl + 3, headTop - 1, '#9fe0f0');
+    cv.rect(hl - 1, headTop, HW + 2, 1, '#4a3426');
+    cv.rect(hl, headTop - 1, 3, 2, '#b07028'); cv.rect(hr - 2, headTop - 1, 3, 2, '#b07028');
+    cv.dot(hl + 1, headTop - 1, '#9fe0f0'); cv.dot(hr - 1, headTop - 1, '#9fe0f0');
     traits.push('brýle');
   }
   if (cls.mask && !heavy) {
     cv.part = 'mask';
-    cv.rect(hl - 1, eyeY + 1, 6, 3, cls.accent);
-    cv.dots(hl - 1, eyeY + 1, 6, 1, shade(cls.accent, 0.2));
+    cv.rect(hl, eyeY + 1, HW, 3, cls.accent);
+    cv.dots(hl, eyeY + 1, HW, 1, shade(cls.accent, 0.2));
     traits.push('šátek přes obličej');
   }
 
