@@ -5,7 +5,7 @@ import { MentionSnippet } from '../components/Snippet';
 import { SOURCES, BACKLINKS, CATEGORIES, getRule, neighbours, RULES_BY_CATEGORY, type Rule } from '../lib/rules';
 import { groupedItems } from '../lib/items';
 import { groupedMonsters } from '../lib/bestiary';
-import { StatBlock } from '../components/StatBlock';
+import { MonsterPortrait, StatBlock } from '../components/StatBlock';
 import { href } from '../lib/router';
 import { pickScene } from '../scenes/themes';
 import { useStore } from '../store';
@@ -105,7 +105,12 @@ export function RulesPage({ id }: { id?: string }) {
           {rule ? (
             <>
               <article className={`panel article${rule.mon ? ' article-monster' : ''}`}>
-                {rule.mon && <StatBlock m={rule.mon} name={rule.t} />}
+                {rule.mon && (
+                  <div className="sb-wrap">
+                    <StatBlock m={rule.mon} name={rule.t} />
+                    <MonsterPortrait m={rule.mon} name={rule.t} />
+                  </div>
+                )}
                 <div className={rule.mon ? 'sb-text' : undefined}>
                   <RuleMarkdown src={rule.b} />
                 </div>

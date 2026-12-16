@@ -24,6 +24,8 @@ export interface MonsterInfo {
   pb: number;
   /** identifikátor stránky na aidedd.org */
   vo?: string;
+  /** název ilustrace na aidedd.org (null = žádná, zobrazí se znak typu) */
+  obr?: string | null;
 }
 
 /** Bytosti ze SRD 5.1 (CC-BY-4.0), sestavené skriptem scripts/bestiar/build.py. */
@@ -34,6 +36,10 @@ export const ABILITY_SHORT = ['SIL', 'OBR', 'ODL', 'INT', 'MDR', 'CHA'];
 export function abilityMod(score: number): string {
   const m = Math.floor((score - 10) / 2);
   return m >= 0 ? `+${m}` : `−${-m}`;
+}
+
+export function aideddImage(vo: string): string {
+  return `https://www.aidedd.org/dnd/images/${encodeURIComponent(vo)}.jpg`;
 }
 
 export function aideddUrl(vo: string): string {

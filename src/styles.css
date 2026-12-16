@@ -2517,3 +2517,19 @@ mark {
   .sb-abilities { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sb-row { grid-template-columns: 1fr; gap: 0; }
 }
+.sb-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 18px; align-items: start; margin-bottom: 22px; }
+.sb-wrap .statblock { margin-bottom: 0; }
+.sb-portrait { margin: 0; position: sticky; top: calc(var(--topbar-h) + 12px); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: radial-gradient(ellipse at 50% 35%, #fffdf6, #efe4cc); }
+.sb-portrait a { display: block; padding: 14px; }
+.sb-portrait img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: contain; mix-blend-mode: multiply; transition: transform .2s ease; }
+.sb-portrait a:hover img { transform: scale(1.03); }
+.sb-portrait figcaption { font-size: .7rem; color: var(--ink-3); padding: 6px 12px 8px; border-top: 1px solid var(--line-2); text-align: center; }
+@media (max-width: 900px) {
+  .sb-wrap { grid-template-columns: 1fr; }
+  .sb-portrait { position: static; order: -1; max-width: 340px; justify-self: center; width: 100%; }
+}
+.sb-emblem { display: grid; justify-items: center; gap: 6px; padding-top: 22px; color: var(--red-dark); }
+.sb-emblem svg { width: 62%; max-width: 170px; height: auto; fill: currentColor; opacity: .85; filter: drop-shadow(0 2px 0 rgba(255,255,255,.7)); }
+.sb-emblem strong { font-family: var(--font-head); font-size: 1.15rem; color: var(--ink-2); }
+.sb-emblem figcaption { width: 100%; }
+.statblock { font-variant-numeric: lining-nums; }

@@ -6,7 +6,7 @@ Výstup: seznam hesel kodexu (kategorie Bestiář) s polem `mon` pro statblok.
 import glob, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TR, NAMES, ABIL, AID, SPELL = {}, {}, {}, {}, {}
+TR, NAMES, ABIL, AID, SPELL, OBR = {}, {}, {}, {}, {}, {}
 AID_FIX = {'giant rat (diseased)': 'giant-rat', 'succubus/incubus': 'succubus'}
 SPELL_EXTRA = {'heartstone': 'srdcokam', 'soul bag': 'vak na duše'}
 
@@ -20,6 +20,7 @@ def load_translations(templates, folder):
 def load(listf, spellf):
     NAMES.update(json.load(open(f'{HERE}/jmena.json')))
     ABIL.update(json.load(open(f'{HERE}/schopnosti.json')))
+    OBR.update(json.load(open(f'{HERE}/obrazky.json')))
     AID.update({e['name'].lower(): e['vo'] for e in json.load(open(listf))})
     for line in open(spellf, encoding='utf-8'):
         p = line.strip().split('|')
@@ -262,7 +263,7 @@ def build(m):
         'k': ', '.join([tname, group.lower(), f'nebezpečnost {crs(cr)}']),
         'b': '\n\n'.join(md),
         'mon': {'typ': line, 'sk': group, 'oc': ac, 'zv': f'{f["hp"]} ({dice(f["hitDice"])})', 'rych': ', '.join(sp),
-                'vl': [f[a] for a in ABL], 'r': rows, 'cr': crs(cr), 'crn': cr, 'xp': xp, 'pb': pb, 'vo': vo},
+                'vl': [f[a] for a in ABL], 'r': rows, 'cr': crs(cr), 'crn': cr, 'xp': xp, 'pb': pb, 'vo': vo, 'obr': OBR.get(vo)},
     }
 
 if __name__ == '__main__':
