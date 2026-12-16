@@ -1,4 +1,12 @@
+import { RuleLink } from './Links';
 import { ABILITY_SHORT, abilityMod, aideddUrl, type MonsterInfo } from '../lib/bestiary';
+
+/** Text hodnoty s případnými odkazy [[id|text]]. */
+function Val({ s }: { s: string }) {
+  const parts = s.split(/\[\[([^|\]]+)\|([^\]]+)\]\]/);
+  if (parts.length === 1) return <>{s}</>;
+  return <>{parts.map((p, i) => (i % 3 === 1 ? <RuleLink key={i} id={p}>{parts[i + 1]}</RuleLink> : i % 3 === 2 ? null : p))}</>;
+}
 
 /** Moderní statblok bytosti; texty schopností se vykreslí pod ním z markdownu hesla. */
 export function StatBlock({ m, name }: { m: MonsterInfo; name: string }) {
@@ -15,7 +23,7 @@ export function StatBlock({ m, name }: { m: MonsterInfo; name: string }) {
       <div className="sb-vitals">
         <div className="sb-vital">
           <span className="sb-vital-label">Obranné číslo</span>
-          <strong>{m.oc}</strong>
+          <strong><Val s={m.oc} /></strong>
         </div>
         <div className="sb-vital">
           <span className="sb-vital-label">Životy</span>
@@ -39,7 +47,7 @@ export function StatBlock({ m, name }: { m: MonsterInfo; name: string }) {
         {m.r.map(([k, v]) => (
           <div key={k} className="sb-row">
             <dt>{k}</dt>
-            <dd>{v}</dd>
+            <dd><Val s={v} /></dd>
           </div>
         ))}
         <div className="sb-row">

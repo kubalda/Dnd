@@ -41,6 +41,7 @@ export const SOURCES: Record<string, string> = {
   TC: 'Tashin kotel na všechno',
   MP: 'Dobrodruhův průvodce Mečovým pobřežím',
   DT: 'Divutepec',
+  MM: 'Bestiář (Monster Manual)',
 };
 
 /** Hesla SRD z pravidla-cz.json, bez rozšíření. */

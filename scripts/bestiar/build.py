@@ -6,24 +6,24 @@ Výstup: seznam hesel kodexu (kategorie Bestiář) s polem `mon` pro statblok.
 import glob, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-best, listf, spellf, out = sys.argv[1:5]
-B = json.load(open(best))
-TPL = B['templates']
-TR = {}
-for f in sorted(glob.glob(f'{HERE}/preklad/*.txt')):
-    for line in open(f, encoding='utf-8'):
-        m = re.match(r'#(\d+) (.*)', line.rstrip('\n'))
-        if m: TR[TPL[int(m[1])]] = m[2].replace('¶', '\n')
-NAMES = json.load(open(f'{HERE}/jmena.json'))
-ABIL = json.load(open(f'{HERE}/schopnosti.json'))
-AID = {e['name'].lower(): e['vo'] for e in json.load(open(listf))}
+TR, NAMES, ABIL, AID, SPELL = {}, {}, {}, {}, {}
 AID_FIX = {'giant rat (diseased)': 'giant-rat', 'succubus/incubus': 'succubus'}
-
-SPELL = {}
-for line in open(spellf, encoding='utf-8'):
-    p = line.strip().split('|')
-    if len(p) == 4 and p[2].isdigit(): SPELL[p[1].lower()] = p[0]
 SPELL_EXTRA = {'heartstone': 'srdcokam', 'soul bag': 'vak na duše'}
+
+def load_translations(templates, folder):
+    """Přečte preklad/*.txt (#index text) k danému seznamu šablon."""
+    for f in sorted(glob.glob(f'{folder}/*.txt')):
+        for line in open(f, encoding='utf-8'):
+            m = re.match(r'#(\d+) (.*)', line.rstrip('\n'))
+            if m: TR[templates[int(m[1])]] = m[2].replace('¶', '\n')
+
+def load(listf, spellf):
+    NAMES.update(json.load(open(f'{HERE}/jmena.json')))
+    ABIL.update(json.load(open(f'{HERE}/schopnosti.json')))
+    AID.update({e['name'].lower(): e['vo'] for e in json.load(open(listf))})
+    for line in open(spellf, encoding='utf-8'):
+        p = line.strip().split('|')
+        if len(p) == 4 and p[2].isdigit(): SPELL[p[1].lower()] = p[0]
 
 def slug(s):
     import unicodedata
@@ -265,7 +265,12 @@ def build(m):
                 'vl': [f[a] for a in ABL], 'r': rows, 'cr': crs(cr), 'crn': cr, 'xp': xp, 'pb': pb, 'vo': vo},
     }
 
-res = sorted((build(m) for m in B['monsters']), key=lambda r: r['t'])
-ids = [r['id'] for r in res]; assert len(ids) == len(set(ids))
-json.dump(res, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print(len(res), 'bytostí,', os.path.getsize(out), 'B')
+if __name__ == '__main__':
+    best, listf, spellf, out = sys.argv[1:5]
+    B = json.load(open(best))
+    load_translations(B['templates'], f'{HERE}/preklad')
+    load(listf, spellf)
+    res = sorted((build(m) for m in B['monsters']), key=lambda r: r['t'])
+    ids = [r['id'] for r in res]; assert len(ids) == len(set(ids))
+    json.dump(res, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print(len(res), 'bytostí,', os.path.getsize(out), 'B')
