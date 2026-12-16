@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { BASE_RULES, brokenRuleLinks, mergeRules, RULES } from '../src/lib/rules';
 import { SPELL_RULES } from '../src/lib/spellRules';
+import { MONSTER_RULES } from '../src/lib/bestiary';
 import { SRD_SPELLS, spellRuleId } from '../src/lib/character/spellTable';
 import { parseBlocks, parseInline, splitTableRow } from '../src/lib/markdown';
 
 describe('pravidla', () => {
   it('SRD obsahuje 106 hesel a hesla všech kouzel s unikátními id', () => {
-    expect(BASE_RULES.filter((r) => !SPELL_RULES.includes(r)).length).toBe(106);
+    expect(BASE_RULES.filter((r) => !SPELL_RULES.includes(r) && !MONSTER_RULES.includes(r)).length).toBe(106);
     expect(new Set(BASE_RULES.map((r) => r.id)).size).toBe(BASE_RULES.length);
   });
   it('každé kouzlo SRD má heslo', () => {

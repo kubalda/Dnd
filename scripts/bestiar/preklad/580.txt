@@ -1,0 +1,95 @@
+#580 Provede čtyři útoky úponky, použije Přitažení a jednou kousne.
+#581 Provede čtyři útoky: jeden kousnutím, jeden drápem, jeden palcátem a jeden ocasem.
+#582 Provede čtyři útoky: dva klepety a dva pěstmi. Případně provede dva útoky klepety a sešle jedno kouzlo.
+#583 Provede jeden útok kopyty.
+#584 Provede jeden útok hnijící pěstí nebo použije Děsivý pohled.
+#585 Provede jeden útok chapadly. Zasáhne-li, může stejný cíl jednou klovnout zobákem.
+#586 Kousne Velkého či menšího tvora, kterého drží. Zasáhne-li, cíl utrpí zranění kousnutím, je spolknut a uchopení skončí. Spolknutý tvor je oslepený a zadržený, má úplný kryt proti útokům a účinkům zvenčí a na začátku každého jeho tahu utrpí {D0}.¶¶Utrpí-li v jednom tahu od tvora uvnitř {0} či více zranění, musí na konci tohoto tahu uspět v záchraně na Odolnost SO {1}, jinak vyvrhne všechny spolknuté tvory, kteří dopadnou ležící na místo do {2:sg} od něj. Zemře-li, spolknutý tvor už není zadržený a může z mrtvoly uniknout za {3:s} pohybu; vyleze ležící.
+#587 Kousne Středního či menšího tvora, kterého drží. Zasáhne-li, tvor utrpí zranění kousnutím, je spolknut a uchopení skončí. Spolknutý tvor je oslepený a zadržený, má úplný kryt proti útokům a účinkům zvenčí a na začátku každého jeho tahu utrpí {D0}.¶¶Utrpí-li v jednom tahu od tvora uvnitř {0} či více zranění, musí na konci tohoto tahu uspět v záchraně na Odolnost SO {1}, jinak vyvrhne všechny spolknuté tvory, kteří dopadnou ležící na místo do {2:sg} od něj. Zemře-li, spolknutý tvor už není zadržený a může z mrtvoly uniknout za {3:s} pohybu; vyleze ležící.
+#588 Kousne Střední či menší cíl, který drží. Zasáhne-li, cíl je navíc spolknut a uchopení skončí. Spolknutý cíl je oslepený a zadržený, má úplný kryt proti útokům a účinkům zvenčí a na začátku každého jeho tahu utrpí {D0}. Může mít spolknutého najednou jen jednoho tvora.¶¶Utrpí-li v jednom tahu od spolknutého tvora {0} či více zranění, musí na konci tohoto tahu uspět v záchraně na Odolnost SO {1}, jinak tvora vyvrhne a ten dopadne ležící na místo do {2:sg} od něj. Zemře-li, spolknutý tvor už není zadržený a může z mrtvoly uniknout za {3:s} pohybu; vyleze ležící.
+#589 Jednou kousne a, je-li to možné, použije Oslepující slinu.
+#590 Jednou kousne nebo použije Spolknutí.
+#591 Jednou kousne.
+#592 Provede jeden útok drápem nebo ocasem.
+#593 Provede jeden útok ocasem.
+#594 Provede jeden útok chapadlem nebo použije Odhození.
+#595 Provede jeden úder beze zbraně.
+#596 Provede sedm útoků: šest dlouhými meči a jeden ocasem.
+#597 Provede tři útoky, buď dlouhým mečem, nebo dlouhým lukem. Jeden z nich může nahradit kousnutím.
+#598 Provede tři útoky.
+#599 Provede tři útoky: jeden kousnutím a dva drápy, nebo tři ocasními bodci.
+#600 Provede tři útoky: jeden kousnutím a dva drápy. Místo dvou útoků drápy může jednou zaútočit ocasem.
+#601 Provede tři útoky: jeden kousnutím a dva chapadly.
+#602 Provede tři útoky: jeden kousnutím, jeden rohy a jeden drápy. Je-li ohnivý dech k dispozici, může ho použít místo kousnutí nebo rohů.
+#603 Provede tři útoky drápy a jeden kousnutím.
+#604 Provede tři útoky na blízko nebo dva útoky na dálku.
+#605 Provede tři útoky šavlí.
+#606 Provede tři útoky chapadly; kterýkoli z nich může nahradit Odhozením.
+#607 Provede tři útoky chapadly.
+#608 Provede dva útoky, buď drápy, nebo glévií.
+#609 Provede dva útoky: jeden bitevní sekerou a jeden řemdihem.
+#610 Provede dva útoky: jeden kousnutím a jeden sevřením.
+#611 Provede dva útoky: jeden kousnutím a jeden drápy nebo harpunou.
+#612 Provede dva útoky: jeden kousnutím a jeden žihadlem. V letu může místo jednoho z nich zaútočit drápy.
+#613 Provede dva útoky: jeden kousnutím a jeden ocasem.
+#614 Provede dva útoky: jeden drápy a jeden kyjem.
+#615 Provede dva útoky: jeden drápy a jeden dýkou nebo Opojným dotykem.
+#616 Provede dva útoky: jeden kopyty a jeden rohem.
+#617 Provede dva útoky: jeden dlouhým mečem a jeden bičem.
+#618 Provede dva útoky: jeden píkou a jeden kopyty, nebo dva dlouhým lukem.
+#619 Provede dva útoky: jeden kopím a jeden ocasem.
+#620 Provede dva útoky drápy.
+#621 Provede dva útoky pěstí.
+#622 Provede dva útoky obouručním mečem.
+#623 Provede dva útoky dlouhým mečem nebo dva dlouhým lukem. Místo jednoho útoku dlouhým mečem může použít Vysátí života.
+#624 Provede dva útoky dlouhým mečem. Má-li tasený krátký meč, může jím ještě jednou zaútočit.
+#625 Provede dva útoky na blízko nebo dva útoky na dálku.
+#626 Provede dva útoky na blízko, každý jinou zbraní.
+#627 Provede dva útoky na blízko: jeden kousnutím a jeden drápy nebo kopím.
+#628 Provede dva útoky klepety. Drží-li tvora, může navíc jednou použít chapadla.
+#629 Provede dva útoky šavlí nebo dvakrát použije Vržení plamene.
+#630 Provede dva útoky krátkým mečem.
+#631 Provede dva útoky úderem.
+#632 Provede dva útoky úderem. Zasáhnou-li oba Střední či menší cíl, je cíl uchopen (únik SO {0}) a použije na něj Pohlcení.
+#633 Přesune se až o polovinu své rychlosti.
+#634 Přesune se až o svou rychlost, aniž by vyvolal příležitostné útoky.
+#635 Přitáhne každého tvora, kterého drží, až o {0:s} přímo k sobě.
+#636 Má-li aspoň {1} život a není na slunci ani v tekoucí vodě, obnoví si na začátku svého tahu {0} životů. Utrpí-li zářivé zranění nebo zranění svěcenou vodou, tato vlastnost na začátku jeho dalšího tahu nefunguje.
+#637 Na začátku svého tahu si obnoví {0} životů. Utrpí-li kyselinové nebo ohnivé zranění, tato vlastnost na začátku jeho dalšího tahu nefunguje. Zemře, jen pokud začne tah s {1} životy a neregeneruje.
+#638 Pustí svůj obouruční meč, který se magicky vznáší na volném místě do {0:sg} od něj. Vidí-li meč, může mu bonusovou akcí v duchu přikázat, aby přeletěl až o {1:s} a buď zaútočil na cíl, nebo se mu vrátil do rukou. Je-li vznášející se meč cílem nějakého účinku, počítá se, že ho drží. Zemře-li, meč spadne.
+#639 Libovolně vnímá magii do {0:sg} od sebe. Jinak funguje jako kouzlo {S0}, ale sama magická není.
+#640 Vydává jasné světlo v okruhu {0:sg} a slabé dalších {1:s}.
+#641 Vydává jasné světlo v okruhu {0:sg} až {1:sg} a slabé světlo dál o tolik, kolik činí zvolený okruh. Okruh může bonusovou akcí změnit.
+#642 Vydává jasné světlo v okruhu {0:sg} a slabé dalších {1:s}.
+#643 Zpívá magickou melodii. Každý humanoid a obr do {0:sg}, který píseň slyší, musí uspět v záchraně na Moudrost SO {1}, jinak je okouzlený, dokud píseň neskončí. V dalších tazích musí ve zpěvu pokračovat bonusovou akcí. Přestat může kdykoli. Píseň skončí, je-li neschopná.¶¶Okouzlený cíl je neschopný a nevšímá si písní jiných harpyjí. Je-li dál než {2:s} od ní, musí se ve svém tahu přesunout k ní nejpřímější cestou a snažit se dostat do {3:sg}. Nevyhýbá se příležitostným útokům, ale před vstupem do škodlivého terénu, jako je láva nebo jáma, a kdykoli utrpí zranění z jiného zdroje než od ní, může záchranu opakovat. Může ji opakovat i na konci každého svého tahu. Při úspěchu účinek skončí.¶¶Cíl, který v záchraně uspěje, je vůči písni této harpyje na dalších {4} hodin imunní.
+#644 Mrští tvory, které drží, o sebe navzájem nebo o pevný povrch. Každý z nich musí uspět v záchraně na Odolnost SO {0}, jinak utrpí {D0} a je do konce jeho dalšího tahu omráčený. Při úspěchu utrpí polovinu drtivého zranění a omráčený není.
+#645 Nedrží-li žádného tvora, vyplivne kyselinu v čáře dlouhé {0:s} a široké {1:s}. Každý tvor v čáře si hodí záchranu na Obratnost SO {2}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#646 Zacílí na humanoida do {0:sg}, který je mrtvý nejvýš 1 minutu a zemřel násilnou smrtí. Duch cíle povstane jako přízrak v prostoru mrtvoly nebo na nejbližším volném místě. Přízrak je pod jeho vládou. Najednou může ovládat nejvýš sedm přízraků.
+#647 Zacílí na jednoho tvora, kterého vidí do {0:sg}. Vidí-li ho cíl, musí uspět v záchraně na Odolnost SO {1}, jinak je oslepený, dokud slepotu neodstraní magie, jako je kouzlo {S0}.
+#648 Zacílí na jednoho tvora, kterého vidí do {0:sg}. Vidí-li ho cíl, musí uspět v záchraně na Moudrost SO {1} proti této magii, jinak je do konce jeho dalšího tahu vyděšený. Neuspěje-li o {2} či více, je po stejnou dobu i ochromený. Cíl, který v záchraně uspěje, je vůči Děsivému pohledu všech mumií a pánů mumií na dalších {3} hodin imunní.
+#649 Zacílí na jednoho tvora, kterého vidí do {0:sg}. Vidí-li ho cíl, musí uspět v záchraně na Moudrost SO {1} proti této magii, jinak je do konce jeho dalšího tahu vyděšený. Neuspěje-li o {2} či více, je po stejnou dobu i ochromený. Cíl, který v záchraně uspěje, je vůči Děsivému pohledu všech mumií (ale ne pánů mumií) na dalších {3} hodin imunní.
+#650 Zacílí na jednoho tvora, kterého vidí do {0:sg}. Cíl musí uspět v záchraně na Moudrost SO {1}, jinak je jím magicky okouzlen, dokud nezemře nebo dokud není na jiné rovině existence než cíl. Okouzlený cíl je pod jeho vládou, nemůže používat reakce a mohou spolu telepaticky komunikovat na libovolnou vzdálenost.¶¶Kdykoli okouzlený cíl utrpí zranění, může záchranu opakovat; při úspěchu účinek skončí. Nejvýš jednou za {2} hodiny ji může opakovat i tehdy, je-li od něj aspoň {3} míli daleko.
+#651 Zacílí na jednoho humanoida, kterého vidí do {0:sg}. Vidí-li ho cíl, musí uspět v záchraně na Moudrost SO {1} proti této magii, jinak je jím okouzlen. Okouzlený ho považuje za důvěryhodného přítele, kterého je třeba poslouchat a chránit. Není sice pod jeho vládou, ale jeho žádosti a činy chápe co nejpříznivěji a je ochotným cílem jeho kousnutí. Kdykoli on nebo jeho společníci cíli nějak ublíží, může cíl záchranu opakovat a při úspěchu účinek ukončí. Jinak účinek trvá {2} hodin, nebo dokud není zničen, není na jiné rovině existence než cíl nebo účinek bonusovou akcí neukončí.
+#652 Zacílí na jednoho humanoida nebo zvíře, které vidí do {0:sg}. Vidí-li ji cíl, musí uspět v záchraně na Moudrost SO {1}, jinak je magicky okouzlen. Okouzlený ji považuje za důvěryhodnou přítelkyni, kterou je třeba poslouchat a chránit. Není sice pod její vládou, ale její žádosti a činy chápe co nejpříznivěji.¶¶Kdykoli ona nebo její spojenci cíli nějak ublíží, může záchranu opakovat a při úspěchu účinek ukončí. Jinak účinek trvá {2} hodin, nebo dokud nezemře, není na jiné rovině existence než cíl nebo účinek bonusovou akcí neukončí. Cíl, který v záchraně uspěje, je vůči tomuto Vílímu okouzlení na dalších {3} hodin imunní.¶¶Najednou může mít okouzleného nejvýš jednoho humanoida a až tři zvířata.
+#653 Dotkne se tvora a magicky pozná jeho aktuální citový stav. Neuspěje-li cíl v záchraně na Charisma SO {0}, pozná i jeho přesvědčení. Nebešťané, běsi a nemrtví v záchraně automaticky neuspějí.
+#654 Dotkne se rohem jiného tvora. Cíl si magicky obnoví {0} ({1}k{2} + {3}) životů. Dotek navíc odstraní všechny nemoci a zneškodní všechny jedy, které cíl sužují.
+#655 Je-li to možné, použije Hrůznou záři. Pak provede tři útoky: jeden kousnutím a dva drápy.
+#656 Použije Bleskovou bouři.
+#657 Použije Ochromující dotek.
+#658 Pronese rouhavé slovo. Každý tvor do {0:sg}, který není nemrtvý a magický výrok slyší, musí uspět v záchraně na Odolnost SO {1}, jinak je do konce jeho dalšího tahu omráčený.
+#659 Vrozenou sesílací vlastností je Charisma (SO záchrany kouzel {0}). Bez materiálových komponent může vrozeně sesílat tato kouzla:¶¶- Libovolně: {S0} (libovolná humanoidní podoba), {S1}¶- {1}× denně každé: {S2}, {S3}, {S4}, {S5}¶- {2}× denně: {S6}
+#660 Vrozenou sesílací vlastností je Charisma (SO záchrany kouzel {0}). Bez jakýchkoli komponent může vrozeně sesílat tato kouzla:¶¶- Libovolně: {S0}, {S1}, {S2}¶- {1}× denně každé: {S3}, {S4}, {S5}
+#661 Vrozenou sesílací vlastností je Charisma (SO záchrany kouzel {0}). Bez materiálových komponent může vrozeně sesílat tato kouzla:¶¶- Libovolně: {S0}¶- {1}× denně každé: {S1}, {S2}¶- {2}× denně každé: {S3}, {S4}, {S5}
+#662 Vrozenou sesílací vlastností je Charisma (SO záchrany kouzel {0}). Bez materiálových komponent může vrozeně sesílat tato kouzla:¶¶- Libovolně: {S0}, {S1}¶- {1}× denně každé: {S2}, {S3}, {S4}, {S5}
+#663 Vrozenou sesílací vlastností je Charisma (SO záchrany kouzel {0}, +{1} k zásahu kouzelnými útoky). Bez materiálových komponent může vrozeně sesílat tato kouzla:¶¶- Libovolně: {S0}¶- {2}× denně: {S1}, {S2}¶- {3}× denně každé: {S3} (jen ohnivý elementál), {S4}, {S5}, {S6}, {S7}
+#664 Vrozenou sesílací vlastností je Charisma (SO záchrany kouzel {0}, +{1} k zásahu kouzelnými útoky). Bez materiálových komponent může vrozeně sesílat tato kouzla:¶¶- Libovolně: {S0}, {S1}, {S2}¶- {2}× denně každé: {S3} (místo vody může vytvořit víno), {S4}, {S5}¶- {3}× denně každé: {S6} (jen vzdušný elementál), {S7}, {S8}, {S9}, {S10}, {S11}
+#665 Vrozenou sesílací vlastností je Charisma (SO záchrany kouzel {0}, +{1} k zásahu kouzelnými útoky). Bez materiálových komponent může vrozeně sesílat tato kouzla:¶¶- Libovolně: {S0}, {S1}, {S2}, {S3}¶- {2}× denně každé: {S4}, {S5}, {S6}, {S7}, {S8}¶- {3}× denně každé: {S9}, {S10}, {S11}, {S12}
+#666 Vrozenou sesílací vlastností je Moudrost (SO záchrany kouzel {0}). Bez materiálových komponent může vrozeně sesílat tato kouzla:¶¶- Libovolně: {S0}¶- {1}× denně každé: {S1}, {S2}
+#667 Sesílací vlastností je Charisma (SO záchrany kouzel {0}). Bez materiálových komponent může vrozeně sesílat tato kouzla:¶¶- Libovolně: {S0}, {S1} (jen na sebe)¶- {1}× denně každé: {S2}, {S3}, {S4}¶- {2}× denně každé: {S5}, {S6}
+#668 Sesílací vlastností je Charisma (SO záchrany kouzel {0}). Bez materiálových komponent může vrozeně sesílat tato kouzla:¶- Libovolně: {S0}¶- {1}× denně každé: {S1}, {S2}
+#669 Sesílací vlastností je Charisma (SO záchrany kouzel {0}). Jen se slovními komponentami může vrozeně sesílat tato kouzla:¶¶- Libovolně: {S0}, {S1}, {S2}¶- {1}× denně každé: {S3}, {S4}, {S5}, {S6}, {S7}, {S8}, {S9}¶- {2}× denně každé: {S10}, {S11}, {S12}
+#670 Sesílací vlastností je Charisma (SO záchrany kouzel {0}). Bez materiálových komponent může vrozeně sesílat tato kouzla:¶¶- Libovolně: {S0}, {S1}¶- {1}× denně každé: {S2}, {S3}
+#671 Sesílací vlastností je Charisma (SO záchrany kouzel {0}). Bez materiálových komponent může vrozeně sesílat tato kouzla:¶¶- Libovolně: {S0}, {S1} (jen na sebe)¶- {1}× denně každé: {S2}, {S3}, {S4}, {S5}¶- {2}× denně každé: {S6}, {S7}, {S8}
+#672 Sesílací vlastností je Charisma (SO záchrany kouzel {0}). Jen se slovními komponentami může vrozeně sesílat tato kouzla:¶¶- Libovolně: {S0}¶- {1}× denně každé: {S1}, {S2}
+#673 Sesílací vlastností je Inteligence (SO záchrany kouzel {0}). Bez materiálových komponent může vrozeně sesílat tato kouzla:¶¶- Libovolně: {S0}, {S1}, {S2}¶- {1}× denně každé: {S3}, {S4}, {S5}
+#674 Jeho útoky zbraní jsou magické a při zásahu způsobí navíc {D0} (zahrnuto v útocích).

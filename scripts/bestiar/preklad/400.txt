@@ -1,0 +1,90 @@
+#400 Sfinga magicky zařve. Při každém dalším zařvání před dokončením dlouhého odpočinku je řev hlasitější a jeho účinek jiný, jak je popsáno níže. Každý tvor do {0:sg} od sfingy, který řev slyší, si musí hodit záchranu.
+#401 Sfinga je sesilatel {0}. úrovně. Její sesílací vlastností je Inteligence (SO záchrany kouzel {1}, +{2} k zásahu kouzelnými útoky). Ke kouzlům nepotřebuje materiálové komponenty. Má připravena tato kouzla čaroděje:¶¶- Triky (libovolně): {S0}, {S1}, {S2}¶- {3}. stupeň ({4} pozice): {S3}, {S4}, {S5}¶- {5}. stupeň ({6} pozice): {S6}, {S7}, {S8}¶- {7}. stupeň ({8} pozice): {S9}, {S10}, {S11}¶- {9}. stupeň ({10} pozice): {S12}, {S13}¶- {11}. stupeň ({12} pozice): {S14}
+#402 Sfinga je sesilatel {0}. úrovně. Její sesílací vlastností je Moudrost (SO záchrany kouzel {1}, +{2} k zásahu kouzelnými útoky). Ke kouzlům nepotřebuje materiálové komponenty. Má připravena tato kněžská kouzla:¶¶- Triky (libovolně): {S0}, {S1}, {S2}¶- {3}. stupeň ({4} pozice): {S3}, {S4}, {S5}¶- {5}. stupeň ({6} pozice): {S6}, {S7}¶- {7}. stupeň ({8} pozice): {S8}, {S9}¶- {9}. stupeň ({10} pozice): {S10}, {S11}¶- {11}. stupeň ({12} pozice): {S12}, {S13}¶- {13}. stupeň ({14} pozice): {S14}
+#403 Stopař dostane od svého vyvolávače kořist. Dokud jsou na stejné rovině existence, zná směr a vzdálenost ke kořisti. Zná také polohu svého vyvolávače.
+#404 Stopař je neviditelný.
+#405 Stopař provede dva útoky úderem.
+#406 Hejno dýchá jen pod vodou.
+#407 Hejno šplhá po obtížných površích, i hlavou dolů po stropě, bez ověření vlastnosti.
+#408 Hejno může sdílet prostor s jiným tvorem a naopak a projde každým otvorem, kterým by prošel Drobný netopýr. Nemůže si obnovovat životy ani získávat dočasné životy.
+#409 Hejno může sdílet prostor s jiným tvorem a naopak a projde každým otvorem, kterým by prošla Drobná piraňa. Nemůže si obnovovat životy ani získávat dočasné životy.
+#410 Hejno může sdílet prostor s jiným tvorem a naopak a projde každým otvorem, kterým by prošla Drobná krysa. Nemůže si obnovovat životy ani získávat dočasné životy.
+#411 Hejno může sdílet prostor s jiným tvorem a naopak a projde každým otvorem, kterým by prošel Drobný havran. Nemůže si obnovovat životy ani získávat dočasné životy.
+#412 Hejno může sdílet prostor s jiným tvorem a naopak a projde každým otvorem, kterým by prošel Drobný had. Nemůže si obnovovat životy ani získávat dočasné životy.
+#413 Když je ohluchlé, nemůže hejno používat slepecký zrak.
+#414 Hejno má výhodu k ověřením Moudrosti (Vnímání) založeným na sluchu.
+#415 Hejno má výhodu k ověřením Moudrosti (Vnímání) založeným na čichu.
+#416 Hejno má výhodu k hodům na útok na blízko proti každému tvorovi, který nemá všechny životy.
+#417 Hejno ignoruje omezení pohybu způsobená pavučinami.
+#418 V oblasti *antimagického pole* je meč neschopný. Je-li cílem kouzla {S0}, musí uspět v záchraně na Odolnost proti SO sesilatele, jinak na 1 minutu upadne do bezvědomí.
+#419 Tygr má výhodu k ověřením Moudrosti (Vnímání) založeným na čichu.
+#420 Ropucha dýchá vzduch i vodu.
+#421 Ropucha kousne Střední či menší cíl, který drží. Zasáhne-li, cíl spolkne a uchopení skončí. Spolknutý cíl je oslepený a zadržený, má úplný kryt proti útokům a účinkům zvenčí a na začátku každého tahu ropuchy utrpí {D0}. Ropucha může mít spolknutý najednou jen jeden cíl.¶¶Zemře-li ropucha, spolknutý tvor už není zadržený a může z mrtvoly uniknout za {0:s} pohybu; vyleze ležící.
+#422 Ropucha skočí do dálky až {0:s} a do výšky až {1:s}, s rozběhem i bez něj.
+#423 Tyranosaurus provede dva útoky: jeden kousnutím a jeden ocasem. Oba nemůže provést proti stejnému cíli.
+#424 Upír šplhá po obtížných površích, i hlavou dolů po stropě, bez ověření vlastnosti.
+#425 Upír má tyto slabiny:¶¶*Zákaz.* Upír nemůže vstoupit do obydlí bez pozvání některého z obyvatel.¶¶*Tekoucí voda.* Upír utrpí {D0}, když ukončí tah v tekoucí vodě.¶¶*Kůl do srdce.* Upír je zničen, je-li mu do srdce vražena bodná zbraň ze dřeva, zatímco je neschopný ve svém místě odpočinku.¶¶*Přecitlivělost na slunce.* Upír utrpí {D1}, když začne tah na slunci. Na slunci má nevýhodu k hodům na útok a ověřením vlastností.
+#426 Upír provede dva útoky, z nichž jen jeden může být kousnutí.
+#427 Má-li upír aspoň {1} život a není na slunci ani v tekoucí vodě, obnoví si na začátku svého tahu {0} životů. Utrpí-li zářivé zranění nebo zranění svěcenou vodou, tato vlastnost na začátku jeho dalšího tahu nefunguje.
+#428 Veterán vydechne oheň v kuželu o délce {0:sg}. Každý tvor v oblasti si hodí záchranu na Obratnost SO {1}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#429 Veterán provede dva útoky dlouhým mečem. Má-li tasený krátký meč, může jím ještě jednou zaútočit.
+#430 Sup má výhodu k ověřením Moudrosti (Vnímání) založeným na zraku nebo čichu.
+#431 Sup má výhodu k hodu na útok proti tvorovi, je-li do {0:sg} od tvora aspoň jeden jeho spojenec, který není neschopný.
+#432 Sup provede dva útoky: jeden zobákem a jeden pařáty.
+#433 Válečník má výhodu k hodu na útok proti tvorovi, je-li do {0:sg} od tvora aspoň jeden jeho spojenec, který není neschopný.
+#434 Lasice má výhodu k ověřením Moudrosti (Vnímání) založeným na sluchu nebo čichu.
+#435 Velryba vydrží zadržet dech {0} minut.
+#436 Když je ohluchlá, nemůže velryba používat slepecký zrak.
+#437 Velryba má výhodu k ověřením Moudrosti (Vnímání) založeným na sluchu.
+#438 Vlk vydechne poryv mrazivého větru v kuželu o délce {0:sg}. Každý tvor v oblasti si hodí záchranu na Obratnost SO {1}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#439 Vlk má výhodu k ověřením Obratnosti (Nenápadnost), když se skrývá ve sněhu.
+#440 Červ provede dva útoky: jeden kousnutím a jeden žihadlem.
+#441 Do konce svého dalšího tahu získá golem magicky bonus +{0} k OČ, výhodu k záchranám na Obratnost a může bonusovou akcí zaútočit úderem.
+#442 Až čtyřem řetězům, které ďábel vidí do {0:sg} a které nikdo nemá na sobě ani nenese, magicky vyrazí ostré ostny a oživnou pod jeho vládou.¶¶Každý oživlý řetěz je předmět s OČ {1}, {2} životy, odolností vůči bodnému zranění a imunitou vůči psychickému a hromovému zranění. Když ďábel ve svém tahu použije Vícenásobný útok, může každým oživlým řetězem provést jeden útok řetězem navíc. Oživlý řetěz může sám chytit jednoho tvora, ale dokud ho drží, nemůže útočit. Oživení skončí, klesne-li řetěz na {3} životů nebo je-li ďábel neschopný či mrtvý.
+#443 Když tvor zaútočí na nositele strážcova amuletu, dá strážce nositeli bonus +{0} k OČ, je-li do {1:sg} od něj.
+#444 Když tvor, který mu vidí do očí, začne tah do {0:sg} od něj, může ho (není-li sám neschopný a tvora vidí) přinutit k záchraně na Odolnost SO {1}. Neuspěje-li tvor o {2} či více, okamžitě zkamení. Jinak tvor, který neuspěje, začne kamenět a je zadržený; na konci svého dalšího tahu záchranu opakuje – při neúspěchu zkamení, při úspěchu účinek skončí. Zkamenění trvá, dokud tvora neosvobodí kouzlo {S0} nebo jiná magie.¶¶Tvor, který není překvapený, může na začátku tahu odvrátit zrak a záchranu nedělat. Pak ho do začátku svého dalšího tahu nevidí a může zrak odvrátit znovu. Podívá-li se na něj mezitím, musí záchranu hned udělat.¶¶Uvidí-li se v jasném světle odražený na lesklém povrchu do {3:sg}, působí na něj kvůli kletbě jeho vlastní pohled.
+#445 Když tvor, kterého ďábel vidí, začne tah do {0:sg} od něj, může ďábel vytvořit iluzi, že vypadá jako někdo z tvorových zesnulých blízkých nebo úhlavních nepřátel. Vidí-li tvor ďábla, musí uspět v záchraně na Moudrost SO {1}, jinak je do konce svého tahu vyděšený.
+#446 Utrpí-li Střední či větší rosol bleskové nebo sečné zranění a má-li aspoň {0} životů, rozdělí se na dva nové rosoly. Každý má polovinu životů původního (zaokrouhleno dolů) a je o jednu velikost menší.
+#447 Utrpí-li Střední či větší pudink bleskové nebo sečné zranění a má-li aspoň {0} životů, rozdělí se na dva nové pudinky. Každý má polovinu životů původního (zaokrouhleno dolů) a je o jednu velikost menší.
+#448 Je-li do {0:sg} od něj jasné světlo nebo tvor, vydává ječení slyšitelné do {1:sg}. Ječí, dokud se vyrušení nevzdálí z dosahu, a ještě {2}k{3} svých tahů poté.
+#449 Klesne-li mimo své místo odpočinku na {0} životů, promění se místo upadnutí do bezvědomí v oblak mlhy (jako u vlastnosti Měňavec), pokud není na slunci ani v tekoucí vodě. Nemůže-li se proměnit, je zničen.¶¶Dokud má v podobě mlhy {1} životů, nemůže se vrátit do upíří podoby a musí do {2} hodin dorazit na své místo odpočinku, jinak je zničen. Tam se vrátí do upíří podoby a je ochromený, dokud si neobnoví aspoň {3} život. Po {4} hodině na místě odpočinku s {5} životy si obnoví {6} život.
+#450 Když jedna jeho hlava spí, druhá bdí.
+#451 Sníží-li hyena ve svém tahu útokem na blízko tvora na {0} životů, může se bonusovou akcí přesunout až o polovinu své rychlosti a kousnout.
+#452 Když mefit zemře, vybuchne v oblaku prachu. Každý tvor do {0:sg} od něj musí uspět v záchraně na Odolnost SO {1}, jinak je na 1 minutu oslepený. Oslepený tvor může záchranu opakovat v každém svém tahu a při úspěchu účinek ukončí.
+#453 Když mefit zemře, vybuchne v záplavě ostrého ledu. Každý tvor do {0:sg} od něj si hodí záchranu na Obratnost SO {1}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#454 Když mefit zemře, vybuchne v záplavě lávy. Každý tvor do {0:sg} od něj si hodí záchranu na Obratnost SO {1}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#455 Když mefit zemře, vybuchne v oblaku páry. Každý tvor do {0:sg} od něj musí uspět v záchraně na Obratnost SO {1}, jinak utrpí {D0}.
+#456 Když zemře, vybuchne v záplavě ohně a magmatu. Každý tvor do {0:sg} si hodí záchranu na Obratnost SO {1}; při neúspěchu utrpí {D0}, při úspěchu polovinu. Hořlavé předměty v oblasti, které nikdo nemá na sobě ani nenese, vzplanou.
+#457 Když zemře, vybuchne a každý tvor do {0:sg} si hodí záchranu na Obratnost SO {1}; při neúspěchu utrpí {D0}, při úspěchu polovinu. Výbuch zapálí hořlavé předměty v oblasti, které nikdo nemá na sobě ani nenese, a zničí jeho zbraně.
+#458 Když zasáhne kovovou zbraní na blízko, způsobí navíc {D0} (zahrnuto v útoku).
+#459 Sníží-li ve svém tahu útokem na blízko tvora na {0} životů, může se bonusovou akcí přesunout až o polovinu své rychlosti a kousnout.
+#460 Kdykoli golem začne tah s {0} či méně životy, hoď k{1}. Na {2} golem zuří. V každém svém tahu, kdy zuří, útočí na nejbližšího tvora, kterého vidí. Není-li žádný tvor dost blízko, aby k němu došel a zaútočil, útočí na předmět, nejraději menší než on sám. Jakmile golem začne zuřit, zuří, dokud není zničen nebo si neobnoví všechny životy.
+#461 Kdykoli golem začne tah s {0} či méně životy, hoď k{1}. Na {2} golem zuří. V každém svém tahu, kdy zuří, útočí na nejbližšího tvora, kterého vidí. Není-li žádný tvor dost blízko, aby k němu došel a zaútočil, útočí na předmět, nejraději menší než on sám. Jakmile golem začne zuřit, zuří, dokud není zničen nebo si neobnoví všechny životy.¶¶Je-li tvůrce golema do {3:sg} od něj, může ho zkusit uklidnit pevnou a přesvědčivou řečí. Golem ho musí slyšet a tvůrce musí akcí uspět v ověření Charismatu (Přesvědčování) SO {4}. Při úspěchu golem přestane zuřit. Utrpí-li zranění, když má stále {5} či méně životů, může začít zuřit znovu.
+#462 Dokud je přisátý k tvorovi, utrpí jen polovinu způsobeného zranění (zaokrouhleno dolů) a druhou polovinu utrpí ten tvor.
+#463 Na jasném světle má nevýhodu k hodům na útok a k ověřením Moudrosti (Vnímání) založeným na zraku.
+#464 Dokud se dotýká pavučiny, zná hejno přesnou polohu každého dalšího tvora, který se dotýká téže pavučiny.
+#465 V šeru nebo tmě může bonusovou akcí použít Skrytí.
+#466 Na slunci má nevýhodu k hodům na útok, ověřením vlastností a záchranám.
+#467 Dokud koberec drží tvora, utrpí jen polovinu způsobeného zranění a druhou polovinu utrpí tvor, kterého drží.
+#468 Z Éterické roviny se ježibaba magicky dotkne spícího humanoida na Materiální rovině. Kontaktu zabrání kouzlo {S0} seslané na cíl i {S1}. Dokud kontakt trvá, má cíl děsivé vize. Trvají-li aspoň {0} hodinu, cíl ze svého odpočinku nemá žádný užitek a jeho maximum životů se sníží o {1} ({2}k{3}). Klesne-li tím maximum na {4}, cíl zemře, a byl-li zlý, uvězní se jeho duše v ježibabině {S2}. Snížení maxima životů trvá, dokud ho neodstraní kouzlo {S3} nebo podobná magie.
+#469 Mimo vodu vydrží chobotnice zadržet dech {0} hodinu.
+#470 Mimo vodu vydrží zadržet dech {0} minut.
+#471 Dokud se zbroj nehýbe, nelze ji odlišit od obyčejné zbroje.
+#472 Dokud se mefit nehýbe, nelze ho odlišit od obyčejné hromádky magmatu.
+#473 Dokud se mefit nehýbe, nelze ho odlišit od obyčejného střepu ledu.
+#474 Dokud se sliz nehýbe, nelze ho odlišit od mastné louže nebo mokrého kamene.
+#475 Dokud se koberec nehýbe, nelze ho odlišit od obyčejného koberce.
+#476 Dokud se keř nehýbe, nelze ho odlišit od obyčejného keře.
+#477 Dokud se meč nehýbe a neletí, nelze ho odlišit od obyčejného meče.
+#478 Dokud se strom nehýbe, nelze ho odlišit od obyčejného stromu.
+#479 Je-li na stejné rovině existence jako jeho pán, může mu magicky předávat, co vnímá, a mohou spolu komunikovat telepaticky.
+#480 Dokud se nehýbe a nemá odhalenou spodní stranu, nelze ho odlišit od tmavého koženého pláště.
+#481 Dokud se nehýbe, nelze ho odlišit od jeskynního útvaru, jako je krápník.
+#482 Dokud se nehýbe, nelze ho odlišit od obyčejného jeskynního útvaru, jako je stalagmit.
+#483 Dokud se nehýbe, nelze ho odlišit od obyčejného stromu.
+#484 Dokud se nehýbe, nelze ho odlišit od neživé sochy.
+#485 Dokud se nehýbe, nelze ho odlišit od obyčejného předmětu.
+#486 Když spí, aspoň jedna jeho hlava bdí.
+#487 Pod vodou vypustí inkoustový oblak v okruhu {0:sg}. Oblak se šíří i za rohy a oblast je pro ostatní tvory silně zakrytá. Každý jiný tvor, který tam ukončí tah, si hodí záchranu na Odolnost SO {1}; při neúspěchu utrpí {D0}, při úspěchu polovinu. Silný proud oblak rozptýlí, jinak zmizí na konci jeho dalšího tahu.
+#488 Pod vodou je obklopen přeměňujícím slizem. Tvor, který se ho dotkne nebo ho zasáhne útokem na blízko, když je do {0:sg} od něj, si hodí záchranu na Odolnost SO {1}. Při neúspěchu je na {2}k{3} hodin nemocný. Nemocný tvor dýchá jen pod vodou.
+#489 S rozběhem {0:s} skočí do dálky až {1:s}.

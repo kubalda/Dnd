@@ -1,0 +1,80 @@
+#320 Drak vydechne ledový příval krup v kuželu o délce {0:sg}. Každý tvor v oblasti si hodí záchranu na Odolnost SO {1}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#321 Drak vydechne oheň v čáře dlouhé {0:s} a široké {1:s}. Každý tvor v čáře si hodí záchranu na Obratnost SO {2}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#322 Drak vydechne blesk v čáře dlouhé {0:s} a široké {1:s}. Každý tvor v čáře si hodí záchranu na Obratnost SO {2}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#323 Drak vydechne uspávací plyn v kuželu o délce {0:sg}. Každý tvor v oblasti musí uspět v záchraně na Odolnost SO {1}, jinak na 1 minutu upadne do bezvědomí. Účinek pro tvora skončí, utrpí-li zranění nebo ho někdo akcí probudí.
+#324 Dračí hlava vydechne oheň v kuželu o délce {0:sg}. Každý tvor v oblasti si hodí záchranu na Obratnost SO {1}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#325 Drak použije jednu z následujících dechových zbraní:
+#326 Orel má výhodu k ověřením Moudrosti (Vnímání) založeným na zraku.
+#327 Orel provede dva útoky: jeden zobákem a jeden pařáty.
+#328 Elementál se může prohrabávat nemagickou, neopracovanou zeminou a kamenem. Materiál, kterým prochází, přitom nijak nenaruší.
+#329 Elementál projde mezerou širokou jen {0} palec, aniž by se mačkal. Tvor, který se ho dotkne nebo ho zasáhne útokem na blízko, když je do {1:sg} od něj, utrpí {D0}. Elementál navíc může vstoupit do prostoru nepřátelského tvora a zastavit se tam. Když v tahu poprvé vstoupí do prostoru tvora, utrpí ten {D1} a začne hořet; dokud někdo akcí oheň neuhasí, utrpí na začátku každého svého tahu {D2}.
+#330 Elementál způsobuje předmětům a stavbám dvojnásobné zranění.
+#331 Elementál provede dva útoky dotykem.
+#332 Elementál vydává jasné světlo v okruhu {0:sg} a slabé dalších {1:s}.
+#333 Fanatik má výhodu k záchranám proti okouzlení a vyděšení.
+#334 Fanatik je sesilatel {0}. úrovně. Jeho sesílací vlastností je Moudrost (SO záchrany kouzel {1}, +{2} k zásahu kouzelnými útoky). Má připravena tato kněžská kouzla:¶¶- Triky (libovolně): {S0}, {S1}, {S2}¶- {3}. stupeň ({4} pozice): {S3}, {S4}, {S5}¶- {5}. stupeň ({6} pozice): {S6}, {S7}
+#335 Fanatik provede dva útoky na blízko.
+#336 Běs se může akcí proměnit v Malého či Středního humanoida, nebo zpět do pravé podoby. Bez křídel ztrácí letovou rychlost. Kromě velikosti a rychlosti má v každé podobě stejné statistiky. Vybavení, které má na sobě či nese, se nepromění. Po smrti se vrátí do pravé podoby.
+#337 Při komunikaci s tvorem, kterého okouzlil, běs nepodléhá omezení dosahu telepatie. Nemusí být ani na stejné rovině existence.
+#338 Běs políbí tvora, kterého okouzlil, nebo tvora, který s tím souhlasí. Cíl si hodí záchranu na Odolnost SO {0} proti této magii; při neúspěchu utrpí {D0}, při úspěchu polovinu. Maximum životů cíle se sníží o utrpěné zranění, a to až do konce jeho dlouhého odpočinku. Klesne-li tím maximum na {1}, cíl zemře.
+#339 Běs magicky přejde z Materiální roviny na Éterickou, nebo naopak.
+#340 Žába dýchá vzduch i vodu.
+#341 Žába kousne Malý či menší cíl, který drží. Zasáhne-li, cíl spolkne a uchopení skončí. Spolknutý cíl je oslepený a zadržený, má úplný kryt proti útokům a účinkům zvenčí a na začátku každého tahu žáby utrpí {D0}. Žába může mít spolknutý najednou jen jeden cíl.¶¶Zemře-li žába, spolknutý tvor už není zadržený a může z mrtvoly uniknout za {0:s} pohybu; vyleze ležící.
+#342 Žába skočí do dálky až {0:s} a do výšky až {1:s}, s rozběhem i bez něj.
+#343 Houba provede {0}k{1} útoků Hnilobným dotykem.
+#344 Obr dýchá vzduch i vodu.
+#345 Obr má výhodu k ověřením Obratnosti (Nenápadnost), když se skrývá ve skalnatém terénu.
+#346 Obr má výhodu k ověřením Moudrosti (Vnímání) založeným na čichu.
+#347 Obr vrhne magický blesk na bod, který vidí do {0:sg}. Každý tvor do {1:sg} od toho bodu si hodí záchranu na Obratnost SO {2}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#348 Obr provede dva útoky obouruční sekerou.
+#349 Obr provede dva útoky řemdihem.
+#350 Obrovou vrozenou sesílací vlastností je Charisma (SO záchrany kouzel {0}). Bez materiálových komponent může vrozeně sesílat tato kouzla:¶¶- Libovolně: {S0}, {S1}, {S2}, {S3}¶- {1}× denně každé: {S4}, {S5}
+#351 Obrovou vrozenou sesílací vlastností je Charisma. Bez materiálových komponent může vrozeně sesílat tato kouzla:¶¶- Libovolně: {S0}, {S1}, {S2}¶- {0}× denně každé: {S3}, {S4}, {S5}, {S6}¶- {1}× denně každé: {S7}, {S8}
+#352 Gnóm má výhodu k ověřením Obratnosti (Nenápadnost), když se skrývá ve skalnatém terénu.
+#353 Gnóm má výhodu k záchranám na Inteligenci, Moudrost a Charisma proti magii.
+#354 Gnómovou vrozenou sesílací vlastností je Inteligence (SO záchrany kouzel {0}). Bez materiálových komponent může vrozeně sesílat tato kouzla:¶- Libovolně: {S0} (jen na sebe)¶- {1}× denně každé: {S1}, {S2}, {S3}
+#355 Koza má výhodu k záchranám na Sílu a Obratnost proti účinkům, které by ji srazily k zemi.
+#356 Golem vydechne jedovatý plyn v kuželu o délce {0:sg}. Každý tvor v oblasti si hodí záchranu na Odolnost SO {1}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#357 Golem provede dva útoky na blízko.
+#358 Golem zacílí na jednoho či více tvorů, které vidí do {0:sg}. Každý cíl si hodí záchranu na Moudrost SO {1} proti této magii. Při neúspěchu nemůže používat reakce, má poloviční rychlost a ve svém tahu může provést nejvýš jeden útok. Navíc může ve svém tahu provést buď akci, nebo bonusovou akci, ne obojí. Účinky trvají 1 minutu. Cíl může záchranu opakovat na konci každého svého tahu a při úspěchu účinek ukončí.
+#359 Půda v okruhu {0:sg} kolem drmotala je těstovitá a jde o obtížný terén. Každý tvor, který v oblasti začne tah, musí uspět v záchraně na Sílu SO {1}, jinak má do začátku svého dalšího tahu rychlost {2}.
+#360 Strážce provede dva útoky pěstí.
+#361 Ježibaba umí napodobit zvířecí zvuky i lidské hlasy. Tvor, který je slyší, pozná napodobeninu úspěšným ověřením Moudrosti (Vhled) SO {0}.
+#362 Ježibaba zahalí sebe i vše, co má na sobě a nese, magickou iluzí, díky níž vypadá jako ošklivý tvor podobné velikosti a humanoidního tvaru. Účinek skončí, ukončí-li ho bonusovou akcí nebo zemře-li.¶¶Fyzické prohlídce iluze neodolá – ježibaba může například vypadat, že nemá drápy, ale kdo se dotkne její ruky, drápy ucítí. Jinak musí tvor akcí iluzi prohlédnout a uspět v ověření Inteligence (Pátrání) SO {0}, aby přestrojení odhalil.
+#363 Ježibaba zahalí sebe i vše, co má na sobě a nese, magickou iluzí, díky níž vypadá jako jiný tvor podobné velikosti a humanoidního tvaru. Iluze skončí, ukončí-li ji bonusovou akcí nebo zemře-li.¶¶Fyzické prohlídce iluze neodolá – ježibaba může například vypadat, že má hladkou kůži, ale kdo se jí dotkne, ucítí drsné maso. Jinak musí tvor akcí iluzi prohlédnout a uspět v ověření Inteligence (Pátrání) SO {0}, aby přestrojení odhalil.
+#364 Ježibaba má výhodu k záchranám proti kouzlům a jiným magickým účinkům.
+#365 Ježibaba magicky přejde z Materiální roviny na Éterickou, nebo naopak. Musí přitom mít u sebe {S0}.
+#366 Ježibaba se magicky promění v Malou či Střední humanoidní ženu, nebo zpět do pravé podoby. V obou podobách má stejné statistiky. Vybavení, které má na sobě či nese, se nepromění. Po smrti se vrátí do pravé podoby.
+#367 Ježibaba se magicky zneviditelní, dokud nezaútočí nebo nesešle kouzlo, nebo dokud neskončí její soustředění (jako by se soustředila na kouzlo). Neviditelná nezanechává žádné fyzické stopy, takže ji lze vystopovat jen magií. Vybavení, které má na sobě či nese, je neviditelné s ní.
+#368 Ježibaba zacílí na jednoho vyděšeného tvora, kterého vidí do {0:sg}. Vidí-li ji cíl, musí uspět v záchraně na Moudrost SO {1} proti této magii, jinak klesne na {2} životů.
+#369 Ježibabinou vrozenou sesílací vlastností je Charisma (SO záchrany kouzel {0}). Bez materiálových komponent může vrozeně sesílat tato kouzla:¶¶- Libovolně: {S0}, {S1}, {S2}
+#370 Ježibabinou vrozenou sesílací vlastností je Charisma (SO záchrany kouzel {0}, +{1} k zásahu kouzelnými útoky). Bez materiálových komponent může vrozeně sesílat tato kouzla:¶¶- Libovolně: {S0}, {S1}¶- {2}× denně každé: {S2} (jen na sebe), {S3}, {S4}
+#371 Jestřáb má výhodu k ověřením Moudrosti (Vnímání) založeným na zraku.
+#372 Jestřáb má výhodu k hodu na útok proti tvorovi, je-li do {0:sg} od tvora aspoň jeden jeho spojenec, který není neschopný.
+#373 Pes vydechne oheň v kuželu o délce {0:sg}. Každý tvor v oblasti si hodí záchranu na Obratnost SO {1}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#374 Pes má výhodu k ověřením Moudrosti (Vnímání) založeným na sluchu nebo čichu.
+#375 Pes má výhodu k hodu na útok proti tvorovi, je-li do {0:sg} od tvora aspoň jeden jeho spojenec, který není neschopný.
+#376 Rosol šplhá po obtížných površích, i hlavou dolů po stropě, bez ověření vlastnosti.
+#377 Rosol projde mezerou širokou jen {0} palec, aniž by se mačkal.
+#378 Mefit může vrozeně sesílat {S0} (SO záchrany kouzel {0}) bez materiálových komponent. Jeho vrozenou sesílací vlastností je Charisma.
+#379 Mefit vydechne kužel oslepujícího prachu o délce {0:sg}. Každý tvor v oblasti musí uspět v záchraně na Obratnost SO {1}, jinak je na 1 minutu oslepený. Záchranu může opakovat na konci každého svého tahu a při úspěchu účinek ukončí.
+#380 Mefit vydechne kužel mrazivého vzduchu o délce {0:sg}. Každý tvor v oblasti si hodí záchranu na Obratnost SO {1}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#381 Mefit vydechne kužel opařující páry o délce {0:sg}. Každý tvor v oblasti si hodí záchranu na Obratnost SO {1}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#382 Mefit vydechne kužel ohně o délce {0:sg}. Každý tvor v oblasti si hodí záchranu na Obratnost SO {1}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#383 Dokud vidí nějakého tvora a není neschopný, drmotal nesrozumitelně blábolí. Každý tvor, který začne tah do {0:sg} od něj a blábolení slyší, musí uspět v záchraně na Moudrost SO {1}. Při neúspěchu nemůže do začátku svého dalšího tahu používat reakce a hodí k{2}, co ve svém tahu udělá. Na {3}–{4} nedělá nic. Na {5} nebo {6} neprovede akci ani bonusovou akci a celý pohyb využije k přesunu náhodným směrem. Na {7} nebo {8} zaútočí na blízko na náhodně určeného tvora na dosah, a nemůže-li, nedělá nic.
+#384 Drmotal plivne chemický chuchvalec na bod, který vidí do {0:sg}. Při dopadu chuchvalec vybuchne v oslepujícím záblesku. Každý tvor do {1:sg} od záblesku musí uspět v záchraně na Obratnost SO {2}, jinak je do konce drmotalova dalšího tahu oslepený.
+#385 Mumie může použít Děsivý pohled a provede jeden útok hnijící pěstí.
+#386 Naga je sesilatel {0}. úrovně. Její sesílací vlastností je Inteligence (SO záchrany kouzel {1}, +{2} k zásahu kouzelnými útoky) a ke kouzlům potřebuje jen slovní komponenty. Má připravena tato kouzla čaroděje:¶¶- Triky (libovolně): {S0}, {S1}, {S2}¶- {3}. stupeň ({4} pozice): {S3}, {S4}, {S5}¶- {5}. stupeň ({6} pozice): {S6}, {S7}¶- {7}. stupeň ({8} pozice): {S8}, {S9}¶- {9}. stupeň ({10} pozice): {S10}, {S11}¶- {11}. stupeň ({12} pozice): {S12}
+#387 Naga je sesilatel {0}. úrovně. Její sesílací vlastností je Moudrost (SO záchrany kouzel {1}, +{2} k zásahu kouzelnými útoky) a ke kouzlům potřebuje jen slovní komponenty. Má připravena tato kněžská kouzla:¶¶- Triky (libovolně): {S0}, {S1}, {S2}¶- {3}. stupeň ({4} pozice): {S3}, {S4}, {S5}¶- {5}. stupeň ({6} pozice): {S6}, {S7}¶- {7}. stupeň ({8} pozice): {S8}, {S9}¶- {9}. stupeň ({10} pozice): {S10}, {S11}¶- {11}. stupeň ({12} pozice): {S12}, {S13}¶- {13}. stupeň ({14} pozice): {S14}
+#388 Chobotnice dýchá jen pod vodou.
+#389 Chobotnice má pod vodou výhodu k ověřením Obratnosti (Nenápadnost).
+#390 Sliz projde mezerou širokou jen {0} palec, aniž by se mačkal.
+#391 Sova nevyvolává příležitostné útoky, když vylétne z dosahu nepřítele.
+#392 Sova má výhodu k ověřením Moudrosti (Vnímání) založeným na sluchu nebo zraku.
+#393 Pudink šplhá po obtížných površích, i hlavou dolů po stropě, bez ověření vlastnosti.
+#394 Pudink projde mezerou širokou jen {0} palec, aniž by se mačkal.
+#395 V oblasti *antimagického pole* je koberec neschopný. Je-li cílem kouzla {S0}, musí uspět v záchraně na Odolnost proti SO sesilatele, jinak na 1 minutu upadne do bezvědomí.
+#396 Štír provede tři útoky: dva klepety a jeden žihadlem.
+#397 Mořský koník dýchá jen pod vodou.
+#398 Žralok má výhodu k hodu na útok proti tvorovi, je-li do {0:sg} od tvora aspoň jeden jeho spojenec, který není neschopný.
+#399 Had nevyvolává příležitostné útoky, když vylétne z dosahu nepřítele.

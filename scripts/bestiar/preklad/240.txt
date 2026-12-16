@@ -1,0 +1,80 @@
+#240 Každý tvor dle jeho volby do {0:sg} od něj, který o něm ví, musí uspět v záchraně na Moudrost SO {1}, jinak je na 1 minutu vyděšený. Záchranu může opakovat na konci každého svého tahu (s nevýhodou, má-li ho na dohled) a při úspěchu účinek ukončí. Uspěje-li tvor nebo účinek skončí, je vůči jeho Děsivé přítomnosti na dalších {3} hodin imunní.
+#241 Každý tvor, který neuspěje v záchraně na Moudrost SO {0}, je na 1 minutu ohluchlý a vyděšený. Vyděšený tvor je ochromený; záchranu může opakovat na konci každého svého tahu a při úspěchu účinek ukončí.
+#242 Každý tvor, který neuspěje v záchraně na Moudrost SO {0}, je na 1 minutu vyděšený. Záchranu může opakovat na konci každého svého tahu a při úspěchu účinek ukončí.
+#243 Každý tvor do {0:sg}, který slyší jeho sténání a není aberace, musí uspět v záchraně na Moudrost SO {1}, jinak je do konce jeho příštího tahu vyděšený. Při úspěchu je vůči sténání na dalších {2} hodin imunní.
+#244 Každý tvor do {0:sg}, který není nemrtvý, si hodí záchranu na Odolnost SO {1} proti této magii; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#245 Každý tvor do {0:sg}, který není nemrtvý a vidí ho, musí uspět v záchraně na Moudrost SO {1}, jinak je na 1 minutu vyděšený. Neuspěje-li o {3} či více, navíc zestárne o {4}k{5} × {6} let. Vyděšený cíl může záchranu opakovat na konci každého svého tahu a při úspěchu strach ukončí. Uspěje-li nebo účinek skončí, je vůči Děsivé tváři tohoto ducha na dalších {7} hodin imunní. Stárnutí zvrátí kouzlo {S0}, ale jen do {8} hodin.
+#246 I když je krychle na očích, k odhalení krychle, která se nepohnula ani nezaútočila, je třeba uspět v ověření Moudrosti (Vnímání) SO {0}. Tvor, který o ní neví a pokusí se vstoupit do jejího prostoru, je jí překvapen.
+#247 Za každou hlavu navíc nad jednu má reakci navíc, kterou může použít jen na příležitostné útoky.
+#248 Za každých {0:s} pohybu ve vodě nebo za každý galon vody, kterým ho někdo polije, utrpí {D0}.
+#249 Po 1 minutu může vydat zvláštní rozkaz či varování, kdykoli nepřátelský tvor, kterého vidí do {1:sg}, hází na útok nebo záchranu. Ten si může k hodu přičíst k{2}, pokud ho slyší a rozumí mu. Tvor může mít najednou jen jednu kostku Velení. Účinek skončí, je-li velitel neschopný.
+#250 Na 1 minutu se magicky zvětší i se vším, co má na sobě. Zvětšený je Velký, při útocích zbraní založených na Síle hází dvojnásobkem kostek zranění (zahrnuto v útocích) a má výhodu k ověřením Síly a záchranám na Sílu. Nemá-li místo, zvětší se, jak nejvíc to prostor dovolí.
+#251 Komunikuje-li s ním tvor telepaticky a on ho vidí, pozná jeho nejhlubší touhy.
+#252 Začne-li tvor tah do {0:sg} od něj a vzájemně se vidí, může ho (není-li sám neschopný) přinutit k záchraně na Odolnost SO {1}. Při neúspěchu tvor začne magicky kamenět a je zadržený; na konci svého dalšího tahu záchranu opakuje. Při úspěchu účinek skončí, při neúspěchu je zkamenělý, dokud ho neosvobodí kouzlo {S0} nebo jiná magie.¶¶Tvor, který není překvapený, může na začátku tahu odvrátit zrak a záchranu nedělat. Pak ho do začátku svého dalšího tahu nevidí. Podívá-li se na něj mezitím, musí záchranu hned udělat.¶¶Uvidí-li v jasném světle svůj odraz do {2:sg}, považuje ho za soka a zacílí pohled na sebe.
+#253 Hodí-li po obrovi někdo balvanem či podobným předmětem, může ho obr úspěšnou záchranou na Obratnost SO {0} chytit a neutrpět žádné drtivé zranění.
+#254 Sníží-li zranění zombii na 0 životů, hodí si záchranu na Odolnost se SO 5 + utrpěné zranění, ledaže jde o zářivé zranění nebo kritický zásah. Při úspěchu klesne místo toho na 1 život.
+#255 Sníží-li ho zranění na 0 životů, hodí si záchranu na Odolnost se SO 5 + utrpěné zranění, ledaže jde o zářivé zranění nebo kritický zásah. Při úspěchu klesne místo toho na 1 život.
+#256 Má-li fylakterium, získá zničený lich za {0}k{1} dní nové tělo, obnoví si všechny životy a znovu jedná. Nové tělo se objeví do {2:sg} od fylakteria.
+#257 Pokud se kanec v tahu přesune aspoň {0:s} přímo k cíli a pak ho zasáhne klem, utrpí cíl navíc {D0}. Je-li cíl tvor, musí uspět v záchraně na Sílu SO {1}, jinak je sražen k zemi.
+#258 Když kanec utrpí zranění {0} nebo méně, které by ho snížilo na 0 životů, klesne místo toho na 1 život.
+#259 Utrpí-li elementál chladné zranění, částečně zamrzne; jeho rychlost se do konce jeho dalšího tahu sníží o {0:s}.
+#260 Pokud se los v tahu přesune aspoň {0:s} přímo k cíli a pak ho zasáhne beranidlem, utrpí cíl navíc {1} ({2}k{3}) zranění. Je-li cíl tvor, musí uspět v záchraně na Sílu SO {4}, jinak je sražen k zemi.
+#261 Pokud se koza v tahu přesune aspoň {0:s} přímo k cíli a pak ho zasáhne beranidlem, utrpí cíl navíc {D0}. Je-li cíl tvor, musí uspět v záchraně na Sílu SO {1}, jinak je sražen k zemi.
+#262 Utrpí-li golem ohnivé zranění, má do konce svého dalšího tahu nevýhodu k hodům na útok a ověřením vlastností.
+#263 Pokud se kůň v tahu přesune aspoň {0:s} přímo k tvorovi a pak ho zasáhne kopyty, musí cíl uspět v záchraně na Sílu SO {1}, jinak je sražen k zemi. Leží-li cíl, může na něj kůň bonusovou akcí ještě jednou zaútočit kopyty.
+#264 Pokud se mořský koník v tahu přesune aspoň {0:s} přímo k cíli a pak ho zasáhne beranidlem, utrpí cíl navíc {D0}. Je-li cíl tvor, musí uspět v záchraně na Sílu SO {1}, jinak je sražen k zemi.
+#265 Pokud se kostlivec v tahu přesune aspoň {0:s} přímo k cíli a pak ho nabere, utrpí cíl navíc {D0}. Je-li cíl tvor, musí uspět v záchraně na Sílu SO {1}, jinak je odstrčen až o {2:s} a sražen k zemi.
+#266 Pokud se tygr v tahu přesune aspoň {0:s} přímo k tvorovi a pak ho zasáhne drápem, musí cíl uspět v záchraně na Sílu SO {1}, jinak je sražen k zemi. Leží-li cíl, může na něj tygr bonusovou akcí jednou kousnout.
+#267 Když zemře, jeho tělo se rozpadne v záblesku ohně a obláčku kouře; zůstane jen vybavení, které měl na sobě.
+#268 Když zemře, jeho tělo se rozplyne v teplý vánek; zůstane jen vybavení, které měl na sobě.
+#269 Působí-li na něj účinek, proti kterému si háže záchranu na Obratnost, aby utrpěl jen polovinu zranění, neutrpí při úspěchu nic a při neúspěchu jen polovinu.
+#270 Není-li na slunci ani v tekoucí vodě, může se akcí proměnit v Drobného netopýra nebo Střední oblak mlhy, či zpět do pravé podoby.¶¶Jako netopýr nemůže mluvit, má rychlost chůze {0:s} a letovou rychlost {1:s}. Ostatní statistiky kromě velikosti a rychlosti se nemění. Co má na sobě, se promění s ním, co nese, ne. Po smrti se vrátí do pravé podoby.¶¶Jako mlha nemůže konat žádné akce, mluvit ani manipulovat s předměty. Je beztížná, má letovou rychlost {2:s}, může se vznášet a vstoupit do prostoru nepřátelského tvora a zastavit se tam. Projde, kudy projde vzduch, bez mačkání, ale neprojde vodou. Má výhodu k záchranám na Sílu, Obratnost a Odolnost a je imunní vůči veškerému nemagickému zranění kromě zranění od slunečního světla.
+#271 Pokud v rámci pohybu skočí aspoň {0:s}, může touto akcí dopadnout na nohy do prostoru s jedním či více tvory. Každý z nich musí uspět v záchraně na Sílu nebo Obratnost (dle své volby), jinak je sražen k zemi a utrpí {D0} plus {D1}. Při úspěchu utrpí jen polovinu, není sražen a je odstrčen o {2:s} na volné místo dle své volby. Není-li v dosahu volné místo, padne místo toho k zemi v jeho prostoru.
+#272 Pokud se v tahu přesune aspoň {0:s} přímo k tvorovi a pak ho nabere, musí cíl uspět v záchraně na Sílu SO {1}, jinak je sražen k zemi. Leží-li cíl, může na něj bonusovou akcí jednou zaútočit kopyty.
+#273 Pokud se v tahu přesune aspoň {0:s} přímo k cíli a pak ho nabere, utrpí cíl navíc {D0}. Je-li cíl tvor, musí uspět v záchraně na Sílu SO {1}, jinak je sražen k zemi.
+#274 Pokud se v tahu přesune aspoň {0:s} přímo k cíli a pak ho nabere, utrpí cíl navíc {D0}. Je-li cíl tvor, musí uspět v záchraně na Sílu SO {1}, jinak je odstrčen až o {2:s} a sražen k zemi.
+#275 Pokud se v tahu přesune aspoň {0:s} přímo k cíli a pak ho zasáhne rohem, utrpí cíl navíc {D0}. Je-li cíl tvor, musí uspět v záchraně na Sílu SO {1}, jinak je sražen k zemi.
+#276 Pokud se v tahu přesune aspoň {0:s} přímo k cíli a pak ho zasáhne píkou, utrpí cíl navíc {D0}.
+#277 Pokud se v tahu přesune aspoň {0:s} přímo k cíli a pak ho zasáhne beranidlem, utrpí cíl navíc {1} ({2}k{3}) zranění. Je-li cíl tvor, musí uspět v záchraně na Sílu SO {4}, jinak je sražen k zemi.
+#278 Pokud se v tahu přesune aspoň {0:s} přímo k cíli a pak ho zasáhne beranidlem, utrpí cíl navíc {D0}. Je-li cíl tvor, musí uspět v záchraně na Sílu SO {1}, jinak je sražen k zemi.
+#279 Pokud se v tahu přesune aspoň {0:s} přímo k cíli a pak ho zasáhne klem, utrpí cíl navíc {D0}. Je-li cíl tvor, musí uspět v záchraně na Sílu SO {1}, jinak je sražen k zemi.
+#280 V medvědí podobě provede dva útoky drápy. V humanoidní podobě dva útoky obouruční sekerou. V hybridní podobě může útočit jako medvěd nebo humanoid.
+#281 V prvním kole boje má výhodu k útokům proti každému tvorovi, kterého překvapil.
+#282 *Útok zbraní na blízko:* +{0} k zásahu, dosah {1:s}, jeden cíl. *Zásah:* {D0}.
+#283 V každém svém tahu může bonusovou akcí použít Sprint, Odpoutání nebo Skrytí.
+#284 Jednou ve svém tahu může za {0:s} pohybu magicky vstoupit do živého stromu na dosah a vystoupit z jiného živého stromu do {1:sg} od prvního, na volném místě do {2:sg} od druhého stromu. Oba stromy musí být Velké či větší.
+#285 Jednou za tah může způsobit navíc {0} ({1}k{2}) zranění tvorovi, kterého zasáhne útokem zbraní, je-li do {3:sg} od tvora jeho spojenec, který není neschopný.
+#286 Jednou za tah způsobí navíc {0} ({1}k{2}) zranění, když zasáhne cíl útokem zbraní a má k hodu výhodu, nebo když je do {3:sg} od cíle jeho spojenec, který není neschopný, a on nemá k hodu nevýhodu.
+#287 Jeden Velký či menší předmět, který drží, nebo tvor, kterého drží, je odhozen až o {0:s} náhodným směrem a sražen k zemi. Narazí-li odhozený cíl do pevného povrchu, utrpí {D0} za každých {1:s} letu. Je-li hozen na jiného tvora, musí ten uspět v záchraně na Obratnost SO {2}, jinak utrpí stejné zranění a je sražen k zemi.
+#288 Jeden jím okouzlený tvor utrpí {D0} a útočník si obnoví tolik životů, kolik tvor utrpěl.
+#289 Jeden jím uchopený tvor musí uspět v záchraně na Odolnost SO {0}, jinak je na 1 minutu otrávený. Dokud otrava trvá, je ochromený. Záchranu může opakovat na konci každého svého tahu a při úspěchu účinek ukončí.
+#290 Jeden tvor dle jeho volby do {0:sg} musí uspět v záchraně na Moudrost SO {1}, jinak je na 1 minutu vyděšený. Záchranu může opakovat na konci každého svého tahu (s nevýhodou, má-li ho na dohled) a při úspěchu účinek ukončí.
+#291 Jeden humanoid, kterého vidí do {0:sg}, musí uspět v záchraně na Charisma SO {1}, jinak ho posedne; duch zmizí a cíl je neschopný a ztratí vládu nad tělem. Duch tělo ovládá, ale cíl si zachová vědomí. Na ducha nemůže cílit žádný útok, kouzlo ani účinek kromě odvrácení nemrtvých a duch si ponechá přesvědčení, Inteligenci, Moudrost, Charisma a imunitu vůči okouzlení a vyděšení. Jinak používá statistiky posednutého, ale nezíská jeho znalosti, schopnosti povolání ani zdatnosti.¶¶Posednutí trvá, dokud tělo neklesne na 0 životů, duch ho bonusovou akcí neukončí nebo není vyhnán či odvrácen (např. kouzlem {S0}). Pak se duch objeví na volném místě do {3:sg} od těla. Cíl je vůči Posednutí tohoto ducha {4} hodin imunní po úspěšné záchraně nebo po skončení posednutí.
+#292 Jeden humanoid, kterého běs vidí do {0:sg}, musí uspět v záchraně na Moudrost SO {1}, jinak je na 1 den magicky okouzlený. Okouzlený poslouchá běsovy slovní či telepatické rozkazy. Utrpí-li jakoukoli újmu nebo dostane sebevražedný rozkaz, může záchranu opakovat a při úspěchu účinek ukončí. Uspěje-li nebo účinek skončí, je vůči Okouzlení tohoto běsa na dalších {3} hodin imunní.¶¶Běs může mít okouzlený jen jeden cíl; okouzlí-li jiný, předchozí účinek skončí.
+#293 Lidoop provede dva útoky pěstí.
+#294 V oblasti *antimagického pole* je zbroj neschopná. Je-li cílem kouzla {S0}, musí uspět v záchraně na Odolnost proti SO sesilatele, jinak na 1 minutu upadne do bezvědomí.
+#295 Zbroj provede dva útoky na blízko.
+#296 Jezevec má výhodu k ověřením Moudrosti (Vnímání) založeným na čichu.
+#297 Jezevec provede dva útoky: jeden kousnutím a jeden drápy.
+#298 Když je ohluchlý, nemůže netopýr používat slepecký zrak.
+#299 Netopýr má výhodu k ověřením Moudrosti (Vnímání) založeným na sluchu.
+#300 Brouk vydává jasné světlo v okruhu {0:sg} a slabé dalších {1:s}.
+#301 Velitel si přičte {0} k OČ proti jednomu útoku na blízko, který by ho zasáhl. Musí útočníka vidět a držet zbraň na blízko.
+#302 Velitel provede tři útoky na blízko: dva šavlí a jeden dýkou. Nebo provede dva útoky na dálku dýkami.
+#303 Krab dýchá vzduch i vodu.
+#304 Krokodýl vydrží zadržet dech {0} minut.
+#305 Krokodýl provede dva útoky: jeden kousnutím a jeden ocasem.
+#306 Krychle se pohne až o svou rychlost. Přitom může vstoupit do prostoru Velkých či menších tvorů. Kdykoli vstoupí do prostoru tvora, hodí si tvor záchranu na Obratnost SO {0}.¶¶Při úspěchu se může nechat odstrčit o {1:s} dozadu nebo stranou od krychle. Kdo odstrčení odmítne, nese následky neúspěchu.¶¶Při neúspěchu krychle vstoupí do jeho prostoru, tvor utrpí {D0} a je pohlcen. Pohlcený nemůže dýchat, je zadržený a na začátku každého tahu krychle utrpí {D1}. Když se krychle pohne, pohybuje se s ní.¶¶Pohlcený se může pokusit akcí uniknout ověřením Síly SO {2}. Při úspěchu unikne na místo dle své volby do {3:sg} od krychle.
+#307 Krychle vyplňuje celý svůj prostor. Jiní tvorové do něj mohou vstoupit, ale působí na ně Pohlcení a k záchraně mají nevýhodu.¶¶Tvorové uvnitř jsou vidět, ale mají úplný kryt. Tvor do {0:sg} od krychle může akcí vytáhnout tvora či předmět z ní; potřebuje úspěšné ověření Síly SO {1} a sám přitom utrpí {D0}.¶¶Krychle pojme najednou jen jednoho Velkého tvora nebo až čtyři Střední či menší.
+#308 Ďábel nemůže být vyděšený, dokud vidí spojeneckého tvora do {0:sg} od sebe.
+#309 Ďábel magicky vytvoří neprůhlednou ledovou stěnu na pevném povrchu, který vidí do {0:sg}. Stěna je silná 30 cm, dlouhá až {2:s} a vysoká {3:s}, nebo tvoří polokouli o průměru až {4:sg}.¶¶Když se stěna objeví, je každý tvor v jejím prostoru vytlačen nejkratší cestou ven; stranu si volí sám, není-li neschopný. Pak si hodí záchranu na Obratnost SO {5}; při neúspěchu utrpí {D0}, při úspěchu polovinu.¶¶Stěna vydrží 1 minutu, nebo dokud ďábel není neschopný či nezemře. Lze ji poškodit a prolomit; každý úsek o délce {7:sg} má OČ {8}, {9} životů, zranitelnost vůči ohni a imunitu vůči kyselině, chladu, nekrotickému, jedovému a psychickému zranění. Po zničení úseku zůstane na jeho místě mrazivý vzduch. Kdo jím v tahu dokončí pohyb (dobrovolně či ne), hodí si záchranu na Odolnost SO {10}; při neúspěchu utrpí {D1}, při úspěchu polovinu. Mrazivý vzduch zmizí se zbytkem stěny.
+#310 Ďábel provede tři útoky: jeden kousnutím, jeden drápy a jeden ocasem.
+#311 Ďábel provede tři útoky: dva drápy a jeden žihadlem.
+#312 Ďábel provede tři útoky na blízko: jeden ocasem a dva drápy. Místo toho může dvakrát použít Vržení plamene.
+#313 Ďábel provede tři útoky na blízko: dva vidlicí a jeden ocasem. Místo kteréhokoli útoku na blízko může použít Vržení plamene.
+#314 Ďábel provede dva útoky řetězy.
+#315 Ďábel provede dva útoky: jeden vousem a jeden kůsou.
+#316 Pes má výhodu k ověřením Moudrosti (Vnímání) a k záchranám proti oslepení, okouzlení, ohluchnutí, vyděšení, omráčení a bezvědomí.
+#317 Pes má výhodu k ověřením Moudrosti (Vnímání) založeným na sluchu nebo čichu.
+#318 Pes se magicky teleportuje i s vybavením až o {0:s} na volné místo, které vidí. Před teleportem nebo po něm může jednou kousnout.
+#319 Pes provede dva útoky kousnutím.

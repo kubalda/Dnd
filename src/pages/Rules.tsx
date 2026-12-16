@@ -4,6 +4,8 @@ import { RuleLink, RuleMarkdown, WorldLink } from '../components/Links';
 import { MentionSnippet } from '../components/Snippet';
 import { SOURCES, BACKLINKS, CATEGORIES, getRule, neighbours, RULES_BY_CATEGORY, type Rule } from '../lib/rules';
 import { groupedItems } from '../lib/items';
+import { groupedMonsters } from '../lib/bestiary';
+import { StatBlock } from '../components/StatBlock';
 import { href } from '../lib/router';
 import { pickScene } from '../scenes/themes';
 import { useStore } from '../store';
@@ -42,12 +44,13 @@ function RuleIndex({ current }: { current?: Rule }) {
               </button>
               {isOpen && (
                 <ul>
-                  {(c === 'Předměty' ? groupedItems(RULES_BY_CATEGORY[c]) : [['', RULES_BY_CATEGORY[c]] as [string, Rule[]]]).map(([g, list]) => [
+                  {(c === 'Předměty' ? groupedItems(RULES_BY_CATEGORY[c]) : c === 'Bestiář' ? groupedMonsters(RULES_BY_CATEGORY[c]) : [['', RULES_BY_CATEGORY[c]] as [string, Rule[]]]).map(([g, list]) => [
                     g ? <li key={`g-${g}`} className="index-sub">{g}</li> : null,
                     ...list.map((r) => (
                       <li key={r.id}>
                         <a href={href.rule(r.id)} className={current?.id === r.id ? 'current' : ''} aria-current={current?.id === r.id ? 'page' : undefined}>
                           {r.t}
+                          {r.mon && <span className="index-cr" title="Nebezpečnost">{r.mon.cr}</span>}
                         </a>
                       </li>
                     )),
@@ -101,8 +104,11 @@ export function RulesPage({ id }: { id?: string }) {
         <div className="rules-main">
           {rule ? (
             <>
-              <article className="panel article">
-                <RuleMarkdown src={rule.b} />
+              <article className={`panel article${rule.mon ? ' article-monster' : ''}`}>
+                {rule.mon && <StatBlock m={rule.mon} name={rule.t} />}
+                <div className={rule.mon ? 'sb-text' : undefined}>
+                  <RuleMarkdown src={rule.b} />
+                </div>
                 <div className="article-meta">
                   <span>Klíčová slova: {rule.k}</span>
                   <button className="linkish" onClick={() => navigator.clipboard?.writeText(window.location.href)} title="Zkopírovat odkaz na heslo">

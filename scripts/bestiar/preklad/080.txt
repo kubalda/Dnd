@@ -1,0 +1,80 @@
+#80 Když překvapí tvora a v prvním kole boje ho zasáhne útokem, utrpí cíl z útoku navíc {0} ({1}k{2}) zranění.
+#81 Když utrpí zranění {0} nebo méně, které by ho snížilo na 0 životů, klesne místo toho na 1 život.
+#82 Magická tma neruší jeho vidění ve tmě.
+#83 Elementál může vstoupit do prostoru nepřátelského tvora a zastavit se tam. Proleze i škvírou širokou 2,5 cm, aniž by se musel mačkat.
+#84 Obr provede dva útoky těžkým kyjem.
+#85 Obr provede dva útoky obouručním mečem.
+#86 Ježibaba dýchá vzduch i vodu.
+#87 Krysa má výhodu k ověřením Moudrosti (Vnímání) založeným na čichu.
+#88 Krysa má výhodu k hodu na útok proti tvorovi, je-li do {0:sg} od něj aspoň jeden její spojenec, který není neschopný.
+#89 Žralok má výhodu k hodům na útok na blízko proti tvorovi, který nemá všechny životy.
+#90 Sfinga sešle kouzlo ze seznamu připravených kouzel a jako obvykle utratí pozici kouzla.
+#91 Sfinga je imunní vůči všem účinkům, které by vycítily její emoce nebo četly myšlenky, i vůči kouzlům věštění, která odmítne. Ověření Moudrosti (Vhled) k odhalení jejích úmyslů či upřímnosti mají nevýhodu.
+#92 Sfinga se magicky teleportuje i s vybavením až o {0:s} na volné místo, které vidí.
+#93 Sfinga zaútočí jednou drápem.
+#94 Sfinga provede dva útoky drápy.
+#95 Útoky sfingy zbraní jsou magické.
+#96 Vlk má výhodu k ověřením Moudrosti (Vnímání) založeným na sluchu nebo čichu.
+#97 Vlk má výhodu k hodu na útok proti tvorovi, je-li do {0:sg} od něj aspoň jeden jeho spojenec, který není neschopný.
+#98 Když se dotýká pavučiny, ví pavouk přesně, kde je každý další tvor, který se dotýká téže pavučiny.
+#99 Když se dotýká pavučiny, ví přesně, kde je každý další tvor, který se dotýká téže pavučiny.
+#100 Dokud se nehýbe, nedá se rozeznat od obyčejné houby.
+#101 Vydrží zadržet dech {0} hodinu.
+#102 Vydrží zadržet dech {0} minut.
+#103 Když je ohluchlý, nemůže používat slepecký zrak.
+#104 Má výhodu k záchranám na Sílu a Obratnost proti účinkům, které by ho srazily k zemi.
+#105 Má výhodu k ověřením Moudrosti (Vnímání) založeným na sluchu nebo zraku.
+#106 Má výhodu k ověřením Moudrosti (Vnímání) založeným na zraku nebo čichu.
+#107 Má výhodu k hodům na útok na blízko proti tvorovi, který nemá všechny životy.
+#108 Má výhodu k záchranám proti okouzlení a magie ho nemůže uspat.
+#109 Má výhodu k záchranám proti vyděšení.
+#110 Pozná, když slyší lež.
+#111 Provede tři útoky: jeden kousnutím a dva drápy.
+#112 Provede dva útoky: jeden zobákem a jeden pařáty.
+#113 Na začátku svého tahu si obnoví {0} životů, má-li aspoň 1 život.
+#114 Skočí do dálky až {0:s} a do výšky až {1:s}, s rozběhem i bez něj.
+#115 (Dobíjení {0}–{1}.) Každý tvor v prostoru elementála si hodí záchranu na Sílu SO {2}. Při neúspěchu utrpí {D0}; je-li Velký nebo menší, je navíc uchopen (únik SO {3}). Dokud uchopení trvá, je cíl zadržený a nemůže dýchat, pokud nedýchá vodu. Při úspěchu je cíl vytlačen z prostoru elementála.¶¶Elementál může držet jednoho Velkého tvora nebo až dva Střední či menší. Na začátku každého tahu elementála utrpí každý jím uchopený cíl {D1}. Tvor do {4:sg} od elementála může akcí a úspěšným ověřením Síly SO {5} vytáhnout z něj tvora nebo předmět.
+#116 *Zásah:* Tvor je uchopen (únik SO {0}). Dokud uchopení trvá, je cíl zadržený, oslepený a hrozí mu udušení, a koberec nemůže dusit jiný cíl. Navíc na začátku každého svého tahu utrpí cíl {D0}.
+#117 *Zásah:* Tvor je zadržen pavučinou. Akcí si může hodit ověření Síly SO {0} a při úspěchu se vyprostí. Účinek skončí i zničením pavučiny. Pavučina má OČ {1}, {2} životů, zranitelnost vůči ohnivému zranění a imunitu vůči drtivému, jedovému a psychickému zranění.
+#118 *Zásah:* Cíl je uchopen (únik SO {0}). Dokud uchopení trvá, je cíl zadržený a má nevýhodu k ověřením Síly a záchranám na Sílu a tento úponek nejde použít na jiný cíl.
+#119 *Zásah:* Cíl je na {0} hodinu magicky prokletý. Dokud kletba trvá, má nevýhodu k záchranám na Moudrost a ke všem ověřením vlastností.
+#120 *Zásah:* Cíl je zadržen pavučinou. Akcí si může hodit ověření Síly SO {0} a při úspěchu pavučinu roztrhne. Pavučinu lze také napadnout a zničit (OČ {1}; {2} životů; zranitelnost vůči ohnivému zranění; imunita vůči drtivému, jedovému a psychickému zranění).
+#121 *Zásah:* Cíl si hodí záchranu na Odolnost SO {0}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#122 *Zásah:* {D0} na blízko, nebo {D1} na dálku.
+#123 *Zásah:* {D0} plus {D1} (dle volby džina).
+#124 *Zásah:* {D0} plus {D1}. Má-li cíl nemagickou kovovou zbroj, zbroj částečně zkoroduje a trvale získá kumulativní postih −{0} k OČ, které poskytuje. Klesne-li tak její OČ na {1}, je zničena.
+#125 *Zásah:* {D0} plus {D1} a cíl je uchopen (únik SO {0}). Dokud uchopení trvá, je cíl zadržený a ropucha nemůže kousnout jiný cíl.
+#126 *Zásah:* {D0} plus {D1} a cíl je uchopen (únik SO {0}). Dokud uchopení trvá, je cíl zadržený, ocasem ho zasáhne automaticky a na jiné cíle ocasem útočit nemůže.
+#127 *Zásah:* {D0} plus {D1} a cíl musí uspět v záchraně na Odolnost SO {0}, jinak je otrávený. Otrava trvá, dokud ji neodstraní kouzlo {S0} nebo podobná magie.
+#128 *Zásah:* {D0} plus {D1} a cíl musí uspět v záchraně na Odolnost SO {0}, jinak je na 1 minutu otrávený. Záchranu může opakovat na konci každého svého tahu a při úspěchu účinek ukončí.
+#129 *Zásah:* {D0} plus {D1} a cíl musí uspět v záchraně na Sílu SO {0}, jinak je přitažen až o {1:s} k útočníkovi.
+#130 *Zásah:* {D0} plus {D1}. Je-li cíl Střední nebo menší, je uchopen (únik SO {0}) a dokud uchopení trvá, je zadržený. Má dvě chapadla a každým může držet jeden cíl.
+#131 *Zásah:* {D0} plus {D1}. Je-li cíl Velký nebo menší tvor, je uchopen (únik SO {0}). Dokud uchopení trvá, může kousat jen uchopeného tvora a má k tomu výhodu.
+#132 *Zásah:* {D0} plus {D1}. Je-li cíl tvor s {0} životy nebo méně, musí uspět v záchraně na Odolnost SO {1}, jinak zemře.
+#133 *Zásah:* {D0} plus {D1}. Je-li cíl tvor, je uchopen (únik SO {0}). Dokud uchopení trvá, je cíl zadržený a útočník nemůže kousnout jiný cíl.
+#134 *Zásah:* {D0} plus {D1}. Při kritickém zásahu hází kostkami zranění třikrát místo dvakrát.
+#135 *Zásah:* {D0} plus {D1}. Nemagická zbroj cíle se navíc částečně rozpustí a trvale získá kumulativní postih −{0} k OČ, které poskytuje. Klesne-li tak její OČ na {1}, je zničena.
+#136 *Zásah:* {D0} plus {D1}. Pokud útočník už neškrtí jiného tvora, je cíl uchopen (únik SO {0}) a dokud uchopení trvá, je zadržený.
+#137 *Zásah:* {D0} plus {D1}. Cíl musí uspět v záchraně na Odolnost SO {0}, jinak je na 1 minutu otrávený. Záchranu může opakovat na konci každého svého tahu a při úspěchu účinek ukončí.
+#138 *Zásah:* {D0} plus {D1}. Maximum životů cíle se sníží o utrpěné nekrotické zranění a upír si obnoví stejný počet životů. Snížení trvá do dlouhého odpočinku cíle. Klesne-li tak maximum životů na 0, cíl zemře.
+#139 *Zásah:* {D0}, a je-li cíl Velký nebo menší, přisaje se k němu. Má-li proti cíli výhodu, přisaje se mu k hlavě: cíl je oslepený a nemůže dýchat, dokud je přisátý. Přisátý může útočit jen na tento cíl a má k tomu výhodu. Odpojí se za {0:s} pohybu. Kterýkoli tvor včetně cíle ho může akcí odtrhnout úspěšným ověřením Síly SO {1}.
+#140 *Zásah:* {D0} a je-li cíl tvor, je prokletý. Kletba působí, kdykoli si cíl krátce či dlouze odpočine: zaplaví mu mysl hrůzné obrazy a sny a odpočinek mu nic nepřinese. Trvá, dokud ji nezruší kouzlo {S0} nebo podobná magie.
+#141 *Zásah:* {D0} a cíl je uchopen (únik SO {0}). Krab má dvě klepeta a každým může držet jen jeden cíl.
+#142 *Zásah:* {D0} a cíl je uchopen (únik SO {0}). Štír má dvě klepeta a každým může držet jen jeden cíl.
+#143 *Zásah:* {D0} a cíl je uchopen (únik SO {0}). Dokud uchopení trvá, je cíl zadržený a krokodýl nemůže kousnout jiný cíl.
+#144 *Zásah:* {D0} a cíl je uchopen (únik SO {0}). Dokud uchopení trvá, je cíl zadržený a žába nemůže kousnout jiný cíl.
+#145 *Zásah:* {D0} a cíl je uchopen (únik SO {0}). Dokud uchopení trvá, je cíl zadržený a útočník nemůže kousnout jiný cíl.
+#146 *Zásah:* {D0} a cíl je uchopen (únik SO {0}). Dokud uchopení trvá, je cíl zadržený a útočník nemůže škrtit jiný cíl.
+#147 *Zásah:* {D0} a cíl je uchopen (únik SO {0}). Dokud uchopení trvá, je cíl zadržený. Má deset chapadel a každým může držet jeden cíl.
+#148 *Zásah:* {D0} a cíl je uchopen (únik SO {0}). Dokud uchopení trvá, nemůže chapadla použít na jiný cíl.
+#149 *Zásah:* {D0} a cíl si hodí záchranu na Odolnost SO {0}; při neúspěchu utrpí {D1}, při úspěchu polovinu.
+#150 *Zásah:* {D0} a cíl musí uspět v záchraně na Odolnost SO {0} proti magickému zkamenění. Při neúspěchu začne kamenět a je zadržený; na konci svého dalšího tahu záchranu opakuje. Při úspěchu účinek skončí, při neúspěchu je na {1} hodin zkamenělý.
+#151 *Zásah:* {D0} a cíl musí uspět v záchraně na Odolnost SO {0}, jinak je na {1} hodinu otrávený. Neuspěje-li o {2} či více, je po dobu otravy i v bezvědomí. Probudí ho zranění nebo jiný tvor, který ho akcí probudí.
+#152 *Zásah:* {D0} a cíl musí uspět v záchraně na Odolnost SO {0}, jinak je na {1} hodin otrávený. Dokud otrava trvá, je v bezvědomí. Jiný tvor ho může akcí probudit.
+#153 *Zásah:* {D0} a cíl musí uspět v záchraně na Odolnost SO {0}, jinak je na 1 minutu otrávený. Neuspěje-li o {2} či více, je místo toho otrávený na {3} ({4}k{5}) minut a po tu dobu v bezvědomí.
+#154 *Zásah:* {D0} a cíl musí uspět v záchraně na Odolnost SO {0}, jinak je na 1 minutu otrávený. Záchranu může opakovat na konci každého svého tahu a při úspěchu účinek ukončí.
+#155 *Zásah:* {D0} a cíl musí uspět v záchraně na Odolnost SO {0}, jinak je na 1 minutu otrávený. Takto otrávený si nemůže obnovovat životy. Záchranu může opakovat na konci každého svého tahu a při úspěchu účinek ukončí.
+#156 *Zásah:* {D0} a cíl musí uspět v záchraně na Odolnost SO {0}, jinak je na {1} hodinu otrávený. Neuspěje-li o {2} či více, upadne na stejnou dobu do bezvědomí, dokud neutrpí zranění nebo ho jiný tvor akcí neprobudí.
+#157 *Zásah:* {D0} a cíl musí uspět v záchraně na Odolnost SO {0}, jinak je na 1 minutu otrávený. Je-li výsledek jeho záchrany {2} či méně, upadne otrávený cíl na stejnou dobu do bezvědomí, dokud neutrpí zranění nebo ho jiný tvor akcí neprobudí.
+#158 *Zásah:* {D0} a cíl musí uspět v záchraně na Odolnost SO {0}, jinak utrpí {D1} a je na 1 minutu otrávený. Záchranu může opakovat na konci každého svého tahu a při úspěchu účinek ukončí.
+#159 *Zásah:* {D0} a cíl musí uspět v záchraně na Odolnost SO {0}, jinak utrpí {D1}.

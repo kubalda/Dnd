@@ -1,0 +1,80 @@
+#0 *Zásah:* {D0}.
+#1 *Zásah:* {D0} plus {D1}.
+#2 Každý tvor dle drakovy volby do {0:sg} od draka, který o něm ví, musí uspět v záchranném hodu na Moudrost SO {1}, jinak je na 1 minutu vyděšený. Tvor může záchranu opakovat na konci každého svého tahu a při úspěchu účinek na sobě ukončí. Uspěje-li tvor nebo účinek na něm skončí, je vůči drakově Děsivé přítomnosti imunní na dalších {3} hodin.
+#3 Když drak neuspěje v záchranném hodu, může se rozhodnout, že místo toho uspěl.
+#4 Drak zamává křídly. Každý tvor do {0:sg} od draka musí uspět v záchranném hodu na Obratnost SO {1}, jinak utrpí {D0} a je sražen k zemi. Drak pak může letět až polovinou své letové rychlosti.
+#5 Drak může použít Děsivou přítomnost. Pak provede tři útoky: jeden kousnutím a dva drápy.
+#6 Drak provede ověření Moudrosti (Vnímání).
+#7 Drak zaútočí ocasem.
+#8 Má výhodu k záchranným hodům proti kouzlům a jiným magickým účinkům.
+#9 Drak použije jednu z následujících dechových zbraní.
+#10 Drak dýchá vzduch i vodu.
+#11 Drak provede tři útoky: jeden kousnutím a dva drápy.
+#12 *Zásah:* {D0} a cíl si musí hodit záchranný hod na Odolnost SO {0}; při neúspěchu utrpí {D1}, při úspěchu polovinu.
+#13 Má výhodu k ověřením Moudrosti (Vnímání) založeným na čichu.
+#14 *Zásah:* {D0}, nebo {D1}, má-li hejno polovinu životů či méně.
+#15 *Zásah:* {D0}. Je-li cíl tvor, musí uspět v záchranném hodu na Sílu SO {0}, jinak je sražen k zemi.
+#16 Drak vydechne oheň v kuželu dlouhém {0:s}. Každý tvor v oblasti si hodí záchranu na Obratnost SO {1}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#17 Drak se magicky promění v humanoida nebo zvíře s úrovní nebezpečnosti nejvýš rovnou své, nebo zpět do své pravé podoby. Po smrti se vrátí do pravé podoby. Vybavení, které nosí, nová podoba pohltí nebo ho nese (dle drakovy volby).¶¶V nové podobě si drak ponechá přesvědčení, životy, kostky životů, schopnost mluvit, zdatnosti, Legendární odolnost, akce doupěte, Inteligenci, Moudrost a Charisma i tuto akci. Ostatní statistiky a schopnosti nahradí nová podoba, kromě schopností povolání a legendárních akcí té podoby.
+#18 Dýchá vzduch i vodu.
+#19 Má výhodu k ověřením Moudrosti (Vnímání) založeným na sluchu nebo čichu.
+#20 Na slunečním světle má nevýhodu k hodům na útok a k ověřením Moudrosti (Vnímání) založeným na zraku.
+#21 Má výhodu k hodu na útok proti tvorovi, je-li do {0:sg} od něj aspoň jeden jeho spojenec, který není neschopný.
+#22 *Zásah:* {D0}, nebo {D1}, je-li držena oběma rukama k útoku na blízko.
+#23 Magická tma neruší ďáblovo vidění ve tmě.
+#24 Ďábel má výhodu k záchranným hodům proti kouzlům a jiným magickým účinkům.
+#25 Provede dva útoky na blízko.
+#26 Jeho útoky zbraní jsou magické.
+#27 *Zásah:* {D0}, nebo {D1}, je-li držena oběma rukama.
+#28 Roj může obsadit prostor jiného tvora a naopak a projde každým otvorem dost velkým pro Drobný hmyz. Roj si nemůže obnovovat životy ani získávat dočasné životy.
+#29 Přičte si {0} k OČ proti jednomu útoku na blízko, který by ho zasáhl. Musí útočníka vidět a držet zbraň na blízko.
+#30 Šplhá po obtížných površích včetně stropů hlavou dolů bez ověření vlastnosti.
+#31 Má výhodu k ověřením Moudrosti (Vnímání) založeným na zraku.
+#32 *Zásah:* {D0} a cíl si musí hodit záchranu na Odolnost SO {0}; při neúspěchu utrpí {D1}, při úspěchu polovinu. Sníží-li jedové zranění cíl na 0 životů, je cíl stabilizovaný, ale na 1 hodinu otrávený (i když si obnoví životy) a dokud je takto otrávený, je ochromený.
+#33 Drak vydechne kyselinu v čáře dlouhé {0:s} a široké {1:s}. Každý tvor v čáře si hodí záchranu na Obratnost SO {2}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#34 Drak vydechne kyselinu v čáře dlouhé {0:s} a široké {1:s}. Každý tvor v čáře si hodí záchranu na Obratnost SO {2}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#35 Drak vydechne ledový závan v kuželu dlouhém {0:s}. Každý tvor v oblasti si hodí záchranu na Odolnost SO {1}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#36 Drak vydechne plyn v kuželu dlouhém {0:s}. Každý tvor v oblasti musí uspět v záchraně na Odolnost SO {1}. Při neúspěchu nemůže používat reakce, má poloviční rychlost a ve svém tahu provede nejvýš jeden útok. Navíc může ve svém tahu použít buď akci, nebo bonusovou akci, ne obojí. Účinek trvá 1 minutu; tvor může záchranu opakovat na konci každého svého tahu a při úspěchu ho na sobě ukončí.
+#37 Drak vydechne plyn v kuželu dlouhém {0:s}. Každý tvor v oblasti musí uspět v záchraně na Sílu SO {1}, jinak má na 1 minutu nevýhodu k hodům na útok založeným na Síle, k ověřením Síly a záchranám na Sílu. Tvor může záchranu opakovat na konci každého svého tahu a při úspěchu účinek ukončí.
+#38 Drak vydechne blesk v čáře dlouhé {0:s} a široké {1:s}. Každý tvor v čáře si hodí záchranu na Obratnost SO {2}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#39 Drak vydechne ochromující plyn v kuželu dlouhém {0:s}. Každý tvor v oblasti musí uspět v záchraně na Odolnost SO {1}, jinak je na 1 minutu ochromený. Tvor může záchranu opakovat na konci každého svého tahu a při úspěchu účinek ukončí.
+#40 Drak vydechne jedovatý plyn v kuželu dlouhém {0:s}. Každý tvor v oblasti si hodí záchranu na Odolnost SO {1}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#41 Drak vydechne odpudivou energii v kuželu dlouhém {0:s}. Každý tvor v oblasti musí uspět v záchraně na Sílu SO {1}, jinak je odstrčen o {2:s} od draka.
+#42 Golem má výhodu k záchranným hodům proti kouzlům a jiným magickým účinkům.
+#43 Golem je imunní vůči všem kouzlům a účinkům, které by změnily jeho podobu.
+#44 Golemovy útoky zbraní jsou magické.
+#45 Prochází jinými tvory a předměty jako těžkým terénem. Skončí-li tah uvnitř předmětu, utrpí {D0}.
+#46 Magicky se teleportuje i s vybavením až o {0:s} na volné místo, které vidí.
+#47 Tvor, který se ho dotkne nebo ho zasáhne útokem na blízko do {0:sg}, utrpí {D0}.
+#48 Když neuspěje v záchranném hodu, může se rozhodnout, že místo toho uspěl.
+#49 Pokud se v tahu přesune aspoň {0:s} přímo k tvorovi a pak ho zasáhne drápem, musí cíl uspět v záchraně na Sílu SO {1}, jinak je sražen k zemi. Leží-li cíl, může na něj bonusovou akcí jednou kousnout.
+#50 Pokud se v tahu přesune aspoň {0:s} přímo k tvorovi a pak ho nabere, musí cíl uspět v záchraně na Sílu SO {1}, jinak je sražen k zemi. Leží-li cíl, může na něj bonusovou akcí jednou dupnout.
+#51 Medvěd má výhodu k ověřením Moudrosti (Vnímání) založeným na čichu.
+#52 Medvěd provede dva útoky: jeden kousnutím a jeden drápy.
+#53 Drak se pohybuje a šplhá po ledových površích bez ověření vlastnosti. Těžký terén z ledu či sněhu ho nestojí pohyb navíc.
+#54 Drak vydechne ledový závan v kuželu dlouhém {0:s}. Každý tvor v oblasti si hodí záchranu na Odolnost SO {1}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#55 Drak vydechne oheň v čáře dlouhé {0:s} a široké {1:s}. Každý tvor v čáře si hodí záchranu na Obratnost SO {2}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#56 Drak vydechne blesk v čáře dlouhé {0:s} a široké {1:s}. Každý tvor v čáře si hodí záchranu na Obratnost SO {2}; při neúspěchu utrpí {D0}, při úspěchu polovinu.
+#57 Drak vydechne uspávací plyn v kuželu dlouhém {0:s}. Každý tvor v oblasti musí uspět v záchraně na Odolnost SO {1}, jinak na {2} minut upadne do bezvědomí. Účinek pro tvora skončí, když utrpí zranění nebo ho někdo akcí probudí.
+#58 Elementál provede dva útoky úderem.
+#59 Golem provede dva útoky úderem.
+#60 Mefit umí vrozeně seslat {S0} bez hmotných složek. Jeho vlastností pro vrozené sesílání je Charisma.
+#61 Žralok dýchá jen pod vodou.
+#62 Pavouk šplhá po obtížných površích včetně stropů hlavou dolů bez ověření vlastnosti.
+#63 Pavouk nepodléhá omezením pohybu způsobeným pavučinami.
+#64 Dýchá jen pod vodou.
+#65 Způsobuje dvojnásobné zranění předmětům a stavbám.
+#66 Má výhodu k ověřením Obratnosti (Nenápadnost) při skrývání ve skalnatém terénu.
+#67 Nepodléhá omezením pohybu způsobeným pavučinami.
+#68 Provede dva útoky: jeden zobákem a jeden drápy.
+#69 Provede dva útoky: jeden kousnutím a jeden drápy.
+#70 Dotkne se jiného tvora. Cíl si magicky obnoví {0} ({1}k{2} + {3}) životů a zbaví se kletby, nemoci, jedu, slepoty i hluchoty.
+#71 Jeho útoky zbraní jsou magické. Když zasáhne jakoukoli zbraní, způsobí navíc {D0} (zahrnuto v útoku).
+#72 *Zásah:* {D0} plus {D1}. Je-li cíl tvor, musí uspět v záchraně na Odolnost SO {0}, jinak ho postihne kletba mumiové hniloby. Prokletý si nemůže obnovovat životy a jeho maximum životů klesá o {1} ({2}k{3}) za každých {4} hodin. Klesne-li maximum na 0, cíl zemře a jeho tělo se rozpadne v prach. Kletba trvá, dokud ji neodstraní kouzlo {S0} nebo jiná magie.
+#73 *Zásah:* {D0} a cíl je uchopen (únik SO {0}). Dokud uchopení trvá, je cíl zadržený a had nemůže škrtit jiný cíl.
+#74 *Zásah:* {D0}, nebo {D1}, je-li držena oběma rukama k útoku na blízko, plus {D2}.
+#75 *Zásah:* {D0}, nebo {D1}, je-li zvětšený.
+#76 *Zásah:* {D0}. Je-li cíl tvor, který není nemrtvý ani výtvor, musí uspět v záchraně na Odolnost SO {0}, jinak kvůli pekelné ráně ztrácí na začátku každého svého tahu {1} ({2}k{3}) životů. Pokaždé, když ďábel zraněný cíl tímto útokem zasáhne, zvýší se ztráta z rány o {4} ({5}k{6}). Kterýkoli tvor může ránu akcí ošetřit úspěšným ověřením Moudrosti (Lékařství) SO {7}. Rána se zavře i po magickém léčení.
+#77 *Zásah:* {D0}. Je-li cíl hořlavý předmět, který nikdo nenosí ani nedrží, vzplane.
+#78 Zbraň na blízko způsobí při jeho zásahu o jednu kostku zranění navíc (zahrnuto v útoku).
+#79 Když zemře, vrátí se naga za {0}k{1} dní k životu se všemi životy. Zabránit tomu dokáže jen kouzlo {S0}.

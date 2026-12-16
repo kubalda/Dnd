@@ -3,6 +3,7 @@ import ext from 'virtual:kodex-rozsireni';
 import { extractLinks, toPlainText } from './markdown';
 import { normalize } from './text';
 import { SPELL_RULES } from './spellRules';
+import { MONSTER_RULES, type MonsterInfo } from './bestiary';
 
 export interface Rule {
   id: string;
@@ -24,6 +25,8 @@ export interface Rule {
   kg?: number;
   vz?: string;
   sl?: string;
+  /** bytost z bestiáře: statblok */
+  mon?: MonsterInfo;
 }
 
 /** Heslo z balíčku rozšíření: stejné id nahradí heslo SRD, nové se zařadí za `po`. */
@@ -44,7 +47,7 @@ export const SOURCES: Record<string, string> = {
 export const BASE_RULES: Rule[] = (() => {
   const base = raw as Rule[];
   const have = new Set(base.map((r) => r.id));
-  return [...base, ...SPELL_RULES.filter((r) => !have.has(r.id))];
+  return [...base, ...SPELL_RULES.filter((r) => !have.has(r.id)), ...MONSTER_RULES];
 })();
 
 export function mergeRules(base: Rule[], extra: RuleExt[]): Rule[] {

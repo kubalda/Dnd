@@ -1,0 +1,2142 @@
+[
+{
+"vo": "aarakocra",
+"name": "Aarakocra",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "aboleth",
+"name": "Aboleth",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "abominable-yeti",
+"name": "Abominable Yeti",
+"src": "Monster Manual"
+},
+{
+"vo": "acolyte",
+"name": "Acolyte",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "adult-black-dragon",
+"name": "Adult Black Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "adult-blue-dracolich",
+"name": "Adult Blue Dracolich",
+"src": "Monster Manual"
+},
+{
+"vo": "adult-blue-dragon",
+"name": "Adult Blue Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "adult-brass-dragon",
+"name": "Adult Brass Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "adult-bronze-dragon",
+"name": "Adult Bronze Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "adult-copper-dragon",
+"name": "Adult Copper Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "adult-gold-dragon",
+"name": "Adult Gold Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "adult-green-dragon",
+"name": "Adult Green Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "adult-red-dragon",
+"name": "Adult Red Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "adult-silver-dragon",
+"name": "Adult Silver Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "adult-white-dragon",
+"name": "Adult White Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "air-elemental",
+"name": "Air Elemental",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "allosaurus",
+"name": "Allosaurus",
+"src": "Monster Manual (BR)"
+},
+{
+"vo": "ancient-black-dragon",
+"name": "Ancient Black Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ancient-blue-dragon",
+"name": "Ancient Blue Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ancient-brass-dragon",
+"name": "Ancient Brass Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ancient-bronze-dragon",
+"name": "Ancient Bronze Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ancient-copper-dragon",
+"name": "Ancient Copper Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ancient-gold-dragon",
+"name": "Ancient Gold Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ancient-green-dragon",
+"name": "Ancient Green Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ancient-red-dragon",
+"name": "Ancient Red Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ancient-silver-dragon",
+"name": "Ancient Silver Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ancient-white-dragon",
+"name": "Ancient White Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "androsphinx",
+"name": "Androsphinx",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "animated-armor",
+"name": "Animated Armor",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ankheg",
+"name": "Ankheg",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ankylosaurus",
+"name": "Ankylosaurus",
+"src": "Monster Manual (BR)"
+},
+{
+"vo": "ape",
+"name": "Ape",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "arcanaloth",
+"name": "Arcanaloth",
+"src": "Monster Manual"
+},
+{
+"vo": "archmage",
+"name": "Archmage",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "assassin",
+"name": "Assassin",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "awakened-shrub",
+"name": "Awakened Shrub",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "awakened-tree",
+"name": "Awakened Tree",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "axe-beak",
+"name": "Axe Beak",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "azer",
+"name": "Azer",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "baboon",
+"name": "Baboon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "badger",
+"name": "Badger",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "balor",
+"name": "Balor",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "bandit",
+"name": "Bandit",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "bandit-captain",
+"name": "Bandit Captain",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "banshee",
+"name": "Banshee",
+"src": "Monster Manual (BR)"
+},
+{
+"vo": "barbed-devil",
+"name": "Barbed Devil",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "barlgura",
+"name": "Barlgura",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "basilisk",
+"name": "Basilisk",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "bat",
+"name": "Bat",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "bearded-devil",
+"name": "Bearded Devil",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "behir",
+"name": "Behir",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "beholder",
+"name": "Beholder",
+"src": "Monster Manual"
+},
+{
+"vo": "beholder-zombie",
+"name": "Beholder Zombie",
+"src": "Monster Manual"
+},
+{
+"vo": "berserker",
+"name": "Berserker",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "black-bear",
+"name": "Black Bear",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "black-dragon-wyrmling",
+"name": "Black Dragon Wyrmling",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "black-pudding",
+"name": "Black Pudding",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "blink-dog",
+"name": "Blink Dog",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "blood-hawk",
+"name": "Blood Hawk",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "blue-dragon-wyrmling",
+"name": "Blue Dragon Wyrmling",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "blue-slaad",
+"name": "Blue Slaad",
+"src": "Monster Manual"
+},
+{
+"vo": "boar",
+"name": "Boar",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "bone-devil",
+"name": "Bone Devil",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "bone-naga",
+"name": "Bone Naga",
+"src": "Monster Manual"
+},
+{
+"vo": "brass-dragon-wyrmling",
+"name": "Brass Dragon Wyrmling",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "bronze-dragon-wyrmling",
+"name": "Bronze Dragon Wyrmling",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "brown-bear",
+"name": "Brown Bear",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "bugbear",
+"name": "Bugbear",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "bugbear-chief",
+"name": "Bugbear Chief",
+"src": "Monster Manual"
+},
+{
+"vo": "bulette",
+"name": "Bulette",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "bullywug",
+"name": "Bullywug",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "cambion",
+"name": "Cambion",
+"src": "Monster Manual"
+},
+{
+"vo": "camel",
+"name": "Camel",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "carrion-crawler",
+"name": "Carrion Crawler",
+"src": "Monster Manual"
+},
+{
+"vo": "cat",
+"name": "Cat",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "centaur",
+"name": "Centaur",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "chain-devil",
+"name": "Chain Devil",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "chasme",
+"name": "Chasme",
+"src": "Monster Manual"
+},
+{
+"vo": "chimera",
+"name": "Chimera",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "chuul",
+"name": "Chuul",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "clay-golem",
+"name": "Clay Golem",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "cloaker",
+"name": "Cloaker",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "cloud-giant",
+"name": "Cloud Giant",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "cockatrice",
+"name": "Cockatrice",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "commoner",
+"name": "Commoner",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "constrictor-snake",
+"name": "Constrictor Snake",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "copper-dragon-wyrmling",
+"name": "Copper Dragon Wyrmling",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "couatl",
+"name": "Couatl",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "crab",
+"name": "Crab",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "crawling-claw",
+"name": "Crawling Claw",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "crocodile",
+"name": "Crocodile",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "cult-fanatic",
+"name": "Cult Fanatic",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "cultist",
+"name": "Cultist",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "cyclops",
+"name": "Cyclops",
+"src": "Monster Manual (BR)"
+},
+{
+"vo": "dao",
+"name": "Dao",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "darkmantle",
+"name": "Darkmantle",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "death-dog",
+"name": "Death Dog",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "death-knight",
+"name": "Death Knight",
+"src": "Monster Manual"
+},
+{
+"vo": "death-slaad",
+"name": "Death Slaad",
+"src": "Monster Manual"
+},
+{
+"vo": "death-tyrant",
+"name": "Death Tyrant",
+"src": "Monster Manual"
+},
+{
+"vo": "deep-gnome-svirfneblin",
+"name": "Deep Gnome (Svirfneblin)",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "deer",
+"name": "Deer",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "demilich",
+"name": "Demilich",
+"src": "Monster Manual"
+},
+{
+"vo": "deva",
+"name": "Deva",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "dire-wolf",
+"name": "Dire Wolf",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "displacer-beast",
+"name": "Displacer Beast",
+"src": "Monster Manual"
+},
+{
+"vo": "djinni",
+"name": "Djinni",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "doppelganger",
+"name": "Doppelganger",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "draft-horse",
+"name": "Draft Horse",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "dragon-turtle",
+"name": "Dragon Turtle",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "dretch",
+"name": "Dretch",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "drider",
+"name": "Drider",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "drow",
+"name": "Drow",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "drow-elite-warrior",
+"name": "Drow Elite Warrior",
+"src": "Monster Manual"
+},
+{
+"vo": "drow-mage",
+"name": "Drow Mage",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "drow-priestess-of-lolth",
+"name": "Drow Priestess of Lolth",
+"src": "Monster Manual"
+},
+{
+"vo": "druid",
+"name": "Druid",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "dryad",
+"name": "Dryad",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "duergar",
+"name": "Duergar",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "duodrone",
+"name": "Duodrone",
+"src": "Monster Manual"
+},
+{
+"vo": "dust-mephit",
+"name": "Dust Mephit",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "eagle",
+"name": "Eagle",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "earth-elemental",
+"name": "Earth Elemental",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "efreeti",
+"name": "Efreeti",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "elephant",
+"name": "Elephant",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "elk",
+"name": "Elk",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "empyrean",
+"name": "Empyrean",
+"src": "Monster Manual"
+},
+{
+"vo": "erinyes",
+"name": "Erinyes",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ettercap",
+"name": "Ettercap",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ettin",
+"name": "Ettin",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "faerie-dragon",
+"name": "Faerie Dragon",
+"src": "Monster Manual"
+},
+{
+"vo": "fire-elemental",
+"name": "Fire Elemental",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "fire-giant",
+"name": "Fire Giant",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "fire-snake",
+"name": "Fire Snake",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "flameskull",
+"name": "Flameskull",
+"src": "Monster Manual (BR)"
+},
+{
+"vo": "flesh-golem",
+"name": "Flesh Golem",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "flumph",
+"name": "Flumph",
+"src": "Monster Manual"
+},
+{
+"vo": "flying-snake",
+"name": "Flying Snake",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "flying-sword",
+"name": "Flying Sword",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "fomorian",
+"name": "Fomorian",
+"src": "Monster Manual"
+},
+{
+"vo": "frog",
+"name": "Frog",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "frost-giant",
+"name": "Frost Giant",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "galeb-duhr",
+"name": "Galeb Duhr",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "gargoyle",
+"name": "Gargoyle",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "gas-spore",
+"name": "Gas Spore",
+"src": "Monster Manual"
+},
+{
+"vo": "gelatinous-cube",
+"name": "Gelatinous Cube",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ghast",
+"name": "Ghast",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ghost",
+"name": "Ghost",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ghoul",
+"name": "Ghoul",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-ape",
+"name": "Giant Ape",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-badger",
+"name": "Giant Badger",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-bat",
+"name": "Giant Bat",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-boar",
+"name": "Giant Boar",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-centipede",
+"name": "Giant Centipede",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-constrictor-snake",
+"name": "Giant Constrictor Snake",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-crab",
+"name": "Giant Crab",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-crocodile",
+"name": "Giant Crocodile",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-eagle",
+"name": "Giant Eagle",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-elk",
+"name": "Giant Elk",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-fire-beetle",
+"name": "Giant Fire Beetle",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-frog",
+"name": "Giant Frog",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-goat",
+"name": "Giant Goat",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-hyena",
+"name": "Giant Hyena",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-lizard",
+"name": "Giant Lizard",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-octopus",
+"name": "Giant Octopus",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-owl",
+"name": "Giant Owl",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-poisonous-snake",
+"name": "Giant Poisonous Snake",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-rat",
+"name": "Giant Rat",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-scorpion",
+"name": "Giant Scorpion",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-sea-horse",
+"name": "Giant Sea Horse",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-shark",
+"name": "Giant Shark",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-spider",
+"name": "Giant Spider",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-toad",
+"name": "Giant Toad",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-vulture",
+"name": "Giant Vulture",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-wasp",
+"name": "Giant Wasp",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-weasel",
+"name": "Giant Weasel",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "giant-wolf-spider",
+"name": "Giant Wolf Spider",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "gibbering-mouther",
+"name": "Gibbering Mouther",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "githyanki-knight",
+"name": "Githyanki Knight",
+"src": "Monster Manual"
+},
+{
+"vo": "githyanki-warrior",
+"name": "Githyanki Warrior",
+"src": "Monster Manual"
+},
+{
+"vo": "githzerai-monk",
+"name": "Githzerai Monk",
+"src": "Monster Manual"
+},
+{
+"vo": "githzerai-zerth",
+"name": "Githzerai Zerth",
+"src": "Monster Manual"
+},
+{
+"vo": "glabrezu",
+"name": "Glabrezu",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "gladiator",
+"name": "Gladiator",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "gnoll",
+"name": "Gnoll",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "gnoll-fang-of-yeenoghu",
+"name": "Gnoll Fang of Yeenoghu",
+"src": "Monster Manual"
+},
+{
+"vo": "gnoll-pack-lord",
+"name": "Gnoll Pack Lord",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "goat",
+"name": "Goat",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "goblin",
+"name": "Goblin",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "goblin-boss",
+"name": "Goblin Boss",
+"src": "Monster Manual"
+},
+{
+"vo": "gold-dragon-wyrmling",
+"name": "Gold Dragon Wyrmling",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "gorgon",
+"name": "Gorgon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "goristro",
+"name": "Goristro",
+"src": "Monster Manual"
+},
+{
+"vo": "gray-ooze",
+"name": "Gray Ooze",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "gray-slaad",
+"name": "Gray Slaad",
+"src": "Monster Manual"
+},
+{
+"vo": "green-dragon-wyrmling",
+"name": "Green Dragon Wyrmling",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "green-hag",
+"name": "Green Hag",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "green-slaad",
+"name": "Green Slaad",
+"src": "Monster Manual"
+},
+{
+"vo": "grell",
+"name": "Grell",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "grick",
+"name": "Grick",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "grick-alpha",
+"name": "Grick alpha",
+"src": "Monster Manual"
+},
+{
+"vo": "griffon",
+"name": "Griffon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "grimlock",
+"name": "Grimlock",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "guard",
+"name": "Guard",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "guardian-naga",
+"name": "Guardian Naga",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "gynosphinx",
+"name": "Gynosphinx",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "half-ogre",
+"name": "Half-Ogre",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "half-red-dragon-veteran",
+"name": "Half-Red Dragon Veteran",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "harpy",
+"name": "Harpy",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "hawk",
+"name": "Hawk",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "hell-hound",
+"name": "Hell Hound",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "helmed-horror",
+"name": "Helmed Horror",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "hezrou",
+"name": "Hezrou",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "hill-giant",
+"name": "Hill Giant",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "hippogriff",
+"name": "Hippogriff",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "hobgoblin",
+"name": "Hobgoblin",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "hobgoblin-captain",
+"name": "Hobgoblin Captain",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "hobgoblin-warlord",
+"name": "Hobgoblin Warlord",
+"src": "Monster Manual"
+},
+{
+"vo": "homunculus",
+"name": "Homunculus",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "hook-horror",
+"name": "Hook Horror",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "horned-devil",
+"name": "Horned Devil",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "hunter-shark",
+"name": "Hunter Shark",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "hydra",
+"name": "Hydra",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "hyena",
+"name": "Hyena",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ice-devil",
+"name": "Ice Devil",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ice-mephit",
+"name": "Ice Mephit",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "imp",
+"name": "Imp",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "intellect-devourer",
+"name": "Intellect Devourer",
+"src": "Monster Manual"
+},
+{
+"vo": "invisible-stalker",
+"name": "Invisible Stalker",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "iron-golem",
+"name": "Iron Golem",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "jackal",
+"name": "Jackal",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "jackalwere",
+"name": "Jackalwere",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "kenku",
+"name": "Kenku",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "killer-whale",
+"name": "Killer Whale",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "knight",
+"name": "Knight",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "kobold",
+"name": "Kobold",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "kraken",
+"name": "Kraken",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "kuo-toa",
+"name": "Kuo-toa",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "kuo-toa-archpriest",
+"name": "Kuo-toa Archpriest",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "kuo-toa-whip",
+"name": "Kuo-toa Whip",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "lamia",
+"name": "Lamia",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "lemure",
+"name": "Lemure",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "lich",
+"name": "Lich",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "lion",
+"name": "Lion",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "lizard",
+"name": "Lizard",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "lizard-king-queen",
+"name": "Lizard King/Queen",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "lizardfolk",
+"name": "Lizardfolk",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "lizardfolk-shaman",
+"name": "Lizardfolk Shaman",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "mage",
+"name": "Mage",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "magma-mephit",
+"name": "Magma Mephit",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "magmin",
+"name": "Magmin",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "mammoth",
+"name": "Mammoth",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "manes",
+"name": "Manes",
+"src": "Monster Manual"
+},
+{
+"vo": "manticore",
+"name": "Manticore",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "marid",
+"name": "Marid",
+"src": "Monster Manual"
+},
+{
+"vo": "marilith",
+"name": "Marilith",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "mastiff",
+"name": "Mastiff",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "medusa",
+"name": "Medusa",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "merfolk",
+"name": "Merfolk",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "merrow",
+"name": "Merrow",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "mezzoloth",
+"name": "Mezzoloth",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "mimic",
+"name": "Mimic",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "mind-flayer",
+"name": "Mind Flayer",
+"src": "Monster Manual"
+},
+{
+"vo": "minotaur",
+"name": "Minotaur",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "minotaur-skeleton",
+"name": "Minotaur Skeleton",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "monodrone",
+"name": "Monodrone",
+"src": "Monster Manual"
+},
+{
+"vo": "mud-mephit",
+"name": "Mud Mephit",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "mule",
+"name": "Mule",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "mummy",
+"name": "Mummy",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "mummy-lord",
+"name": "Mummy Lord",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "myconid-adult",
+"name": "Myconid Adult",
+"src": "Monster Manual"
+},
+{
+"vo": "myconid-sovereign",
+"name": "Myconid Sovereign",
+"src": "Monster Manual"
+},
+{
+"vo": "myconid-sprout",
+"name": "Myconid Sprout",
+"src": "Monster Manual"
+},
+{
+"vo": "nalfeshnee",
+"name": "Nalfeshnee",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "needle-blight",
+"name": "Needle Blight",
+"src": "Monster Manual"
+},
+{
+"vo": "night-hag",
+"name": "Night Hag",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "nightmare",
+"name": "Nightmare",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "noble",
+"name": "Noble",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "nothic",
+"name": "Nothic",
+"src": "Monster Manual"
+},
+{
+"vo": "nycaloth",
+"name": "Nycaloth",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "ochre-jelly",
+"name": "Ochre Jelly",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "octopus",
+"name": "Octopus",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ogre",
+"name": "Ogre",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ogre-zombie",
+"name": "Ogre Zombie",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "oni",
+"name": "Oni",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "orc",
+"name": "Orc",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "orc-eye-of-gruumsh",
+"name": "Orc Eye of Gruumsh",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "orc-war-chief",
+"name": "Orc War Chief",
+"src": "Monster Manual"
+},
+{
+"vo": "orog",
+"name": "Orog",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "otyugh",
+"name": "Otyugh",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "owl",
+"name": "Owl",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "owlbear",
+"name": "Owlbear",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "panther",
+"name": "Panther",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "pegasus",
+"name": "Pegasus",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "pentadrone",
+"name": "Pentadrone",
+"src": "Monster Manual"
+},
+{
+"vo": "peryton",
+"name": "Peryton",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "phase-spider",
+"name": "Phase Spider",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "piercer",
+"name": "Piercer",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "pit-fiend",
+"name": "Pit Fiend",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "pixie",
+"name": "Pixie",
+"src": "Monster Manual"
+},
+{
+"vo": "planetar",
+"name": "Planetar",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "plesiosaurus",
+"name": "Plesiosaurus",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "poisonous-snake",
+"name": "Poisonous Snake",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "polar-bear",
+"name": "Polar Bear",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "pony",
+"name": "Pony",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "priest",
+"name": "Priest",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "pseudodragon",
+"name": "Pseudodragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "pteranodon",
+"name": "Pteranodon",
+"src": "Monster Manual (BR)"
+},
+{
+"vo": "purple-worm",
+"name": "Purple Worm",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "quadrone",
+"name": "Quadrone",
+"src": "Monster Manual"
+},
+{
+"vo": "quaggoth",
+"name": "Quaggoth",
+"src": "Monster Manual"
+},
+{
+"vo": "quaggoth-spore-servant",
+"name": "Quaggoth Spore Servant",
+"src": "Monster Manual"
+},
+{
+"vo": "quasit",
+"name": "Quasit",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "quipper",
+"name": "Quipper",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "rakshasa",
+"name": "Rakshasa",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "rat",
+"name": "Rat",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "raven",
+"name": "Raven",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "red-dragon-wyrmling",
+"name": "Red Dragon Wyrmling",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "red-slaad",
+"name": "Red Slaad",
+"src": "Monster Manual"
+},
+{
+"vo": "reef-shark",
+"name": "Reef Shark",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "remorhaz",
+"name": "Remorhaz",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "revenant",
+"name": "Revenant",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "rhinoceros",
+"name": "Rhinoceros",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "riding-horse",
+"name": "Riding Horse",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "roc",
+"name": "Roc",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "roper",
+"name": "Roper",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "rug-of-smothering",
+"name": "Rug of Smothering",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "rust-monster",
+"name": "Rust Monster",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "saber-toothed-tiger",
+"name": "Saber-Toothed Tiger",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "sahuagin",
+"name": "Sahuagin",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "sahuagin-baron",
+"name": "Sahuagin Baron",
+"src": "Monster Manual"
+},
+{
+"vo": "sahuagin-priestess",
+"name": "Sahuagin Priestess",
+"src": "Monster Manual"
+},
+{
+"vo": "salamander",
+"name": "Salamander",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "satyr",
+"name": "Satyr",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "scarecrow",
+"name": "Scarecrow",
+"src": "Monster Manual"
+},
+{
+"vo": "scorpion",
+"name": "Scorpion",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "scout",
+"name": "Scout",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "sea-hag",
+"name": "Sea Hag",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "sea-horse",
+"name": "Sea Horse",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "shadow",
+"name": "Shadow",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "shadow-demon",
+"name": "Shadow Demon",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "shambling-mound",
+"name": "Shambling Mound",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "shield-guardian",
+"name": "Shield Guardian",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "shrieker",
+"name": "Shrieker",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "silver-dragon-wyrmling",
+"name": "Silver Dragon Wyrmling",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "skeleton",
+"name": "Skeleton",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "slaad-tadpole",
+"name": "Slaad Tadpole",
+"src": "Monster Manual"
+},
+{
+"vo": "smoke-mephit",
+"name": "Smoke Mephit",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "solar",
+"name": "Solar",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "spectator",
+"name": "Spectator",
+"src": "Monster Manual"
+},
+{
+"vo": "specter",
+"name": "Specter",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "spider",
+"name": "Spider",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "spined-devil",
+"name": "Spined Devil",
+"src": "Monster Manual"
+},
+{
+"vo": "spirit-naga",
+"name": "Spirit Naga",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "sprite",
+"name": "Sprite",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "spy",
+"name": "Spy",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "steam-mephit",
+"name": "Steam Mephit",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "stirge",
+"name": "Stirge",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "stone-giant",
+"name": "Stone Giant",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "stone-golem",
+"name": "Stone Golem",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "storm-giant",
+"name": "Storm Giant",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "succubus",
+"name": "Succubus",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "swarm-of-bats",
+"name": "Swarm of Bats",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "swarm-of-insects",
+"name": "Swarm of Insects",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "swarm-of-poisonous-snakes",
+"name": "Swarm of Poisonous Snakes",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "swarm-of-quippers",
+"name": "Swarm of Quippers",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "swarm-of-rats",
+"name": "Swarm of Rats",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "swarm-of-ravens",
+"name": "Swarm of Ravens",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "tarrasque",
+"name": "Tarrasque",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "thri-kreen",
+"name": "Thri-kreen",
+"src": "Monster Manual"
+},
+{
+"vo": "thug",
+"name": "Thug",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "tiger",
+"name": "Tiger",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "treant",
+"name": "Treant",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "tribal-warrior",
+"name": "Tribal Warrior",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "triceratops",
+"name": "Triceratops",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "tridrone",
+"name": "Tridrone",
+"src": "Monster Manual"
+},
+{
+"vo": "troglodyte",
+"name": "Troglodyte",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "troll",
+"name": "Troll",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "twig-blight",
+"name": "Twig Blight",
+"src": "Monster Manual (BR)"
+},
+{
+"vo": "tyrannosaurus-rex",
+"name": "Tyrannosaurus Rex",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "ultroloth",
+"name": "Ultroloth",
+"src": "Monster Manual"
+},
+{
+"vo": "umber-hulk",
+"name": "Umber Hulk",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "unicorn",
+"name": "Unicorn",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "vampire",
+"name": "Vampire",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "vampire-spawn",
+"name": "Vampire Spawn",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "veteran",
+"name": "Veteran",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "vine-blight",
+"name": "Vine Blight",
+"src": "Monster Manual"
+},
+{
+"vo": "violet-fungus",
+"name": "Violet Fungus",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "vrock",
+"name": "Vrock",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "vulture",
+"name": "Vulture",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "warhorse",
+"name": "Warhorse",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "warhorse-skeleton",
+"name": "Warhorse Skeleton",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "water-elemental",
+"name": "Water Elemental",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "water-weird",
+"name": "Water Weird",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "weasel",
+"name": "Weasel",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "werebear",
+"name": "Werebear",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "wereboar",
+"name": "Wereboar",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "wererat",
+"name": "Wererat",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "weretiger",
+"name": "Weretiger",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "werewolf",
+"name": "Werewolf",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "white-dragon-wyrmling",
+"name": "White Dragon Wyrmling",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "wight",
+"name": "Wight",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "will-o--wisp",
+"name": "Will-o'-Wisp",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "winged-kobold",
+"name": "Winged Kobold",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "winter-wolf",
+"name": "Winter Wolf",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "wolf",
+"name": "Wolf",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "worg",
+"name": "Worg",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "wraith",
+"name": "Wraith",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "wyvern",
+"name": "Wyvern",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "xorn",
+"name": "Xorn",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "yeti",
+"name": "Yeti",
+"src": "Monster Manual (BR)"
+},
+{
+"vo": "yochlol",
+"name": "Yochlol",
+"src": "Monster Manual"
+},
+{
+"vo": "young-black-dragon",
+"name": "Young Black Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "young-blue-dragon",
+"name": "Young Blue Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "young-brass-dragon",
+"name": "Young Brass Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "young-bronze-dragon",
+"name": "Young Bronze Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "young-copper-dragon",
+"name": "Young Copper Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "young-gold-dragon",
+"name": "Young Gold Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "young-green-dragon",
+"name": "Young Green Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "young-red-dragon",
+"name": "Young Red Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "young-red-shadow-dragon",
+"name": "Young Red Shadow Dragon",
+"src": "Monster Manual"
+},
+{
+"vo": "young-remorhaz",
+"name": "Young Remorhaz",
+"src": "Monster Manual"
+},
+{
+"vo": "young-silver-dragon",
+"name": "Young Silver Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "young-white-dragon",
+"name": "Young White Dragon",
+"src": "Monster Manual (SRD)"
+},
+{
+"vo": "yuan-ti-abomination",
+"name": "Yuan-ti Abomination",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "yuan-ti-malison",
+"name": "Yuan-ti Malison",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "yuan-ti-pureblood",
+"name": "Yuan-ti Pureblood",
+"src": "Monster Manual (BR+)"
+},
+{
+"vo": "zombie",
+"name": "Zombie",
+"src": "Monster Manual (SRD)"
+}
+]
