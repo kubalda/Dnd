@@ -26,9 +26,6 @@ export function HeroSprite({ c, armorOn, shieldOn, down }: { c: Character; armor
           {rects.map((r, i) => <rect key={i} x={r.x} y={r.y} width={r.w} height={1} fill={r.c} />)}
         </svg>
       </div>
-      <figcaption>
-        {traits.map((t) => <span key={t}>{t}</span>)}
-      </figcaption>
     </figure>
   );
 }
