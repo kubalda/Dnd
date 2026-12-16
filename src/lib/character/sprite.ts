@@ -14,7 +14,7 @@ export const SPRITE_H = 66;
 const FOOT = 62;
 const CX = 26;
 
-export const OUTLINE = '#17110e';
+export const OUTLINE = '#0f0a09';
 export const STICKER = '#ffffff';
 
 type Px = string | null;
@@ -288,7 +288,7 @@ export function buildSprite(c: Character, opts: { armorOn?: boolean; shieldOn?: 
       cv.dot(tl - Math.min(4, Math.floor((y - torsoTop) / 5) + 2), y, shade(cloak, 0.25));
       if ((y - torsoTop) % 2 === 0) { cv.dot(tl - 1, y, shade(cloak, -0.25)); cv.dot(tr + 1, y, shade(cloak, -0.25)); }
     }
-    for (let x = tl - 4; x <= tr + 4; x += 3) cv.dot(x, bottom, shade(cloak, -0.3));
+    for (let x = tl - 4; x <= tr + 4; x++) if ((x * 7) % 5 < 2) cv.clear(x, bottom); else if ((x * 3) % 4 === 0) cv.set(x, bottom + 1, shade(cloak, -0.15));
   }
   if (look.hair && look.longHair && !fullHelm && cls.head !== 'hood') {
     cv.part = 'hairback';
@@ -321,27 +321,35 @@ export function buildSprite(c: Character, opts: { armorOn?: boolean; shieldOn?: 
   const legL = CX - 1 - lw;
   const legR = CX + 1;
   const bootH = isSmall ? 3 : 4;
-  for (const [x, name] of [[legL, 'legL'], [legR, 'legR']] as const) {
+  for (const [x0, name] of [[legL, 'legL'], [legR, 'legR']] as const) {
+    const dir = name === 'legL' ? -1 : 1;
+    const off = (y: number) => Math.floor((y - legTop) / 4) * dir;
     cv.part = name;
-    cv.rect(x, legTop, lw, P.legH - bootH, pants);
+    for (let y = legTop; y < FOOT - bootH; y++) cv.rect(x0 + off(y), y, lw, 1, pants);
     const knee = legTop + Math.floor((P.legH - bootH) / 2);
+    const x = x0 + off(knee);
     if (heavy) {
       cv.dots(x, knee - 1, lw, 1, STEEL_DK);
       cv.dots(x + 1, knee, lw - 2, 2, STEEL_HI);
       cv.dot(x + Math.floor(lw / 2), knee, '#ffffff');
     } else {
-      cv.dot(x + 1, knee, shade(pants, 0.18));
+      cv.dots(x, knee, lw, 1, shade(pants, -0.25));
+      cv.dot(x + 1, knee - 1, shade(pants, 0.2));
     }
-    // boty (půlčík bos, s chlupatými nárty)
+    // boty vytočené ven (půlčík bos, s chlupatými nárty)
     cv.part = name + 'b';
+    const bx = x0 + off(FOOT - 1) - (dir < 0 ? 2 : 0);
+    const bw = lw + 2;
     if (isHalfling && !heavy) {
-      cv.rect(x - (name === 'legL' ? 1 : 0), FOOT - bootH, lw + 1, bootH, skin);
-      cv.dots(x - (name === 'legL' ? 1 : 0), FOOT - bootH, lw + 1, 1, look.hair ?? '#5b3a22');
-      cv.dot(x + 1, FOOT - bootH + 1, look.hair ?? '#5b3a22');
+      cv.rect(bx, FOOT - bootH, bw, bootH, skin);
+      cv.dots(bx, FOOT - bootH, bw, 1, look.hair ?? '#5b3a22');
+      cv.dot(bx + 2, FOOT - bootH + 1, look.hair ?? '#5b3a22');
     } else {
-      cv.rect(x - (name === 'legL' ? 1 : 0), FOOT - bootH, lw + 1, bootH, boot);
-      cv.dots(x - (name === 'legL' ? 1 : 0), FOOT - bootH, lw + 1, 1, heavy ? STEEL_HI : shade(boot, 0.25));
-      cv.dots(x - (name === 'legL' ? 1 : 0), FOOT - 1, lw + 1, 1, heavy ? '#4a5058' : '#2a1a10');
+      cv.rect(bx + (dir < 0 ? 2 : 0), FOOT - bootH, lw, 2, boot);
+      cv.rect(bx, FOOT - bootH + 2, bw, bootH - 2, boot);
+      cv.dots(bx + (dir < 0 ? 2 : 0), FOOT - bootH, lw, 1, heavy ? STEEL_HI : shade(boot, 0.3));
+      cv.dots(bx, FOOT - 1, bw, 1, heavy ? '#4a5058' : '#24160e');
+      if (!heavy) cv.dot(bx + (dir < 0 ? 3 : 1), FOOT - bootH + 1, GOLD);
     }
   }
 
@@ -491,14 +499,17 @@ export function buildSprite(c: Character, opts: { armorOn?: boolean; shieldOn?: 
   cv.part = 'head';
   cv.rect(hl, headTop, 10, 10, skin);
   cv.clear(hl, headTop); cv.clear(hl + 9, headTop); cv.clear(hl, headBot); cv.clear(hl + 9, headBot);
+  // tvář ve stínu (světlo zleva), stín pod obočím
+  cv.dots(hl + 6, headTop + 1, 3, 8, shade(skin, -0.2)); cv.dots(hl + 1, headTop + 4, 8, 1, shade(skin, -0.12));
   if (isOrc) { cv.rect(hl - 1, headTop + 5, 12, 4, skin); }
   // obličej
   const eyeY = headTop + 5;
   const brow = look.hair ? shade(look.hair, -0.15) : skinDk;
   cv.dots(hl + 2, eyeY - 1, 2, 1, isOrc ? shade(skin, -0.4) : brow);
   cv.dots(hl + 6, eyeY - 1, 2, 1, isOrc ? shade(skin, -0.4) : brow);
-  cv.dot(hl + 2, eyeY, '#ffffff'); cv.dot(hl + 3, eyeY, look.eyes);
-  cv.dot(hl + 7, eyeY, '#ffffff'); cv.dot(hl + 6, eyeY, look.eyes);
+  cv.dot(hl + 3, eyeY, look.eyes); cv.dot(hl + 6, eyeY, look.eyes);
+  cv.dot(hl + 2, eyeY, shade(skin, -0.3)); cv.dot(hl + 7, eyeY, shade(skin, -0.3));
+  cv.dot(hl + 6, eyeY, shade(look.eyes, -0.2));
   cv.dot(hl + 3, eyeY + 1, skinDk); cv.dot(hl + 6, eyeY + 1, skinDk);
   if (isGnome) { cv.dots(hl + 4, eyeY + 1, 2, 2, shade(skin, -0.1)); cv.dot(hl + 5, eyeY + 2, skinDk); }
   else cv.dot(hl + 5, eyeY + 2, skinDk);
@@ -673,7 +684,16 @@ export function buildSprite(c: Character, opts: { armorOn?: boolean; shieldOn?: 
       cv.dot(ox - 3, oy - 4, em);
     }
   }
-  drawWeapon(cv, weapon, tl - 3, wy - 1, cls.accent);
+  {
+    const wc = new Canvas();
+    drawWeapon(wc, weapon, tl - 3, wy - 1, cls.accent);
+    const lean = ['bow', 'longbow', 'crossbow', 'tome', 'lute', 'orb', 'none'].includes(weapon) ? 0 : 0.45;
+    wc.g.forEach((row, y) => row.forEach((cell, x) => {
+      if (!cell) return;
+      const nx = x + Math.round((y - (wy - 1)) * lean);
+      if (nx >= 0 && nx < SPRITE_W) cv.g[y][nx] = cell;
+    }));
+  }
 
   /* ============ stínování a obrys ============ */
   return { grid: outline(shadeCells(cv.g)), traits: traits.filter(Boolean) };
@@ -816,19 +836,50 @@ function drawWeapon(cv: Canvas, kind: WeaponKind, x: number, y: number, accent: 
   }
 }
 
-/** Stínování po částech: světlo zleva shora, hrany vpravo a dole tmavší. */
+/** Temná, tlumená paleta: nižší sytost a jas, ale kontrastní světla. */
+function grit(hex: string): string {
+  const n = parseInt(hex.slice(1), 16);
+  let r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  let h = 0, sat = 0;
+  const l = (max + min) / 2;
+  const d = max - min;
+  if (d) {
+    sat = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    h /= 6;
+  }
+  const s2 = sat * 0.68;
+  const l2 = Math.min(1, Math.pow(l, 1.22) * 0.94);
+  const q = l2 < 0.5 ? l2 * (1 + s2) : l2 + s2 - l2 * s2, p2 = 2 * l2 - q;
+  const hue = (t: number) => { t = (t + 1) % 1; return t < 1 / 6 ? p2 + (q - p2) * 6 * t : t < 1 / 2 ? q : t < 2 / 3 ? p2 + (q - p2) * (2 / 3 - t) * 6 : p2; };
+  [r, g, b] = [hue(h + 1 / 3), hue(h), hue(h - 1 / 3)];
+  return '#' + [r, g, b].map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
+}
+
+/** Stínování po částech: světlo zleva shora, pravá strana každé části ve stínu, ostré hrany. */
 function shadeCells(g: (Cell | null)[][]): Px[][] {
   const partAt = (x: number, y: number) => g[y]?.[x]?.part;
+  // rozsah každé části v řádku kvůli stínu na pravé polovině
+  const extent = g.map((row) => {
+    const m = new Map<string, [number, number]>();
+    row.forEach((cell, x) => { if (!cell) return; const e = m.get(cell.part); if (e) e[1] = x; else m.set(cell.part, [x, x]); });
+    return m;
+  });
   return g.map((row, y) =>
     row.map((cell, x) => {
       if (!cell) return null;
-      if (cell.flat) return cell.c;
+      if (cell.flat) return grit(cell.c);
       const p = cell.part;
-      if (partAt(x + 1, y) !== p) return shade(cell.c, -0.26);
-      if (partAt(x, y + 1) !== p) return shade(cell.c, -0.14);
-      if (partAt(x - 1, y) !== p || partAt(x, y - 1) !== p) return shade(cell.c, 0.16);
-      if (partAt(x + 2, y) !== p) return shade(cell.c, -0.1);
-      return cell.c;
+      let f = 0;
+      if (partAt(x + 1, y) !== p) f = -0.42;
+      else if (partAt(x, y + 1) !== p) f = -0.26;
+      else if (partAt(x - 1, y) !== p || partAt(x, y - 1) !== p) f = 0.2;
+      else {
+        const [a, b] = extent[y].get(p)!;
+        if (b - a >= 4 && x > a + (b - a) * 0.58) f = -0.2;
+      }
+      return grit(f ? shade(cell.c, f) : cell.c);
     }),
   );
 }
