@@ -2637,3 +2637,8 @@ mark {
 .hero-sprite figcaption { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
 .hero-sprite figcaption span { font-size: .72rem; padding: 1px 8px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--ink-2); }
 @media print { .figure-card { display: none; } }
+
+/* inventář: výbava na postavě nahoře, pod čarou ostatní věci */
+.inv-head { margin: 6px 0 2px; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-family: var(--font-body); }
+.inv-gear { margin-bottom: 4px; }
+.inv-sep { border: 0; height: 2px; margin: 8px 0 4px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }

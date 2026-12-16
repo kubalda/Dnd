@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { derive, finalAbilities, fmtSpeed, type Character } from '../lib/character/calc';
 import { ABILITIES, ABILITY_INFO, ARMOR_BY_ID, ARMOR_TYPE_LABEL, CLASS_BY_ID, RACE_BY_ID, type Ability } from '../lib/character/data';
 import {
-  addItem, applyDamage, applyHealing, COIN_LABEL, COIN_VALUE, COINS, currentHp, getPlay, itemWeight, load, longRest, setTemp, shortRest, spendHitDie, totalCopper, wornCharacter,
+  addItem, applyDamage, applyHealing, COIN_LABEL, COIN_VALUE, COINS, currentHp, getPlay, itemWeight, load, longRest, setTemp, shortRest, spendHitDie, splitInventory, totalCopper, wornCharacter,
   type InventoryItem, type PlayState,
 } from '../lib/character/play';
 import { spellRuleId } from '../lib/character/spells';
@@ -279,9 +279,26 @@ function InventoryCard({ c, p, set }: { c: Character; p: PlayState; set: (p: Pla
     <section className="panel play-card">
       <h2 className="panel-title">Inventář</h2>
       <LoadBar c={c} p={p} />
-      {p.items.length ? (
-        <ul className="inv">{p.items.map((it) => <ItemRow key={it.id} it={it} p={p} set={set} />)}</ul>
-      ) : <p className="muted">Inventář je prázdný.</p>}
+      {p.items.length ? (() => {
+        const { gear, rest } = splitInventory(c, p);
+        return (
+          <>
+            {gear.length > 0 && (
+              <>
+                <h3 className="inv-head">Výbava na postavě</h3>
+                <ul className="inv inv-gear">{gear.map((it) => <ItemRow key={it.id} it={it} p={p} set={set} />)}</ul>
+              </>
+            )}
+            {gear.length > 0 && rest.length > 0 && <hr className="inv-sep" />}
+            {rest.length > 0 && (
+              <>
+                {gear.length > 0 && <h3 className="inv-head">Ostatní věci</h3>}
+                <ul className="inv">{rest.map((it) => <ItemRow key={it.id} it={it} p={p} set={set} />)}</ul>
+              </>
+            )}
+          </>
+        );
+      })() : <p className="muted">Inventář je prázdný.</p>}
       <form
         className="inv-add"
         onSubmit={(e) => {

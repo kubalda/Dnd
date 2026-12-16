@@ -89,3 +89,19 @@ describe('nosnost a výstroj', () => {
     expect(guessWeight('Meč osudu')).toBeUndefined();
   });
 });
+
+describe('inventář: výbava na postavě a ostatní věci', () => {
+  it('nahoru dá nošenou zbroj, štít a zbraně, zbytek pod čáru', async () => {
+    const { splitInventory, getPlay } = await import('../src/lib/character/play');
+    const { SAMPLE_CHARACTER } = await import('../src/lib/sampleCharacter');
+    const c = { ...SAMPLE_CHARACTER(), armor: 'kozena', shield: true, weapons: ['dlouhy-mec'] };
+    const p = { ...getPlay(c), items: [
+      { id: 'a', name: 'mapa', qty: 1 }, { id: 'b', name: 'kožená zbroj', qty: 1 }, { id: 'c', name: 'ochočená myš', qty: 1 },
+      { id: 'd', name: 'Dlouhý meč', qty: 1 }, { id: 'e', name: 'štít', qty: 1 },
+    ] };
+    const { gear, rest } = splitInventory(c, p);
+    expect(gear.map((i) => i.id)).toEqual(['b', 'd', 'e']);
+    expect(rest.map((i) => i.id)).toEqual(['a', 'c']);
+    expect(splitInventory(c, { ...p, armorOff: true, shieldOff: true }).gear.map((i) => i.id)).toEqual(['d']);
+  });
+});

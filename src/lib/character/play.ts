@@ -1,4 +1,5 @@
-import { BACKGROUND_BY_ID, CLASS_BY_ID } from './data';
+import { ARMOR_BY_ID, BACKGROUND_BY_ID, CLASS_BY_ID, WEAPON_BY_ID } from './data';
+import { normalize } from '../text';
 import { derive, equipmentList, finalAbilities, type Character } from './calc';
 import { COIN_KG, guessWeight } from './weights';
 import { RULE_BY_ID } from '../rules';
@@ -132,6 +133,26 @@ export function addItem(p: PlayState, name: string, qty = 1, extra: Partial<Inve
 }
 
 /** Postava tak, jak je právě oblečená (sundaná zbroj / odložený štít). */
+/** Názvy výbavy, kterou postava právě nese a ukazuje i postavička (nošená zbroj, štít, zbraně). */
+function gearNames(c: Character, p: PlayState): Set<string> {
+  const n = (s: string) => normalize(s).trim();
+  const out = new Set<string>();
+  const armor = !p.armorOff && c.armor ? ARMOR_BY_ID[c.armor] : undefined;
+  if (armor) { out.add(n(`${armor.name} zbroj`)); out.add(n(armor.name)); }
+  if (c.shield && !p.shieldOff) out.add(n('štít'));
+  for (const w of c.weapons) if (WEAPON_BY_ID[w]) out.add(n(WEAPON_BY_ID[w].name));
+  return out;
+}
+
+/** Rozdělí inventář: nahoře výbava na postavě, pod tím ostatní věci (pořadí ve skupinách zůstává). */
+export function splitInventory(c: Character, p: PlayState): { gear: InventoryItem[]; rest: InventoryItem[] } {
+  const names = gearNames(c, p);
+  const gear: InventoryItem[] = [];
+  const rest: InventoryItem[] = [];
+  for (const it of p.items) (names.has(normalize(it.name).trim()) ? gear : rest).push(it);
+  return { gear, rest };
+}
+
 export function wornCharacter(c: Character, p: PlayState): Character {
   return { ...c, armor: p.armorOff ? '' : c.armor, shield: c.shield && !p.shieldOff };
 }
