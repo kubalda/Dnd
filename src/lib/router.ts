@@ -40,7 +40,8 @@ export function navigate(to: string) {
 export const href = {
   home: () => '#/',
   rules: () => '#/pravidla',
-  rule: (id: string) => `#/pravidla/${encodeURIComponent(id)}`,
+  rule: (id: string) => (id.startsWith('bytost-') ? `#/bestiar/${encodeURIComponent(id)}` : `#/pravidla/${encodeURIComponent(id)}`),
+  bestiary: () => '#/bestiar',
   world: (type?: string) => (type ? `#/svet?typ=${type}` : '#/svet'),
   entry: (id: string) => `#/svet/${encodeURIComponent(id)}`,
   editEntry: (id: string) => `#/svet/${encodeURIComponent(id)}/upravit`,

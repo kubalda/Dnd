@@ -8,11 +8,12 @@ const NAV = [
   { to: href.rules(), label: 'Pravidla', key: 'pravidla' },
   { to: href.world(), label: 'Svět', key: 'svet' },
   { to: href.characters(), label: 'Postavy', key: 'postavy' },
+  { to: href.bestiary(), label: 'Bestiář', key: 'bestiar' },
 ];
 
 export function Layout({ route, children }: { route: Route; children: ReactNode }) {
   const [menu, setMenu] = useState(false);
-  const section = route.path[0] ?? '';
+  const section = route.path[0] === 'pravidla' && route.path[1]?.startsWith('bytost-') ? 'bestiar' : route.path[0] ?? '';
   const q = section === 'hledat' ? route.query.get('q') ?? '' : '';
   useEffect(() => setMenu(false), [route.raw]);
   return (

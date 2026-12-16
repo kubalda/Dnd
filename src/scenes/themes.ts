@@ -12,7 +12,7 @@
  *                       klíčová slova; u záznamů světa pak i text
  *   kind: 'worldType' – typ záznamu světa
  *   kind: 'category'  – kategorie pravidel
- *   kind: 'page'      – stránka aplikace (domov, pravidla, svet, hledat, postavy, zaloha)
+ *   kind: 'page'      – stránka aplikace (domov, pravidla, svet, hledat, postavy, bestiar, zaloha)
  */
 import { normalize } from '../lib/text';
 import type { SceneId } from './scenes';
@@ -121,6 +121,7 @@ export const THEME_TABLE: ThemeRow[] = [
   { kind: 'page', ids: ['svet'], scene: 'valley' },
   { kind: 'page', ids: ['hledat'], scene: 'library' },
   { kind: 'page', ids: ['postavy'], scene: 'tavern' },
+  { kind: 'page', ids: ['bestiar'], scene: 'swamp' },
 ];
 
 export interface SceneContext {

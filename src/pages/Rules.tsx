@@ -10,6 +10,16 @@ import { href } from '../lib/router';
 import { pickScene } from '../scenes/themes';
 import { useStore } from '../store';
 
+/** Bestiář má vlastní záložku, v rejstříku pravidel je jen odkaz. */
+const INDEX_CATS = CATEGORIES.filter((c) => c !== 'Bestiář');
+
+/** Sousední bytosti v abecedním pořadí bestiáře. */
+function monsterNeighbours(id: string): { prev?: Rule; next?: Rule } {
+  const list = [...(RULES_BY_CATEGORY['Bestiář'] ?? [])].sort((a, b) => a.t.localeCompare(b.t, 'cs'));
+  const i = list.findIndex((r) => r.id === id);
+  return i < 0 ? {} : { prev: list[i - 1], next: list[i + 1] };
+}
+
 function RuleIndex({ current }: { current?: Rule }) {
   const [open, setOpen] = useState<Set<string>>(() => new Set(current ? [current.c] : [CATEGORIES[0]]));
   const [mobileOpen, setMobileOpen] = useState(!current);
@@ -34,7 +44,7 @@ function RuleIndex({ current }: { current?: Rule }) {
           <button className="linkish" onClick={() => setOpen(new Set(CATEGORIES))}>rozbalit vše</button>
           <button className="linkish" onClick={() => setOpen(new Set())}>sbalit vše</button>
         </div>
-        {CATEGORIES.map((c) => {
+        {INDEX_CATS.map((c) => {
           const isOpen = open.has(c);
           return (
             <div key={c} className="index-cat">
@@ -60,6 +70,14 @@ function RuleIndex({ current }: { current?: Rule }) {
             </div>
           );
         })}
+        {RULES_BY_CATEGORY['Bestiář'] && (
+          <div className="index-cat">
+            <a className="index-cat-btn index-cat-link" href={href.bestiary()}>
+              <span className="caret" aria-hidden="true">→</span> Bestiář
+              <span className="count">{RULES_BY_CATEGORY['Bestiář'].length}</span>
+            </a>
+          </div>
+        )}
       </div>
     </aside>
   );
@@ -89,18 +107,19 @@ export function RulesPage({ id }: { id?: string }) {
 
   const back = rule ? BACKLINKS.get(rule.id) ?? [] : [];
   const mentions = rule ? worldIndex.ruleMentions.get(rule.id) ?? [] : [];
-  const { prev, next } = rule ? neighbours(rule.id) : {};
+  const isMonster = !!rule?.mon;
+  const { prev, next } = rule ? (isMonster ? monsterNeighbours(rule.id) : neighbours(rule.id)) : {};
 
   return (
     <>
       <Hero
         scene={scene}
-        kicker={rule ? <><a href={href.rules()}>Pravidla</a> · {rule.c}</> : 'Pravidla D&D 5e'}
+        kicker={rule ? (isMonster ? <><a href={href.bestiary()}>Bestiář</a> · {rule.mon!.sk}</> : <><a href={href.rules()}>Pravidla</a> · {rule.c}</>) : 'Pravidla D&D 5e'}
         title={rule ? rule.t : 'Pravidla'}
         subtitle={rule ? <><span lang="en">{rule.en}</span>{rule.z && <span className="src-badge" title="Mimo SRD 5.1">{SOURCES[rule.z] ?? rule.z}</span>}</> : 'Rejstřík podle kategorií. Odkazy mezi hesly ukazují po najetí myší náhled.'}
       />
-      <main className="content rules-layout">
-        <RuleIndex current={rule} />
+      <main className={`content ${isMonster ? 'rules-single' : 'rules-layout'}`}>
+        {!isMonster && <RuleIndex current={rule} />}
         <div className="rules-main">
           {rule ? (
             <>
@@ -153,13 +172,13 @@ export function RulesPage({ id }: { id?: string }) {
               <nav className="prevnext" aria-label="Předchozí a další heslo">
                 {prev ? (
                   <a className="panel pn" href={href.rule(prev.id)}>
-                    <span className="muted">← Předchozí heslo</span>
+                    <span className="muted">← {isMonster ? 'Předchozí bytost' : 'Předchozí heslo'}</span>
                     <strong>{prev.t}</strong>
                   </a>
                 ) : <span />}
                 {next ? (
                   <a className="panel pn pn-next" href={href.rule(next.id)}>
-                    <span className="muted">Další heslo →</span>
+                    <span className="muted">{isMonster ? 'Další bytost' : 'Další heslo'} →</span>
                     <strong>{next.t}</strong>
                   </a>
                 ) : <span />}
@@ -169,7 +188,7 @@ export function RulesPage({ id }: { id?: string }) {
             <section className="panel">
               <h2 className="panel-title">Kategorie</h2>
               <div className="cat-grid">
-                {CATEGORIES.map((c) => (
+                {INDEX_CATS.map((c) => (
                   <div key={c} className="cat-card">
                     <h3>{c}</h3>
                     <ul>
@@ -180,6 +199,12 @@ export function RulesPage({ id }: { id?: string }) {
                     </ul>
                   </div>
                 ))}
+                {RULES_BY_CATEGORY['Bestiář'] && (
+                  <a className="cat-card cat-card-link" href={href.bestiary()}>
+                    <h3>Bestiář →</h3>
+                    <p className="muted">{RULES_BY_CATEGORY['Bestiář'].length} bytostí s filtry podle typu, nebezpečnosti a knihy.</p>
+                  </a>
+                )}
               </div>
             </section>
           )}

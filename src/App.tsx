@@ -11,6 +11,7 @@ import { LevelUpPage } from './pages/LevelUp';
 import { SheetPage } from './pages/Sheet';
 import { PlayPage } from './pages/Play';
 import { BackupPage } from './pages/Backup';
+import { BestiaryPage } from './pages/Bestiary';
 import { useStore } from './store';
 
 export function App() {
@@ -25,6 +26,7 @@ export function App() {
   let page;
   if (!a) page = <Home />;
   else if (a === 'pravidla') page = <RulesPage id={b} />;
+  else if (a === 'bestiar') page = b ? <RulesPage id={b} /> : <BestiaryPage />;
   else if (a === 'svet') {
     if (!b) page = <WorldList typeFilter={route.query.get('typ')} />;
     else if (b === 'novy') page = <WorldEditor key={'new-' + (route.query.get('nazev') ?? '')} presetName={route.query.get('nazev') ?? ''} />;

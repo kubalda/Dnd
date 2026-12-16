@@ -83,6 +83,11 @@ const EMBLEM: Record<string, ReactElement> = {
   Slizy: <path d="M32 6c8 14 20 24 20 36 0 9-9 16-20 16S12 51 12 42c0-12 12-22 20-36z" />,
 };
 
+/** Samotný znak typu bytosti (SVG), např. pro náhledy v bestiáři. */
+export function EmblemSvg({ group }: { group: string }) {
+  return <svg viewBox="0 0 64 64" aria-hidden="true">{EMBLEM[group] ?? EMBLEM.Zrůdy}</svg>;
+}
+
 function TypeEmblem({ m, blocked }: { m: MonsterInfo; blocked?: boolean }) {
   return (
     <figure className="sb-portrait sb-emblem" aria-label={`Znak typu: ${m.sk}`}>
