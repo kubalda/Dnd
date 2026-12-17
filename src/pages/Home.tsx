@@ -48,11 +48,11 @@ export function Home() {
             <span className="more">Otevřít svět →</span>
           </a>
           {dm ? (
-          <a className="panel card-link" href={href.characters()}>
-            <div className="card-kicker">3 · Postavy hráčů</div>
-            <h2>Soupis postav hráčů</h2>
-            <p>Postavy, které si vytvořili tvoji hráči: OČ, životy, vlastnosti a výrazné schopnosti. {characters.length ? `Celkem: ${plural(characters.length, 'postava', 'postavy', 'postav')}.` : 'Zatím žádná.'}</p>
-            <span className="more">Otevřít soupis →</span>
+          <a className="panel card-link" href={href.newCreature()}>
+            <div className="card-kicker">3 · Bytosti</div>
+            <h2>Tvorba bytosti</h2>
+            <p>Vlastní nepřátelé a NPC se statblokem: nebezpečnost, životy, OČ, útoky a schopnosti s výpočtem podle pravidel. Uloží se do světa kampaně i do bestiáře.</p>
+            <span className="more">Vytvořit bytost →</span>
           </a>
           ) : (
           <a className="panel card-link" href={characters.length ? href.characters() : href.newCharacter()}>
