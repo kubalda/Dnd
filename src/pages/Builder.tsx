@@ -525,7 +525,7 @@ function StepAbilities({ c, upd }: { c: Character; upd: Upd }) {
               <span className="muted small">Volné hodnoty:</span>
               {freeIdx.length ? freeIdx.map((i) => <span key={i} className="val-chip">{values[i]}</span>) : <span className="small">vše rozděleno ✓</span>}
               <span className="val-pool-actions">
-                <button type="button" className="linkish small" onClick={() => upd({ [assignKey]: defaultAssign(cls.priority) } as Partial<Character>)}>Doporučit ({cls.name.toLowerCase()})</button>
+                <button type="button" className="linkish small" onClick={() => upd({ [assignKey]: defaultAssign(cls.priority) } as Partial<Character>)}>Doporučit ({cls.name})</button>
                 <button type="button" className="linkish small" onClick={() => upd({ [assignKey]: emptyAssign() } as Partial<Character>)}>Vymazat</button>
               </span>
             </div>
@@ -687,7 +687,7 @@ function StepEquipment({ c, upd }: { c: Character; upd: Upd }) {
           <h4>
             Zbraně: vyber nejvýš {cls.maxWeapons} <span className={`small ${c.weapons.length > cls.maxWeapons ? 'warn' : 'muted'}`}>{c.weapons.length}/{cls.maxWeapons}</span>
           </h4>
-          <p className="muted small">Počet odpovídá výchozí výbavě povolání ({cls.name.toLowerCase()}): tolik různých zbraní z ní můžeš dostat. Útoky se spočítají v panelu a v deníku.</p>
+          <p className="muted small">Počet odpovídá výchozí výbavě povolání ({cls.name}): tolik různých zbraní z ní můžeš dostat. Útoky se spočítají v panelu a v deníku.</p>
           <div className="weapon-groups">
             {groups.map((g) => (
               <fieldset key={g.title} className="wgroup">

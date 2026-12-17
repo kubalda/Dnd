@@ -2,6 +2,7 @@ import raw from '../../pravidla-cz.json';
 import ext from 'virtual:kodex-rozsireni';
 import { extractLinks, toPlainText } from './markdown';
 import { normalize } from './text';
+import { englishClassRule } from './classNames';
 import { SPELL_RULES } from './spellRules';
 import { MONSTER_RULES, type MonsterInfo } from './bestiary';
 
@@ -73,7 +74,7 @@ export function mergeRules(base: Rule[], extra: RuleExt[]): Rule[] {
 }
 
 export const EXTENDED = ext.length > 0;
-export const RULES: Rule[] = mergeRules(BASE_RULES, ext);
+export const RULES: Rule[] = mergeRules(BASE_RULES, ext).map(englishClassRule);
 export const RULE_BY_ID = new Map(RULES.map((r) => [r.id, r]));
 
 /** Kategorie v pořadí prvního výskytu. */

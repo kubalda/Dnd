@@ -379,7 +379,7 @@ const MARTIAL: WeaponCat = 'martial';
 
 export const CLASSES: ClassDef[] = [
   {
-    id: 'barbar', name: 'Barbar', ruleId: 'povolani-barbar', hitDie: 12, maxWeapons: 3, saves: ['sil', 'odl'], primary: 'SIL',
+    id: 'barbar', name: 'Barbarian', ruleId: 'povolani-barbar', hitDie: 12, maxWeapons: 3, saves: ['sil', 'odl'], primary: 'SIL',
     armor: ['light', 'medium'], shields: true, weapons: [SIMPLE, MARTIAL],
     armorText: 'lehké, střední, štíty', weaponsText: 'jednoduché a válečné',
     skillCount: 2, skillList: ['ovladani-zvirat', 'atletika', 'zastrasovani', 'priroda', 'vnimani', 'preziti'],
@@ -406,7 +406,7 @@ export const CLASSES: ClassDef[] = [
     priority: ['cha', 'obr', 'odl', 'mdr', 'int', 'sil'],
   },
   {
-    id: 'bojovnik', name: 'Bojovník', ruleId: 'povolani-bojovnik', hitDie: 10, maxWeapons: 3, saves: ['sil', 'odl'], primary: 'SIL nebo OBR',
+    id: 'bojovnik', name: 'Fighter', ruleId: 'povolani-bojovnik', hitDie: 10, maxWeapons: 3, saves: ['sil', 'odl'], primary: 'SIL nebo OBR',
     armor: ['light', 'medium', 'heavy'], shields: true, weapons: [SIMPLE, MARTIAL],
     armorText: 'všechny, štíty', weaponsText: 'jednoduché a válečné',
     skillCount: 2, skillList: ['akrobacie', 'ovladani-zvirat', 'atletika', 'historie', 'vhled', 'zastrasovani', 'vnimani', 'preziti'],
@@ -419,7 +419,7 @@ export const CLASSES: ClassDef[] = [
     priority: ['sil', 'odl', 'obr', 'mdr', 'cha', 'int'],
   },
   {
-    id: 'carodej', name: 'Čaroděj', ruleId: 'povolani-carodej', hitDie: 6, maxWeapons: 2, saves: ['odl', 'cha'], primary: 'CHA',
+    id: 'carodej', name: 'Sorcerer', ruleId: 'povolani-carodej', hitDie: 6, maxWeapons: 2, saves: ['odl', 'cha'], primary: 'CHA',
     armor: [], shields: false, weapons: ['dyka', 'sipka', 'prak', 'hul', 'lehka-kuse'],
     armorText: 'žádné', weaponsText: 'dýky, šipky, praky, hole, lehké kuše',
     skillCount: 2, skillList: ['arkana', 'klamani', 'vhled', 'zastrasovani', 'presvedcovani', 'nabozenstvi'],
@@ -433,7 +433,7 @@ export const CLASSES: ClassDef[] = [
     priority: ['cha', 'odl', 'obr', 'mdr', 'int', 'sil'],
   },
   {
-    id: 'cernokneznik', name: 'Černokněžník', ruleId: 'povolani-cernokneznik', hitDie: 8, maxWeapons: 3, saves: ['mdr', 'cha'], primary: 'CHA',
+    id: 'cernokneznik', name: 'Warlock', ruleId: 'povolani-cernokneznik', hitDie: 8, maxWeapons: 3, saves: ['mdr', 'cha'], primary: 'CHA',
     armor: ['light'], shields: false, weapons: [SIMPLE],
     armorText: 'lehké', weaponsText: 'jednoduché',
     skillCount: 2, skillList: ['arkana', 'klamani', 'historie', 'zastrasovani', 'patrani', 'priroda', 'nabozenstvi'],
@@ -462,7 +462,7 @@ export const CLASSES: ClassDef[] = [
     priority: ['mdr', 'odl', 'obr', 'int', 'cha', 'sil'],
   },
   {
-    id: 'hranicar', name: 'Hraničář', ruleId: 'povolani-hranicar', hitDie: 10, maxWeapons: 3, saves: ['sil', 'obr'], primary: 'OBR a MDR',
+    id: 'hranicar', name: 'Ranger', ruleId: 'povolani-hranicar', hitDie: 10, maxWeapons: 3, saves: ['sil', 'obr'], primary: 'OBR a MDR',
     armor: ['light', 'medium'], shields: true, weapons: [SIMPLE, MARTIAL],
     armorText: 'lehké, střední, štíty', weaponsText: 'jednoduché a válečné',
     skillCount: 3, skillList: ['ovladani-zvirat', 'atletika', 'vhled', 'patrani', 'priroda', 'vnimani', 'nenapadnost', 'preziti'],
@@ -476,7 +476,7 @@ export const CLASSES: ClassDef[] = [
     priority: ['obr', 'mdr', 'odl', 'sil', 'int', 'cha'],
   },
   {
-    id: 'klerik', name: 'Klerik', ruleId: 'povolani-klerik', hitDie: 8, maxWeapons: 2, saves: ['mdr', 'cha'], primary: 'MDR',
+    id: 'klerik', name: 'Cleric', ruleId: 'povolani-klerik', hitDie: 8, maxWeapons: 2, saves: ['mdr', 'cha'], primary: 'MDR',
     armor: ['light', 'medium', 'heavy'], shields: true, weapons: [SIMPLE],
     armorText: 'lehké, střední, těžké (doména života), štíty', weaponsText: 'jednoduché',
     skillCount: 2, skillList: ['historie', 'vhled', 'lekarstvi', 'presvedcovani', 'nabozenstvi'],
@@ -490,7 +490,7 @@ export const CLASSES: ClassDef[] = [
     priority: ['mdr', 'odl', 'sil', 'cha', 'obr', 'int'],
   },
   {
-    id: 'kouzelnik', name: 'Kouzelník', ruleId: 'povolani-kouzelnik', hitDie: 6, maxWeapons: 1, saves: ['int', 'mdr'], primary: 'INT',
+    id: 'kouzelnik', name: 'Wizard', ruleId: 'povolani-kouzelnik', hitDie: 6, maxWeapons: 1, saves: ['int', 'mdr'], primary: 'INT',
     armor: [], shields: false, weapons: ['dyka', 'sipka', 'prak', 'hul', 'lehka-kuse'],
     armorText: 'žádné', weaponsText: 'dýky, šipky, praky, hole, lehké kuše',
     skillCount: 2, skillList: ['arkana', 'historie', 'vhled', 'patrani', 'lekarstvi', 'nabozenstvi'],
@@ -504,7 +504,7 @@ export const CLASSES: ClassDef[] = [
     priority: ['int', 'odl', 'obr', 'mdr', 'cha', 'sil'],
   },
   {
-    id: 'mnich', name: 'Mnich', ruleId: 'povolani-mnich', hitDie: 8, maxWeapons: 2, saves: ['sil', 'obr'], primary: 'OBR a MDR',
+    id: 'mnich', name: 'Monk', ruleId: 'povolani-mnich', hitDie: 8, maxWeapons: 2, saves: ['sil', 'obr'], primary: 'OBR a MDR',
     armor: [], shields: false, weapons: [SIMPLE, 'kratky-mec'],
     armorText: 'žádné', weaponsText: 'jednoduché, krátké meče', tools: 'jeden řemeslný nebo hudební nástroj',
     skillCount: 2, skillList: ['akrobacie', 'atletika', 'historie', 'vhled', 'nabozenstvi', 'nenapadnost'],
@@ -531,7 +531,7 @@ export const CLASSES: ClassDef[] = [
     priority: ['sil', 'cha', 'odl', 'mdr', 'obr', 'int'],
   },
   {
-    id: 'tulak', name: 'Tulák', ruleId: 'povolani-tulak', hitDie: 8, maxWeapons: 3, saves: ['obr', 'int'], primary: 'OBR',
+    id: 'tulak', name: 'Rogue', ruleId: 'povolani-tulak', hitDie: 8, maxWeapons: 3, saves: ['obr', 'int'], primary: 'OBR',
     armor: ['light'], shields: false, weapons: [SIMPLE, 'rucni-kuse', 'dlouhy-mec', 'rapir', 'kratky-mec'],
     armorText: 'lehké', weaponsText: 'jednoduché, ruční kuše, dlouhý meč, rapír, krátký meč', tools: 'zlodějské náčiní',
     skillCount: 4, skillList: ['akrobacie', 'atletika', 'klamani', 'vhled', 'zastrasovani', 'patrani', 'vnimani', 'vystupovani', 'presvedcovani', 'sikovnost-rukou', 'nenapadnost'],
@@ -546,7 +546,7 @@ export const CLASSES: ClassDef[] = [
   },
   ...(EXTENDED
     ? [{
-        id: 'divutepec', name: 'Divutepec', ruleId: 'povolani-divutepec', hitDie: 8, maxWeapons: 3, saves: ['odl', 'int'], primary: 'INT',
+        id: 'divutepec', name: 'Artificer', ruleId: 'povolani-divutepec', hitDie: 8, maxWeapons: 3, saves: ['odl', 'int'], primary: 'INT',
         armor: ['light', 'medium'], shields: true, weapons: [SIMPLE],
         armorText: 'lehké, střední, štíty', weaponsText: 'jednoduché', tools: 'zlodějské náčiní, kutilské nářadí, jedno řemeslnické nářadí',
         skillCount: 2, skillList: ['arkana', 'historie', 'lekarstvi', 'patrani', 'priroda', 'sikovnost-rukou', 'vnimani'],

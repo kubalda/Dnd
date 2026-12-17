@@ -158,7 +158,7 @@ export function LevelUpPage({ id }: { id: string }) {
           {needSub && (
             <section className="panel">
               <h2 className="step-title">Podtřída</h2>
-              <p>Na {SUBCLASS_LEVEL[c.classId]}. úrovni si {cls.name.toLowerCase()} volí podtřídu.</p>
+              <p>Na {SUBCLASS_LEVEL[c.classId]}. úrovni si {cls.name} volí podtřídu.</p>
               <div className="choices choices-sub">
                 {subs.map((o) => (
                   <Choice key={o.id} selected={c.subclass === o.id} onClick={() => upd({ subclass: c.subclass === o.id ? '' : o.id })} title={o.name}
