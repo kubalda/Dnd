@@ -12,7 +12,7 @@ create or replace function public.is_dm() returns boolean
 create table if not exists public.profiles (
   id uuid primary key default auth.uid() references auth.users on delete cascade,
   nick text not null default '' check (char_length(nick) <= 60),
-  approved boolean not null default false,
+  approved boolean not null default true,
   created_at timestamptz not null default now()
 );
 
@@ -78,7 +78,7 @@ alter table public.unlocks enable row level security;
 drop policy if exists "profil: vlastní a DM" on public.profiles;
 create policy "profil: vlastní a DM" on public.profiles for select to authenticated using (id = auth.uid() or public.is_dm());
 drop policy if exists "profil: založit vlastní" on public.profiles;
-create policy "profil: založit vlastní" on public.profiles for insert to authenticated with check (id = auth.uid() and approved = false);
+create policy "profil: založit vlastní" on public.profiles for insert to authenticated with check (id = auth.uid() and approved = true);
 drop policy if exists "profil: upravit vlastní nebo DM" on public.profiles;
 create policy "profil: upravit vlastní nebo DM" on public.profiles for update to authenticated using (id = auth.uid() or public.is_dm()) with check (id = auth.uid() or public.is_dm());
 drop policy if exists "profil: DM maže" on public.profiles;
@@ -129,3 +129,8 @@ grant select on public.content, public.creatures to authenticated;
 revoke update on public.profiles from authenticated;
 grant update (id, nick) on public.profiles to authenticated;
 grant execute on function public.is_dm(), public.is_approved(), public.set_approved(uuid, boolean) to authenticated;
+
+-- Hráči nemusí čekat na schválení: přístup mají hned, DM může jen zablokovat.
+alter table public.profiles alter column approved set default true;
+drop policy if exists "profil: založit vlastní" on public.profiles;
+create policy "profil: založit vlastní" on public.profiles for insert to authenticated with check (id = auth.uid() and approved = true);

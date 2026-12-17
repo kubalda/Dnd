@@ -81,7 +81,7 @@ function Gate() {
         <div className="panel gate-box">
           <h1>Kodex</h1>
           {state === 'error' ? <p className="play-warn">{err}</p> : (
-            <p>Jsi zaregistrovaný{info?.nick ? <> jako <strong>{info.nick}</strong></> : ''}. Teď tě musí schválit DM – jakmile to udělá, Kodex se ti tady otevře sám.</p>
+            <p>Jsi zaregistrovaný{info?.nick ? <> jako <strong>{info.nick}</strong></> : ''}. DM ti teď přístup zablokoval – jakmile ho obnoví, Kodex se ti tady otevře sám.</p>
           )}
           <div className="row-btns">
             {state === 'error' && <button className="btn btn-red" onClick={() => { setState('loading'); void proceed(); }}>Zkusit znovu</button>}
@@ -110,7 +110,7 @@ function Gate() {
         </label>
         {err && <p className="play-warn" role="alert">{err}</p>}
         <button className="btn btn-red btn-block" type="submit" disabled={busy}>{busy ? 'Moment…' : signup ? 'Zaregistrovat se' : 'Přihlásit se'}</button>
-        {signup && <p className="muted small">Po registraci tě musí schválit DM. Pak uvidíš celý Kodex, své postavy a poznámky.</p>}
+        {signup && <p className="muted small">Po registraci hned uvidíš celý Kodex a můžeš si vytvořit postavu. DM tě pak přiřadí do kampaně.</p>}
       </form>
     </main>
   );

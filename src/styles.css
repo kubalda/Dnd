@@ -2700,3 +2700,7 @@ mark {
 .gate .field { display: grid; gap: 4px; }
 .gate .field span { font-size: .9rem; font-weight: 700; }
 .dm-top + .content { margin-top: 18px; }
+
+/* nový hráč bez kampaně */
+.new-player { color: var(--gold, #c9a24a); }
+.chip.new-player { border-color: currentColor; }

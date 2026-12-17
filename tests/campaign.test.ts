@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { campaignCharacters, newCampaign, normalizeCampaign, setMemberChars, toggleMember, type Player } from '../src/lib/campaign';
+import { campaignCharacters, newCampaign, newPlayers, normalizeCampaign, setMemberChars, toggleMember, type Player } from '../src/lib/campaign';
 import { SAMPLE_CHARACTER } from '../src/lib/sampleCharacter';
 import { makeWriter } from '../src/lib/remote';
 
@@ -43,5 +43,16 @@ describe('kampaně', () => {
     release();
     await new Promise((r) => setTimeout(r, 0));
     expect(w.pending('a/b')).toBe(false);
+  });
+});
+
+describe('noví hráči', () => {
+  it('hlásí hráče, kteří nejsou v žádné kampani (zablokované ne)', () => {
+    const players = [
+      { uid: 'a', approved: true }, { uid: 'b', approved: true }, { uid: 'c', approved: false },
+    ];
+    const camp = toggleMember(newCampaign('Kampaň'), 'a');
+    expect(newPlayers(players, [camp]).map((p) => p.uid)).toEqual(['b']);
+    expect(newPlayers(players, []).map((p) => p.uid)).toEqual(['a', 'b']);
   });
 });

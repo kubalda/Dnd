@@ -56,3 +56,8 @@ export function toggleMember(k: Campaign, uid: string): Campaign {
 export function setMemberChars(k: Campaign, uid: string, charIds: string[]): Campaign {
   return { ...k, members: k.members.map((m) => (m.uid === uid ? { ...m, charIds } : m)), updatedAt: Date.now() };
 }
+
+/** Hráči, kteří zatím nejsou v žádné kampani – DM je má přiřadit. */
+export function newPlayers<P extends { uid: string; approved: boolean }>(players: P[], campaigns: { members: { uid: string }[] }[]): P[] {
+  return players.filter((p) => p.approved && !campaigns.some((c) => c.members.some((m) => m.uid === p.uid)));
+}

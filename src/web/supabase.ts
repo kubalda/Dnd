@@ -41,7 +41,7 @@ export async function sessionInfo(): Promise<SessionInfo | null> {
     // profil vzniká při prvním přihlášení (přezdívka z registrace)
     const nick = String(user.user_metadata?.nick ?? '').slice(0, 60);
     await supabase.from('profiles').insert({ id: user.id, nick });
-    p = { nick, approved: false };
+    p = { nick, approved: true };
   }
   return { uid: user.id, email: user.email ?? '', isDm: dm.data === true, approved: p.approved, nick: p.nick };
 }

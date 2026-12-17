@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useStore } from '../store';
 import { ConfirmButton } from './ConfirmButton';
-import { campaignCharacters, newCampaign, setMemberChars, toggleMember, type Player } from '../lib/campaign';
+import { campaignCharacters, newCampaign, newPlayers, setMemberChars, toggleMember, type Player } from '../lib/campaign';
 import { derive, fmtSpeed, type Character } from '../lib/character/calc';
 import { ABILITIES, ABILITY_INFO, CLASS_BY_ID, RACE_BY_ID } from '../lib/character/data';
 import { currentHp, getPlay, wornCharacter } from '../lib/character/play';
@@ -22,15 +22,17 @@ function usePlayerNames(players: Player[]): Record<string, string> {
 /* ------------------------------------------------------------------ */
 
 export function AccountBanner() {
-  const { mode, me, profile, signOut, players, localData, importLocal, dismissLocal, writeError } = useStore();
+  const { mode, me, profile, signOut, players, campaigns, localData, importLocal, dismissLocal, writeError } = useStore();
   if (mode !== 'cloud' || !me) return null;
-  const waiting = players.filter((p) => !p.approved).length;
+  const fresh = newPlayers(players, campaigns);
   return (
     <div className="account-stack">
       {writeError && <p className="play-warn" role="alert">{writeError}</p>}
       {me.isOwner ? (
         <div className="panel account-bar">
-          <span><strong>Jsi DM.</strong> {players.length ? `Zaregistrovaní hráči: ${players.length}${waiting ? `, ${waiting} čeká na schválení` : ''}.` : 'Zatím se nezaregistroval žádný hráč.'}</span>
+          <span><strong>Jsi DM.</strong> {players.length ? `Zaregistrovaní hráči: ${players.length}.` : 'Zatím se nezaregistroval žádný hráč.'}
+            {fresh.length > 0 && <> <strong className="new-player">{fresh.length === 1 ? 'Nový hráč' : 'Noví hráči'}: {fresh.map((p) => p.nick || 'bez přezdívky').join(', ')}</strong> – přiřaď {fresh.length === 1 ? 'ho' : 'je'} do kampaně.</>}
+          </span>
           <a className="btn btn-violet" href={href.world()}>Kampaně a družina</a>
           <button className="btn" onClick={signOut}>Odhlásit</button>
         </div>
@@ -103,17 +105,17 @@ export function CampaignBar() {
 /* ------------------------------------------------------------------ */
 
 export function PlayersPanel() {
-  const { players, campaign, saveCampaign, setApproved, refreshPlayers } = useStore();
+  const { players, campaigns, campaign, saveCampaign, setApproved, refreshPlayers } = useStore();
   const names = usePlayerNames(players);
-  const waiting = players.some((p) => !p.approved);
-  const [open, setOpen] = useState(waiting);
+  const fresh = newPlayers(players, campaigns);
+  const [open, setOpen] = useState(fresh.length > 0);
   if (!campaign) return null;
   const inCampaign = campaign.members.length;
   return (
     <section className="panel">
       <h2 className="panel-title">
         <button type="button" className="play-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
-          Hráči ({inCampaign} v kampani z {players.length} zaregistrovaných{waiting ? ', někdo čeká na schválení' : ''}) <span>{open ? '▴' : '▾'}</span>
+          Hráči ({inCampaign} v kampani z {players.length} zaregistrovaných{fresh.length ? `, nových: ${fresh.length}` : ''}) <span>{open ? '▴' : '▾'}</span>
         </button>
       </h2>
       {open && (players.length ? (
@@ -127,11 +129,13 @@ export function PlayersPanel() {
                     <input type="checkbox" checked={!!m} disabled={!p.approved} onChange={() => saveCampaign(toggleMember(campaign, p.uid))} aria-label={`Hraje v kampani ${campaign.name}`} />
                     <strong>{names[p.uid]}</strong>
                   </label>
+                  {fresh.includes(p) && <span className="chip new-player">nový – přiřaď do kampaně</span>}
+                  {!p.approved && <span className="chip">zablokovaný</span>}
                   <small className="muted">zaregistrován {new Date(p.since).toLocaleDateString('cs')} · {plural(p.characters.length, 'postava', 'postavy', 'postav')}</small>
                   {p.approved ? (
-                    <ConfirmButton confirmLabel="Ano, zrušit přístup" onConfirm={() => setApproved(p.uid, false)}>Zrušit přístup</ConfirmButton>
+                    <ConfirmButton confirmLabel="Ano, zablokovat" onConfirm={() => setApproved(p.uid, false)}>Zablokovat</ConfirmButton>
                   ) : (
-                    <button className="btn btn-red" type="button" onClick={() => setApproved(p.uid, true)}>Schválit přístup</button>
+                    <button className="btn" type="button" onClick={() => setApproved(p.uid, true)}>Odblokovat</button>
                   )}
                 </div>
                 {m && p.characters.length > 1 && (
@@ -153,7 +157,7 @@ export function PlayersPanel() {
           })}
         </ul>
       ) : (
-        <p className="muted">Zatím se nikdo nezaregistroval. Pošli hráčům odkaz na Kodex; jakmile se zaregistrují, objeví se tady a ty jim schválíš přístup.</p>
+        <p className="muted">Zatím se nikdo nezaregistroval. Pošli hráčům odkaz na Kodex; jakmile se zaregistrují, objeví se tady a ty je přiřadíš do kampaně.</p>
       ))}
       {open && <button className="btn" type="button" onClick={refreshPlayers}>Obnovit seznam</button>}
     </section>
