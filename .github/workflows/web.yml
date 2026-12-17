@@ -1,0 +1,45 @@
+# Webová verze Kodexu s přihlášením (GitHub Pages).
+# Sestaví se jen kód a pravidla SRD; obsah z knih a bestiář si aplikace
+# stáhne až po přihlášení ze Supabase (viz supabase/schema.sql).
+name: Web
+
+on:
+  push:
+    branches: [claude/ecstatic-lovelace-0hv4h9]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc -b
+      - run: npx vite build --mode web
+      - run: mv dist-web/web.html dist-web/index.html && touch dist-web/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

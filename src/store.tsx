@@ -4,21 +4,20 @@ import { buildWorldIndex, type WorldEntry, type WorldIndex } from './lib/world';
 import type { Character } from './lib/character/calc';
 import { SAMPLE_WORLD } from './lib/sampleWorld';
 import { SAMPLE_CHARACTER, SAMPLE_CHARACTER_ID } from './lib/sampleCharacter';
-import { asRecord, connectCloud, makeWriter, plain, type Cloud, type Db, type UserApi } from './lib/cloud';
-import { newCampaign, normalizeCampaign, type Campaign, type Player } from './lib/campaign';
+import { makeWriter, type Remote, type RemotePlayer, type Unlock } from './lib/remote';
+import { newCampaign, type Campaign, type Player } from './lib/campaign';
 
-export type StoreMode = 'connecting' | 'local' | 'cloud';
+export type StoreMode = 'local' | 'cloud';
 
 interface Store {
   ready: boolean;
-  /** local = data jen v tomto prohlížeči; cloud = přihlášený uživatel v artefaktu */
+  /** local = data jen v tomto prohlížeči; cloud = přihlášený uživatel webové verze */
   mode: StoreMode;
-  me: { uid: string; isOwner: boolean } | null;
-  userApi: UserApi | null;
-  /** registrace hráče (null = zatím nezaregistrovaný) */
-  profile: { nick: string; since: number } | null;
+  me: { uid: string; isOwner: boolean; email: string } | null;
+  profile: { nick: string } | null;
   register: (nick: string) => void;
-  /** chyba zápisu do sdíleného úložiště (např. chybí oprávnění) */
+  signOut: () => void;
+  /** chyba zápisu na server */
   writeError: string;
   world: WorldEntry[];
   worldIndex: WorldIndex;
@@ -31,13 +30,18 @@ interface Store {
   saveCharacter: (c: Character) => void;
   deleteCharacter: (id: string) => void;
   replaceAll: (world: WorldEntry[], characters: Character[]) => void;
-  /* --- DM (vlastník artefaktu) --- */
+  /* --- DM --- */
   players: Player[];
+  refreshPlayers: () => void;
+  setApproved: (uid: string, approved: boolean) => void;
   campaigns: Campaign[];
   campaign: Campaign | null;
   selectCampaign: (id: string) => void;
   saveCampaign: (k: Campaign) => void;
   deleteCampaign: (id: string) => void;
+  unlocks: Unlock[];
+  unlockCreatures: (list: Unlock[]) => void;
+  relockCreature: (u: Unlock) => void;
   /* --- data z doby před přihlášením, uložená jen v prohlížeči --- */
   localData: { characters: Character[]; world: WorldEntry[] } | null;
   importLocal: () => void;
@@ -45,115 +49,6 @@ interface Store {
 }
 
 const Ctx = createContext<Store | null>(null);
-
-type Writer = ReturnType<typeof makeWriter>;
-
-/** Živý seznam dokumentů z kolekce se zápisem „hned na obrazovce, pak do úložiště“. */
-function useCloudList<T extends { id: string }>(db: Db | null, path: string | null, writer: Writer | null, fix?: (x: T) => T) {
-  const [items, setItems] = useState<T[]>([]);
-  const [loaded, setLoaded] = useState(false);
-  const fixRef = useRef(fix);
-  fixRef.current = fix;
-  useEffect(() => {
-    setItems([]);
-    setLoaded(false);
-    if (!db || !path || !writer) {
-      setLoaded(true);
-      return;
-    }
-    const timer = setTimeout(() => setLoaded(true), 10000);
-    const un = db.collection(path).onSnapshot(
-      (qs) => {
-        setItems((prev) => {
-          const local = new Map(prev.map((x) => [x.id, x]));
-          const seen = new Set<string>();
-          const out: T[] = [];
-          for (const d of qs.docs) {
-            seen.add(d.id);
-            if (writer.pending(`${path}/${d.id}`)) {
-              const l = local.get(d.id);
-              if (l) out.push(l);
-              continue;
-            }
-            const r = asRecord<T>(d);
-            if (r) out.push(fixRef.current ? fixRef.current(r) : r);
-          }
-          for (const x of prev) if (!seen.has(x.id) && writer.pending(`${path}/${x.id}`)) out.push(x);
-          return out;
-        });
-        if (!qs.metadata.fromCache) {
-          clearTimeout(timer);
-          setLoaded(true);
-        }
-      },
-      () => {
-        clearTimeout(timer);
-        setLoaded(true);
-      },
-    );
-    return () => {
-      clearTimeout(timer);
-      un();
-    };
-  }, [db, path, writer]);
-  const save = useCallback(
-    (x: T) => {
-      if (!path || !writer) return;
-      setItems((prev) => {
-        const i = prev.findIndex((y) => y.id === x.id);
-        if (i < 0) return [...prev, x];
-        const next = [...prev];
-        next[i] = x;
-        return next;
-      });
-      writer.write(`${path}/${x.id}`, plain(x));
-    },
-    [path, writer],
-  );
-  const remove = useCallback(
-    (id: string) => {
-      if (!path || !writer) return;
-      setItems((prev) => prev.filter((y) => y.id !== id));
-      writer.write(`${path}/${id}`, null);
-    },
-    [path, writer],
-  );
-  return { items, loaded, save, remove };
-}
-
-/** DM: zaregistrovaní hráči a jejich postavy (jen ke čtení). */
-function usePlayers(db: Db | null, enabled: boolean, ownerUid: string): Player[] {
-  const [docs, setDocs] = useState<{ uid: string; nick: string; since: number }[]>([]);
-  const [chars, setChars] = useState<Record<string, Character[]>>({});
-  useEffect(() => {
-    setDocs([]);
-    if (!db || !enabled) return;
-    return db.collection('hraci').onSnapshot(
-      (qs) =>
-        setDocs(
-          qs.docs
-            .filter((d) => d.id !== ownerUid)
-            .map((d) => {
-              const v = d.data() ?? {};
-              return { uid: d.id, nick: typeof v.nick === 'string' ? v.nick.slice(0, 60) : '', since: Number(v.since) || 0 };
-            }),
-        ),
-      () => undefined,
-    );
-  }, [db, enabled, ownerUid]);
-  const uids = docs.map((d) => d.uid).sort().join(' ');
-  useEffect(() => {
-    if (!db || !enabled || !uids) return;
-    const uns = uids.split(' ').slice(0, 50).map((uid) =>
-      db.collection(`hraci/${uid}/postavy`).onSnapshot(
-        (qs) => setChars((prev) => ({ ...prev, [uid]: qs.docs.map((d) => asRecord<Character>(d)).filter((x): x is Character => !!x) })),
-        () => undefined,
-      ),
-    );
-    return () => uns.forEach((u) => u());
-  }, [db, enabled, uids]);
-  return useMemo(() => docs.map((d) => ({ ...d, characters: chars[d.uid] ?? [] })).sort((a, b) => a.since - b.since), [docs, chars]);
-}
 
 function readLs(key: string): string {
   try {
@@ -170,214 +65,264 @@ function writeLs(key: string, v: string) {
   }
 }
 
-const ERR_TEXT = 'Změnu se nepodařilo uložit. Nejspíš nemáš u artefaktu oprávnění k úpravám – požádej DM, ať ti ho nasdílí s možností upravovat.';
+const upsert = <T extends { id: string }>(list: T[], x: T) => {
+  const i = list.findIndex((y) => y.id === x.id);
+  if (i < 0) return [...list, x];
+  const next = [...list];
+  next[i] = x;
+  return next;
+};
 
-export function StoreProvider({ children }: { children: ReactNode }) {
-  const [cloud, setCloud] = useState<Cloud | null | undefined>(undefined);
+const errText = (e: unknown) => `Změnu se nepodařilo uložit na server (${e instanceof Error ? e.message : String(e)}). Zkontroluj připojení a zkus to znovu.`;
+
+export function StoreProvider({ children, remote }: { children: ReactNode; remote?: Remote }) {
+  const mode: StoreMode = remote ? 'cloud' : 'local';
+  const cloud = !!remote;
+  const isDm = !!remote?.isDm;
   const [writeError, setWriteError] = useState('');
-  useEffect(() => {
-    void connectCloud().then(setCloud);
-  }, []);
-  const mode: StoreMode = cloud === undefined ? 'connecting' : cloud ? 'cloud' : 'local';
-  const db = cloud?.db ?? null;
-  const uid = cloud?.uid ?? '';
-  const isOwner = !!cloud?.isOwner;
-  const writer = useMemo(() => (db ? makeWriter(db, () => setWriteError(ERR_TEXT)) : null), [db]);
+  const writer = useMemo(() => makeWriter((e) => setWriteError(errText(e))), []);
 
-  /* ---------------- místní režim ---------------- */
-  const [localReady, setLocalReady] = useState(false);
-  const [lWorld, setLWorld] = useState<WorldEntry[]>([]);
-  const [lChars, setLChars] = useState<Character[]>([]);
+  const [ready, setReady] = useState(false);
+  const [world, setWorld] = useState<WorldEntry[]>([]);
+  const [characters, setCharacters] = useState<Character[]>([]);
+  const [campaigns, setCampaigns] = useState<Campaign[]>([]);
+  const [campaignId, setCampaignId] = useState(() => readLs('kodex:kampan'));
+  const [rawPlayers, setRawPlayers] = useState<RemotePlayer[]>([]);
+  const [allChars, setAllChars] = useState<{ owner: string; character: Character }[]>([]);
+  const [unlocks, setUnlocks] = useState<Unlock[]>([]);
+  const [profile, setProfile] = useState<{ nick: string } | null>(remote ? { nick: remote.nick } : null);
   const loaded = useRef(false);
+
+  const sortedCampaigns = useMemo(() => [...campaigns].sort((a, b) => a.createdAt - b.createdAt), [campaigns]);
+  const campaign = sortedCampaigns.find((k) => k.id === campaignId) ?? sortedCampaigns[0] ?? null;
+
+  /* ---------------- načtení ---------------- */
   useEffect(() => {
-    if (mode !== 'local') return;
+    if (remote) return;
     Promise.all([loadValue<WorldEntry[]>('world', []), loadValue<Character[]>('characters', []), loadValue<boolean>('ukazka-postava', false)]).then(([w, c, seeded]) => {
-      setLWorld(Array.isArray(w) ? w : []);
+      setWorld(Array.isArray(w) ? w : []);
       const chars = Array.isArray(c) ? c : [];
       // při prvním spuštění bez postav přidáme jednu ukázkovou, ať je co zkoušet
       if (!seeded && !chars.length) chars.push(SAMPLE_CHARACTER());
       if (!seeded) void saveValue('ukazka-postava', true);
-      setLChars(chars);
+      setCharacters(chars);
       loaded.current = true;
-      setLocalReady(true);
+      setReady(true);
     });
-  }, [mode]);
+  }, [remote]);
   useEffect(() => {
-    if (loaded.current) void saveValue('world', lWorld);
-  }, [lWorld]);
+    if (!remote) return;
+    let live = true;
+    const jobs: Promise<unknown>[] = [remote.listCharacters().then((c) => live && setCharacters(c))];
+    if (isDm) {
+      jobs.push(remote.listCampaigns().then((k) => live && setCampaigns(k)));
+      jobs.push(remote.listUnlocks().then((u) => live && setUnlocks(u)));
+    } else jobs.push(remote.listNotes().then((n) => live && setWorld(n)));
+    Promise.all(jobs)
+      .catch((e) => setWriteError(`Data se nepodařilo načíst: ${e instanceof Error ? e.message : String(e)}`))
+      .finally(() => live && setReady(true));
+    return () => {
+      live = false;
+    };
+  }, [remote, isDm]);
+  // DM: svět vybrané kampaně
+  const worldCid = isDm ? campaign?.id ?? '' : '';
   useEffect(() => {
-    if (loaded.current) void saveValue('characters', lChars);
-  }, [lChars]);
+    if (!remote || !isDm) return;
+    setWorld([]);
+    if (!worldCid) return;
+    let live = true;
+    remote.listWorld(worldCid).then((w) => live && setWorld(w)).catch((e) => setWriteError(errText(e)));
+    return () => {
+      live = false;
+    };
+  }, [remote, isDm, worldCid]);
+  // DM: hráči a jejich postavy (obnovuje se každou půlminutu)
+  const refreshPlayers = useCallback(() => {
+    if (!remote || !isDm) return;
+    void Promise.all([remote.listPlayers(), remote.listAllCharacters(), remote.listUnlocks()])
+      .then(([p, c, u]) => {
+        setRawPlayers(p);
+        setAllChars(c);
+        setUnlocks(u);
+      })
+      .catch(() => undefined);
+  }, [remote, isDm]);
+  useEffect(() => {
+    if (!isDm) return;
+    refreshPlayers();
+    const t = setInterval(refreshPlayers, 30000);
+    return () => clearInterval(t);
+  }, [isDm, refreshPlayers]);
 
-  /* ---------------- sdílený režim ---------------- */
-  const [campaignId, setCampaignId] = useState(() => readLs('kodex:kampan'));
-  const cChars = useCloudList<Character>(db, uid ? `hraci/${uid}/postavy` : null, writer);
-  const cCampaigns = useCloudList<Campaign>(db, isOwner ? 'kampane' : null, writer, (k) => normalizeCampaign(k));
-  const campaigns = useMemo(() => [...cCampaigns.items].sort((a, b) => a.createdAt - b.createdAt), [cCampaigns.items]);
-  const campaign = campaigns.find((k) => k.id === campaignId) ?? campaigns[0] ?? null;
-  const worldPath = !uid ? null : isOwner ? (campaign ? `kampane/${campaign.id}/svet` : null) : `data/users/${uid}`;
-  const cWorld = useCloudList<WorldEntry>(db, worldPath, writer);
-  const players = usePlayers(db, isOwner, uid);
-
-  const [profile, setProfile] = useState<{ nick: string; since: number } | null>(null);
-  const [profileLoaded, setProfileLoaded] = useState(false);
   useEffect(() => {
-    if (!db || !uid) return;
-    return db.doc(`hraci/${uid}`).onSnapshot(
-      (s) => {
-        const v = s.exists ? s.data() : undefined;
-        if (!writer?.pending(`hraci/${uid}`)) setProfile(v ? { nick: typeof v.nick === 'string' ? v.nick : '', since: Number(v.since) || Date.now() } : null);
-        if (!s.metadata.fromCache) setProfileLoaded(true);
-      },
-      () => setProfileLoaded(true),
-    );
-  }, [db, uid, writer]);
-  const register = useCallback(
-    (nick: string) => {
-      if (!writer || !uid) return;
-      const p = { nick: nick.trim().slice(0, 60), since: profile?.since ?? Date.now() };
-      setProfile(p);
-      writer.write(`hraci/${uid}`, p);
-    },
-    [writer, uid, profile],
+    if (loaded.current && !remote) void saveValue('world', world);
+  }, [world, remote]);
+  useEffect(() => {
+    if (loaded.current && !remote) void saveValue('characters', characters);
+  }, [characters, remote]);
+
+  const players = useMemo<Player[]>(
+    () =>
+      rawPlayers
+        .map((p) => ({ ...p, characters: allChars.filter((x) => x.owner === p.uid).map((x) => x.character) }))
+        .sort((a, b) => a.since - b.since),
+    [rawPlayers, allChars],
   );
 
-  /* data z prohlížeče z doby před přihlášením */
-  const [localData, setLocalData] = useState<Store['localData']>(null);
-  useEffect(() => {
-    if (mode !== 'cloud' || !uid) return;
-    Promise.all([loadValue<WorldEntry[]>('world', []), loadValue<Character[]>('characters', []), loadValue<boolean>(`prevedeno-${uid}`, false)]).then(([w, c, done]) => {
-      const chars = (Array.isArray(c) ? c : []).filter((x) => x && x.id !== SAMPLE_CHARACTER_ID);
-      const world = Array.isArray(w) ? w : [];
-      setLocalData(!done && (chars.length || world.length) ? { characters: chars, world } : null);
-    });
-  }, [mode, uid]);
-
-  /* ---------------- společné rozhraní ---------------- */
-  const cloudMode = mode === 'cloud';
-  const world = cloudMode ? cWorld.items : lWorld;
-  const characters = cloudMode ? cChars.items : lChars;
-  const ready = mode === 'local' ? localReady : cloudMode ? cChars.loaded && cWorld.loaded && (!isOwner || cCampaigns.loaded) : false;
+  /* ---------------- zápisy ---------------- */
   const worldIndex = useMemo(() => buildWorldIndex(world), [world]);
-
-  const ensureRegistered = useCallback(() => {
-    if (cloudMode && !isOwner && profileLoaded && !profile) register('');
-  }, [cloudMode, isOwner, profileLoaded, profile, register]);
-
-  const saveEntry = useCallback(
-    (e: WorldEntry) => {
-      if (cloudMode) {
-        if (isOwner && !campaign) {
-          // DM bez kampaně: první záznam založí kampaň
-          const k = newCampaign('Moje kampaň');
-          cCampaigns.save(k);
-          setCampaignId(k.id);
-          writeLs('kodex:kampan', k.id);
-          writer?.write(`kampane/${k.id}/svet/${e.id}`, plain(e));
-          return;
-        }
-        return cWorld.save(e);
-      }
-      setLWorld((prev) => {
-        const i = prev.findIndex((x) => x.id === e.id);
-        if (i < 0) return [...prev, e];
-        const next = [...prev];
-        next[i] = e;
-        return next;
-      });
-    },
-    [cloudMode, cWorld.save, isOwner, campaign, cCampaigns.save, writer],
-  );
-  const deleteEntry = useCallback((id: string) => (cloudMode ? cWorld.remove(id) : setLWorld((prev) => prev.filter((x) => x.id !== id))), [cloudMode, cWorld.remove]);
-  const loadSampleWorld = useCallback(() => {
-    const sample = SAMPLE_WORLD();
-    if (cloudMode) {
-      const ids = new Set(cWorld.items.map((e) => e.id));
-      const fresh = sample.filter((e) => !ids.has(e.id));
-      fresh.forEach((e) => cWorld.save(e));
-      return fresh.length || sample.length;
-    }
-    let added = 0;
-    setLWorld((prev) => {
-      const ids = new Set(prev.map((e) => e.id));
-      const fresh = sample.filter((e) => !ids.has(e.id));
-      added = fresh.length;
-      return [...prev, ...fresh];
-    });
-    return added || sample.length;
-  }, [cloudMode, cWorld.items, cWorld.save]);
-  const saveCharacter = useCallback(
-    (c: Character) => {
-      const upd = { ...c, updatedAt: Date.now() };
-      if (cloudMode) {
-        ensureRegistered();
-        return cChars.save(upd);
-      }
-      setLChars((prev) => {
-        const i = prev.findIndex((x) => x.id === c.id);
-        if (i < 0) return [...prev, upd];
-        const next = [...prev];
-        next[i] = upd;
-        return next;
-      });
-    },
-    [cloudMode, cChars.save, ensureRegistered],
-  );
-  const loadSampleCharacter = useCallback(() => {
-    if (cloudMode) {
-      if (!cChars.items.some((x) => x.id === SAMPLE_CHARACTER_ID)) saveCharacter(SAMPLE_CHARACTER());
-    } else setLChars((prev) => (prev.some((x) => x.id === SAMPLE_CHARACTER_ID) ? prev : [...prev, SAMPLE_CHARACTER()]));
-    return SAMPLE_CHARACTER_ID;
-  }, [cloudMode, cChars.items, saveCharacter]);
-  const deleteCharacter = useCallback((id: string) => (cloudMode ? cChars.remove(id) : setLChars((prev) => prev.filter((x) => x.id !== id))), [cloudMode, cChars.remove]);
-  const replaceAll = useCallback(
-    (w: WorldEntry[], c: Character[]) => {
-      if (!cloudMode) {
-        setLWorld(w);
-        setLChars(c);
-        return;
-      }
-      const keepC = new Set(c.map((x) => x.id));
-      cChars.items.filter((x) => !keepC.has(x.id)).forEach((x) => cChars.remove(x.id));
-      c.forEach((x) => cChars.save(x));
-      if (worldPath) {
-        const keepW = new Set(w.map((x) => x.id));
-        cWorld.items.filter((x) => !keepW.has(x.id)).forEach((x) => cWorld.remove(x.id));
-        w.forEach((x) => cWorld.save(x));
-      }
-    },
-    [cloudMode, cChars, cWorld, worldPath],
-  );
 
   const selectCampaign = useCallback((id: string) => {
     setCampaignId(id);
     writeLs('kodex:kampan', id);
   }, []);
-  const saveCampaign = useCallback((k: Campaign) => cCampaigns.save({ ...k, updatedAt: Date.now() }), [cCampaigns.save]);
+  const saveCampaign = useCallback(
+    (k: Campaign) => {
+      const upd = { ...k, updatedAt: Date.now() };
+      setCampaigns((prev) => upsert(prev, upd));
+      if (remote) writer.write(`k/${k.id}`, () => remote.putCampaign(upd));
+    },
+    [remote, writer],
+  );
   const deleteCampaign = useCallback(
     (id: string) => {
-      // záznamy světa smazané kampaně uklidíme taky (jen když je právě otevřená, jinak je nemáme načtené)
-      if (campaign?.id === id) cWorld.items.forEach((e) => cWorld.remove(e.id));
-      cCampaigns.remove(id);
+      setCampaigns((prev) => prev.filter((k) => k.id !== id));
+      if (remote) writer.write(`k/${id}`, () => remote.deleteCampaign(id));
     },
-    [cCampaigns.remove, campaign, cWorld],
+    [remote, writer],
   );
 
+  const saveEntry = useCallback(
+    (e: WorldEntry) => {
+      setWorld((prev) => upsert(prev, e));
+      if (!remote) return;
+      if (!isDm) return writer.write(`n/${e.id}`, () => remote.putNote(e));
+      let cid = campaign?.id;
+      if (!cid) {
+        // DM bez kampaně: první záznam založí kampaň
+        const k = newCampaign('Moje kampaň');
+        saveCampaign(k);
+        selectCampaign(k.id);
+        cid = k.id;
+        const id = cid;
+        return writer.write(`w/${id}/${e.id}`, async () => {
+          await remote.putCampaign(k);
+          await remote.putWorld(id, e);
+        });
+      }
+      const id = cid;
+      writer.write(`w/${id}/${e.id}`, () => remote.putWorld(id, e));
+    },
+    [remote, isDm, writer, campaign, saveCampaign, selectCampaign],
+  );
+  const deleteEntry = useCallback(
+    (id: string) => {
+      setWorld((prev) => prev.filter((x) => x.id !== id));
+      if (!remote) return;
+      if (!isDm) return writer.write(`n/${id}`, () => remote.deleteNote(id));
+      const cid = campaign?.id;
+      if (cid) writer.write(`w/${cid}/${id}`, () => remote.deleteWorld(cid, id));
+    },
+    [remote, isDm, writer, campaign],
+  );
+  const loadSampleWorld = useCallback(() => {
+    const sample = SAMPLE_WORLD();
+    const ids = new Set(world.map((e) => e.id));
+    const fresh = sample.filter((e) => !ids.has(e.id));
+    fresh.forEach((e) => saveEntry(e));
+    return fresh.length || sample.length;
+  }, [world, saveEntry]);
+
+  const saveCharacter = useCallback(
+    (c: Character) => {
+      const upd = { ...c, updatedAt: Date.now() };
+      setCharacters((prev) => upsert(prev, upd));
+      if (remote) writer.write(`c/${c.id}`, () => remote.putCharacter(upd));
+    },
+    [remote, writer],
+  );
+  const loadSampleCharacter = useCallback(() => {
+    if (!characters.some((x) => x.id === SAMPLE_CHARACTER_ID)) saveCharacter(SAMPLE_CHARACTER());
+    return SAMPLE_CHARACTER_ID;
+  }, [characters, saveCharacter]);
+  const deleteCharacter = useCallback(
+    (id: string) => {
+      setCharacters((prev) => prev.filter((x) => x.id !== id));
+      if (remote) writer.write(`c/${id}`, () => remote.deleteCharacter(id));
+    },
+    [remote, writer],
+  );
+  const replaceAll = useCallback(
+    (w: WorldEntry[], c: Character[]) => {
+      if (!remote) {
+        setWorld(w);
+        setCharacters(c);
+        return;
+      }
+      const keepC = new Set(c.map((x) => x.id));
+      characters.filter((x) => !keepC.has(x.id)).forEach((x) => deleteCharacter(x.id));
+      c.forEach((x) => saveCharacter(x));
+      const keepW = new Set(w.map((x) => x.id));
+      world.filter((x) => !keepW.has(x.id)).forEach((x) => deleteEntry(x.id));
+      w.forEach((x) => saveEntry(x));
+    },
+    [remote, characters, world, deleteCharacter, saveCharacter, deleteEntry, saveEntry],
+  );
+
+  const register = useCallback(
+    (nick: string) => {
+      const n = nick.trim().slice(0, 60);
+      setProfile({ nick: n });
+      if (remote) writer.write('profil', () => remote.saveNick(n));
+    },
+    [remote, writer],
+  );
+  const signOut = useCallback(() => void remote?.signOut(), [remote]);
+  const setApproved = useCallback(
+    (uid: string, approved: boolean) => {
+      setRawPlayers((prev) => prev.map((p) => (p.uid === uid ? { ...p, approved } : p)));
+      if (remote) writer.write(`a/${uid}`, () => remote.setApproved(uid, approved));
+    },
+    [remote, writer],
+  );
+  const unlockCreatures = useCallback(
+    (list: Unlock[]) => {
+      const key = (u: Unlock) => `${u.owner}|${u.characterId}|${u.creatureId}`;
+      setUnlocks((prev) => {
+        const have = new Set(prev.map(key));
+        return [...prev, ...list.filter((u) => !have.has(key(u)))];
+      });
+      if (remote) writer.write(`u/${list.map(key).join(',')}`, () => remote.unlock(list));
+    },
+    [remote, writer],
+  );
+  const relockCreature = useCallback(
+    (u: Unlock) => {
+      setUnlocks((prev) => prev.filter((x) => !(x.owner === u.owner && x.characterId === u.characterId && x.creatureId === u.creatureId)));
+      if (remote) writer.write(`u/${u.owner}|${u.characterId}|${u.creatureId}`, () => remote.relock(u));
+    },
+    [remote, writer],
+  );
+
+  /* data z prohlížeče z doby před přihlášením (stejné zařízení) */
+  const [localData, setLocalData] = useState<Store['localData']>(null);
+  const uid = remote?.uid ?? '';
+  useEffect(() => {
+    if (!uid) return;
+    Promise.all([loadValue<WorldEntry[]>('world', []), loadValue<Character[]>('characters', []), loadValue<boolean>(`prevedeno-${uid}`, false)]).then(([w, c, done]) => {
+      const chars = (Array.isArray(c) ? c : []).filter((x) => x && x.id !== SAMPLE_CHARACTER_ID);
+      const wl = Array.isArray(w) ? w : [];
+      setLocalData(!done && (chars.length || wl.length) ? { characters: chars, world: wl } : null);
+    });
+  }, [uid]);
   const importLocal = useCallback(() => {
     if (!localData) return;
     localData.characters.forEach((c) => saveCharacter(c));
-    if (localData.world.length) {
-      if (isOwner) {
-        // svět z prohlížeče se přenese do nové kampaně
-        const k = newCampaign('Moje kampaň');
-        cCampaigns.save(k);
-        localData.world.forEach((e) => writer?.write(`kampane/${k.id}/svet/${e.id}`, plain(e)));
-        selectCampaign(k.id);
-      } else localData.world.forEach((e) => cWorld.save(e));
-    }
+    localData.world.forEach((e) => saveEntry(e));
     void saveValue(`prevedeno-${uid}`, true);
     setLocalData(null);
-  }, [localData, saveCharacter, isOwner, cCampaigns.save, writer, selectCampaign, cWorld.save, uid]);
+  }, [localData, saveCharacter, saveEntry, uid]);
   const dismissLocal = useCallback(() => {
     void saveValue(`prevedeno-${uid}`, true);
     setLocalData(null);
@@ -385,12 +330,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<Store>(
     () => ({
-      ready, mode, me: cloud ? { uid: cloud.uid, isOwner: cloud.isOwner } : null, userApi: cloud?.user ?? null, profile, register, writeError,
+      ready, mode, me: remote ? { uid: remote.uid, isOwner: remote.isDm, email: remote.email } : null, profile: cloud ? profile : null, register, signOut, writeError,
       world, worldIndex, characters, saveEntry, deleteEntry, loadSampleWorld, loadSampleCharacter, saveCharacter, deleteCharacter, replaceAll,
-      players, campaigns, campaign, selectCampaign, saveCampaign, deleteCampaign, localData, importLocal, dismissLocal,
+      players, refreshPlayers, setApproved, campaigns: sortedCampaigns, campaign, selectCampaign, saveCampaign, deleteCampaign, unlocks, unlockCreatures, relockCreature,
+      localData, importLocal, dismissLocal,
     }),
-    [ready, mode, cloud, profile, register, writeError, world, worldIndex, characters, saveEntry, deleteEntry, loadSampleWorld, loadSampleCharacter, saveCharacter, deleteCharacter, replaceAll,
-      players, campaigns, campaign, selectCampaign, saveCampaign, deleteCampaign, localData, importLocal, dismissLocal],
+    [ready, mode, remote, cloud, profile, register, signOut, writeError, world, worldIndex, characters, saveEntry, deleteEntry, loadSampleWorld, loadSampleCharacter, saveCharacter, deleteCharacter, replaceAll,
+      players, refreshPlayers, setApproved, sortedCampaigns, campaign, selectCampaign, saveCampaign, deleteCampaign, unlocks, unlockCreatures, relockCreature, localData, importLocal, dismissLocal],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

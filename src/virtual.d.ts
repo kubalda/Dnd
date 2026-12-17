@@ -3,3 +3,8 @@ declare module 'virtual:kodex-rozsireni' {
   const entries: RuleExt[];
   export default entries;
 }
+
+declare module 'virtual:kodex-bestiar' {
+  const entries: unknown[];
+  export default entries;
+}

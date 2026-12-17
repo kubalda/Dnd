@@ -1,4 +1,4 @@
-import data from '../data/bestiar.json';
+import data from 'virtual:kodex-bestiar';
 import type { Rule } from './rules';
 
 /** Statblok bytosti (hodnoty už česky, vzdálenosti v sázích). */

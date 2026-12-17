@@ -10,9 +10,11 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check-links": "vitest run tests/links.test.ts"
+    "check-links": "vitest run tests/links.test.ts",
+    "build:web": "vite build --mode web"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

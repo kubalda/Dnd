@@ -56,7 +56,8 @@ function Thumb({ r }: { r: Rule }) {
 }
 
 export function BestiaryPage() {
-  const { world } = useStore();
+  const { world, mode, me } = useStore();
+  const locked = mode === 'cloud' && !me?.isOwner;
   const custom = useMemo<Rule[]>(
     () =>
       world
@@ -118,6 +119,7 @@ export function BestiaryPage() {
         </div>
       </Hero>
       <main className="content content-plain bestiary">
+        {locked && <p className="panel account-bar">Tvůj bestiář obsahuje jen bytosti, které tvoje postavy potkaly a porazily. Nové ti odemkne DM.</p>}
         <section className="panel bx-filters" aria-label="Filtry bestiáře">
           <label className="bx-field bx-q">
             <span>Hledat</span>

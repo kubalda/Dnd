@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useStore } from '../store';
 import { ConfirmButton } from './ConfirmButton';
 import { campaignCharacters, newCampaign, setMemberChars, toggleMember, type Player } from '../lib/campaign';
@@ -8,23 +8,13 @@ import { currentHp, getPlay, wornCharacter } from '../lib/character/play';
 import { fmtMod, plural } from '../lib/text';
 import { features } from '../pages/Sheet';
 import { href } from '../lib/router';
+import { RULES, RULE_BY_ID } from '../lib/rules';
+import { normalize } from '../lib/text';
+import type { Unlock } from '../lib/remote';
 
-/** Jména hráčů z účtů (ukládáme jen id, jméno se dohledává při každém vykreslení). */
+/** Jména hráčů: přezdívka, kterou si zadali při registraci. */
 function usePlayerNames(players: Player[]): Record<string, string> {
-  const { userApi } = useStore();
-  const [names, setNames] = useState<Record<string, string>>({});
-  const ids = players.map((p) => p.uid).join(' ');
-  useEffect(() => {
-    if (!userApi || !ids) return;
-    let live = true;
-    void userApi.profiles(ids.split(' ')).then((ps) => {
-      if (live) setNames(Object.fromEntries(Object.entries(ps).map(([id, p]) => [id, p.name])));
-    });
-    return () => {
-      live = false;
-    };
-  }, [userApi, ids]);
-  return Object.fromEntries(players.map((p) => [p.uid, names[p.uid] || p.nick || 'Hráč bez jména']));
+  return Object.fromEntries(players.map((p) => [p.uid, p.nick || 'Hráč bez přezdívky']));
 }
 
 /* ------------------------------------------------------------------ */
@@ -32,28 +22,33 @@ function usePlayerNames(players: Player[]): Record<string, string> {
 /* ------------------------------------------------------------------ */
 
 export function AccountBanner() {
-  const { mode, me, profile, register, players, localData, importLocal, dismissLocal, writeError, ready } = useStore();
-  const [nick, setNick] = useState('');
+  const { mode, me, profile, register, signOut, players, localData, importLocal, dismissLocal, writeError } = useStore();
+  const [edit, setEdit] = useState(false);
+  const [nick, setNick] = useState(profile?.nick ?? '');
   if (mode !== 'cloud' || !me) return null;
+  const waiting = players.filter((p) => !p.approved).length;
   return (
     <div className="account-stack">
       {writeError && <p className="play-warn" role="alert">{writeError}</p>}
       {me.isOwner ? (
         <div className="panel account-bar">
-          <span><strong>Jsi DM tohoto Kodexu.</strong> {players.length ? `Zaregistrovaní hráči: ${players.length}.` : 'Zatím se nezaregistroval žádný hráč.'} Hráče přiřadíš do kampaně ve Světě.</span>
+          <span><strong>Jsi DM.</strong> {players.length ? `Zaregistrovaní hráči: ${players.length}${waiting ? `, ${waiting} čeká na schválení` : ''}.` : 'Zatím se nezaregistroval žádný hráč.'}</span>
           <a className="btn btn-violet" href={href.world()}>Kampaně a družina</a>
+          <button className="btn" onClick={signOut}>Odhlásit</button>
         </div>
-      ) : ready && !profile ? (
-        <form className="panel account-bar" onSubmit={(e) => { e.preventDefault(); register(nick); }}>
-          <span><strong>Zaregistruj se</strong>, ať tě DM uvidí a může tě přidat do dobrodružství. Tvoje postavy a poznámky vidíš jen ty; postavy uvidí i DM.</span>
-          <input className="input" placeholder="Přezdívka (nepovinné)" value={nick} maxLength={60} onChange={(e) => setNick(e.target.value)} aria-label="Přezdívka" />
-          <button className="btn btn-red" type="submit">Zaregistrovat se</button>
+      ) : edit ? (
+        <form className="panel account-bar" onSubmit={(e) => { e.preventDefault(); register(nick); setEdit(false); }}>
+          <span>Přezdívka, pod kterou tě vidí DM:</span>
+          <input className="input" autoFocus value={nick} maxLength={60} onChange={(e) => setNick(e.target.value)} aria-label="Přezdívka" />
+          <button className="btn btn-red" type="submit">Uložit</button>
         </form>
-      ) : profile ? (
+      ) : (
         <div className="panel account-bar">
-          <span>Jsi zaregistrovaný hráč{profile.nick ? <> <strong>{profile.nick}</strong></> : ''}. Postavy a poznámky vidíš jen ty, postavy vidí i DM.</span>
+          <span>Přihlášen jako <strong>{profile?.nick || me.email}</strong>. Postavy a poznámky vidíš jen ty, postavy vidí i DM.</span>
+          <button className="btn" onClick={() => { setNick(profile?.nick ?? ''); setEdit(true); }}>Změnit přezdívku</button>
+          <button className="btn" onClick={signOut}>Odhlásit</button>
         </div>
-      ) : null}
+      )}
       {localData && (
         <div className="panel account-bar">
           <span>V tomto prohlížeči máš data z doby před přihlášením: {plural(localData.characters.length, 'postava', 'postavy', 'postav')}, {plural(localData.world.length, 'záznam', 'záznamy', 'záznamů')}.</span>
@@ -117,16 +112,17 @@ export function CampaignBar() {
 /* ------------------------------------------------------------------ */
 
 export function PlayersPanel() {
-  const { players, campaign, saveCampaign } = useStore();
+  const { players, campaign, saveCampaign, setApproved, refreshPlayers } = useStore();
   const names = usePlayerNames(players);
-  const [open, setOpen] = useState(false);
+  const waiting = players.some((p) => !p.approved);
+  const [open, setOpen] = useState(waiting);
   if (!campaign) return null;
   const inCampaign = campaign.members.length;
   return (
     <section className="panel">
       <h2 className="panel-title">
         <button type="button" className="play-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
-          Hráči v kampani ({inCampaign} z {players.length} zaregistrovaných) <span>{open ? '▴' : '▾'}</span>
+          Hráči ({inCampaign} v kampani z {players.length} zaregistrovaných{waiting ? ', někdo čeká na schválení' : ''}) <span>{open ? '▴' : '▾'}</span>
         </button>
       </h2>
       {open && (players.length ? (
@@ -135,11 +131,18 @@ export function PlayersPanel() {
             const m = campaign.members.find((x) => x.uid === p.uid);
             return (
               <li key={p.uid}>
-                <label className="player-row">
-                  <input type="checkbox" checked={!!m} onChange={() => saveCampaign(toggleMember(campaign, p.uid))} />
-                  <strong>{names[p.uid]}</strong>
+                <div className="player-row">
+                  <label className="player-row">
+                    <input type="checkbox" checked={!!m} disabled={!p.approved} onChange={() => saveCampaign(toggleMember(campaign, p.uid))} aria-label={`Hraje v kampani ${campaign.name}`} />
+                    <strong>{names[p.uid]}</strong>
+                  </label>
                   <small className="muted">zaregistrován {new Date(p.since).toLocaleDateString('cs')} · {plural(p.characters.length, 'postava', 'postavy', 'postav')}</small>
-                </label>
+                  {p.approved ? (
+                    <ConfirmButton confirmLabel="Ano, zrušit přístup" onConfirm={() => setApproved(p.uid, false)}>Zrušit přístup</ConfirmButton>
+                  ) : (
+                    <button className="btn btn-red" type="button" onClick={() => setApproved(p.uid, true)}>Schválit přístup</button>
+                  )}
+                </div>
                 {m && p.characters.length > 1 && (
                   <div className="chips player-chars">
                     <span className="muted small">Hraje za:</span>
@@ -159,8 +162,9 @@ export function PlayersPanel() {
           })}
         </ul>
       ) : (
-        <p className="muted">Zatím se nikdo nezaregistroval. Nasdílej hráčům Kodex (s možností upravovat); jakmile se zaregistrují nebo uloží postavu, objeví se tady.</p>
+        <p className="muted">Zatím se nikdo nezaregistroval. Pošli hráčům odkaz na Kodex; jakmile se zaregistrují, objeví se tady a ty jim schválíš přístup.</p>
       ))}
+      {open && <button className="btn" type="button" onClick={refreshPlayers}>Obnovit seznam</button>}
     </section>
   );
 }
@@ -169,7 +173,9 @@ export function PlayersPanel() {
 /* DM: přehled družiny                                                 */
 /* ------------------------------------------------------------------ */
 
-function PartyCard({ c, player }: { c: Character; player: string }) {
+function PartyCard({ c, player, owner }: { c: Character; player: string; owner: string }) {
+  const { unlocks, relockCreature } = useStore();
+  const mine = unlocks.filter((u) => u.owner === owner && u.characterId === c.id);
   const p = getPlay(c);
   const worn = wornCharacter(c, p);
   const d = derive(worn);
@@ -214,6 +220,19 @@ function PartyCard({ c, player }: { c: Character; player: string }) {
         <summary>Výrazné schopnosti ({feats.length})</summary>
         <div className="chips">{feats.map((f, i) => <span key={i} className="chip">{f}</span>)}</div>
       </details>
+      <details className="party-feats">
+        <summary>Poražené bytosti v bestiáři ({mine.length})</summary>
+        {mine.length ? (
+          <div className="chips">
+            {mine.map((u) => (
+              <span key={u.creatureId} className="chip">
+                {RULE_BY_ID.get(u.creatureId)?.t ?? u.creatureId}
+                <button type="button" className="chip-x" aria-label="Odebrat z bestiáře" title="Odebrat z bestiáře" onClick={() => relockCreature(u)}>×</button>
+              </span>
+            ))}
+          </div>
+        ) : <p className="muted small">Zatím žádná – hráč v bestiáři nic nevidí.</p>}
+      </details>
     </li>
   );
 }
@@ -227,11 +246,65 @@ export function PartyPanel() {
     <section className="panel">
       <h2 className="panel-title">Družina – {campaign.name}</h2>
       {party.length ? (
-        <ul className="party-cards">{party.map(({ player, character }) => <PartyCard key={player.uid + character.id} c={character} player={names[player.uid]} />)}</ul>
+        <ul className="party-cards">{party.map(({ player, character }) => <PartyCard key={player.uid + character.id} c={character} player={names[player.uid]} owner={player.uid} />)}</ul>
       ) : (
         <p className="muted">V kampani zatím nikdo nehraje. Přidej hráče v sekci „Hráči v kampani“ níže.</p>
       )}
-      <p className="play-hint">Hodnoty se mění živě podle deníků hráčů: OČ podle toho, co mají právě na sobě, životy podle herního deníku.</p>
+      {party.length > 0 && <DefeatForm party={party.map(({ player, character }) => ({ owner: player.uid, character }))} campaignId={campaign.id} />}
+      <p className="play-hint">Hodnoty se obnovují každou půlminutu podle deníků hráčů: OČ podle toho, co mají právě na sobě, životy podle herního deníku.</p>
     </section>
+  );
+}
+
+const CREATURES = RULES.filter((r) => r.mon);
+
+/** DM zapíše, že družina porazila bytost: vybraným postavám se odemkne v bestiáři. */
+function DefeatForm({ party, campaignId }: { party: { owner: string; character: Character }[]; campaignId: string }) {
+  const { unlockCreatures } = useStore();
+  const [q, setQ] = useState('');
+  const [picked, setPicked] = useState<string[]>([]);
+  const [who, setWho] = useState<string[]>(() => party.map((x) => x.owner + '|' + x.character.id));
+  const [done, setDone] = useState('');
+  const hits = q.trim().length >= 2
+    ? CREATURES.filter((r) => !picked.includes(r.id) && [r.t, r.en ?? ''].some((n) => normalize(n).includes(normalize(q.trim())))).slice(0, 8)
+    : [];
+  const submit = () => {
+    const list: Unlock[] = [];
+    for (const w of who) {
+      const [owner, characterId] = w.split('|');
+      for (const creatureId of picked) list.push({ owner, characterId, creatureId, campaignId });
+    }
+    unlockCreatures(list);
+    setDone(`Zapsáno: ${picked.map((id) => RULE_BY_ID.get(id)?.t).join(', ')}.`);
+    setPicked([]);
+    setQ('');
+  };
+  return (
+    <div className="defeat">
+      <h3 className="inv-head">Družina porazila bytost</h3>
+      <input className="input" placeholder="Hledat bytost (česky nebo anglicky)…" value={q} onChange={(e) => { setQ(e.target.value); setDone(''); }} aria-label="Hledat bytost" />
+      {hits.length > 0 && (
+        <div className="chips">{hits.map((r) => <button key={r.id} type="button" className="chip chip-btn" onClick={() => { setPicked([...picked, r.id]); setQ(''); }}>+ {r.t}</button>)}</div>
+      )}
+      {picked.length > 0 && (
+        <>
+          <div className="chips">
+            {picked.map((id) => (
+              <span key={id} className="chip chip-on">{RULE_BY_ID.get(id)?.t}<button type="button" className="chip-x" aria-label="Odebrat" onClick={() => setPicked(picked.filter((x) => x !== id))}>×</button></span>
+            ))}
+          </div>
+          <div className="chips">
+            <span className="muted small">Byli u toho:</span>
+            {party.map(({ owner, character }) => {
+              const k = owner + '|' + character.id;
+              const on = who.includes(k);
+              return <button key={k} type="button" aria-pressed={on} className={`chip chip-btn ${on ? 'chip-on' : ''}`} onClick={() => setWho(on ? who.filter((x) => x !== k) : [...who, k])}>{character.name || 'Bezejmenný hrdina'}</button>;
+            })}
+          </div>
+          <button className="btn btn-red" type="button" disabled={!who.length} onClick={submit}>Odemknout v bestiáři</button>
+        </>
+      )}
+      {done && <p className="note" role="status">{done} Hráči ji uvidí po příštím otevření Kodexu.</p>}
+    </div>
   );
 }

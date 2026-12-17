@@ -15,6 +15,8 @@ export interface Player {
   /** přezdívka, kterou si hráč zadal sám (jméno z účtu se dohledává zvlášť) */
   nick: string;
   since: number;
+  /** schválil ho DM (jinak nevidí obsah kodexu) */
+  approved: boolean;
   characters: Character[];
 }
 

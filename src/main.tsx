@@ -1,14 +1,3 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { App } from './App';
-import { StoreProvider } from './store';
-import './styles.css';
-import './print.css';
+import { startApp } from './boot';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <StoreProvider>
-      <App />
-    </StoreProvider>
-  </StrictMode>,
-);
+startApp();

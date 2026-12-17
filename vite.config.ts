@@ -9,13 +9,18 @@ import react from '@vitejs/plugin-react';
  * Leží mimo tento veřejný repozitář – výchozí cesta je ../dnd-zdroje/rozsireni,
  * jinou určí proměnná KODEX_ROZSIRENI. Bez balíčku se aplikace sestaví jen se SRD.
  */
-function kodexRozsireni(): Plugin {
+function kodexRozsireni(web: boolean): Plugin {
   const id = 'virtual:kodex-rozsireni';
+  const bestiar = 'virtual:kodex-bestiar';
   const dir = process.env.KODEX_ROZSIRENI ?? resolve(process.cwd(), '../dnd-zdroje/rozsireni');
   return {
     name: 'kodex-rozsireni',
-    resolveId: (s) => (s === id ? '\0' + id : undefined),
+    resolveId: (s) => (s === id || s === bestiar ? '\0' + s : undefined),
     load(s) {
+      // webová verze: obsah z knih i bestiář přijdou až po přihlášení ze serveru
+      if (web && s === '\0' + id) return 'export default globalThis.__KODEX_EXT ?? [];';
+      if (web && s === '\0' + bestiar) return 'export default globalThis.__KODEX_BESTIAR ?? [];';
+      if (s === '\0' + bestiar) return `export default ${readFileSync(resolve(process.cwd(), 'src/data/bestiar.json'), 'utf8')};`;
       if (s !== '\0' + id) return;
       const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')).sort() : [];
       const entries = files.flatMap((f) => {
@@ -29,11 +34,12 @@ function kodexRozsireni(): Plugin {
 
 // base: './' – sestavená aplikace funguje i z podadresáře (GitHub Pages apod.),
 // protože používá hash routing.
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base: './',
-  plugins: [react(), kodexRozsireni()],
+  plugins: [react(), kodexRozsireni(mode === 'web')],
+  build: mode === 'web' ? { outDir: 'dist-web', rollupOptions: { input: resolve(process.cwd(), 'web.html') } } : undefined,
   test: {
     environment: 'node',
     include: ['tests/**/*.test.ts'],
   },
-});
+}));

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { campaignCharacters, newCampaign, normalizeCampaign, setMemberChars, toggleMember, type Player } from '../src/lib/campaign';
 import { SAMPLE_CHARACTER } from '../src/lib/sampleCharacter';
-import { makeWriter, type Db } from '../src/lib/cloud';
+import { makeWriter } from '../src/lib/remote';
 
 const ch = (id: string) => ({ ...SAMPLE_CHARACTER(), id });
 const players: Player[] = [
-  { uid: 'u1', nick: 'Anna', since: 1, characters: [ch('a1'), ch('a2')] },
-  { uid: 'u2', nick: '', since: 2, characters: [ch('b1')] },
+  { uid: 'u1', nick: 'Anna', since: 1, approved: true, characters: [ch('a1'), ch('a2')] },
+  { uid: 'u2', nick: '', since: 2, approved: true, characters: [ch('b1')] },
 ];
 
 describe('kampaně', () => {
@@ -27,19 +27,19 @@ describe('kampaně', () => {
     expect(k).toMatchObject({ id: 'x', name: 'Kampaň', members: [{ uid: 'u1', charIds: ['a'] }] });
   });
 
-  it('zapisovač posílá do dokumentu jen jeden zápis najednou a nakonec ten poslední', async () => {
-    const writes: unknown[] = [];
+  it('zapisovač posílá pro klíč jen jeden zápis najednou a nakonec ten poslední', async () => {
+    const writes: number[] = [];
     let release: () => void = () => undefined;
-    const db = { doc: () => ({ set: (v: unknown) => { writes.push(v); return new Promise<void>((r) => { release = r; }); }, delete: async () => undefined }) } as unknown as Db;
-    const w = makeWriter(db, () => undefined);
-    w.write('a/b', { n: 1 });
-    w.write('a/b', { n: 2 });
-    w.write('a/b', { n: 3 });
-    expect(writes).toEqual([{ n: 1 }]);
+    const job = (n: number) => () => { writes.push(n); return new Promise<void>((r) => { release = r; }); };
+    const w = makeWriter(() => undefined);
+    w.write('a/b', job(1));
+    w.write('a/b', job(2));
+    w.write('a/b', job(3));
+    expect(writes).toEqual([1]);
     expect(w.pending('a/b')).toBe(true);
     release();
     await new Promise((r) => setTimeout(r, 0));
-    expect(writes).toEqual([{ n: 1 }, { n: 3 }]);
+    expect(writes).toEqual([1, 3]);
     release();
     await new Promise((r) => setTimeout(r, 0));
     expect(w.pending('a/b')).toBe(false);
