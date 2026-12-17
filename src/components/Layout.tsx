@@ -38,11 +38,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
                 {n.key === 'svet' && notes ? 'Poznámky' : n.key === 'postavy' && dm ? 'Postavy hráčů' : n.label}
               </a>
             ))}
-            {dm ? (
-              <a href={href.newCreature()} className="nav-cta">+ Nová bytost</a>
-            ) : (
-              <a href={href.newCharacter()} className="nav-cta">+ Nová postava</a>
-            )}
+            {!dm && <a href={href.newCharacter()} className="nav-cta">+ Nová postava</a>}
           </nav>
           {section !== '' && (
             <div className="topbar-search">
