@@ -9,10 +9,10 @@ const SCHOOL: Record<string, string> = {
 };
 
 const CLASS_LINK: Record<ClassId, string> = {
-  bard: '[[povolani-bard|bard]]', klerik: '[[povolani-klerik|klerik]]', druid: '[[povolani-druid|druid]]',
-  paladin: '[[povolani-paladin|paladin]]', hranicar: '[[povolani-hranicar|hraničář]]', carodej: '[[povolani-carodej|čaroděj]]',
-  cernokneznik: '[[povolani-cernokneznik|černokněžník]]', kouzelnik: '[[povolani-kouzelnik|kouzelník]]',
-  barbar: 'barbar', bojovnik: 'bojovník', mnich: 'mnich', tulak: 'tulák', divutepec: 'divutepec',
+  bard: '[[povolani-bard|Bard]]', klerik: '[[povolani-klerik|Cleric]]', druid: '[[povolani-druid|Druid]]',
+  paladin: '[[povolani-paladin|Paladin]]', hranicar: '[[povolani-hranicar|Ranger]]', carodej: '[[povolani-carodej|Sorcerer]]',
+  cernokneznik: '[[povolani-cernokneznik|Warlock]]', kouzelnik: '[[povolani-kouzelnik|Wizard]]',
+  barbar: 'Barbarian', bojovnik: 'Fighter', mnich: 'Monk', tulak: 'Rogue', divutepec: 'Artificer',
 };
 
 /**

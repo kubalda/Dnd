@@ -115,7 +115,7 @@ export const RACES: Race[] = [
     id: 'elf', name: 'Elf (vznešený)', base: 'Elf', subrace: 'vznešený', ruleId: 'rasa-elf', bonuses: { obr: 2, int: 1 }, speed: 9, size: 'střední',
     skills: ['vnimani'], languages: ['obecná řeč', 'elfština', 'jeden další jazyk'],
     weapons: ELF_WEAPONS, darkvision: true, castAbility: 'int',
-    traits: ['Vidění ve tmě (18 m)', ...ELF_TRAITS, 'Trik ze seznamu kouzelníka (INT)'],
+    traits: ['Vidění ve tmě (18 m)', ...ELF_TRAITS, 'Trik ze seznamu kouzel povolání Wizard (INT)'],
   },
   {
     id: 'elf-lesni', name: 'Elf (lesní)', base: 'Elf', subrace: 'lesní', source: PH, ruleId: 'rasa-elf-lesni', bonuses: { obr: 2, mdr: 1 }, speed: 10.5, size: 'střední',
@@ -453,7 +453,7 @@ export const CLASSES: ClassDef[] = [
     armorText: 'lehké, střední, štíty (nekovové)', weaponsText: 'kyje, dýky, šipky, oštěpy, palcáty, hole, šavle, srpy, praky, kopí', tools: 'bylinkářská sada',
     skillCount: 2, skillList: ['arkana', 'ovladani-zvirat', 'vhled', 'lekarstvi', 'priroda', 'vnimani', 'nabozenstvi', 'preziti'],
     features: [
-      { name: 'Druidština', text: 'Tajný jazyk druidů.' },
+      { name: 'Druidština', text: 'Tajný jazyk Druidů.' },
       { name: 'Sesílání kouzel', text: '2 triky; denně připravíš oprava MDR + úroveň kouzel (MDR).' },
     ],
     spellcasting: { ability: 'mdr', type: 'full', cantrips: 2, known: 'připravená: MDR + úroveň' },

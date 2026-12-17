@@ -326,7 +326,7 @@ export function SheetPage({ id }: { id: string }) {
                   </div>
                 ))}
               </div>
-              {!d.spell && <p className="sh-legend">{cls.spellcasting ? 'Paladin a hraničář sesílají od 2. úrovně.' : 'Toto povolání kouzla nesesílá – sekci lze použít pro kouzla z jiných zdrojů (rasa, předměty).'}</p>}
+              {!d.spell && <p className="sh-legend">{cls.spellcasting ? 'Paladin a Ranger sesílají od 2. úrovně.' : 'Toto povolání kouzla nesesílá – sekci lze použít pro kouzla z jiných zdrojů (rasa, předměty).'}</p>}
             </div>
             <div className="sh-col">
               <Box label="Vzhled"><p>{c.appearance}</p>{!c.appearance && <Lines n={4} />}</Box>
