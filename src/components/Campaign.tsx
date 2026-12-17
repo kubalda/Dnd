@@ -34,7 +34,6 @@ export function AccountBanner() {
             {fresh.length > 0 && <> <strong className="new-player">{fresh.length === 1 ? 'Nový hráč' : 'Noví hráči'}: {fresh.map((p) => p.nick || 'bez přezdívky').join(', ')}</strong> – přiřaď {fresh.length === 1 ? 'ho' : 'je'} do kampaně.</>}
           </span>
           <a className="btn btn-violet" href={href.world()}>Kampaně a družina</a>
-          <a className="btn btn-red" href={href.newCreature()}>+ Nová bytost</a>
           <button className="btn" onClick={signOut}>Odhlásit</button>
         </div>
       ) : (
