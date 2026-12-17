@@ -22,9 +22,7 @@ function usePlayerNames(players: Player[]): Record<string, string> {
 /* ------------------------------------------------------------------ */
 
 export function AccountBanner() {
-  const { mode, me, profile, register, signOut, players, localData, importLocal, dismissLocal, writeError } = useStore();
-  const [edit, setEdit] = useState(false);
-  const [nick, setNick] = useState(profile?.nick ?? '');
+  const { mode, me, profile, signOut, players, localData, importLocal, dismissLocal, writeError } = useStore();
   if (mode !== 'cloud' || !me) return null;
   const waiting = players.filter((p) => !p.approved).length;
   return (
@@ -36,16 +34,9 @@ export function AccountBanner() {
           <a className="btn btn-violet" href={href.world()}>Kampaně a družina</a>
           <button className="btn" onClick={signOut}>Odhlásit</button>
         </div>
-      ) : edit ? (
-        <form className="panel account-bar" onSubmit={(e) => { e.preventDefault(); register(nick); setEdit(false); }}>
-          <span>Přezdívka, pod kterou tě vidí DM:</span>
-          <input className="input" autoFocus value={nick} maxLength={60} onChange={(e) => setNick(e.target.value)} aria-label="Přezdívka" />
-          <button className="btn btn-red" type="submit">Uložit</button>
-        </form>
       ) : (
         <div className="panel account-bar">
-          <span>Přihlášen jako <strong>{profile?.nick || me.email}</strong>. Postavy a poznámky vidíš jen ty, postavy vidí i DM.</span>
-          <button className="btn" onClick={() => { setNick(profile?.nick ?? ''); setEdit(true); }}>Změnit přezdívku</button>
+          <span>Přihlášen jako <strong>{profile?.nick || 'hráč'}</strong>. Postavy a poznámky vidíš jen ty, postavy vidí i DM.</span>
           <button className="btn" onClick={signOut}>Odhlásit</button>
         </div>
       )}

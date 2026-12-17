@@ -1,6 +1,7 @@
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { loadContent, makeRemote, sessionInfo, supabase, type SessionInfo } from './supabase';
+import { nickToLogin } from './login';
 import '../styles.css';
 
 const root = createRoot(document.getElementById('root')!);
@@ -16,8 +17,8 @@ async function launch(s: SessionInfo) {
 }
 
 const MSG: Record<string, string> = {
-  'Invalid login credentials': 'Špatný e-mail nebo heslo.',
-  'User already registered': 'Tenhle e-mail už je zaregistrovaný – přihlas se.',
+  'Invalid login credentials': 'Špatná přezdívka nebo heslo.',
+  'User already registered': 'Tahle přezdívka už je obsazená – vyber jinou, nebo se přihlas.',
   'Password should be at least 8 characters.': 'Heslo musí mít aspoň 8 znaků.',
 };
 const czech = (m: string) => MSG[m] ?? (/password/i.test(m) ? 'Heslo musí mít aspoň 8 znaků.' : m);
@@ -26,7 +27,6 @@ function Gate() {
   const [state, setState] = useState<'loading' | 'login' | 'waiting' | 'starting'>('loading');
   const [info, setInfo] = useState<SessionInfo | null>(null);
   const [signup, setSignup] = useState(false);
-  const [email, setEmail] = useState('');
   const [pass, setPass] = useState('');
   const [nick, setNick] = useState('');
   const [err, setErr] = useState('');
@@ -52,10 +52,12 @@ function Gate() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErr('');
+    const login = nickToLogin(nick);
+    if (!login) return setErr('Přezdívka musí obsahovat aspoň jedno písmeno nebo číslici.');
     setBusy(true);
     const r = signup
-      ? await supabase.auth.signUp({ email: email.trim(), password: pass, options: { data: { nick: nick.trim().slice(0, 60) } } })
-      : await supabase.auth.signInWithPassword({ email: email.trim(), password: pass });
+      ? await supabase.auth.signUp({ email: login, password: pass, options: { data: { nick: nick.trim().slice(0, 60) } } })
+      : await supabase.auth.signInWithPassword({ email: login, password: pass });
     setBusy(false);
     if (r.error) return setErr(czech(r.error.message));
     void proceed();
@@ -72,7 +74,6 @@ function Gate() {
           {err ? <p className="play-warn">{err}</p> : (
             <>
               <p>Jsi zaregistrovaný{info?.nick ? <> jako <strong>{info.nick}</strong></> : ''}. Teď tě musí schválit DM – až to udělá, Kodex se ti otevře.</p>
-              <p className="muted small">Přihlášen: {info?.email}</p>
             </>
           )}
           <div className="row-btns">
@@ -92,15 +93,9 @@ function Gate() {
           <button type="button" role="tab" aria-selected={!signup} className={`chip chip-btn ${!signup ? 'chip-on' : ''}`} onClick={() => setSignup(false)}>Přihlásit se</button>
           <button type="button" role="tab" aria-selected={signup} className={`chip chip-btn ${signup ? 'chip-on' : ''}`} onClick={() => setSignup(true)}>Registrace</button>
         </div>
-        {signup && (
-          <label className="field">
-            <span>Přezdívka (uvidí ji DM)</span>
-            <input className="input" value={nick} maxLength={60} onChange={(e) => setNick(e.target.value)} autoComplete="nickname" />
-          </label>
-        )}
         <label className="field">
-          <span>E-mail</span>
-          <input className="input" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
+          <span>Přezdívka{signup ? ' (uvidí ji DM, budeš se jí přihlašovat)' : ''}</span>
+          <input className="input" required value={nick} maxLength={60} onChange={(e) => setNick(e.target.value)} autoComplete="username" />
         </label>
         <label className="field">
           <span>Heslo{signup ? ' (aspoň 8 znaků)' : ''}</span>
