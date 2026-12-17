@@ -11,7 +11,10 @@ import { plural } from '../lib/text';
 const QUICK = ['Ohnivá koule', 'Fireball', 'výhoda', 'uchopení', 'hody proti smrti', 'pasivní vnímání'];
 
 export function Home() {
-  const { world, characters, loadSampleWorld } = useStore();
+  const { world, characters: own, loadSampleWorld, mode, me, players } = useStore();
+  const dm = mode === 'cloud' && !!me?.isOwner;
+  const characters = dm ? players.flatMap((p) => p.characters) : own;
+  const ownerNick = (id: string) => players.find((p) => p.characters.some((c) => c.id === id))?.nick;
   const customCount = world.filter((e) => e.type === 'bytost' && e.bytost).length;
   const recent = [...world].sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 5);
   return (
@@ -44,12 +47,21 @@ export function Home() {
             </p>
             <span className="more">Otevřít svět →</span>
           </a>
+          {dm ? (
+          <a className="panel card-link" href={href.characters()}>
+            <div className="card-kicker">3 · Postavy hráčů</div>
+            <h2>Soupis postav hráčů</h2>
+            <p>Postavy, které si vytvořili tvoji hráči: OČ, životy, vlastnosti a výrazné schopnosti. {characters.length ? `Celkem: ${plural(characters.length, 'postava', 'postavy', 'postav')}.` : 'Zatím žádná.'}</p>
+            <span className="more">Otevřít soupis →</span>
+          </a>
+          ) : (
           <a className="panel card-link" href={characters.length ? href.characters() : href.newCharacter()}>
             <div className="card-kicker">3 · Postavy</div>
             <h2>Tvorba postavy</h2>
             <p>Průvodce v sedmi krocích s průběžným výpočtem a deníkem k tisku na A4. {characters.length ? `Uloženo: ${plural(characters.length, 'postava', 'postavy', 'postav')}.` : ''}</p>
             <span className="more">{characters.length ? 'Moje postavy →' : 'Vytvořit postavu →'}</span>
           </a>
+          )}
           <a className="panel card-link card-bestiary" href={href.bestiary()}>
             <div className="card-kicker">4 · Bestiář</div>
             <h2>Bestiář bytostí</h2>
@@ -82,20 +94,20 @@ export function Home() {
             )}
           </section>
           <section className="panel">
-            <h2 className="panel-title">Postavy</h2>
+            <h2 className="panel-title">{dm ? 'Postavy hráčů' : 'Postavy'}</h2>
             {characters.length ? (
               <ul className="list-plain">
                 {characters.slice(0, 5).map((c) => (
                   <li key={c.id}>
-                    <a href={href.play(c.id)}><strong>{c.name || 'Bezejmenný hrdina'}</strong></a>{' '}
-                    <span className="muted">· {RACE_BY_ID[c.race]?.name}, {CLASS_BY_ID[c.classId]?.name} {c.level}. úrovně</span>
+                    <a href={dm ? href.sheet(c.id) : href.play(c.id)}><strong>{c.name || 'Bezejmenný hrdina'}</strong></a>{' '}
+                    <span className="muted">· {RACE_BY_ID[c.race]?.name}, {CLASS_BY_ID[c.classId]?.name} {c.level}. úrovně{dm && ownerNick(c.id) ? ` · hráč ${ownerNick(c.id)}` : ''}</span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="muted">Zatím žádná postava. Průvodce vás provede rasou, zázemím, povoláním, vlastnostmi, výbavou i popisem.</p>
+              <p className="muted">{dm ? 'Hráči zatím nemají žádnou postavu.' : 'Zatím žádná postava. Průvodce vás provede rasou, zázemím, povoláním, vlastnostmi, výbavou i popisem.'}</p>
             )}
-            <a className="btn btn-red" href={href.newCharacter()}>+ Nová postava</a>
+            {dm ? <a className="btn btn-red" href={href.newCreature()}>+ Nová bytost</a> : <a className="btn btn-red" href={href.newCharacter()}>+ Nová postava</a>}
           </section>
         </div>
       </main>

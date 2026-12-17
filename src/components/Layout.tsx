@@ -16,6 +16,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
   const [menu, setMenu] = useState(false);
   const { world, mode, me } = useStore();
   const notes = mode === 'cloud' && !me?.isOwner;
+  const dm = mode === 'cloud' && !!me?.isOwner;
   const [p0, p1] = route.path;
   const isCreature =
     (p0 === 'pravidla' && p1?.startsWith('bytost-')) ||
@@ -34,10 +35,14 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
           <nav className={`nav ${menu ? 'nav-open' : ''}`} aria-label="Hlavní navigace">
             {NAV.map((n) => (
               <a key={n.key} href={n.to} className={section === n.key ? 'active' : ''} aria-current={section === n.key ? 'page' : undefined}>
-                {n.key === 'svet' && notes ? 'Poznámky' : n.label}
+                {n.key === 'svet' && notes ? 'Poznámky' : n.key === 'postavy' && dm ? 'Postavy hráčů' : n.label}
               </a>
             ))}
-            <a href={href.newCharacter()} className="nav-cta">+ Nová postava</a>
+            {dm ? (
+              <a href={href.newCreature()} className="nav-cta">+ Nová bytost</a>
+            ) : (
+              <a href={href.newCharacter()} className="nav-cta">+ Nová postava</a>
+            )}
           </nav>
           {section !== '' && (
             <div className="topbar-search">

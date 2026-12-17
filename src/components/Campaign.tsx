@@ -303,3 +303,47 @@ function DefeatForm({ party, campaignId }: { party: { owner: string; character: 
     </div>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* DM: soupis postav všech hráčů (místo vlastních postav)              */
+/* ------------------------------------------------------------------ */
+
+export function PlayersCharacters() {
+  const { players, campaigns, refreshPlayers } = useStore();
+  const names = usePlayerNames(players);
+  const withChars = players.filter((p) => p.characters.length);
+  const without = players.filter((p) => !p.characters.length);
+  const campaignsOf = (uid: string) => campaigns.filter((c) => c.members.some((m) => m.uid === uid)).map((c) => c.name);
+  return (
+    <>
+      {withChars.length ? withChars.map((p) => {
+        const camps = campaignsOf(p.uid);
+        return (
+          <section key={p.uid} className="panel">
+            <h2 className="panel-title">
+              {names[p.uid]}{' '}
+              <small className="muted">· {plural(p.characters.length, 'postava', 'postavy', 'postav')} · {camps.length ? `hraje v: ${camps.join(', ')}` : 'zatím v žádné kampani'}</small>
+            </h2>
+            <ul className="party-cards">
+              {[...p.characters].sort((a, b) => b.updatedAt - a.updatedAt).map((c) => (
+                <PartyCard key={c.id} c={c} player={names[p.uid]} owner={p.uid} />
+              ))}
+            </ul>
+            <div className="row-btns">
+              {p.characters.map((c) => <a key={c.id} className="btn" href={href.sheet(c.id)}>Deník: {c.name || 'Bezejmenný hrdina'}</a>)}
+            </div>
+          </section>
+        );
+      }) : (
+        <div className="panel empty">
+          <p>Hráči zatím nemají žádnou postavu.</p>
+          <p className="muted">Jakmile si některý hráč postavu vytvoří, objeví se tady s OČ, životy, vlastnostmi a výraznými schopnostmi.</p>
+        </div>
+      )}
+      {without.length > 0 && (
+        <p className="muted">Bez postavy: {without.map((p) => names[p.uid]).join(', ')}.</p>
+      )}
+      <button className="btn" type="button" onClick={refreshPlayers}>Obnovit</button>
+    </>
+  );
+}

@@ -9,7 +9,7 @@ import { pickScene } from '../scenes/themes';
 import { SceneSvg } from '../scenes/scenes';
 import { useStore } from '../store';
 import { newId } from './Builder';
-import { AccountBanner } from '../components/Campaign';
+import { AccountBanner, PlayersCharacters } from '../components/Campaign';
 
 function CharacterCard({ c }: { c: Character }) {
   const { saveCharacter, deleteCharacter } = useStore();
@@ -54,10 +54,22 @@ function CharacterCard({ c }: { c: Character }) {
 }
 
 export function CharactersPage() {
-  const { characters, loadSampleCharacter } = useStore();
+  const { characters, loadSampleCharacter, mode, me } = useStore();
+  const dm = mode === 'cloud' && !!me?.isOwner;
   useEffect(() => {
-    document.title = 'Postavy – Kodex';
-  }, []);
+    document.title = dm ? 'Postavy hráčů – Kodex' : 'Postavy – Kodex';
+  }, [dm]);
+  if (dm) {
+    return (
+      <>
+        <Hero scene={pickScene({ page: 'postavy' })} kicker="Pro DM" title="Postavy hráčů" subtitle="Soupis postav, které si vytvořili tvoji hráči – OČ, životy, vlastnosti a výrazné schopnosti." />
+        <main className="content">
+          <AccountBanner />
+          <PlayersCharacters />
+        </main>
+      </>
+    );
+  }
   const list = [...characters].sort((a, b) => b.updatedAt - a.updatedAt);
   return (
     <>
