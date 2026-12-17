@@ -24,7 +24,7 @@ const MSG: Record<string, string> = {
 const czech = (m: string) => MSG[m] ?? (/password/i.test(m) ? 'Heslo musí mít aspoň 8 znaků.' : m);
 
 function Gate() {
-  const [state, setState] = useState<'loading' | 'login' | 'waiting' | 'starting'>('loading');
+  const [state, setState] = useState<'loading' | 'login' | 'waiting' | 'starting' | 'error'>('loading');
   const [info, setInfo] = useState<SessionInfo | null>(null);
   const [signup, setSignup] = useState(false);
   const [pass, setPass] = useState('');
@@ -42,12 +42,21 @@ function Gate() {
       await launch(s);
     } catch (e) {
       setErr(`Kodex se nepodařilo načíst: ${e instanceof Error ? e.message : String(e)}`);
-      setState('waiting');
+      setState('error');
     }
   };
   useEffect(() => {
     void proceed();
   }, []);
+  // čekání na schválení: potichu se ptáme každých 15 s, po schválení se Kodex otevře sám
+  useEffect(() => {
+    if (state !== 'waiting') return;
+    const t = setInterval(async () => {
+      const s = await sessionInfo().catch(() => null);
+      if (s && (s.approved || s.isDm)) void proceed();
+    }, 15000);
+    return () => clearInterval(t);
+  }, [state]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -66,18 +75,16 @@ function Gate() {
   if (state === 'loading' || state === 'starting')
     return <main className="gate"><div className="panel gate-box"><p className="muted">{state === 'starting' ? 'Načítám kodex…' : 'Chvilku…'}</p></div></main>;
 
-  if (state === 'waiting')
+  if (state === 'waiting' || state === 'error')
     return (
       <main className="gate">
         <div className="panel gate-box">
           <h1>Kodex</h1>
-          {err ? <p className="play-warn">{err}</p> : (
-            <>
-              <p>Jsi zaregistrovaný{info?.nick ? <> jako <strong>{info.nick}</strong></> : ''}. Teď tě musí schválit DM – až to udělá, Kodex se ti otevře.</p>
-            </>
+          {state === 'error' ? <p className="play-warn">{err}</p> : (
+            <p>Jsi zaregistrovaný{info?.nick ? <> jako <strong>{info.nick}</strong></> : ''}. Teď tě musí schválit DM – jakmile to udělá, Kodex se ti tady otevře sám.</p>
           )}
           <div className="row-btns">
-            <button className="btn btn-red" onClick={() => { setState('loading'); void proceed(); }}>Zkusit znovu</button>
+            {state === 'error' && <button className="btn btn-red" onClick={() => { setState('loading'); void proceed(); }}>Zkusit znovu</button>}
             <button className="btn" onClick={async () => { await supabase.auth.signOut(); setState('login'); }}>Odhlásit</button>
           </div>
         </div>
