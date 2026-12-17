@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { derive, finalAbilities, fmtSpeed, type Character } from '../lib/character/calc';
 import { ABILITIES, ABILITY_INFO, ARMOR_BY_ID, ARMOR_TYPE_LABEL, CLASS_BY_ID, RACE_BY_ID, type Ability } from '../lib/character/data';
 import {
-  addItem, applyDamage, applyHealing, COIN_LABEL, COIN_VALUE, COINS, currentHp, getPlay, itemWeight, load, longRest, setTemp, shortRest, spendHitDie, splitInventory, totalCopper, wornCharacter,
+  addItem, applyDamage, applyHealing, COIN_LABEL, COIN_VALUE, COINS, currentHp, getPlay, itemWeight, load, longRest, setTemp, shortRest, spendHitDie, splitInventory, totalCopper, wornCharacter, ownedArmors, ownsShield,
   type InventoryItem, type PlayState,
 } from '../lib/character/play';
 import { spellRuleId } from '../lib/character/spells';
@@ -88,28 +88,38 @@ function HpCard({ c, p, set }: { c: Character; p: PlayState; set: (p: PlayState)
 }
 
 function ArmorCard({ c, p, set }: { c: Character; p: PlayState; set: (p: PlayState) => void }) {
-  const armor = c.armor ? ARMOR_BY_ID[c.armor] : undefined;
-  const d = derive(wornCharacter(c, p));
+  const worn = wornCharacter(c, p);
+  const armor = worn.armor ? ARMOR_BY_ID[worn.armor] : undefined;
+  const d = derive(worn);
   const str = finalAbilities(c).sil;
-  const tooWeak = armor?.strReq && !p.armorOff && str < armor.strReq;
+  const tooWeak = armor?.strReq && str < armor.strReq;
+  const owned = ownedArmors(p).map((id) => ARMOR_BY_ID[id]);
+  const hasShield = ownsShield(p);
+  const desc = (a: (typeof owned)[number]) => `${ARMOR_TYPE_LABEL[a.type]}, OČ ${a.base}${a.type === 'light' ? ' + OBR' : a.type === 'medium' ? ' + OBR (max 2)' : ''}${a.stealthDis ? ' · nevýhoda na Nenápadnost' : ''}`;
   return (
     <section className="panel play-card">
       <h2 className="panel-title">Zbroj a štít</h2>
       <div className="armor-ac"><b>{d.ac}</b><span>OČ<br /><small>{d.acFormula}</small></span></div>
       <ul className="armor-list">
-        <li>
-          <span><strong>{armor ? `${armor.name} zbroj` : 'Bez zbroje'}</strong>{armor && <small> · {ARMOR_TYPE_LABEL[armor.type]}, OČ {armor.base}{armor.type === 'light' ? ' + OBR' : armor.type === 'medium' ? ' + OBR (max 2)' : ''}{armor.stealthDis ? ' · nevýhoda na Nenápadnost' : ''}</small>}</span>
-          {armor && <button type="button" className={`toggle ${p.armorOff ? '' : 'on'}`} aria-pressed={!p.armorOff} onClick={() => set({ ...p, armorOff: !p.armorOff })}>{p.armorOff ? 'Sundaná' : 'Na sobě'}</button>}
-        </li>
-        {c.shield && (
+        {owned.map((a) => {
+          const on = worn.armor === a.id;
+          return (
+            <li key={a.id}>
+              <span><strong>{a.name} zbroj</strong><small> · {desc(a)}</small></span>
+              <button type="button" className={`toggle ${on ? 'on' : ''}`} aria-pressed={on} onClick={() => set(on ? { ...p, armorOff: true } : { ...p, armorOff: false, armorId: a.id })}>{on ? 'Na sobě' : 'Sundaná'}</button>
+            </li>
+          );
+        })}
+        {!owned.length && <li><span><strong>Bez zbroje</strong><small> · v inventáři žádnou zbroj nemáš</small></span></li>}
+        {hasShield ? (
           <li>
             <span><strong>Štít</strong><small> · +2 k OČ</small></span>
-            <button type="button" className={`toggle ${p.shieldOff ? '' : 'on'}`} aria-pressed={!p.shieldOff} onClick={() => set({ ...p, shieldOff: !p.shieldOff })}>{p.shieldOff ? 'Odložený' : 'V ruce'}</button>
+            <button type="button" className={`toggle ${worn.shield ? 'on' : ''}`} aria-pressed={worn.shield} onClick={() => set({ ...p, shieldOff: worn.shield })}>{worn.shield ? 'V ruce' : 'Odložený'}</button>
           </li>
-        )}
+        ) : <li><span><strong>Bez štítu</strong><small> · v inventáři žádný štít nemáš</small></span></li>}
       </ul>
       {tooWeak && <p className="play-warn">Síla {str} je nižší než {armor!.strReq} – rychlost −3 m.</p>}
-      <p className="play-hint">Obléct zbroj trvá 1–10 minut podle druhu, štít 1 akci. <a href={href.rule('zbroje')}>Zbroje a štíty</a></p>
+      <p className="play-hint">Obléct jde jen zbroj a štít, které máš v inventáři. Obléct zbroj trvá 1–10 minut podle druhu, štít 1 akci. <a href={href.rule('zbroje')}>Zbroje a štíty</a></p>
     </section>
   );
 }
@@ -441,7 +451,7 @@ export function PlayPage({ id }: { id: string }) {
                 Ukázka postavy <span>{p.hideFigure ? 'zapnout ▾' : 'vypnout ▴'}</span>
               </button>
             </h2>
-            {!p.hideFigure && <PaintedFigure c={c} armorOn={!p.armorOff} shieldOn={!p.shieldOff} down={p.hp === 0} />}
+            {!p.hideFigure && <PaintedFigure c={wornCharacter(c, p)} down={p.hp === 0} />}
           </section>
           <section className="panel play-card">
             <h2 className="panel-title">Vlastnosti</h2>

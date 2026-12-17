@@ -1,4 +1,4 @@
-import { ARMOR_BY_ID, BACKGROUND_BY_ID, CLASS_BY_ID, WEAPON_BY_ID } from './data';
+import { ARMOR_BY_ID, ARMORS, BACKGROUND_BY_ID, CLASS_BY_ID, WEAPON_BY_ID } from './data';
 import { normalize } from '../text';
 import { derive, equipmentList, finalAbilities, type Character } from './calc';
 import { COIN_KG, guessWeight } from './weights';
@@ -42,6 +42,8 @@ export interface PlayState {
   armorOff?: boolean;
   /** štít je odložený */
   shieldOff?: boolean;
+  /** zbroj z inventáře, kterou má postava oblečenou (jinak zbroj z deníku) */
+  armorId?: string;
   /** skrytá ukázka postavičky v herním deníku */
   hideFigure?: boolean;
 }
@@ -132,15 +134,53 @@ export function addItem(p: PlayState, name: string, qty = 1, extra: Partial<Inve
   return { ...p, items: [...p.items, { id: newItemId(), name: n, qty, ...extra }] };
 }
 
-/** Postava tak, jak je právě oblečená (sundaná zbroj / odložený štít). */
+const nm = (s: string) => normalize(s).trim();
+const owned = (p: PlayState) => p.items.filter((it) => it.qty > 0).flatMap((it) => {
+  const r = it.ruleId ? RULE_BY_ID.get(it.ruleId)?.t : undefined;
+  return r ? [nm(it.name), nm(r)] : [nm(it.name)];
+});
+const isArmorName = (name: string, armorName: string) => {
+  const a = nm(armorName);
+  return name === a || name === `${a} zbroj` || name.startsWith(`${a} zbroj `) || name.startsWith(`${a} zbroj(`);
+};
+
+/** Zbroje, které postava má v inventáři – jen ty si může obléct. */
+export function ownedArmors(p: PlayState): string[] {
+  const names = owned(p);
+  return ARMORS.filter((a) => names.some((n) => isArmorName(n, a.name))).map((a) => a.id);
+}
+
+/** Má postava v inventáři štít? */
+export function ownsShield(p: PlayState): boolean {
+  return owned(p).some((n) => n === 'stit' || n.startsWith('stit '));
+}
+
+/** Zbroj, kterou má postava právě na sobě: jen z inventáře; bez ní nic. */
+export function wornArmorId(c: Character, p: PlayState): string {
+  if (p.armorOff) return '';
+  const own = ownedArmors(p);
+  if (p.armorId && own.includes(p.armorId)) return p.armorId;
+  return c.armor && own.includes(c.armor) ? c.armor : '';
+}
+
+/** Štít v ruce: postava ho musí mít v inventáři a nesmí být odložený. */
+export function wornShield(c: Character, p: PlayState): boolean {
+  return !p.shieldOff && ownsShield(p) && (c.shield || p.shieldOff === false);
+}
+
+/** Postava tak, jak je právě oblečená (jen věci z inventáře, sundaná zbroj / odložený štít). */
+export function wornCharacter(c: Character, p: PlayState): Character {
+  return { ...c, armor: wornArmorId(c, p), shield: wornShield(c, p) };
+}
+
 /** Názvy výbavy, kterou postava právě nese a ukazuje i postavička (nošená zbroj, štít, zbraně). */
 function gearNames(c: Character, p: PlayState): Set<string> {
-  const n = (s: string) => normalize(s).trim();
   const out = new Set<string>();
-  const armor = !p.armorOff && c.armor ? ARMOR_BY_ID[c.armor] : undefined;
-  if (armor) { out.add(n(`${armor.name} zbroj`)); out.add(n(armor.name)); }
-  if (c.shield && !p.shieldOff) out.add(n('štít'));
-  for (const w of c.weapons) if (WEAPON_BY_ID[w]) out.add(n(WEAPON_BY_ID[w].name));
+  const id = wornArmorId(c, p);
+  const armor = id ? ARMOR_BY_ID[id] : undefined;
+  if (armor) for (const n of owned(p)) if (isArmorName(n, armor.name)) out.add(n);
+  if (wornShield(c, p)) out.add('stit');
+  for (const w of c.weapons) if (WEAPON_BY_ID[w]) out.add(nm(WEAPON_BY_ID[w].name));
   return out;
 }
 
@@ -149,12 +189,8 @@ export function splitInventory(c: Character, p: PlayState): { gear: InventoryIte
   const names = gearNames(c, p);
   const gear: InventoryItem[] = [];
   const rest: InventoryItem[] = [];
-  for (const it of p.items) (names.has(normalize(it.name).trim()) ? gear : rest).push(it);
+  for (const it of p.items) (names.has(nm(it.name)) ? gear : rest).push(it);
   return { gear, rest };
-}
-
-export function wornCharacter(c: Character, p: PlayState): Character {
-  return { ...c, armor: p.armorOff ? '' : c.armor, shield: c.shield && !p.shieldOff };
 }
 
 export function itemWeight(it: InventoryItem): number {

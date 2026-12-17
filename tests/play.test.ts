@@ -104,4 +104,23 @@ describe('inventář: výbava na postavě a ostatní věci', () => {
     expect(rest.map((i) => i.id)).toEqual(['a', 'c']);
     expect(splitInventory(c, { ...p, armorOff: true, shieldOff: true }).gear.map((i) => i.id)).toEqual(['d']);
   });
+
+  it('obléct jde jen zbroj a štít z inventáře', async () => {
+    const { getPlay, wornCharacter, ownedArmors, ownsShield } = await import('../src/lib/character/play');
+    const { SAMPLE_CHARACTER } = await import('../src/lib/sampleCharacter');
+    const { derive } = await import('../src/lib/character/calc');
+    const c = { ...SAMPLE_CHARACTER(), armor: 'kozena', shield: true };
+    const full = { ...getPlay(c), armorOff: false, shieldOff: false, items: [{ id: 'm', name: 'mapa', qty: 1 }, { id: 'k', name: 'kožená zbroj', qty: 1 }, { id: 's', name: 'štít', qty: 1 }] };
+    expect(wornCharacter(c, full)).toMatchObject({ armor: 'kozena', shield: true });
+    const empty = { ...full, items: full.items.filter((i) => !/zbroj|štít/i.test(i.name)) };
+    expect(ownedArmors(empty)).toEqual([]);
+    expect(ownsShield(empty)).toBe(false);
+    expect(wornCharacter(c, empty)).toMatchObject({ armor: '', shield: false });
+    expect(derive(wornCharacter(c, empty)).ac).toBeLessThan(derive(wornCharacter(c, full)).ac);
+    // jiná zbroj z inventáře se dá obléct
+    const plate = { ...empty, items: [...empty.items, { id: 'x', name: 'Plátová zbroj', qty: 1 }], armorId: 'platova' };
+    expect(ownedArmors(plate)).toEqual(['platova']);
+    expect(wornCharacter(c, plate).armor).toBe('platova');
+    expect(wornCharacter(c, { ...plate, armorOff: true }).armor).toBe('');
+  });
 });
