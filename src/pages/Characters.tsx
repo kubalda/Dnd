@@ -9,6 +9,7 @@ import { pickScene } from '../scenes/themes';
 import { SceneSvg } from '../scenes/scenes';
 import { useStore } from '../store';
 import { newId } from './Builder';
+import { AccountBanner } from '../components/Campaign';
 
 function CharacterCard({ c }: { c: Character }) {
   const { saveCharacter, deleteCharacter } = useStore();
@@ -62,6 +63,7 @@ export function CharactersPage() {
     <>
       <Hero scene={pickScene({ page: 'postavy' })} kicker="Tvorba postavy a deníky" title="Postavy" subtitle="Uložené postavy. Deník lze vytisknout na A4." />
       <main className="content">
+        <AccountBanner />
         <div className="list-toolbar">
           <button className="btn btn-red" onClick={() => navigate(href.newCharacter())}>+ Nová postava</button>
           <button className="btn" onClick={() => navigate(href.play(loadSampleCharacter()))}>Ukázková postava</button>

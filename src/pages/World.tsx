@@ -12,6 +12,7 @@ import { useStore } from '../store';
 import { addItem, getPlay } from '../lib/character/play';
 import { CreatureForm } from '../components/CreatureForm';
 import { EmblemSvg, StatBlock } from '../components/StatBlock';
+import { AccountBanner, CampaignBar, PartyPanel, PlayersPanel } from '../components/Campaign';
 import { creatureToMonster, newCreature, type CreatureDraft } from '../lib/creature';
 
 export function sceneForEntry(e: Pick<WorldEntry, 'name' | 'aliases' | 'type' | 'text'>) {
@@ -24,7 +25,9 @@ export function sceneForEntry(e: Pick<WorldEntry, 'name' | 'aliases' | 'type' | 
 /* ------------------------------------------------------------------ */
 
 export function WorldList({ typeFilter }: { typeFilter: string | null }) {
-  const { world, loadSampleWorld } = useStore();
+  const { world, loadSampleWorld, mode, me, campaign } = useStore();
+  const dm = mode === 'cloud' && !!me?.isOwner;
+  const player = mode === 'cloud' && !me?.isOwner;
   const [sort, setSort] = useState<'name' | 'recent'>('name');
   const [filterText, setFilterText] = useState('');
   const [msg, setMsg] = useState('');
@@ -49,8 +52,17 @@ export function WorldList({ typeFilter }: { typeFilter: string | null }) {
 
   return (
     <>
-      <Hero scene={scene} kicker="Svět kampaně" title={type ? WORLD_TYPES.find((t) => t.id === type)!.plural : 'Svět'} subtitle="Místa, postavy, frakce, předměty, události a zápisy ze sezení. Jména se v textech prolinkují sama." />
-      <main className="content world-layout">
+      <Hero scene={scene} kicker={player ? 'Moje poznámky' : dm && campaign ? `Svět kampaně · ${campaign.name}` : 'Svět kampaně'} title={type ? WORLD_TYPES.find((t) => t.id === type)!.plural : player ? 'Poznámky' : 'Svět'} subtitle={player ? 'Tvoje soukromé poznámky: místa, postavy, frakce a zápisy ze sezení. Nevidí je nikdo jiný, ani DM.' : 'Místa, postavy, frakce, předměty, události a zápisy ze sezení. Jména se v textech prolinkují sama.'} />
+      {dm && (
+        <div className="content dm-top">
+          <AccountBanner />
+          <CampaignBar />
+          <PartyPanel />
+          <PlayersPanel />
+          {!campaign && <div className="panel empty"><p>Založ první kampaň. Každá má vlastní svět a vlastní družinu hráčů.</p></div>}
+        </div>
+      )}
+      {(!dm || campaign) && <main className="content world-layout">
         <aside className="panel filter-panel" aria-label="Filtr podle typu">
           <h2 className="panel-title">Typ</h2>
           <ul className="filter-list">
@@ -108,7 +120,7 @@ export function WorldList({ typeFilter }: { typeFilter: string | null }) {
             </ul>
           )}
         </section>
-      </main>
+      </main>}
     </>
   );
 }

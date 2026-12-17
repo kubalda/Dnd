@@ -1,4 +1,5 @@
 import { Hero } from '../components/Hero';
+import { AccountBanner } from '../components/Campaign';
 import { SearchBox } from '../components/SearchBox';
 import { RULES, CATEGORIES, RULES_BY_CATEGORY } from '../lib/rules';
 import { href } from '../lib/router';
@@ -27,6 +28,7 @@ export function Home() {
         </div>
       </Hero>
       <main className="content">
+        <AccountBanner />
         <div className="cards4">
           <a className="panel card-link" href={href.rules()}>
             <div className="card-kicker">1 · Pravidla</div>

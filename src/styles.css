@@ -2651,3 +2651,43 @@ mark {
 @keyframes paint-breath { 50% { transform: scaleY(1.008); } }
 @media (prefers-reduced-motion: reduce) { .painted-figure .paint-breath { animation: none; } }
 .painted-figure.is-down svg { transform: none; filter: grayscale(.85) brightness(.6); }
+
+/* účet, kampaně a družina */
+.account-stack { display: grid; gap: 10px; margin-bottom: 16px; }
+.account-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 16px; }
+.account-bar > span { flex: 1 1 280px; }
+.account-bar .input { flex: 0 1 220px; }
+.dm-top { display: grid; gap: 16px; padding-bottom: 0; }
+.dm-top .account-stack { margin-bottom: 0; }
+.campaign-bar .chips { margin-bottom: 10px; }
+.campaign-new { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.campaign-new .input { flex: 1 1 220px; }
+.chip-on { background: var(--violet); border-color: var(--violet); color: #fff; }
+.player-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.player-list li { border-bottom: 1px solid var(--line-2); padding-bottom: 8px; }
+.player-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; cursor: pointer; }
+.player-row input { width: 18px; height: 18px; align-self: center; }
+.player-chars { margin: 6px 0 0 28px; }
+.party-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.party-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; background: var(--paper); min-width: 0; }
+.party-card h3 { margin: 0; font-family: var(--font-head); font-size: 1.25rem; line-height: 1.2; }
+.party-card header p { margin: 2px 0 8px; }
+.party-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.party-stats span { display: grid; justify-items: center; min-width: 58px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 8px; background: #fff; line-height: 1.15; }
+.party-stats small { font-size: .68rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.party-stats strong { font-size: 1.1rem; }
+.party-stats .party-ac { background: var(--red); border-color: var(--red); color: #fff; }
+.party-stats .party-ac small { color: #fde; }
+.party-stats .party-hurt { border-color: #c77d00; background: #fff4dc; }
+.party-stats .party-down { border-color: var(--red); background: var(--red-soft); }
+.party-abil { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-bottom: 6px; }
+.party-abil span { display: grid; justify-items: center; padding: 3px 0; border: 1px solid var(--line-2); border-radius: 6px; line-height: 1.1; }
+.party-abil small { font-size: .66rem; color: var(--ink-3); }
+.party-abil em { font-style: normal; font-size: .8rem; color: var(--ink-2); }
+.party-abil .save-prof { border-color: var(--violet); background: var(--violet-soft); }
+.party-line { margin: 4px 0; }
+.party-line .chip { margin-right: 4px; }
+.party-feats summary { cursor: pointer; font-weight: 700; font-size: .9rem; margin-top: 4px; }
+.party-feats .chips { margin-top: 6px; }
+.party-feats .chip { font-size: .78rem; }
+@media (max-width: 520px) { .party-cards { grid-template-columns: 1fr; } }
