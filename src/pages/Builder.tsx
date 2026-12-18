@@ -766,6 +766,12 @@ function LanguagePicker({ c, upd }: { c: Character; upd: Upd }) {
 }
 
 function StepDescription({ c, upd }: { c: Character; upd: Upd }) {
+  // po přihlášení víme, kdo postavu hraje – políčko „Hráč“ vyplníme přezdívkou sami
+  const { mode, profile } = useStore();
+  const nick = mode === 'cloud' ? profile?.nick ?? '' : '';
+  useEffect(() => {
+    if (nick && c.player !== nick) upd({ player: nick });
+  }, [nick, c.player, upd]);
   const field = (key: keyof Character, label: string, rows = 0, placeholder = '') => (
     <label className={`field ${rows ? 'field-wide' : ''}`}>
       <span>{label}</span>
@@ -782,7 +788,7 @@ function StepDescription({ c, upd }: { c: Character; upd: Upd }) {
       <div className="step-detail">
         <div className="form-grid">
           {field('name', 'Jméno postavy', 0, 'např. Mira z Vranova')}
-          {field('player', 'Hráč')}
+          {!nick && field('player', 'Hráč')}
           <label className="field">
             <span>Přesvědčení</span>
             <select className="input" value={c.alignment} onChange={(e) => upd({ alignment: e.target.value })}>
