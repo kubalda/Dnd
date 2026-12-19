@@ -60,7 +60,8 @@ function weaponArt(w: Weapon): CardArt {
 
 function guessArt(n: string, druh: string): CardArt {
   const s = `${n} ${nm(druh)}`;
-  if (/lektvar|elixir|olej|jed|protijed|lahev|lahvicka|flakon/.test(s)) return 'potion';
+  if (/nuz|nozik/.test(s)) return 'dagger';
+  if (/lektvar|elixir|olej|(^|\s)jed|protijed|lahev|lahvicka|flakon/.test(s)) return 'potion';
   if (/sip|strel|naboj|sipk/.test(s)) return 'arrows';
   if (/lano|provaz/.test(s)) return 'rope';
   if (/pochod|lucern|svicka|lampa/.test(s)) return 'torch';
@@ -137,14 +138,14 @@ export function itemCard(c: Character, it: InventoryItem): ItemCardInfo {
 
   const druh = rule?.druh ?? '';
   const art = guessArt(names.join(' '), druh);
-  if (/lecen|leciv/.test(names.join(' '))) {
+  if (/(^|\s)(lektvar )?lecen[ií]|(^|\s)lecivy lektvar/.test(names.join(' '))) {
     return {
       ...base, kind: 'spotr', art: 'potion', type: druh || 'Lektvar',
       hex: { value: '2k4+2', label: 'léčí', tone: 'heal' }, left: { icon: 'time', text: 'akce' }, right: { icon: 'kg', text: fmtKg(kg) },
       text: 'Vypij nebo podej jinému: obnoví 2k4+2 životů.', calc: [['Průměr', '7 životů']],
     };
   }
-  const consumable = art === 'potion' || art === 'arrows' || /lektvar|strelivo|jed/.test(nm(druh));
+  const consumable = art === 'arrows' || /lektvar|strelivo|^jed|elixir/.test(nm(druh)) || /(^|\s)lektvar/.test(names.join(' '));
   const first = (rule?.b ?? '').replace(/^\*[^\n]*\n\n/, '').replace(/\[\[([^\]|]+\|)?([^\]]+)\]\]/g, '$2').replace(/[*_#>]/g, '').split(/(?<=\.)\s/)[0] ?? '';
   return {
     ...base, kind: magic ? 'magie' : consumable ? 'spotr' : 'vybava', art, type: druh || (consumable ? 'Spotřební' : 'Výbava'),

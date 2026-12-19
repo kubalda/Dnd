@@ -56,3 +56,16 @@ describe('noví hráči', () => {
     expect(newPlayers(players, []).map((p) => p.uid)).toEqual(['a', 'b']);
   });
 });
+
+import { itemCard } from '../src/lib/character/itemCard';
+describe('kartičky předmětů', () => {
+  const c = SAMPLE_CHARACTER();
+  it('šaty nejsou lektvar, léčivý lektvar léčí', () => {
+    expect(itemCard(c, { id: 'a', name: 'obyčejné šaty', qty: 1 }).hex.label).not.toBe('léčí');
+    expect(itemCard(c, { id: 'b', name: 'Léčivý lektvar', qty: 1 }).hex.value).toBe('2k4+2');
+  });
+  it('zbraň ukazuje útok, zbroj OČ', () => {
+    expect(itemCard(c, { id: 'c', name: 'Dlouhý meč', qty: 1 }).hex.label).toBe('útok');
+    expect(itemCard(c, { id: 'd', name: 'Kroužková zbroj', qty: 1 }).hex.label).toBe('OČ');
+  });
+});
