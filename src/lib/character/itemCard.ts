@@ -10,7 +10,91 @@ import { fmtMod } from '../text';
 export type CardKind = 'zbran' | 'obrana' | 'spotr' | 'vybava' | 'magie';
 export type CardRarity = 'bezny' | 'neobvykly' | 'vzacny' | 'velmi' | 'leg';
 export type CardIcon = 'dmg' | 'range' | 'kg' | 'str' | 'time' | 'light' | 'heal';
-export type CardArt = 'staff' | 'sword' | 'axe' | 'dagger' | 'mace' | 'spear' | 'bow' | 'crossbow' | 'shield' | 'mail' | 'potion' | 'arrows' | 'rope' | 'torch' | 'ring' | 'scroll' | 'pack' | 'tool' | 'book' | 'coin' | 'gem' | 'bag';
+export type CardArt =
+  | 'staff'
+  | 'sword'
+  | 'axe'
+  | 'dagger'
+  | 'mace'
+  | 'spear'
+  | 'bow'
+  | 'crossbow'
+  | 'shield'
+  | 'mail'
+  | 'potion'
+  | 'arrows'
+  | 'rope'
+  | 'torch'
+  | 'ring'
+  | 'scroll'
+  | 'pack'
+  | 'tool'
+  | 'book'
+  | 'coin'
+  | 'gem'
+  | 'bag'
+  | 'lantern'
+  | 'candle'
+  | 'clothes'
+  | 'cloak'
+  | 'boots'
+  | 'hat'
+  | 'helmet'
+  | 'quill'
+  | 'ink'
+  | 'paper'
+  | 'chest'
+  | 'barrel'
+  | 'sack'
+  | 'pot'
+  | 'bedroll'
+  | 'tent'
+  | 'food'
+  | 'waterskin'
+  | 'mug'
+  | 'chain'
+  | 'key'
+  | 'lock'
+  | 'hammer'
+  | 'pick'
+  | 'shovel'
+  | 'crowbar'
+  | 'spyglass'
+  | 'magnifier'
+  | 'mirror'
+  | 'bell'
+  | 'hourglass'
+  | 'scales'
+  | 'whistle'
+  | 'animal'
+  | 'cart'
+  | 'boat'
+  | 'saddle'
+  | 'lute'
+  | 'drum'
+  | 'flute'
+  | 'dice'
+  | 'kit'
+  | 'wand'
+  | 'orb'
+  | 'holy'
+  | 'leaf'
+  | 'whip'
+  | 'flail'
+  | 'polearm'
+  | 'trident'
+  | 'sling'
+  | 'net'
+  | 'blowgun'
+  | 'caltrops'
+  | 'trap'
+  | 'ladder'
+  | 'quiver'
+  | 'tube'
+  | 'pole'
+  | 'soap'
+  | 'chalk'
+  | 'tattoo';
 
 export interface ItemCardInfo {
   kind: CardKind;
@@ -47,30 +131,51 @@ function findWeapon(names: string[]): Weapon | undefined {
 }
 
 function weaponArt(w: Weapon): CardArt {
-  const n = nm(w.name);
-  if (/kuse/.test(n)) return 'crossbow';
-  if (/luk/.test(n)) return 'bow';
-  if (/sekera|halapartna|sekerka/.test(n)) return 'axe';
-  if (/dyka|srp/.test(n)) return 'dagger';
-  if (/kopi|ostep|pika|trojzubec|kopi/.test(n)) return 'spear';
-  if (/^hul$/.test(n)) return 'staff';
-  if (/kladivo|palcat|kyj|cep|ranni|palice|bic/.test(n)) return 'mace';
-  return 'sword';
+  return guessArt(nm(w.name), '');
 }
 
+/** Obrázek podle názvu předmětu (první shoda vyhrává, proto jsou konkrétní pravidla nahoře). */
+const ART_RULES: [RegExp, CardArt][] = [
+  [/tetovani/, 'tattoo'],
+  [/^hul$|(^|\s)hul\b|berla(?!.*ohnisko)/, 'staff'],
+  [/mech na vodu|vodni mech/, 'waterskin'], [/zlodejsk/, 'key'], [/tarok|balicek karet|kostk|sachy|trojboj/, 'dice'], [/rukopis/, 'book'],
+  [/pouzdro na sipky|toulec/, 'quiver'], [/sipky|(^|\s)sip|naboj|strelivo|jehly|kule do praku|^sipka$/, 'arrows'],
+  [/kuse/, 'crossbow'], [/(^|\s)luk/, 'bow'],
+  [/(^|\s)bic/, 'whip'], [/remdih|cepin|(^|\s)cep\b/, 'flail'], [/halapartna|kusa|dlouha sekera/, 'polearm'],
+  [/trojzubec/, 'trident'], [/(^|\s)kopi|ostep|pika|drevec/, 'spear'], [/prak/, 'sling'], [/foukack/, 'blowgun'], [/(^|\s)sit$|^sit\b/, 'net'],
+  [/sekera|sekyra/, 'axe'], [/dyka|srp|nuz|nozik/, 'dagger'], [/kropac|krumpac/, 'pick'],
+  [/kladivo|perlik/, 'hammer'], [/palcat|kyj|palice|ranni/, 'mace'], [/(^|\s)mec\b|savle|rapir/, 'sword'],
+  [/stit/, 'shield'], [/prilba|helma/, 'helmet'], [/klobouk/, 'hat'], [/boty|bot\b|holinky/, 'boots'],
+  [/plast|roucho|prsosiny/, 'cloak'], [/obleceni|saty|odev|kostym/, 'clothes'],
+  [/lucern|lampa/, 'lantern'], [/svic/, 'candle'], [/pochod/, 'torch'],
+  [/inkoustove pero|(^|\s)brk|pero/, 'quill'], [/inkoust/, 'ink'], [/papir|pergamen/, 'paper'], [/pecetni vosk|svitek|dopis|mapa(?!.*tubus)/, 'scroll'],
+  [/tubus/, 'tube'], [/kniha|grimoar|kompendium|archiv|atlas|kronika|rukopis|pojednani|slabikar|demonomikon/, 'book'],
+  [/lektvar|elixir|olej|(^|\s)jed\b|protijed|lahvick|lahev|flakon|kyselina|svecena voda|parfem|alchymisticky ohen|lahvicka/, 'potion'],
+  [/lano/, 'rope'], [/retez|^okovy/, 'chain'], [/(^|\s)klic/, 'key'], [/zamek/, 'lock'],
+  [/lopata/, 'shovel'], [/pacidlo|beranidlo/, 'crowbar'], [/dalekohled/, 'spyglass'], [/lupa/, 'magnifier'], [/zrcatko|zrcadlo/, 'mirror'],
+  [/zvonek|zvonkov/, 'bell'], [/presypaci/, 'hourglass'], [/vahy/, 'scales'], [/pistalka|roh tiche/, 'whistle'],
+  [/truhla/, 'chest'], [/sud|soudek/, 'barrel'], [/pytel|(^|\s)vak|kos$/, 'sack'], [/kotlik|hrnec|nadobicko|kadidelnice|hmozdir/, 'pot'],
+  [/karimatka|prikryvka|deka/, 'bedroll'], [/stan/, 'tent'], [/zasoby|krmivo|davka jidla|korale?k nasyceni/, 'food'],
+  [/mech na vodu|vodni mech/, 'waterskin'], [/dzban|karafa|korbel|lahvice|pohar|vedro/, 'mug'],
+  [/kun|ponik|osel|mula|velbloud|slon|mastif|pes\b/, 'animal'], [/vuz|povoz|dvoukolak|sane|sprezeni/, 'cart'],
+  [/(^|\s)lod|clun|galera|drakkar|veslice|plachetnice/, 'boat'], [/sedlo|udidlo|uzda|sedlove/, 'saddle'],
+  [/loutna|lyra|viola|cimbal/, 'lute'], [/buben/, 'drum'], [/fletna|salmaj|dudy|lesni roh/, 'flute'],
+  [/kostk|sachy|trojboj|balicek karet|tarok/, 'dice'],
+  [/hulka|zezlo/, 'wand'], [/koule|kristal|stre?p|rubin/, 'orb'], [/svaty symbol|emblem|relik|ochranny znak/, 'holy'],
+  [/jmeli|totem|ratolest|druidske ohnisko/, 'leaf'], [/amulet|prsten/, 'ring'],
+  [/hrebik|skoba|jezci|kulickova lozisk/, 'caltrops'], [/past/, 'trap'], [/zebrik/, 'ladder'], [/(^|\s)tyc/, 'pole'],
+  [/mydlo/, 'soap'], [/krida/, 'chalk'], [/kladkostroj|kotvick|rybarsk/, 'rope'],
+  [/zbroj|kosile|kyrys/, 'mail'],
+  [/balicek|batoh|torna|brasn|mesec/, 'pack'],
+  [/lecitelska souprava|horolezecka/, 'kit'],
+  [/naradi|souprava|nacini|nastroj|pomuck|potreby|suroviny|pocitadlo/, 'tool'],
+  [/drahokam|perla|ohnisk/, 'gem'], [/mince|zlataky/, 'coin'],
+];
+
 function guessArt(n: string, druh: string): CardArt {
-  const s = `${n} ${nm(druh)}`;
-  if (/nuz|nozik/.test(s)) return 'dagger';
-  if (/lektvar|elixir|olej|(^|\s)jed|protijed|lahev|lahvicka|flakon/.test(s)) return 'potion';
-  if (/sip|strel|naboj|sipk/.test(s)) return 'arrows';
-  if (/lano|provaz/.test(s)) return 'rope';
-  if (/pochod|lucern|svicka|lampa/.test(s)) return 'torch';
-  if (/prsten|amulet|nahrdel/.test(s)) return 'ring';
-  if (/svitek|mapa|dopis/.test(s)) return 'scroll';
-  if (/kniha|denik|grimoar|modlitebn/.test(s)) return 'book';
-  if (/balicek|batoh|torna|vak|mesec|brasn/.test(s)) return 'pack';
-  if (/naradi|souprava|nacini|nastroj|pomuck/.test(s)) return 'tool';
-  if (/drahokam|perla|krystal|ohnisk/.test(s)) return 'gem';
+  const s = `${n} ${nm(druh)}`.trim();
+  for (const [re, a] of ART_RULES) if (re.test(n)) return a;
+  for (const [re, a] of ART_RULES) if (re.test(s)) return a;
   return 'bag';
 }
 
