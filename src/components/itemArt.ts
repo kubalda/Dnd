@@ -1,3 +1,4 @@
+import { spellArtSvg } from './spellArt';
 import type { CardArt } from '../lib/character/itemCard';
 
 /* Kreslené ilustrace na kartičky předmětů: tlustý obrys, jasné barvy, jiskry.
@@ -177,7 +178,7 @@ const ART: Record<CardArt, string> = {
 };
 
 export function itemArt(a: string): string {
-  return (ART as Record<string, string>)[a] ?? SPELL_ART[a] ?? ART.bag;
+  return (ART as Record<string, string>)[a] ?? spellArtSvg(a) ?? ART.bag;
 }
 
 const IC: Record<string, string> = {
@@ -193,55 +194,3 @@ const IC: Record<string, string> = {
 export function cardIcon(i: string): string {
   return IC[i] ?? '';
 }
-
-/* ---------- Kouzla: symbol energie nebo účinku se září ---------- */
-const glow = (c: string) => `<circle class="no" cx="80" cy="62" r="54" fill="${c}" opacity=".28"/><circle class="no" cx="80" cy="62" r="36" fill="${c}" opacity=".35"/>`;
-const S = (c: string, inner: string) =>
-  `<svg viewBox="0 0 160 130" aria-hidden="true"><ellipse class="no" cx="80" cy="120" rx="40" ry="6" fill="#0004"/>${glow(c)}<g class="o">${inner}</g>${sparks}</svg>`;
-const star = (x: number, y: number, r: number, c: string) =>
-  `<path class="no" d="M${x} ${y - r} L${x + r * 0.3} ${y - r * 0.3} L${x + r} ${y} L${x + r * 0.3} ${y + r * 0.3} L${x} ${y + r} L${x - r * 0.3} ${y + r * 0.3} L${x - r} ${y} L${x - r * 0.3} ${y - r * 0.3}Z" fill="${c}"/>`;
-
-const SPELL_ART: Record<string, string> = {
-  's-fire': S('#ff8a1e', `<path d="M80 8 C96 34 120 44 114 78 C110 104 92 114 80 114 C62 114 44 102 44 78 C44 58 58 50 62 32 C70 44 72 52 76 56 C80 40 78 24 80 8Z" fill="#e8483f"/>
-    <path d="M80 44 C90 60 102 70 98 88 C96 102 88 108 80 108 C70 108 62 100 62 88 C62 76 70 72 72 62 C76 70 78 72 80 74Z" fill="#ff9a2e"/><path class="no" d="M80 74 C86 84 90 90 88 98 C86 104 82 106 80 106 C76 106 72 102 72 96 C72 90 78 86 80 74Z" fill="#ffe36a"/>`),
-  's-cold': S('#5fd4ff', `${[0, 60, 120].map((r) => `<g transform="rotate(${r} 80 62)"><rect x="76" y="14" width="8" height="96" rx="3" fill="#d9f4ff"/><path d="M68 26 L80 38 L92 26 M68 98 L80 86 L92 98" fill="none" style="stroke:#120d08;stroke-width:10"/><path class="no" d="M68 26 L80 38 L92 26 M68 98 L80 86 L92 98" fill="none" stroke="#d9f4ff" stroke-width="5"/></g>`).join('')}<circle cx="80" cy="62" r="10" fill="#9fe6ff"/>`),
-  's-lightning': S('#ffe36a', `<path d="M92 6 L46 70 L74 70 L60 120 L116 48 L86 48 L104 6Z" fill="#ffe36a"/><path class="no" d="M92 10 L56 64 L80 64 L72 98" fill="none" stroke="#fff" stroke-width="4"/>`),
-  's-thunder': S('#8fb3ff', `<circle cx="80" cy="62" r="16" fill="#3e7fd6"/>${[28, 42, 56].map((r, i) => `<path d="M${80 - r} ${62 - r * 0.7} A${r} ${r} 0 0 0 ${80 - r} ${62 + r * 0.7} M${80 + r} ${62 - r * 0.7} A${r} ${r} 0 0 1 ${80 + r} ${62 + r * 0.7}" fill="none" style="stroke:#120d08;stroke-width:${11 - i * 2}"/><path class="no" d="M${80 - r} ${62 - r * 0.7} A${r} ${r} 0 0 0 ${80 - r} ${62 + r * 0.7} M${80 + r} ${62 - r * 0.7} A${r} ${r} 0 0 1 ${80 + r} ${62 + r * 0.7}" fill="none" stroke="#bcd3ff" stroke-width="${6 - i * 1.5}"/>`).join('')}`),
-  's-acid': S('#8be04a', `<path d="M80 8 C94 34 116 58 116 80 C116 102 100 116 80 116 C60 116 44 102 44 80 C44 58 66 34 80 8Z" fill="#6ac23a"/><path class="no" d="M80 30 C88 46 104 64 104 80 C104 96 94 104 82 106" fill="none" stroke="#b8f07a" stroke-width="5"/>
-    <circle class="no" cx="68" cy="82" r="8" fill="#b8f07a"/><circle class="no" cx="88" cy="70" r="5" fill="#b8f07a"/><circle cx="124" cy="104" r="7" fill="#6ac23a"/><circle cx="36" cy="108" r="5" fill="#6ac23a"/>`),
-  's-poison': S('#9a5ce0', `<path d="M58 30 L102 30 L96 44 C118 52 124 80 112 98 C100 116 60 116 48 98 C36 80 42 52 64 44Z" fill="#6c3fb0"/><rect x="62" y="16" width="36" height="16" rx="4" fill="#3b3b3b"/>
-    <circle class="no" cx="80" cy="76" r="16" fill="#e9e0ff"/><circle class="no" cx="74" cy="74" r="4" fill="#3b1f6e"/><circle class="no" cx="86" cy="74" r="4" fill="#3b1f6e"/><rect class="no" x="72" y="86" width="16" height="6" fill="#e9e0ff"/>`),
-  's-necrotic': S('#5fbf6a', `<path d="M44 58 C44 30 60 16 80 16 C100 16 116 30 116 58 C116 74 108 80 104 86 L104 104 L56 104 L56 86 C52 80 44 74 44 58Z" fill="#e9e4d6"/>
-    <path d="M58 56 C58 46 74 46 74 58 C74 66 58 68 58 56Z M86 58 C86 46 102 46 102 56 C102 68 86 66 86 58Z" fill="#163a1c"/><circle class="no" cx="66" cy="57" r="3" fill="#7dff8a"/><circle class="no" cx="94" cy="57" r="3" fill="#7dff8a"/>
-    <path d="M76 76 L80 68 L84 76Z" fill="#163a1c"/><path d="M66 104 L66 92 M76 104 L76 92 M86 104 L86 92 M96 104 L96 92" fill="none" stroke-width="3"/>`),
-  's-radiant': S('#ffe36a', `${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<path d="M80 62 L${80 + 56 * Math.cos(i * Math.PI / 4 - 0.12)} ${62 + 56 * Math.sin(i * Math.PI / 4 - 0.12)} L${80 + 56 * Math.cos(i * Math.PI / 4 + 0.12)} ${62 + 56 * Math.sin(i * Math.PI / 4 + 0.12)}Z" fill="#ffd34a"/>`).join('')}<circle cx="80" cy="62" r="26" fill="#fff3b0"/><circle class="no" cx="80" cy="62" r="14" fill="#fff"/>`),
-  's-force': S('#b48af0', `${[[30, 100], [56, 108], [40, 76]].map(([x, y]) => `<path d="M${x} ${y} L${x + 70} ${y - 70}" fill="none" style="stroke:#120d08;stroke-width:14"/><path class="no" d="M${x} ${y} L${x + 70} ${y - 70}" stroke="#d9c4ff" stroke-width="7" stroke-linecap="round"/>${star(x + 72, y - 72, 14, '#fff')}`).join('')}`),
-  's-psychic': S('#ff7ad1', `<path d="M80 62 m0 0 a6 6 0 0 1 6 6 a12 12 0 0 1 -18 0 a18 18 0 0 1 24 -18 a24 24 0 0 1 6 36 a30 30 0 0 1 -48 -6 a36 36 0 0 1 12 -48 a42 42 0 0 1 54 12" fill="none" style="stroke:#120d08;stroke-width:12"/>
-    <path class="no" d="M80 62 m0 0 a6 6 0 0 1 6 6 a12 12 0 0 1 -18 0 a18 18 0 0 1 24 -18 a24 24 0 0 1 6 36 a30 30 0 0 1 -48 -6 a36 36 0 0 1 12 -48 a42 42 0 0 1 54 12" fill="none" stroke="#ff9ade" stroke-width="6"/>`),
-  's-heal': S('#7dff8a', `<path d="M80 112 C40 84 22 64 22 44 C22 26 36 16 50 16 C64 16 74 24 80 34 C86 24 96 16 110 16 C124 16 138 26 138 44 C138 64 120 84 80 112Z" fill="#e8483f"/>
-    <path class="no" d="M70 40 L90 40 L90 54 L104 54 L104 74 L90 74 L90 88 L70 88 L70 74 L56 74 L56 54 L70 54Z" fill="#fff"/>`),
-  's-ward': S('#5fb1ea', `<path d="M80 10 L126 26 C126 74 106 104 80 118 C54 104 34 74 34 26Z" fill="#3e7fd6"/><path class="no" d="M80 22 L114 34 C112 72 98 94 80 104Z" fill="#fff3"/>
-    <path class="no" d="M80 40 L80 86 M64 52 L96 76 M96 52 L64 76" stroke="#d9f4ff" stroke-width="5" stroke-linecap="round"/>`),
-  's-light': S('#fff3b0', `<circle cx="80" cy="58" r="30" fill="#fff3b0"/><circle class="no" cx="80" cy="58" r="18" fill="#fff"/>${[0, 1, 2, 3, 4, 5].map((i) => star(80 + 46 * Math.cos(i * 1.05), 58 + 46 * Math.sin(i * 1.05), 7, '#ffe36a')).join('')}<path d="M70 88 L90 88 L86 104 L74 104Z" fill="#c99325"/>`),
-  's-sleep': S('#7a8cff', `<path d="M92 14 C62 18 44 44 50 72 C56 100 86 114 112 104 C90 100 74 82 74 60 C74 40 82 24 92 14Z" fill="#ffe36a"/>
-    <path d="M100 30 L120 30 L100 52 L120 52" fill="none" style="stroke:#120d08;stroke-width:9"/><path class="no" d="M100 30 L120 30 L100 52 L120 52" fill="none" stroke="#fff" stroke-width="4"/>
-    <path d="M118 62 L130 62 L118 76 L130 76" fill="none" style="stroke:#120d08;stroke-width:7"/><path class="no" d="M118 62 L130 62 L118 76 L130 76" fill="none" stroke="#fff" stroke-width="3"/>`),
-  's-charm': S('#ff7ad1', `<path d="M80 108 C46 84 30 66 30 48 C30 32 42 22 56 22 C68 22 76 30 80 38 C84 30 92 22 104 22 C118 22 130 32 130 48 C130 66 114 84 80 108Z" fill="#ff5fae"/>
-    <path class="no" d="M50 40 C54 32 62 30 66 34" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>${star(122, 22, 10, '#fff')}${star(34, 96, 8, '#fff')}`),
-  's-eye': S('#5fe0d0', `<path d="M14 62 C40 22 120 22 146 62 C120 102 40 102 14 62Z" fill="#f4f0e8"/><circle cx="80" cy="62" r="26" fill="#1fa89a"/><circle class="no" cx="80" cy="62" r="12" fill="#0b2b28"/><circle class="no" cx="72" cy="54" r="6" fill="#fff"/>`),
-  's-hand': S('#b48af0', `<path d="M52 116 L52 64 C52 56 62 56 62 64 L62 30 C62 22 72 22 72 30 L72 58 L72 22 C72 14 84 14 84 22 L84 58 L84 28 C84 20 96 20 96 28 L96 64 L96 44 C96 36 108 36 108 44 L108 84 C108 104 96 116 80 116Z" fill="#c9b0ff" opacity=".95"/>
-    <path class="no" d="M60 100 C70 108 92 108 100 96" stroke="#fff8" stroke-width="5" fill="none"/>`),
-  's-portal': S('#9a5ce0', `<ellipse cx="80" cy="62" rx="40" ry="54" fill="#2a1450"/>${[44, 32, 20].map((r, i) => `<ellipse class="no" cx="80" cy="62" rx="${r * 0.74}" ry="${r}" fill="none" stroke="${['#8d63d6', '#b48af0', '#e0d0ff'][i]}" stroke-width="5" stroke-dasharray="${18 - i * 4} 8" transform="rotate(${i * 30} 80 62)"/>`).join('')}<circle class="no" cx="80" cy="62" r="8" fill="#fff"/>`),
-  's-summon': S('#5fd4ff', `<path d="M50 116 C40 90 40 50 50 34 C58 16 102 16 110 34 C120 50 120 90 110 116 L98 104 L88 116 L80 104 L72 116 L62 104Z" fill="#cfeefa" opacity=".92"/>
-    <ellipse class="no" cx="68" cy="52" rx="7" ry="10" fill="#123"/><ellipse class="no" cx="92" cy="52" rx="7" ry="10" fill="#123"/><ellipse class="no" cx="80" cy="76" rx="8" ry="6" fill="#123"/>`),
-  's-mask': S('#b48af0', `<path d="M24 40 C50 28 110 28 136 40 C138 72 116 96 80 104 C44 96 22 72 24 40Z" fill="#f4f0e8"/><path d="M46 54 C52 44 66 44 70 56 C62 62 52 62 46 54Z M90 56 C94 44 108 44 114 54 C108 62 98 62 90 56Z" fill="#3b1f6e"/>
-    <path d="M64 80 C74 88 86 88 96 80" fill="none" stroke-width="4"/><path class="no" d="M80 32 C96 32 120 34 134 42 C134 70 116 92 80 102Z" fill="#0001"/>`),
-  's-voice': S('#ffe36a', `<path d="M24 30 L114 30 C124 30 130 36 130 46 L130 76 C130 86 124 92 114 92 L64 92 L42 112 L46 92 C30 92 24 86 24 76Z" fill="#f4f0e8"/>
-    <circle class="no" cx="56" cy="61" r="7" fill="#7a4b26"/><circle class="no" cx="78" cy="61" r="7" fill="#7a4b26"/><circle class="no" cx="100" cy="61" r="7" fill="#7a4b26"/>`),
-  's-plant': S('#7dff8a', `<path d="M80 118 C80 90 80 60 84 30" fill="none" style="stroke:#120d08;stroke-width:12"/><path class="no" d="M80 118 C80 90 80 60 84 30" fill="none" stroke="#3f8a3a" stroke-width="6"/>
-    <path d="M82 70 C60 70 40 54 38 34 C60 34 78 48 82 70Z" fill="#4f9a4a"/><path d="M82 52 C100 50 120 34 124 16 C100 16 84 30 82 52Z" fill="#6ab765"/><path d="M80 94 C100 94 118 84 126 68 C104 66 86 76 80 94Z" fill="#3f8a3a"/>`),
-  's-shape': S('#ffb04a', `<path d="M30 96 C30 70 50 60 66 62 L76 38 L88 40 L86 60 C100 64 110 76 110 96Z" fill="#a8703c"/><path class="no" d="M76 38 L88 40 L86 60 L72 58Z" fill="#7a4b26"/>
-    <path d="M112 60 L128 34 L134 60 M120 46 L138 46" fill="none" style="stroke:#120d08;stroke-width:9"/><path class="no" d="M112 60 L128 34 L134 60 M120 46 L138 46" fill="none" stroke="#ffe36a" stroke-width="4"/>
-    <path d="M30 40 C40 20 60 22 62 32" fill="none" style="stroke:#120d08;stroke-width:9"/><path class="no" d="M30 40 C40 20 60 22 62 32" fill="none" stroke="#ffe36a" stroke-width="4"/>`),
-  's-spark': S('#b48af0', `${star(80, 60, 44, '#e0d0ff')}${star(80, 60, 24, '#fff')}${star(124, 24, 10, '#ffe36a')}${star(34, 100, 9, '#ffe36a')}<path d="M80 16 L92 48 L124 60 L92 72 L80 104 L68 72 L36 60 L68 48Z" fill="none" stroke-width="3"/>`),
-};

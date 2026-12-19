@@ -7,7 +7,7 @@ describe('kartičky kouzel', () => {
   test('magická střela ukazuje silové zranění', () => {
     const i = spellCard(c, { name: 'Magická střela', level: 1 });
     expect(i.hex.value).toBe('1k4+1');
-    expect(i.art).toBe('s-force');
+    expect(i.art).toBe('s:bolt:force');
     expect(i.kind).toBe('sk-zak');
     expect(i.right?.text).toBe('36 m');
   });
