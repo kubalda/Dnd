@@ -18,7 +18,7 @@ import { ITEMS, itemBody, itemByName, itemFacts, searchItems } from '../lib/item
 import { ItemDeck } from '../components/ItemCards';
 
 /** Kartičky předmětů v inventáři – návrh, zatím vypnutý, dokud ho DM neschválí. */
-const ITEM_CARDS = false;
+const ITEM_CARDS = true;
 const VIEW_KEY = 'kodex:inventar-pohled';
 function readView(): 'karty' | 'seznam' {
   try { return localStorage.getItem(VIEW_KEY) === 'seznam' ? 'seznam' : 'karty'; } catch { return 'karty'; }
