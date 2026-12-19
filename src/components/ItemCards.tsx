@@ -12,11 +12,11 @@ import { cardIcon, itemArt } from './itemArt';
 const RARITY: Record<ItemCardInfo['rarity'], string> = { bezny: 'běžný', neobvykly: 'neobvyklý', vzacny: 'vzácný', velmi: 'velmi vzácný', leg: 'legendární' };
 
 /** Jedna kartička. Ilustrace a ikony jsou konstantní SVG z itemArt.ts, texty jdou přes React (escapované). */
-export function ItemCard({ info, qty, worn, onOpen, big }: { info: ItemCardInfo; qty?: number; worn?: boolean; onOpen?: () => void; big?: boolean }) {
+export function ItemCard({ info, qty, worn, onOpen, big, badge, dim }: { info: ItemCardInfo; qty?: number; worn?: boolean; onOpen?: () => void; big?: boolean; badge?: string; dim?: boolean }) {
   const Tag = onOpen ? 'button' : 'div';
   return (
-    <Tag type={onOpen ? 'button' : undefined} className={`icard t-${info.kind} r-${info.rarity}${big ? ' icard-big' : ''}`} onClick={onOpen} aria-label={onOpen ? `${info.name}, otevřít kartu` : undefined}>
-      {worn && <span className="icard-on">Na sobě</span>}
+    <Tag type={onOpen ? 'button' : undefined} className={`icard t-${info.kind} r-${info.rarity}${big ? ' icard-big' : ''}${dim ? ' icard-dim' : ''}`} onClick={onOpen} aria-label={onOpen ? `${info.name}, otevřít kartu` : undefined}>
+      {(worn || badge) && <span className="icard-on">{badge ?? 'Na sobě'}</span>}
       <span className="icard-face">
         <span className="icard-plate">{info.name}</span>
         <span className="icard-typ">{info.type}</span>
@@ -35,7 +35,7 @@ export function ItemCard({ info, qty, worn, onOpen, big }: { info: ItemCardInfo;
   );
 }
 
-function CardDialog({ open, onClose, children }: { open: boolean; onClose: () => void; children: ReactNode }) {
+export function CardDialog({ open, onClose, children }: { open: boolean; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current;

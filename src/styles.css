@@ -2727,8 +2727,8 @@ button.icard:focus-visible { outline: 3px solid #e2b64e; outline-offset: 3px; }
 .icard-typ { position: relative; z-index: 2; font-size: 10px; font-weight: 800; color: #1a1208; text-shadow: 0 1px 0 #fff8; margin-top: 1px; padding: 0 8px 0 34px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .icard-art { position: relative; z-index: 1; flex: 1; display: grid; place-items: center; padding: 0 10px; min-height: 0; }
 .icard-art svg { width: 100%; max-height: 100%; overflow: visible; }
-.icard-art .o * { stroke: #120d08; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
-.icard-art .o .no { stroke: none; }
+.icard-art .o *:not(.no) { stroke: #120d08; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.icard-art .o .no { stroke-linecap: round; }
 .icard-bar { position: relative; z-index: 2; margin: 0 9px; height: 28px; background: linear-gradient(#3b3b3b, #1d1d1d); border: 2px solid #000; box-shadow: inset 0 0 0 2px var(--fr2); border-radius: 5px;
   display: flex; align-items: center; justify-content: space-between; padding: 0 5px; text-shadow: 0 1px 0 #000; }
 .icard-bar > span:not(.icard-hex) { display: flex; align-items: center; gap: 2px; white-space: nowrap; font-size: 10.5px; font-weight: 800; max-width: 38%; overflow: hidden; }
@@ -2793,3 +2793,14 @@ button.icard:focus-visible { outline: 3px solid #e2b64e; outline-offset: 3px; }
 .icard-row .icard-on { font-size: 9px; top: -8px; padding: 0 6px; }
 .icard-row .icard-qty { bottom: 8px; right: -4px; font-size: 11px; }
 .icard-row { flex-wrap: wrap; overflow-x: visible; scroll-snap-type: none; }
+
+/* Kartičky kouzel: barva podle školy magie */
+.icard.t-sk-zak { --c1:#ff9a52; --c2:#c23a1c; --fr:#3d1206; --fr2:#e0703a; }
+.icard.t-sk-odv { --c1:#6fc3f2; --c2:#1f5fae; --fr:#0e2440; --fr2:#4d8fd0; }
+.icard.t-sk-ves { --c1:#6fe3d2; --c2:#14877a; --fr:#062e2a; --fr2:#3fb3a5; }
+.icard.t-sk-pri { --c1:#ffd76a; --c2:#b07a12; --fr:#3a2604; --fr2:#d9a636; }
+.icard.t-sk-oca { --c1:#ff8fcf; --c2:#b02a78; --fr:#3d0a29; --fr2:#d9559f; }
+.icard.t-sk-ilu { --c1:#c39cff; --c2:#6a36c2; --fr:#221048; --fr2:#9a6ce0; }
+.icard.t-sk-nek { --c1:#8fd18a; --c2:#2a5a2e; --fr:#0c1d0e; --fr2:#4f8a4a; }
+.icard.t-sk-pre { --c1:#c9e070; --c2:#6a8a1c; --fr:#1f2a06; --fr2:#9ab53a; }
+.icard-dim { filter: grayscale(.7) brightness(.85); }

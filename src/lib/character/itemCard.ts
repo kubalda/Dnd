@@ -7,7 +7,8 @@ import { normalize } from '../text';
 import { fmtMod } from '../text';
 
 /** Kartička předmětu: barva podle druhu, drahokam podle vzácnosti, hodnoty spočítané pro postavu. */
-export type CardKind = 'zbran' | 'obrana' | 'spotr' | 'vybava' | 'magie';
+export type CardKind = 'zbran' | 'obrana' | 'spotr' | 'vybava' | 'magie'
+  | 'sk-zak' | 'sk-odv' | 'sk-ves' | 'sk-pri' | 'sk-oca' | 'sk-ilu' | 'sk-nek' | 'sk-pre';
 export type CardRarity = 'bezny' | 'neobvykly' | 'vzacny' | 'velmi' | 'leg';
 export type CardIcon = 'dmg' | 'range' | 'kg' | 'str' | 'time' | 'light' | 'heal';
 export type CardArt =
@@ -99,7 +100,7 @@ export type CardArt =
 export interface ItemCardInfo {
   kind: CardKind;
   rarity: CardRarity;
-  art: CardArt;
+  art: CardArt | import('./spellCard').SpellArt;
   name: string;
   type: string;
   cost: string;

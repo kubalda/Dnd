@@ -15,10 +15,14 @@ import { PaintedFigure } from '../components/PaintedFigure';
 import { features } from './Sheet';
 import { fmtKg, guessWeight } from '../lib/character/weights';
 import { ITEMS, itemBody, itemByName, itemFacts, searchItems } from '../lib/items';
+import { SpellDeck } from '../components/SpellCards';
 import { ItemDeck } from '../components/ItemCards';
 
 /** Kartičky předmětů v inventáři – návrh, zatím vypnutý, dokud ho DM neschválí. */
 const ITEM_CARDS = true;
+/** Kouzla jako kartičky – zatím jen ve zkušební verzi. */
+const SPELL_CARDS = false;
+const SPELL_VIEW_KEY = 'kodex:kouzla-pohled';
 const VIEW_KEY = 'kodex:inventar-pohled';
 function readView(): 'karty' | 'seznam' {
   try { return localStorage.getItem(VIEW_KEY) === 'seznam' ? 'seznam' : 'karty'; } catch { return 'karty'; }
@@ -166,11 +170,20 @@ function SpellsCard({ c, p, set }: { c: Character; p: PlayState; set: (p: PlaySt
   const [open, setOpen] = useState('');
   const slots = d.spell?.slots ?? [];
   if (!d.spell && !c.spells.length) return null;
+  const [view, setView] = useState<'karty' | 'seznam'>(() => { try { return localStorage.getItem(SPELL_VIEW_KEY) === 'seznam' ? 'seznam' : 'karty'; } catch { return 'karty'; } });
+  const pick = (v: 'karty' | 'seznam') => { setView(v); try { localStorage.setItem(SPELL_VIEW_KEY, v); } catch { /* bez úložiště */ } };
+  const cards = SPELL_CARDS && view === 'karty';
   const levels = [...new Set(c.spells.map((s) => s.level))].sort((a, b) => a - b);
   const rule = open ? getRule(spellRuleId(open)) : undefined;
   return (
     <section className="panel play-card">
-      <h2 className="panel-title">Kouzla</h2>
+      <h2 className="panel-title inv-title">
+        Kouzla
+        {SPELL_CARDS && c.spells.length > 0 && <span className="inv-view" role="group" aria-label="Zobrazení kouzel">
+          <button type="button" aria-pressed={cards} onClick={() => pick('karty')}>Kartičky</button>
+          <button type="button" aria-pressed={!cards} onClick={() => pick('seznam')}>Seznam</button>
+        </span>}
+      </h2>
       {d.spell && <p>SO záchrany <strong>{d.spell.dc}</strong> · útok kouzlem <strong>{fmtMod(d.spell.attack)}</strong> · {ABILITY_INFO[d.spell.ability].name}{d.spell.note && <span className="muted small"> · {d.spell.note}</span>}</p>}
       {slots.some(Boolean) && (
         <div className="slot-rows">
@@ -183,7 +196,8 @@ function SpellsCard({ c, p, set }: { c: Character; p: PlayState; set: (p: PlaySt
           ))}
         </div>
       )}
-      {levels.map((l) => (
+      {cards && <SpellDeck c={c} p={p} set={set} />}
+      {!cards && levels.map((l) => (
         <div key={l} className="spell-level">
           <h3 className="sh-h">{l === 0 ? 'Triky' : `${l}. stupeň`}</h3>
           <div className="chips">
@@ -193,7 +207,7 @@ function SpellsCard({ c, p, set }: { c: Character; p: PlayState; set: (p: PlaySt
           </div>
         </div>
       ))}
-      {open && (
+      {!cards && open && (
         <div className="spell-detail">
           <div className="spell-detail-head"><strong>{open}</strong>{rule && <span className="muted small">{rule.en}</span>}<button type="button" className="chip-x" aria-label="Zavřít" onClick={() => setOpen('')}>×</button></div>
           {rule ? <RuleMarkdown src={rule.b} /> : <p className="muted small">Popis tohoto kouzla v kodexu není.</p>}
