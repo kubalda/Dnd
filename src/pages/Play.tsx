@@ -15,6 +15,14 @@ import { PaintedFigure } from '../components/PaintedFigure';
 import { features } from './Sheet';
 import { fmtKg, guessWeight } from '../lib/character/weights';
 import { ITEMS, itemBody, itemByName, itemFacts, searchItems } from '../lib/items';
+import { ItemDeck } from '../components/ItemCards';
+
+/** Kartičky předmětů v inventáři – návrh, zatím vypnutý, dokud ho DM neschválí. */
+const ITEM_CARDS = false;
+const VIEW_KEY = 'kodex:inventar-pohled';
+function readView(): 'karty' | 'seznam' {
+  try { return localStorage.getItem(VIEW_KEY) === 'seznam' ? 'seznam' : 'karty'; } catch { return 'karty'; }
+}
 
 const SKILL_GROUPS: Ability[] = ['sil', 'obr', 'int', 'mdr', 'cha'];
 
@@ -272,6 +280,9 @@ function InventoryCard({ c, p, set }: { c: Character; p: PlayState; set: (p: Pla
   const [more, setMore] = useState(false);
   const [pick, setPick] = useState('');
   const [q, setQ] = useState('');
+  const [view, setViewState] = useState(readView);
+  const setView = (v: 'karty' | 'seznam') => { setViewState(v); try { localStorage.setItem(VIEW_KEY, v); } catch { /* jen pohodlí */ } };
+  const updItem = (it: InventoryItem, patch: Partial<InventoryItem>) => set({ ...p, items: p.items.map((i) => (i.id === it.id ? { ...i, ...patch } : i)) });
   const worldItems = useMemo(() => world.filter((e) => e.type === 'predmet').sort((a, b) => a.name.localeCompare(b.name, 'cs')), [world]);
   const shown = q ? worldItems.filter((e) => normalize(e.name).includes(normalize(q))) : worldItems;
   const guess = guessWeight(name);
@@ -287,10 +298,27 @@ function InventoryCard({ c, p, set }: { c: Character; p: PlayState; set: (p: Pla
   };
   return (
     <section className="panel play-card">
-      <h2 className="panel-title">Inventář</h2>
+      <h2 className="panel-title inv-title">
+        Inventář
+        {ITEM_CARDS && <span className="inv-view" role="group" aria-label="Zobrazení inventáře">
+          <button type="button" aria-pressed={view === 'karty'} onClick={() => setView('karty')}>Kartičky</button>
+          <button type="button" aria-pressed={view === 'seznam'} onClick={() => setView('seznam')}>Seznam</button>
+        </span>}
+      </h2>
       <LoadBar c={c} p={p} />
       {p.items.length ? (() => {
         const { gear, rest } = splitInventory(c, p);
+        if (ITEM_CARDS && view === 'karty') return (
+          <ItemDeck
+            c={c} p={p} set={set} gear={gear} rest={rest}
+            qtyControl={(it) => <Stepper value={it.qty} min={0} label={`Počet: ${it.name}`} onChange={(n) => (n <= 0 ? set({ ...p, items: p.items.filter((i) => i.id !== it.id) }) : updItem(it, { qty: n }))} />}
+            noteField={(it) => (
+              <label className="inv-field">Popisek
+                <textarea rows={2} value={it.note ?? ''} placeholder="Např. runy na čepeli, od koho je, kolik nábojů zbývá…" onChange={(e) => updItem(it, { note: e.target.value })} />
+              </label>
+            )}
+          />
+        );
         return (
           <>
             {gear.length > 0 && (

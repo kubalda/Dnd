@@ -2704,3 +2704,76 @@ mark {
 /* nový hráč bez kampaně */
 .new-player { color: var(--gold, #c9a24a); }
 .chip.new-player { border-color: currentColor; }
+
+/* ================= Kartičky předmětů v inventáři ================= */
+.inv-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.inv-view { display: inline-flex; border: 1px solid var(--line, #d8c7a8); border-radius: 999px; overflow: hidden; font-family: inherit; }
+.inv-view button { font: inherit; font-size: 14px; min-height: 34px; padding: 0 12px; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.inv-view button[aria-pressed=true] { background: #9b1b22; color: #fff; }
+.icard-row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px 4px 16px; }
+.icard-row > * { scroll-snap-align: start; flex: none; }
+.icard { --c1:#e6b25a; --c2:#a8661c; --fr:#3a2408; --fr2:#c98b36;
+  width: 176px; aspect-ratio: 5/7; border: 0; padding: 0; font: inherit; color: #fff; cursor: pointer; position: relative; text-align: center;
+  border-radius: 14px; background: var(--fr); box-shadow: 0 10px 20px #0007, inset 0 0 0 3px #000; display: block; transition: transform .15s; }
+button.icard:hover { transform: translateY(-4px); }
+button.icard:focus-visible { outline: 3px solid #e2b64e; outline-offset: 3px; }
+.icard-face { position: absolute; inset: 7px; border-radius: 9px; overflow: hidden; display: flex; flex-direction: column;
+  background: repeating-conic-gradient(from 0deg at 50% 40%, var(--c1) 0 9deg, color-mix(in srgb, var(--c1) 70%, var(--c2)) 9deg 18deg);
+  box-shadow: inset 0 0 0 3px #000, inset 0 0 0 5px var(--fr2), inset 0 0 0 7px #000, inset 0 0 34px #0006; }
+.icard-face::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 38%, #fff5 0, #fff0 45%); pointer-events: none; }
+.icard-plate { position: relative; z-index: 2; margin: 8px 22px 0; background: linear-gradient(#3b3b3b, #1b1b1b); border: 2px solid #000; box-shadow: inset 0 0 0 2px var(--fr2);
+  padding: 2px 6px; font: 800 13px/1.15 Alegreya, Georgia, serif; text-shadow: 0 2px 0 #000; clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.icard-typ { position: relative; z-index: 2; font-size: 10px; font-weight: 800; color: #1a1208; text-shadow: 0 1px 0 #fff8; margin-top: 1px; padding: 0 8px 0 34px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.icard-art { position: relative; z-index: 1; flex: 1; display: grid; place-items: center; padding: 0 10px; min-height: 0; }
+.icard-art svg { width: 100%; max-height: 100%; overflow: visible; }
+.icard-art .o * { stroke: #120d08; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.icard-art .o .no { stroke: none; }
+.icard-bar { position: relative; z-index: 2; margin: 0 9px; height: 28px; background: linear-gradient(#3b3b3b, #1d1d1d); border: 2px solid #000; box-shadow: inset 0 0 0 2px var(--fr2); border-radius: 5px;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 5px; text-shadow: 0 1px 0 #000; }
+.icard-bar > span:not(.icard-hex) { display: flex; align-items: center; gap: 2px; white-space: nowrap; font-size: 10.5px; font-weight: 800; max-width: 38%; overflow: hidden; }
+.icard-bar > span:not(.icard-hex) > span { display: inline-flex; }
+.icard-bar svg { width: 14px; height: 14px; flex: none; }
+.icard-hex { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -58%); width: 50px; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #000; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.icard-hex::before { content: ""; position: absolute; inset: 3px; background: linear-gradient(#c22a33, #7e1018); clip-path: inherit; }
+.icard-hex::after { content: ""; position: absolute; inset: 7px; background: #fff; clip-path: inherit; }
+.icard-hex b { position: relative; z-index: 1; font: 900 18px/1 Alegreya, Georgia, serif; color: #1a0a0a; }
+.icard-hex small { position: relative; z-index: 1; font: 800 7px/1.1 system-ui, sans-serif; color: #7e1018; text-shadow: none; }
+.icard-hex.long b { font-size: 12px; }
+.icard-hex.h-def::before { background: linear-gradient(#3e7fd6, #1b4a8f); } .icard-hex.h-def small { color: #1b4a8f; }
+.icard-hex.h-heal::before { background: linear-gradient(#e04a8a, #8a1650); } .icard-hex.h-heal small { color: #8a1650; }
+.icard-hex.h-plain::before { background: linear-gradient(#8a6a3a, #4a3418); } .icard-hex.h-plain small { color: #4a3418; }
+.icard-txt { position: relative; z-index: 2; margin: 7px 9px 9px; height: 54px; background: #f4ecdc; color: #2a1d12; border: 2px solid #000; border-radius: 4px;
+  padding: 3px 6px; font: 600 10.5px/1.25 Alegreya, Georgia, serif; display: grid; place-items: center; box-shadow: inset 0 0 10px #c8b48e; overflow: hidden; }
+.icard-ribbon { position: absolute; z-index: 3; left: 11px; top: 34px; width: 26px; padding: 3px 0 10px; background: linear-gradient(90deg, #4b2a78, #6a3fa3 50%, #4b2a78); border: 2px solid #000;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); font: 900 12px/1 Alegreya, Georgia, serif; text-shadow: 0 2px 0 #000; }
+.icard-ribbon small { display: block; font: 800 7px system-ui, sans-serif; margin-top: 1px; }
+.icard-corner { position: absolute; z-index: 3; top: 2px; right: 2px; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe7a0, #c99325); border: 2px solid #000; display: grid; place-items: center; }
+.icard-gem { width: 11px; height: 11px; transform: rotate(45deg); border: 2px solid #000; border-radius: 2px; background: var(--rar); }
+.icard-qty { position: absolute; z-index: 4; right: -6px; bottom: 70px; background: #000; border: 2px solid #e2b64e; color: #e2b64e; border-radius: 999px; padding: 0 7px; font-weight: 900; font-size: 13px; }
+.icard-on { position: absolute; z-index: 4; left: 50%; top: -9px; transform: translateX(-50%); background: #e2b64e; color: #2a1a05; border: 2px solid #000; font-weight: 800; font-size: 10px; border-radius: 999px; padding: 0 8px; white-space: nowrap; }
+.icard.t-zbran { --c1:#84d24c; --c2:#3c8a1d; --fr:#1d3a10; --fr2:#6fa63d; }
+.icard.t-obrana { --c1:#5fb1ea; --c2:#1f62b0; --fr:#0f2744; --fr2:#4d8fd0; }
+.icard.t-spotr { --c1:#e573b0; --c2:#9b2763; --fr:#3d0f27; --fr2:#c9558f; }
+.icard.t-magie { --c1:#b48af0; --c2:#5b2ea6; --fr:#211046; --fr2:#8d63d6; }
+.icard.r-bezny { --rar:#d9d4c8; } .icard.r-neobvykly { --rar:#46c46a; } .icard.r-vzacny { --rar:#3f8cf0; } .icard.r-velmi { --rar:#a35cf0; } .icard.r-leg { --rar:#ff9a2e; }
+.icard.r-vzacny, .icard.r-velmi, .icard.r-leg { box-shadow: 0 10px 20px #0007, inset 0 0 0 3px #000, 0 0 16px var(--rar); }
+.icard-big { width: 250px; cursor: default; }
+.icard-big .icard-plate { font-size: 17px; } .icard-big .icard-typ { font-size: 12px; } .icard-big .icard-bar { height: 34px; }
+.icard-big .icard-bar > span:not(.icard-hex) { font-size: 13px; } .icard-big .icard-hex { width: 62px; height: 70px; } .icard-big .icard-hex b { font-size: 22px; }
+.icard-big .icard-hex.long b { font-size: 15px; } .icard-big .icard-hex small { font-size: 8px; }
+.icard-big .icard-txt { height: 70px; font-size: 13px; } .icard-big .icard-ribbon { width: 32px; font-size: 16px; top: 40px; }
+.icard-dialog { border: 0; padding: 0; background: transparent; max-width: min(860px, 94vw); width: 100%; }
+.icard-dialog::backdrop { background: #000c; }
+.icard-det { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; background: var(--paper, #f8f1e3); color: var(--ink, #2a1d12); border-radius: 16px; padding: 20px; box-shadow: 0 20px 60px #000; max-height: 90vh; overflow: auto; }
+.icard-det h3 { font-size: 28px; margin: 0; line-height: 1.05; }
+.icard-x { float: right; width: 44px; height: 44px; margin: -6px -6px 0 0; border: 0; background: transparent; font-size: 26px; cursor: pointer; color: inherit; }
+.icard-calc { margin: 12px 0; padding: 10px 12px; border: 1px solid #d8c7a8; border-radius: 10px; display: grid; gap: 4px; }
+.icard-calc div { display: grid; grid-template-columns: 7em 1fr; gap: 10px; }
+.icard-calc dt { color: #6f5b45; } .icard-calc dd { margin: 0; font-weight: 700; }
+.icard-rule { font-size: 15px; max-height: 220px; overflow: auto; margin-bottom: 8px; }
+.icard-acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+.icard-qtyctl { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 640px) { .icard-det { grid-template-columns: 1fr; } .icard-det .icard-big { margin: 0 auto; width: 220px; } }
+@media (prefers-reduced-motion: reduce) { .icard { transition: none; } }

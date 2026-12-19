@@ -139,7 +139,7 @@ const owned = (p: PlayState) => p.items.filter((it) => it.qty > 0).flatMap((it) 
   const r = it.ruleId ? RULE_BY_ID.get(it.ruleId)?.t : undefined;
   return r ? [nm(it.name), nm(r)] : [nm(it.name)];
 });
-const isArmorName = (name: string, armorName: string) => {
+export const isArmorName = (name: string, armorName: string) => {
   const a = nm(armorName);
   return name === a || name === `${a} zbroj` || name.startsWith(`${a} zbroj `) || name.startsWith(`${a} zbroj(`);
 };
