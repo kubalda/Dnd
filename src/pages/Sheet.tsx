@@ -1,4 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { LevelUpLink } from '../components/Xp';
+import { fmtXp } from '../lib/character/xp';
 import { classArmor, scaledFeatureText, srdSubclassFeatureHidden, activeFightingStyle, asiSpent, derive, equipmentList, expertiseCount, fixedLanguages, fmtSpeed, type Character } from '../lib/character/calc';
 import {
   ABILITIES, ABILITY_INFO, BACKGROUND_BY_ID, CLASS_BY_ID, DRAGON_ANCESTRIES, FIGHTING_STYLES, RACE_BY_ID, SKILL_BY_ID, WEAPON_BY_ID,
@@ -79,10 +81,11 @@ export function features(c: Character): { name: string; text: string }[] {
 }
 
 export function SheetPage({ id }: { id: string }) {
-  const { characters, players, ready } = useStore();
+  const { characters, players, ready, xpOf } = useStore();
   // DM si může otevřít i deník postavy hráče (jen ke čtení a tisku)
   const own = characters.some((x) => x.id === id);
   const c = characters.find((x) => x.id === id) ?? players.flatMap((p) => p.characters).find((x) => x.id === id);
+  const ownerUid = own ? undefined : players.find((p) => p.characters.some((x) => x.id === id))?.uid;
   const wrap = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -137,7 +140,7 @@ export function SheetPage({ id }: { id: string }) {
           <>
             <a className="btn" href={href.play(c.id)}>← Herní deník</a>
             <a className="btn" href={href.editCharacter(c.id)}>Upravit</a>
-            {c.level < 20 && <a className="btn btn-red" href={href.levelUp(c.id)}>Postup na {c.level + 1}. úroveň</a>}
+            <LevelUpLink c={c} className="btn btn-red">Postup na {c.level + 1}. úroveň</LevelUpLink>
           </>
         ) : (
           <a className="btn" href={href.characters()}>← Postavy hráčů</a>
@@ -159,7 +162,7 @@ export function SheetPage({ id }: { id: string }) {
               <Field label="Hráč" value={c.player} />
               <Field label="Rasa" value={race.name} />
               <Field label="Přesvědčení" value={c.alignment} />
-              <Field label="Zkušenosti (ZK)" value={c.xp} />
+              <Field label="Zkušenosti (ZK)" value={xpOf(c, ownerUid) ? fmtXp(xpOf(c, ownerUid)) : ''} />
             </div>
           </header>
 

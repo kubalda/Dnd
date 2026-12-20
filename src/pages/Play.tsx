@@ -16,6 +16,7 @@ import { features } from './Sheet';
 import { fmtKg, guessWeight } from '../lib/character/weights';
 import { ITEMS, itemBody, itemByName, itemFacts, searchItems } from '../lib/items';
 import { SpellDeck } from '../components/SpellCards';
+import { LevelUpLink, XpBar } from '../components/Xp';
 import { ItemDeck } from '../components/ItemCards';
 
 /** Kartičky předmětů v inventáři – návrh, zatím vypnutý, dokud ho DM neschválí. */
@@ -471,7 +472,7 @@ export function PlayPage({ id }: { id: string }) {
         </div>
         <nav className="play-actions">
           <a href={href.editCharacter(c.id)}>Upravit</a>
-          {c.level < 20 && <a className="hot" href={href.levelUp(c.id)}>▲ {c.level + 1}. úroveň</a>}
+          <LevelUpLink c={c} className="hot">▲ {c.level + 1}. úroveň</LevelUpLink>
           <a href={href.sheet(c.id)}>Tisk / PDF</a>
         </nav>
       </header>
@@ -484,6 +485,8 @@ export function PlayPage({ id }: { id: string }) {
         <div><b>{d.passivePerception}</b><span>Pas. vnímání</span></div>
         <button type="button" className={p.inspiration ? 'on' : ''} aria-pressed={p.inspiration} onClick={() => set({ ...p, inspiration: !p.inspiration })}><b>{p.inspiration ? '★' : '☆'}</b><span>Inspirace</span></button>
       </div>
+
+      <XpBar c={c} />
 
       <div className="play-grid">
         <div className="play-col">

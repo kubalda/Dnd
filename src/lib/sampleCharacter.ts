@@ -12,6 +12,7 @@ export function SAMPLE_CHARACTER(): Character {
     player: '',
     alignment: 'neutrálně dobrá',
     level: 3,
+    xp: '1200',
     race: 'elf',
     background: 'mudrc',
     classId: 'kouzelnik',

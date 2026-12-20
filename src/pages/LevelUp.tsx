@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { canLevelUp, fmtXp, XP_TABLE } from '../lib/character/xp';
 import { Hero } from '../components/Hero';
 import { RuleLink, RuleMarkdown } from '../components/Links';
 import {
@@ -21,7 +22,7 @@ function swapLimit(c: Character): number {
 }
 
 export function LevelUpPage({ id }: { id: string }) {
-  const { characters, saveCharacter, ready } = useStore();
+  const { characters, saveCharacter, ready, xpOf } = useStore();
   const orig = characters.find((x) => x.id === id);
   const [draft, setDraft] = useState<Character | undefined>();
   const [hpMode, setHpMode] = useState<'avg' | 'roll'>('avg');
@@ -43,6 +44,18 @@ export function LevelUpPage({ id }: { id: string }) {
     return (
       <main className="content">
         <div className="panel">{orig.name || 'Postava'} už má 20. úroveň – víc pravidla nedovolují. <a href={href.play(orig.id)}>Zpět na deník</a></div>
+      </main>
+    );
+  }
+  const xpHave = xpOf(orig);
+  if (!canLevelUp(orig.level, xpHave)) {
+    return (
+      <main className="content">
+        <div className="panel">
+          <h2 className="panel-title">Na postup zatím nemáš zkušenosti</h2>
+          <p>Na {orig.level + 1}. úroveň je podle pravidel potřeba <strong>{fmtXp(XP_TABLE[orig.level])} ZK</strong>, {orig.name || 'postava'} má {fmtXp(xpHave)} ZK. Zkušenosti přiděluje DM.</p>
+          <a className="btn" href={href.play(orig.id)}>Zpět na deník</a>
+        </div>
       </main>
     );
   }

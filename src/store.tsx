@@ -6,6 +6,7 @@ import { SAMPLE_WORLD } from './lib/sampleWorld';
 import { SAMPLE_CHARACTER, SAMPLE_CHARACTER_ID } from './lib/sampleCharacter';
 import { makeWriter, type Remote, type RemotePlayer, type Unlock } from './lib/remote';
 import { newCampaign, type Campaign, type Player } from './lib/campaign';
+import { parseXp, type XpAward, type XpRecord } from './lib/character/xp';
 
 export type StoreMode = 'local' | 'cloud';
 
@@ -42,6 +43,13 @@ interface Store {
   unlocks: Unlock[];
   unlockCreatures: (list: Unlock[]) => void;
   relockCreature: (u: Unlock) => void;
+  /* --- zkušenosti: přiděluje DM (v místní verzi kdokoli), hráč jen vidí --- */
+  /** zkušenosti postavy; owner = vlastník (DM u postav hráčů), jinak přihlášený */
+  xpOf: (c: Character, owner?: string) => number;
+  xpLog: (c: Character, owner?: string) => XpAward[];
+  /** smí tady někdo zkušenosti přidělovat (DM nebo místní verze) */
+  canAwardXp: boolean;
+  awardXp: (list: { owner: string; character: Character; amount: number; reason?: string }[]) => void;
   /* --- data z doby před přihlášením, uložená jen v prohlížeči --- */
   localData: { characters: Character[]; world: WorldEntry[] } | null;
   importLocal: () => void;
@@ -90,6 +98,7 @@ export function StoreProvider({ children, remote }: { children: ReactNode; remot
   const [rawPlayers, setRawPlayers] = useState<RemotePlayer[]>([]);
   const [allChars, setAllChars] = useState<{ owner: string; character: Character }[]>([]);
   const [unlocks, setUnlocks] = useState<Unlock[]>([]);
+  const [xp, setXp] = useState<XpRecord[]>([]);
   const [profile, setProfile] = useState<{ nick: string } | null>(remote ? { nick: remote.nick } : null);
   const loaded = useRef(false);
 
@@ -113,7 +122,7 @@ export function StoreProvider({ children, remote }: { children: ReactNode; remot
   useEffect(() => {
     if (!remote) return;
     let live = true;
-    const jobs: Promise<unknown>[] = [remote.listCharacters().then((c) => live && setCharacters(c))];
+    const jobs: Promise<unknown>[] = [remote.listCharacters().then((c) => live && setCharacters(c)), remote.listXp().then((x) => live && setXp(x)).catch(() => undefined)];
     if (isDm) {
       jobs.push(remote.listCampaigns().then((k) => live && setCampaigns(k)));
       jobs.push(remote.listUnlocks().then((u) => live && setUnlocks(u)));
@@ -140,13 +149,20 @@ export function StoreProvider({ children, remote }: { children: ReactNode; remot
   // DM: hráči a jejich postavy (obnovuje se každou půlminutu)
   const refreshPlayers = useCallback(() => {
     if (!remote || !isDm) return;
-    void Promise.all([remote.listPlayers(), remote.listAllCharacters(), remote.listUnlocks()])
-      .then(([p, c, u]) => {
+    void Promise.all([remote.listPlayers(), remote.listAllCharacters(), remote.listUnlocks(), remote.listXp()])
+      .then(([p, c, u, x]) => {
         setRawPlayers(p);
         setAllChars(c);
         setUnlocks(u);
+        setXp((prev) => mergeXp(prev, x));
       })
       .catch(() => undefined);
+  }, [remote, isDm]);
+  // hráč: zkušenosti od DM se načítají znovu každou půlminutu
+  useEffect(() => {
+    if (!remote || isDm) return;
+    const t = setInterval(() => void remote.listXp().then(setXp).catch(() => undefined), 30000);
+    return () => clearInterval(t);
   }, [remote, isDm]);
   useEffect(() => {
     if (!isDm) return;
@@ -305,6 +321,32 @@ export function StoreProvider({ children, remote }: { children: ReactNode; remot
     [remote, writer],
   );
 
+  const myUid = remote?.uid ?? '';
+  const xpRec = useCallback((c: Character, owner?: string) => xp.find((r) => r.characterId === c.id && r.owner === (owner ?? myUid)), [xp, myUid]);
+  const xpOf = useCallback((c: Character, owner?: string) => (cloud ? xpRec(c, owner)?.total ?? 0 : parseXp(c.xp)), [cloud, xpRec]);
+  const xpLog = useCallback((c: Character, owner?: string) => (cloud ? xpRec(c, owner)?.log ?? [] : c.xpLog ?? []), [cloud, xpRec]);
+  const canAwardXp = !cloud || isDm;
+  const awardXp = useCallback(
+    (list: { owner: string; character: Character; amount: number; reason?: string }[]) => {
+      const at = Date.now();
+      for (const { owner, character: c, amount, reason } of list) {
+        if (!amount) continue;
+        const award: XpAward = { at, amount, ...(reason?.trim() ? { reason: reason.trim().slice(0, 120) } : {}) };
+        if (!remote) {
+          const total = Math.max(0, parseXp(c.xp) + amount);
+          saveCharacter({ ...c, xp: String(total), xpLog: [award, ...(c.xpLog ?? [])].slice(0, 50) });
+          continue;
+        }
+        if (!isDm) continue;
+        const prev = xp.find((r) => r.owner === owner && r.characterId === c.id);
+        const rec: XpRecord = { owner, characterId: c.id, total: Math.max(0, (prev?.total ?? 0) + amount), log: [award, ...(prev?.log ?? [])].slice(0, 50) };
+        setXp((all) => [...all.filter((r) => !(r.owner === owner && r.characterId === c.id)), rec]);
+        writer.write(`x/${owner}|${c.id}`, () => remote.putXp(rec));
+      }
+    },
+    [remote, isDm, xp, writer, saveCharacter],
+  );
+
   /* data z prohlížeče z doby před přihlášením (stejné zařízení) */
   const [localData, setLocalData] = useState<Store['localData']>(null);
   const uid = remote?.uid ?? '';
@@ -333,12 +375,24 @@ export function StoreProvider({ children, remote }: { children: ReactNode; remot
       ready, mode, me: remote ? { uid: remote.uid, isOwner: remote.isDm, email: remote.email } : null, profile: cloud ? profile : null, register, signOut, writeError,
       world, worldIndex, characters, saveEntry, deleteEntry, loadSampleWorld, loadSampleCharacter, saveCharacter, deleteCharacter, replaceAll,
       players, refreshPlayers, setApproved, campaigns: sortedCampaigns, campaign, selectCampaign, saveCampaign, deleteCampaign, unlocks, unlockCreatures, relockCreature,
+      xpOf, xpLog, canAwardXp, awardXp,
       localData, importLocal, dismissLocal,
     }),
     [ready, mode, remote, cloud, profile, register, signOut, writeError, world, worldIndex, characters, saveEntry, deleteEntry, loadSampleWorld, loadSampleCharacter, saveCharacter, deleteCharacter, replaceAll,
-      players, refreshPlayers, setApproved, sortedCampaigns, campaign, selectCampaign, saveCampaign, deleteCampaign, unlocks, unlockCreatures, relockCreature, localData, importLocal, dismissLocal],
+      players, refreshPlayers, setApproved, sortedCampaigns, campaign, selectCampaign, saveCampaign, deleteCampaign, unlocks, unlockCreatures, relockCreature, xpOf, xpLog, canAwardXp, awardXp, localData, importLocal, dismissLocal],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+/** Spojí zkušenosti ze serveru s místními: dokud se zápis neuloží, nechá vyšší (novější) součet. */
+function mergeXp(local: XpRecord[], server: XpRecord[]): XpRecord[] {
+  const out = new Map(server.map((r) => [`${r.owner}|${r.characterId}`, r]));
+  for (const r of local) {
+    const k = `${r.owner}|${r.characterId}`;
+    const s = out.get(k);
+    if (!s || (r.log[0]?.at ?? 0) > (s.log[0]?.at ?? 0)) out.set(k, r);
+  }
+  return [...out.values()];
 }
 
 export function useStore(): Store {

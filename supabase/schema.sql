@@ -134,3 +134,19 @@ grant execute on function public.is_dm(), public.is_approved(), public.set_appro
 alter table public.profiles alter column approved set default true;
 drop policy if exists "profil: založit vlastní" on public.profiles;
 create policy "profil: založit vlastní" on public.profiles for insert to authenticated with check (id = auth.uid() and approved = true);
+
+-- zkušenosti postav: přiděluje jen DM, hráč je čte
+create table if not exists public.xp (
+  owner uuid not null references auth.users on delete cascade,
+  character_id text not null,
+  total integer not null default 0 check (total >= 0),
+  log jsonb not null default '[]'::jsonb,
+  updated_at timestamptz not null default now(),
+  primary key (owner, character_id)
+);
+alter table public.xp enable row level security;
+drop policy if exists "zkušenosti: hráč čte svoje" on public.xp;
+create policy "zkušenosti: hráč čte svoje" on public.xp for select to authenticated using (owner = auth.uid() or public.is_dm());
+drop policy if exists "zkušenosti: DM" on public.xp;
+create policy "zkušenosti: DM" on public.xp for all to authenticated using (public.is_dm()) with check (public.is_dm());
+grant select, insert, update, delete on public.xp to authenticated;

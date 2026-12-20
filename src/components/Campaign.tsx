@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { XpAwardForm } from './Xp';
+import { canLevelUp, fmtXp, XP_TABLE, xpProgress } from '../lib/character/xp';
 import { useStore } from '../store';
 import { ConfirmButton } from './ConfirmButton';
 import { campaignCharacters, newCampaign, newPlayers, setMemberChars, toggleMember, type Player } from '../lib/campaign';
@@ -169,7 +171,9 @@ export function PlayersPanel() {
 /* ------------------------------------------------------------------ */
 
 function PartyCard({ c, player, owner }: { c: Character; player: string; owner: string }) {
-  const { unlocks, relockCreature } = useStore();
+  const { unlocks, relockCreature, xpOf } = useStore();
+  const xp = xpOf(c, owner);
+  const ready = canLevelUp(c.level, xp);
   const mine = unlocks.filter((u) => u.owner === owner && u.characterId === c.id);
   const p = getPlay(c);
   const worn = wornCharacter(c, p);
@@ -184,6 +188,11 @@ function PartyCard({ c, player, owner }: { c: Character; player: string; owner: 
         <h3>{c.name || 'Bezejmenný hrdina'}</h3>
         <p className="muted small">{RACE_BY_ID[c.race]?.name}, {CLASS_BY_ID[c.classId]?.name} {d.level}. úr. · hráč: {player}</p>
       </header>
+      <div className="party-xp small">
+        <b>{fmtXp(xp)} ZK</b>{c.level < 20 && <span className="muted"> / {fmtXp(XP_TABLE[c.level])} na {c.level + 1}. úr.</span>}
+        {ready && <> <span className="chip chip-ready">může postoupit na {c.level + 1}. úroveň</span></>}
+        {c.level < 20 && <div className="xp-track"><span style={{ width: `${Math.round(xpProgress(c.level, xp) * 100)}%` }} /></div>}
+      </div>
       <div className="party-stats">
         <span className="party-ac"><small>OČ</small><strong>{d.ac}</strong></span>
         <span className={hp === 0 ? 'party-down' : hp < max / 2 ? 'party-hurt' : ''}><small>Životy</small><strong>{hp}/{max}</strong>{p.temp > 0 && <small> +{p.temp}</small>}</span>
@@ -211,6 +220,10 @@ function PartyCard({ c, player, owner }: { c: Character; player: string; owner: 
           {worn.shield !== c.shield && <span className="chip">bez štítu</span>}
         </p>
       )}
+      <details className="party-feats">
+        <summary>Přidělit zkušenosti</summary>
+        <XpAwardForm targets={[{ owner, character: c }]} compact />
+      </details>
       <details className="party-feats">
         <summary>Výrazné schopnosti ({feats.length})</summary>
         <div className="chips">{feats.map((f, i) => <span key={i} className="chip">{f}</span>)}</div>
@@ -245,6 +258,7 @@ export function PartyPanel() {
       ) : (
         <p className="muted">V kampani zatím nikdo nehraje. Přidej hráče v sekci „Hráči v kampani“ níže.</p>
       )}
+      {party.length > 0 && <XpAwardForm key={party.map((x) => x.character.id).join()} targets={party.map(({ player, character }) => ({ owner: player.uid, character }))} />}
       {party.length > 0 && <DefeatForm party={party.map(({ player, character }) => ({ owner: player.uid, character }))} campaignId={campaign.id} />}
       <p className="play-hint">Hodnoty se obnovují každou půlminutu podle deníků hráčů: OČ podle toho, co mají právě na sobě, životy podle herního deníku.</p>
     </section>

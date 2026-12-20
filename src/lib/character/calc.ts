@@ -27,6 +27,8 @@ export interface Character {
   alignment: string;
   level: number;
   xp: string;
+  /** přidělené zkušenosti v místní verzi (na webu je drží server) */
+  xpLog?: import('./xp').XpAward[];
 
   race: RaceId;
   halfElfAbilities: Ability[];

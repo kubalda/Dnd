@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { SUPABASE_KEY, SUPABASE_URL } from './config';
 import type { Remote, RemotePlayer, Unlock } from '../lib/remote';
+import type { XpRecord } from '../lib/character/xp';
 import { plain } from '../lib/remote';
 import type { Character } from '../lib/character/calc';
 import type { WorldEntry } from '../lib/world';
@@ -131,6 +132,13 @@ export function makeRemote(s: SessionInfo): Remote {
     },
     async relock(u) {
       check(await supabase.from('unlocks').delete().eq('owner', u.owner).eq('character_id', u.characterId).eq('creature_id', u.creatureId));
+    },
+    async listXp() {
+      const list = check(await supabase.from('xp').select('owner, character_id, total, log')) as { owner: string; character_id: string; total: number; log: unknown }[];
+      return list.map((r): XpRecord => ({ owner: r.owner, characterId: r.character_id, total: Number(r.total) || 0, log: Array.isArray(r.log) ? r.log : [] }));
+    },
+    async putXp(r) {
+      check(await supabase.from('xp').upsert({ owner: r.owner, character_id: r.characterId, total: r.total, log: plain(r.log), updated_at: new Date().toISOString() }));
     },
   };
 }

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { LevelUpLink } from '../components/Xp';
 import { Hero } from '../components/Hero';
 import { ConfirmButton } from '../components/ConfirmButton';
 import { derive, type Character } from '../lib/character/calc';
@@ -34,7 +35,7 @@ function CharacterCard({ c }: { c: Character }) {
           <a className="btn btn-red" href={href.play(c.id)}>Deník</a>
           <a className="btn" href={href.sheet(c.id)}>Tisk / PDF</a>
           <a className="btn" href={href.editCharacter(c.id)}>Upravit</a>
-          {c.level < 20 && <a className="btn" href={href.levelUp(c.id)}>Postup na {c.level + 1}. úr.</a>}
+          <LevelUpLink c={c} className="btn btn-red">▲ Postup na {c.level + 1}. úr.</LevelUpLink>
           <button
             className="btn"
             onClick={() => {

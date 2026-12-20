@@ -1,6 +1,7 @@
 import type { Character } from './character/calc';
 import type { WorldEntry } from './world';
 import type { Campaign } from './campaign';
+import type { XpRecord } from './character/xp';
 
 /** Hráč, jak ho vidí DM. */
 export interface RemotePlayer {
@@ -53,6 +54,10 @@ export interface Remote {
   listUnlocks(): Promise<Unlock[]>;
   unlock(u: Unlock[]): Promise<void>;
   relock(u: Unlock): Promise<void>;
+  /** zkušenosti: hráč dostane svoje, DM všechny */
+  listXp(): Promise<XpRecord[]>;
+  /** DM: zapíše nový součet a záznam přidělení */
+  putXp(r: XpRecord): Promise<void>;
 }
 
 /**
