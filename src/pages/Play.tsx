@@ -21,7 +21,7 @@ import { ItemDeck } from '../components/ItemCards';
 /** Kartičky předmětů v inventáři – návrh, zatím vypnutý, dokud ho DM neschválí. */
 const ITEM_CARDS = true;
 /** Kouzla jako kartičky – zatím jen ve zkušební verzi. */
-const SPELL_CARDS = false;
+const SPELL_CARDS = true;
 const SPELL_VIEW_KEY = 'kodex:kouzla-pohled';
 const VIEW_KEY = 'kodex:inventar-pohled';
 function readView(): 'karty' | 'seznam' {
