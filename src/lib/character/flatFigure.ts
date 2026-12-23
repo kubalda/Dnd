@@ -32,7 +32,7 @@ const darken = (c: string, f: number) => hex(rgb(c).map((v) => v * (1 - f)));
 const mute = (c: string, sat = 0.72) => {
   const [r, g, b] = rgb(c);
   const m = (r + g + b) / 3;
-  return hex([r, g, b].map((v) => (m + (v - m) * sat) * 0.94));
+  return hex([r, g, b].map((v) => (m + (v - m) * sat) * 0.86));
 };
 
 const OUT = '#1a120b';
@@ -88,28 +88,28 @@ export function buildFlatFigure(c: Character, opts: { armorOn?: boolean; shieldO
   const skin = look.skin;
   const skinDk = darken(skin, 0.32);
   const hair = look.hair ? mute(look.hair, 0.8) : null;
-  const cloth = mute(cls.cloth);
-  const accent = mute(cls.accent);
+  const cloth = mute(cls.cloth, 0.55);
+  const accent = mute(cls.accent, 0.65);
   const trim = mute(cls.trim, 0.8);
-  const cloakCol = cls.cloak ? mute(cls.cloak) : null;
+  const cloakCol = cls.cloak ? mute(cls.cloak, 0.5) : null;
   const magic = MAGIC[klass];
 
   const { sx: sx0, sy: sy0, hs: hs0 } = build(race, { isElf, isDwarf, isHalfling, isGnome, isOrc, isDragon });
-  // kreslené proporce: velká hlava, kratší podsaditější tělo
-  const hs = hs0 * 1.3;
-  const sx = sx0 * 1.06;
-  const sy = sy0 * 0.86;
+  // kreslené, ale dospělé proporce: hlava zhruba šestina postavy
+  const hs = hs0 * 0.92;
+  const sx = sx0 * 0.98;
+  const sy = sy0 * 1.04;
   const neckY = 270 - (270 - 126) * sy;
   const bodyT = `translate(100 270) scale(${sx} ${sy}) translate(-100 -270)`;
   const headT = `translate(100 ${neckY.toFixed(2)}) scale(${hs}) translate(-100 -126)`;
-  const sw = (s: number) => (4 / s).toFixed(2);
+  const sw = (s: number) => (3.4 / s).toFixed(2);
 
   /* ================= TĚLO ================= */
   const body: string[] = [];
 
   // plášť vzadu
   if (cloakCol) {
-    body.push(`<path d="M72 128 Q50 190 52 262 Q100 272 148 262 Q150 190 128 128 Z" fill="${cloakCol}"/>`);
+    body.push(`<path d="M72 128 Q50 190 48 250 L54 268 L60 254 L68 272 L76 256 L86 270 L94 258 L106 270 L114 256 L124 272 L132 256 L140 268 L146 254 L152 262 Q150 190 128 128 Z" fill="${cloakCol}"/>`);
     body.push(`<path d="M128 128 Q150 190 148 262 Q132 266 118 266 Q132 200 120 130 Z" ${SHADE}/>`);
   }
   // toulec přes záda
@@ -187,6 +187,12 @@ export function buildFlatFigure(c: Character, opts: { armorOn?: boolean; shieldO
     body.push(`<path d="M100 150 V178 M90 160 H110" fill="none" stroke="${accent}" stroke-width="4"/>`);
   }
 
+  // roztřepený lem tuniky
+  if (!robe && !heavy && !bareChest) body.push(`<path d="M73 190 L127 190 L129 212 L121 205 L115 218 L107 207 L100 220 L93 207 L85 218 L79 205 L71 212 Z" fill="${darken(cloth, 0.12)}"/>`);
+  // popruh přes hruď s kroužkem
+  if (!heavy && !bareChest && (light || !armor)) body.push(`<path d="M76 128 L128 186 L122 192 L70 134 Z" fill="${LEATHER}"/><circle cx="99" cy="157" r="6" fill="none" stroke-width="5.4"/><circle cx="99" cy="157" r="6" fill="none" stroke="${BRASS}" stroke-width="2.6"/>`);
+  if (light || (!armor && !robe && !bareChest)) body.push([[84, 140], [116, 140], [88, 176], [112, 176]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="${BRASS}" stroke="none"/>`).join(''));
+
   // opasek
   if (robe) {
     body.push(`<path d="M74 172 H126 L126 180 H74 Z" fill="${accent}"/><path d="M92 180 L88 204 M96 180 L98 200" fill="none" stroke="${accent}" stroke-width="3"/>`);
@@ -202,18 +208,28 @@ export function buildFlatFigure(c: Character, opts: { armorOn?: boolean; shieldO
 
   // paže
   const sleeve = heavy ? STEEL : bareChest ? skin : cloth;
+  const armPose: 'down' | 'up' | 'hip' = shield ? 'down' : magic ? 'up' : 'hip';
+  const rh = armPose === 'up' ? [158, 142] : armPose === 'hip' ? [128, 188] : [136, 198];
   if (robe) {
     body.push(`<path d="M70 130 Q56 136 54 152 L48 194 L76 194 L78 150 Z" fill="${sleeve}"/>`);
-    body.push(`<path d="M130 130 Q144 136 146 152 L152 194 L124 194 L122 150 Z" fill="${sleeve}"/>`);
-    body.push(`<path d="M49 188 H75 M125 188 H151" fill="none" stroke="${trim}" stroke-width="3"/>`);
+    if (armPose === 'down') body.push(`<path d="M130 130 Q144 136 146 152 L152 194 L124 194 L122 150 Z" fill="${sleeve}"/>`);
+    body.push(`<path d="M49 188 H75${armPose === 'down' ? ' M125 188 H151' : ''}" fill="none" stroke="${trim}" stroke-width="3"/>`);
   } else {
     body.push(`<path d="M70 130 Q60 134 58 150 L56 192 L72 192 L76 150 Z" fill="${sleeve}"/>`);
-    body.push(`<path d="M130 130 Q140 134 142 150 L144 192 L128 192 L124 150 Z" fill="${sleeve}"/>`);
-    body.push(`<path d="M134 136 Q141 142 142 152 L144 192 L136 192 Z" ${SHADE}/>`);
+    if (armPose === 'down') {
+      body.push(`<path d="M130 130 Q140 134 142 150 L144 192 L128 192 L124 150 Z" fill="${sleeve}"/>`);
+      body.push(`<path d="M134 136 Q141 142 142 152 L144 192 L136 192 Z" ${SHADE}/>`);
+    }
+  }
+  if (armPose !== 'down') {
+    const arm = armPose === 'up' ? 'M130 136 L150 170 L158 146' : 'M130 136 L152 166 L130 186';
+    const fore = armPose === 'up' ? 'M152 166 L157 150' : 'M147 172 L136 182';
+    body.push(`<path d="${arm}" fill="none" stroke-width="${robe ? 22 : 18}"/><path d="${arm}" fill="none" stroke="${sleeve}" stroke-width="${robe ? 15 : 11.5}"/>`);
+    if (!heavy && !robe) body.push(`<path d="${fore}" fill="none" stroke-width="16"/><path d="${fore}" fill="none" stroke="${LEATHER}" stroke-width="10"/>`);
   }
   if (heavy) body.push(`<ellipse cx="70" cy="134" rx="15" ry="10" fill="${STEEL}"/><ellipse cx="130" cy="134" rx="15" ry="10" fill="${STEEL}"/><path d="M58 138 Q70 132 82 138 M118 138 Q130 132 142 138" fill="none" stroke="${STEEL_DK}" stroke-width="2"/>`);
   else if (medium) body.push(`<ellipse cx="70" cy="133" rx="12" ry="7" fill="${c.armor === 'kozesinova' ? FUR : STEEL}"/><ellipse cx="130" cy="133" rx="12" ry="7" fill="${c.armor === 'kozesinova' ? FUR : STEEL}"/>`);
-  if (klass === 'barbar' && !heavy) body.push(`<path d="M57 176 H73 M127 176 H143" fill="none" stroke="${LEATHER_DK}" stroke-width="5"/>`);
+  if (!heavy && !robe) body.push(`<path d="M57 172 L73 172 L72 190 L56 190 Z" fill="${LEATHER}"/><circle cx="61" cy="181" r="1.4" fill="${BRASS}" stroke="none"/><circle cx="68" cy="181" r="1.4" fill="${BRASS}" stroke="none"/>`);
 
   // zbraň v ruce (vlevo z pohledu diváka) a ruce
   const hand = heavy ? STEEL : skin;
@@ -224,15 +240,18 @@ export function buildFlatFigure(c: Character, opts: { armorOn?: boolean; shieldO
   if (weapon === 'tome') body.push(`<g transform="translate(64 198) rotate(8)"><rect x="-12" y="-8" width="24" height="30" rx="2" fill="${mute('#5a3270')}"/><path d="M-8 -4 V18" fill="none" stroke="${BRASS}" stroke-width="2"/><circle cx="3" cy="7" r="4" fill="${lighten(magic ?? accent, 0.2)}" stroke-width="1.6"/></g>`);
 
   // kouzelný nádech u pravé ruky
-  if (magic && !shield) {
+  body.push(`<circle cx="${rh[0]}" cy="${rh[1]}" r="8.5" fill="${hand}"/>`);
+  if (armPose === 'up' && magic) {
+    const hi = lighten(magic, 0.45);
+    const [x, y] = rh;
+    body.push(`<circle cx="${x}" cy="${y - 20}" r="22" fill="${magic}" opacity=".16" stroke="none"/>`);
     if (klass === 'bard') {
-      body.push(`<g fill="${magic}" stroke-width="2"><path d="M150 186 V170 L160 167 V182"  fill="none"/><ellipse cx="147" cy="187" rx="4" ry="3"/><ellipse cx="157" cy="183" rx="4" ry="3"/><path d="M128 168 V156" fill="none"/><ellipse cx="125" cy="169" rx="3.6" ry="2.8"/></g>`);
+      body.push(`<g fill="${magic}" stroke="${hi}" stroke-width="1.6"><path d="M${x - 6} ${y - 14} V${y - 34} L${x + 8} ${y - 38} V${y - 18}" fill="none" stroke="${magic}" stroke-width="2.6"/><ellipse cx="${x - 9}" cy="${y - 14}" rx="4.4" ry="3.2"/><ellipse cx="${x + 5}" cy="${y - 18}" rx="4.4" ry="3.2"/></g>`);
     } else {
-      body.push(`<circle cx="136" cy="198" r="20" fill="${magic}" opacity=".22" stroke="none"/>`);
-      body.push(spark(152, 180, 6, magic) + spark(124, 176, 4, magic) + spark(150, 214, 3.6, magic));
+      body.push(`<path d="M${x} ${y - 8} Q${x - 12} ${y - 22} ${x - 2} ${y - 38} Q${x} ${y - 26} ${x + 8} ${y - 30} Q${x + 12} ${y - 14} ${x} ${y - 8} Z" fill="${magic}" stroke="${hi}" stroke-width="1.6" opacity=".9"/>`);
     }
+    body.push(`<path d="M${x - 16} ${y - 18} Q${x - 18} ${y - 40} ${x - 2} ${y - 46} M${x + 14} ${y - 12} Q${x + 22} ${y - 24} ${x + 16} ${y - 36}" fill="none" stroke="${magic}" stroke-width="2.4" opacity=".8"/>`);
   }
-  body.push(`<circle cx="136" cy="198" r="8.5" fill="${hand}"/>`);
 
   // štít na pravé paži
   if (shield) {
@@ -283,13 +302,12 @@ export function buildFlatFigure(c: Character, opts: { armorOn?: boolean; shieldO
     head.push(`<ellipse cx="100" cy="88" rx="${isDwarf || isOrc ? 28 : 26}" ry="27" fill="${skin}"/>`);
   }
   head.push(`<path d="M112 62 Q130 86 114 114 Q126 106 126 88 Q126 70 112 62 Z" ${SHADE}/>`);
-  if (!isDragon && !isOrc && !isTief && race !== 'elf-drow') head.push(`<ellipse cx="85" cy="100" rx="4.5" ry="2.6" fill="#d0705a" opacity=".22" stroke="none"/><ellipse cx="115" cy="100" rx="4.5" ry="2.6" fill="#d0705a" opacity=".22" stroke="none"/>`);
 
   // oči
   const slit = isDragon || isTief;
   for (const ex of [90, 110]) {
     if (slit) head.push(`<ellipse cx="${ex}" cy="88" rx="4.6" ry="4" fill="${look.eyes}" stroke-width="1.6"/><path d="M${ex} 85 V91" fill="none" stroke-width="1.6"/>`);
-    else head.push(`<ellipse cx="${ex}" cy="88" rx="4.6" ry="5.2" fill="#f4efe6" stroke-width="1.6"/><circle cx="${ex}" cy="89" r="3.2" fill="${look.eyes}" stroke="none"/><circle cx="${ex}" cy="89" r="1.5" fill="${OUT}" stroke="none"/><circle cx="${ex - 1.2}" cy="87.6" r=".9" fill="#fff" stroke="none"/>`);
+    else head.push(`<path d="M${ex - 5.5} 89 Q${ex} 85 ${ex + 5.5} 89 Q${ex} 92 ${ex - 5.5} 89 Z" fill="#e9dfcc" stroke="none"/><circle cx="${ex + 0.5}" cy="89" r="2.4" fill="${look.eyes}" stroke="none"/><path d="M${ex - 6} 88.6 Q${ex} 84.6 ${ex + 6} 88.2" fill="none" stroke-width="2.2"/>`);
   }
   // obočí
   const brow = hair ? darken(hair, 0.25) : skinDk;
@@ -298,7 +316,7 @@ export function buildFlatFigure(c: Character, opts: { armorOn?: boolean; shieldO
   if (isDragon) head.push(`<circle cx="95" cy="104" r="1.6" fill="${OUT}" stroke="none"/><circle cx="105" cy="104" r="1.6" fill="${OUT}" stroke="none"/>`);
   else if (isGnome) head.push(`<ellipse cx="100" cy="98" rx="5.5" ry="4.6" fill="${lighten(skin, 0.05)}" stroke-width="2"/>`);
   else if (isOrc) head.push(`<path d="M95 99 Q100 95 105 99" fill="none" stroke="${skinDk}" stroke-width="2"/><circle cx="97" cy="99" r="1.2" fill="${OUT}" stroke="none"/><circle cx="103" cy="99" r="1.2" fill="${OUT}" stroke="none"/>`);
-  else head.push(`<path d="M100 92 Q96 100 100 101 Q102 101 103 100" fill="none" stroke="${skinDk}" stroke-width="2"/>`);
+  else head.push(`<path d="M100 88 Q97 99 99 102 Q103 104 107 101" fill="none" stroke="${skinDk}" stroke-width="2.2"/>`);
 
   // vousy, ústa, kly
   if (look.beard && !isDragon) {
@@ -306,10 +324,10 @@ export function buildFlatFigure(c: Character, opts: { armorOn?: boolean; shieldO
     const long = isDwarf ? 146 : 132;
     head.push(`<path d="M75 92 Q76 ${long - 12} 100 ${long} Q124 ${long - 12} 125 92 Q118 106 100 104 Q82 106 75 92 Z" fill="${bc}"/>`);
     head.push(`<path d="M88 104 Q100 98 112 104 Q100 109 88 104 Z" fill="${darken(bc, 0.12)}"/>`);
-    head.push(`<path d="M96 110 Q100 112 104 110" fill="none" stroke-width="1.8"/>`);
+    head.push(`<path d="M94 109 Q100 112 106 107" fill="none" stroke-width="1.8"/>`);
     if (isDwarf) head.push(`<path d="M92 124 L100 132 L108 124" fill="none" stroke="${darken(bc, 0.3)}" stroke-width="2"/>`);
   } else {
-    head.push(`<path d="M94 107 Q100 111 106 107" fill="none" stroke-width="1.9"/>`);
+    head.push(`<path d="M92 108 Q100 112 108 105" fill="none" stroke-width="2"/>`);
   }
   if (isOrc) head.push(`<path d="M91 108 L93 100 L96 108 Z" fill="${BONE}" stroke-width="1.4"/><path d="M104 108 L107 100 L109 108 Z" fill="${BONE}" stroke-width="1.4"/>`);
   if (look.scar) head.push(`<path d="M113 79 L119 97" fill="none" stroke="${mute('#8a3a32')}" stroke-width="2"/>`);
@@ -375,7 +393,7 @@ export function buildFlatFigure(c: Character, opts: { armorOn?: boolean; shieldO
   /* ================= SLOŽENÍ ================= */
   const fig = `<g transform="${headT}" stroke-width="${sw(hs)}">${back.join('')}</g><g transform="${bodyT}" stroke-width="${sw(Math.sqrt(sx * sy))}">${body.join('')}</g><g transform="${headT}" stroke-width="${sw(hs)}">${head.join('')}</g>`;
   const pose = opts.down ? 'translate(100 250) rotate(-90) scale(.62) translate(-100 -170)' : '';
-  const svg = `<defs><radialGradient id="${id}-bg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#3a2b1e"/><stop offset=".55" stop-color="#241B13"/><stop offset="1" stop-color="#150f0a"/></radialGradient></defs>
+  const svg = `<defs><radialGradient id="${id}-bg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#2e2318"/><stop offset=".6" stop-color="#241B13"/><stop offset="1" stop-color="#110c08"/></radialGradient></defs>
 <rect width="${FLAT_W}" height="${FLAT_H}" fill="url(#${id}-bg)"/>
 <ellipse cx="100" cy="272" rx="${(opts.down ? 74 : 50 * sx).toFixed(1)}" ry="8" fill="#000" opacity=".6"/>
 <g class="flat-fig" transform="${pose}" stroke="${OUT}" stroke-linejoin="round" stroke-linecap="round">${fig}</g>`;
@@ -414,9 +432,9 @@ function weaponSvg(k: WeaponKind, accent: string, magic?: string): [string, numb
     case 'club': return [`<path d="M-3 14 L3 14 L8 -46 Q0 -54 -8 -46 Z" fill="${WOOD}"/><path d="M-2 -30 l4 -2 M-3 -40 l4 -2" fill="none" stroke-width="1.6"/>`, -8];
     case 'staff': {
       const orb = magic ?? lighten(accent, 0.2);
-      return [pole(-176) + `<path d="M0 -176 Q-12 -186 -6 -196 Q6 -200 8 -188" fill="none" stroke-width="8"/><path d="M0 -176 Q-12 -186 -6 -196 Q6 -200 8 -188" fill="none" stroke="${WOOD}" stroke-width="4"/><circle cx="0" cy="-188" r="14" fill="${orb}" opacity=".25" stroke="none"/><circle cx="0" cy="-188" r="5.5" fill="${orb}" stroke-width="2"/>`, -7];
+      return [pole(-150) + `<path d="M0 -150 Q-12 -160 -6 -170 Q6 -174 8 -162" fill="none" stroke-width="8"/><path d="M0 -150 Q-12 -160 -6 -170 Q6 -174 8 -162" fill="none" stroke="${WOOD}" stroke-width="4"/><circle cx="0" cy="-162" r="14" fill="${orb}" opacity=".25" stroke="none"/><circle cx="0" cy="-162" r="5.5" fill="${orb}" stroke-width="2"/>`, -7];
     }
-    case 'spear': return [pole(-170) + `<path d="M0 -200 L8 -178 L0 -168 L-8 -178 Z" fill="${STEEL}"/><rect x="-5" y="-170" width="10" height="8" rx="2" fill="${mute('#7a2a22')}" stroke-width="2"/>`, -7];
+    case 'spear': return [pole(-150) + `<path d="M0 -180 L8 -158 L0 -148 L-8 -158 Z" fill="${STEEL}"/><rect x="-5" y="-150" width="10" height="8" rx="2" fill="${mute('#7a2a22')}" stroke-width="2"/>`, -7];
     case 'sickle': return [pole(-10, 14, 5) + `<path d="M0 -8 Q-2 -36 -22 -34 Q-10 -28 -6 -8 Z" fill="${STEEL}"/>`, -6];
     case 'bow': case 'longbow': {
       const h = k === 'longbow' ? 86 : 66;

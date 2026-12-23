@@ -46,6 +46,33 @@ export interface PlayState {
   armorId?: string;
   /** skrytá ukázka postavičky v herním deníku */
   hideFigure?: boolean;
+  /** z čeho se postavička naposledy vygenerovala (mění se jen tlačítkem Dogenerovat) */
+  figure?: FigureSnap;
+}
+
+/** Údaje, ze kterých se kreslí postavička. */
+export interface FigureSnap {
+  race: string;
+  classId: string;
+  armor: string;
+  shield: boolean;
+  weapons: string[];
+  appearance: string;
+  dragonAncestry: string;
+}
+
+/** Aktuální podoba postavy podle deníku a nošené výbavy. */
+export function figureSnap(c: Character, p: PlayState): FigureSnap {
+  const w = wornCharacter(c, p);
+  return { race: String(w.race), classId: String(w.classId), armor: w.armor, shield: w.shield, weapons: [...w.weapons], appearance: w.appearance ?? '', dragonAncestry: w.dragonAncestry };
+}
+
+export const sameFigure = (a: FigureSnap, b: FigureSnap) => JSON.stringify(a) === JSON.stringify(b);
+
+/** Postava pro kreslení: uložená podoba, nebo aktuální, když ještě žádná není. */
+export function figureCharacter(c: Character, p: PlayState): Character {
+  const f = p.figure ?? figureSnap(c, p);
+  return { ...c, ...f } as Character;
 }
 
 export function newItemId(): string {

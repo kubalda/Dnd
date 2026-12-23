@@ -2830,3 +2830,5 @@ button.icard:focus-visible { outline: 3px solid #e2b64e; outline-offset: 3px; }
 .flat-figure { margin: 0; }
 .flat-figure svg { display: block; width: 100%; height: auto; max-height: 440px; aspect-ratio: 2 / 3; border-radius: 10px; border: 2px solid #2a2018; background: #241B13; }
 .flat-figure.is-down .flat-fig { filter: grayscale(.85) brightness(.7); }
+.figure-regen { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.figure-regen small { color: var(--ink-3); font-size: .78rem; }

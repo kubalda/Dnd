@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { derive, finalAbilities, fmtSpeed, type Character } from '../lib/character/calc';
 import { ABILITIES, ABILITY_INFO, ARMOR_BY_ID, ARMOR_TYPE_LABEL, CLASS_BY_ID, RACE_BY_ID, type Ability } from '../lib/character/data';
 import {
-  addItem, applyDamage, applyHealing, COIN_LABEL, COIN_VALUE, COINS, currentHp, getPlay, itemWeight, load, longRest, setTemp, shortRest, spendHitDie, splitInventory, totalCopper, wornCharacter, ownedArmors, ownsShield,
+  addItem, applyDamage, applyHealing, COIN_LABEL, COIN_VALUE, COINS, currentHp, getPlay, itemWeight, load, longRest, setTemp, shortRest, spendHitDie, splitInventory, totalCopper, wornCharacter, ownedArmors, ownsShield, figureSnap, figureCharacter, sameFigure,
   type InventoryItem, type PlayState,
 } from '../lib/character/play';
 import { spellRuleId } from '../lib/character/spells';
@@ -459,7 +459,9 @@ export function PlayPage({ id }: { id: string }) {
   }
   const p = getPlay(c);
   const d = derive(wornCharacter(c, p));
-  const set = (next: PlayState) => saveCharacter({ ...c, play: next });
+  // první změna v deníku zapamatuje, jak postavička vypadá; dál se mění jen tlačítkem Dogenerovat
+  const set = (next: PlayState) => saveCharacter({ ...c, play: next.figure || !FLAT_FIGURE ? next : { ...next, figure: figureSnap(c, p) } });
+  const figureStale = !!p.figure && !sameFigure(p.figure, figureSnap(c, p));
   const cls = CLASS_BY_ID[c.classId];
 
   const initials = (c.name || '?').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
@@ -499,7 +501,16 @@ export function PlayPage({ id }: { id: string }) {
                 Ukázka postavy <span>{p.hideFigure ? 'zapnout ▾' : 'vypnout ▴'}</span>
               </button>
             </h2>
-            {!p.hideFigure && (FLAT_FIGURE ? <FlatFigure c={wornCharacter(c, p)} down={p.hp === 0} /> : <PaintedFigure c={wornCharacter(c, p)} down={p.hp === 0} />)}
+            {!p.hideFigure && !FLAT_FIGURE && <PaintedFigure c={wornCharacter(c, p)} down={p.hp === 0} />}
+            {!p.hideFigure && FLAT_FIGURE && (
+              <>
+                <FlatFigure c={figureCharacter(c, p)} down={p.hp === 0} />
+                <div className="figure-regen">
+                  {figureStale ? <small>Výbava nebo vzhled se od posledního kreslení změnily.</small> : <small>Postavička odpovídá výbavě a vzhledu.</small>}
+                  <button type="button" className="btn btn-red" disabled={!figureStale} onClick={() => set({ ...p, figure: figureSnap(c, p) })}>Dogenerovat</button>
+                </div>
+              </>
+            )}
           </section>
           <section className="panel play-card">
             <h2 className="panel-title">Vlastnosti</h2>
