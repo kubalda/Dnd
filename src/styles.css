@@ -2825,3 +2825,8 @@ button.icard:focus-visible { outline: 3px solid #e2b64e; outline-offset: 3px; }
 .party-xp { margin: 6px 0; }
 .party-xp .xp-track { height: 8px; margin-top: 4px; }
 .chip-ready { background: #ffe9a8; border-color: #c99325; }
+
+/* plochá vektorová postavička */
+.flat-figure { margin: 0; }
+.flat-figure svg { display: block; width: 100%; height: auto; max-height: 440px; aspect-ratio: 2 / 3; border-radius: 10px; border: 2px solid #2a2018; background: #241B13; }
+.flat-figure.is-down .flat-fig { filter: grayscale(.85) brightness(.7); }

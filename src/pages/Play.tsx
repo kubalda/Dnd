@@ -12,6 +12,7 @@ import { fmtMod, normalize } from '../lib/text';
 import { RuleMarkdown } from '../components/Links';
 import { useStore } from '../store';
 import { PaintedFigure } from '../components/PaintedFigure';
+import { FlatFigure } from '../components/FlatFigure';
 import { features } from './Sheet';
 import { fmtKg, guessWeight } from '../lib/character/weights';
 import { ITEMS, itemBody, itemByName, itemFacts, searchItems } from '../lib/items';
@@ -23,6 +24,8 @@ import { ItemDeck } from '../components/ItemCards';
 const ITEM_CARDS = true;
 /** Kouzla jako kartičky – zatím jen ve zkušební verzi. */
 const SPELL_CARDS = true;
+/** plochá vektorová postavička místo malované (zatím jen na zkoušku) */
+const FLAT_FIGURE = false;
 const SPELL_VIEW_KEY = 'kodex:kouzla-pohled';
 const VIEW_KEY = 'kodex:inventar-pohled';
 function readView(): 'karty' | 'seznam' {
@@ -496,7 +499,7 @@ export function PlayPage({ id }: { id: string }) {
                 Ukázka postavy <span>{p.hideFigure ? 'zapnout ▾' : 'vypnout ▴'}</span>
               </button>
             </h2>
-            {!p.hideFigure && <PaintedFigure c={wornCharacter(c, p)} down={p.hp === 0} />}
+            {!p.hideFigure && (FLAT_FIGURE ? <FlatFigure c={wornCharacter(c, p)} down={p.hp === 0} /> : <PaintedFigure c={wornCharacter(c, p)} down={p.hp === 0} />)}
           </section>
           <section className="panel play-card">
             <h2 className="panel-title">Vlastnosti</h2>
