@@ -1,5 +1,6 @@
 import type { Character } from './calc';
 import { describeHero, type WeaponKind } from './sprite';
+import { normalize } from '../text';
 
 /**
  * Plochá „vektorová“ postavička: jednoduché tvary, silné tmavé zaoblené obrysy,
@@ -80,7 +81,13 @@ export function buildFlatFigure(c: Character, opts: { armorOn?: boolean; shieldO
   const chain = c.armor === 'krouzkova' || c.armor === 'krouzkova-kosile';
   const helmet = heavy && c.armor !== 'krouzkova';
   const coif = c.armor === 'krouzkova';
-  const hoodUp = cls.head === 'hood' && !heavy;
+  // slova z popisu vzhledu vybírají další díly
+  const txt = normalize(c.appearance || '');
+  const hoodUp = (cls.head === 'hood' || /kapuc|kap[ei]\b|kapi/.test(txt)) && !heavy;
+  const dreads = /dred|copank|copanky/.test(txt);
+  const goggles = /bryl/.test(txt) && cls.head !== 'goggles';
+  const goatee = /bradk|kozi brad/.test(txt);
+  const spirit = /lisk|familiar|duchov\p{L}* (zvir|spole)/u.test(txt) || klass === 'druid';
   const robe = !!cls.robe && !heavy && !medium;
   const bareChest = klass === 'barbar' && !armor;
   const bare = isHalfling && !heavy;
@@ -235,18 +242,21 @@ export function buildFlatFigure(c: Character, opts: { armorOn?: boolean; shieldO
   const hand = heavy ? STEEL : skin;
   const [w, rot] = weaponSvg(weapon, accent, magic);
   if (w) body.push(`<g transform="translate(64 198) rotate(${rot})">${w}</g>`);
-  body.push(`<circle cx="64" cy="198" r="8.5" fill="${hand}"/>`);
+  const leftHold = w || weapon === 'orb' || weapon === 'tome';
+  body.push(handSvg(weapon === 'orb' ? 'palm' : leftHold ? 'grip' : 'rest', 64, 198, hand, false));
   if (weapon === 'orb') body.push(`<g transform="translate(64 198)">${orbSvg(accent)}</g>`);
   if (weapon === 'tome') body.push(`<g transform="translate(64 198) rotate(8)"><rect x="-12" y="-8" width="24" height="30" rx="2" fill="${mute('#5a3270')}"/><path d="M-8 -4 V18" fill="none" stroke="${BRASS}" stroke-width="2"/><circle cx="3" cy="7" r="4" fill="${lighten(magic ?? accent, 0.2)}" stroke-width="1.6"/></g>`);
 
   // kouzelný nádech u pravé ruky
-  body.push(`<circle cx="${rh[0]}" cy="${rh[1]}" r="8.5" fill="${hand}"/>`);
+  body.push(handSvg(armPose === 'up' ? 'palm' : armPose === 'hip' ? 'hip' : 'grip', rh[0], rh[1], hand, true));
   if (armPose === 'up' && magic) {
     const hi = lighten(magic, 0.45);
     const [x, y] = rh;
     body.push(`<circle cx="${x}" cy="${y - 20}" r="22" fill="${magic}" opacity=".16" stroke="none"/>`);
-    if (klass === 'bard') {
+    if (klass === 'bard' && !spirit) {
       body.push(`<g fill="${magic}" stroke="${hi}" stroke-width="1.6"><path d="M${x - 6} ${y - 14} V${y - 34} L${x + 8} ${y - 38} V${y - 18}" fill="none" stroke="${magic}" stroke-width="2.6"/><ellipse cx="${x - 9}" cy="${y - 14}" rx="4.4" ry="3.2"/><ellipse cx="${x + 5}" cy="${y - 18}" rx="4.4" ry="3.2"/></g>`);
+    } else if (spirit) {
+      body.push(`<g transform="translate(${x - 2} ${y - 12})" fill="${magic}" stroke="${hi}" stroke-width="1.4" opacity=".92"><path d="M-2 0 Q-6 -10 -1 -17 L-3 -27 L2 -21 L6 -27 L7 -18 L13 -16 L8 -12 Q10 -4 7 0 Z"/><path d="M-2 0 Q-16 2 -15 -10 Q-13 -5 -5 -5" fill="none" stroke="${magic}" stroke-width="3.4"/><circle cx="4" cy="-18" r="1" fill="${OUT}" stroke="none"/></g>`);
     } else {
       body.push(`<path d="M${x} ${y - 8} Q${x - 12} ${y - 22} ${x - 2} ${y - 38} Q${x} ${y - 26} ${x + 8} ${y - 30} Q${x + 12} ${y - 14} ${x} ${y - 8} Z" fill="${magic}" stroke="${hi}" stroke-width="1.6" opacity=".9"/>`);
     }
@@ -319,7 +329,10 @@ export function buildFlatFigure(c: Character, opts: { armorOn?: boolean; shieldO
   else head.push(`<path d="M100 88 Q97 99 99 102 Q103 104 107 101" fill="none" stroke="${skinDk}" stroke-width="2.2"/>`);
 
   // vousy, ústa, kly
-  if (look.beard && !isDragon) {
+  if (goatee && !isDragon) {
+    const bc = hair ?? '#e8e8ee';
+    head.push(`<path d="M92 108 Q100 112 108 106" fill="none" stroke-width="2"/><path d="M93 113 Q100 116 107 113 L104 128 L100 122 L97 130 Z" fill="${bc}"/>`);
+  } else if (look.beard && !isDragon) {
     const bc = hair ?? '#e8e8ee';
     const long = isDwarf ? 146 : 132;
     head.push(`<path d="M75 92 Q76 ${long - 12} 100 ${long} Q124 ${long - 12} 125 92 Q118 106 100 104 Q82 106 75 92 Z" fill="${bc}"/>`);
@@ -349,6 +362,11 @@ export function buildFlatFigure(c: Character, opts: { armorOn?: boolean; shieldO
     head.push(`<path fill-rule="evenodd" d="M62 108 Q56 40 100 38 Q144 40 138 108 L132 132 L68 132 Z M76 94 Q76 62 100 60 Q124 62 124 94 Q122 118 100 120 Q78 118 76 94 Z" fill="${hoodCol}"/>`);
     head.push(`<path d="M120 44 Q140 60 136 108 L130 130 L124 130 Q128 70 112 44 Z" ${SHADE}/>`);
   }
+  // dredy s mosaznými korálky (visí i z kápě)
+  if (dreads && hair && !helmet && !coif) {
+    head.push([[70, 146], [76, 156], [124, 156], [130, 146], [81, 138], [119, 138]].map(([x, len]) =>
+      `<path d="M${x} 84 Q${x + (x < 100 ? -3 : 3)} ${(76 + len) / 2} ${x} ${len}" fill="none" stroke-width="9"/><path d="M${x} 84 Q${x + (x < 100 ? -3 : 3)} ${(84 + len) / 2} ${x} ${len}" fill="none" stroke="${hair}" stroke-width="5"/><rect x="${x - 3.5}" y="${len - 16}" width="7" height="5" rx="1" fill="${BRASS}" stroke-width="1.4"/>`).join(''));
+  }
   // kroužková kukla
   if (coif) {
     head.push(`<path fill-rule="evenodd" d="M66 110 Q60 46 100 44 Q140 46 134 110 L130 134 L70 134 Z M78 94 Q78 66 100 64 Q122 66 122 94 Q120 116 100 118 Q80 116 78 94 Z" fill="${STEEL}"/>`);
@@ -361,6 +379,8 @@ export function buildFlatFigure(c: Character, opts: { armorOn?: boolean; shieldO
     if (klass === 'paladin' || klass === 'bojovnik') head.push(`<path d="M100 42 Q110 18 134 20 Q116 28 106 44 Z" fill="${cloakCol ?? accent}"/>`);
   }
 
+  // brýle na čele (i přes kápi)
+  if (goggles && !helmet) head.push(`<path d="M74 64 Q100 56 126 64 L126 70 Q100 62 74 70 Z" fill="${LEATHER_DK}"/><circle cx="89" cy="62" r="8.5" fill="${BRASS}"/><circle cx="89" cy="62" r="5.4" fill="${mute('#5aa0b8')}" stroke-width="1.6"/><circle cx="111" cy="62" r="8.5" fill="${BRASS}"/><circle cx="111" cy="62" r="5.4" fill="${mute('#5aa0b8')}" stroke-width="1.6"/>`);
   // pokrývka hlavy podle povolání
   if (!helmet && !coif && !hoodUp) {
     switch (cls.head) {
@@ -398,6 +418,20 @@ export function buildFlatFigure(c: Character, opts: { armorOn?: boolean; shieldO
 <ellipse cx="100" cy="272" rx="${(opts.down ? 74 : 50 * sx).toFixed(1)}" ry="8" fill="#000" opacity=".6"/>
 <g class="flat-fig" transform="${pose}" stroke="${OUT}" stroke-linejoin="round" stroke-linecap="round">${fig}</g>`;
   return { svg, traits: d.traits };
+}
+
+/**
+ * Ruka s prsty: grip = pěst svírající zbraň, palm = otevřená dlaň nahoru,
+ * hip = ruka opřená v bok, rest = volně svěšená. mirror = pravá ruka postavy.
+ */
+function handSvg(kind: 'grip' | 'palm' | 'hip' | 'rest', x: number, y: number, fill: string, mirror: boolean): string {
+  const shapes: Record<string, string> = {
+    grip: `<path d="M-7 -7 Q-7 -10 -4 -10 L4 -10 Q7 -10 7 -7 L7 6 Q7 9 4 9 L-4 9 Q-7 9 -7 6 Z" fill="${fill}"/><path d="M-6 -4 H3 M-6 0 H3 M-6 4 H3" fill="none" stroke-width="1.5"/><path d="M4 -9 Q11 -6 10 0 Q9 3 5 2" fill="${fill}" stroke-width="2"/>`,
+    palm: `<path d="M-9 8 L-9 -5 Q-9 -8 -6.8 -8 Q-4.6 -8 -4.6 -5 L-4.6 -11 Q-4.6 -14 -2.3 -14 Q0 -14 0 -11 L0 -13 Q0 -16 2.3 -16 Q4.6 -16 4.6 -13 L4.6 -10 Q4.6 -13 6.8 -13 Q9 -13 9 -10 L9 -1 L13 -6 Q15 -8 17 -6 Q18 -4 16 -2 L10 8 Q7 12 0 12 Q-7 12 -9 8 Z" fill="${fill}" stroke-width="2"/><path d="M-4 4 Q0 7 5 4" fill="none" stroke-width="1.2" opacity=".5"/>`,
+    hip: `<path d="M-8 -6 Q-2 -11 7 -8 L9 4 Q8 9 3 9 L-5 9 Q-9 8 -9 3 Z" fill="${fill}" stroke-width="2"/><path d="M-8 0 H6 M-8 4 H6" fill="none" stroke-width="1.4"/><path d="M-7 -6 Q-13 -3 -10 2" fill="${fill}" stroke-width="1.8"/>`,
+    rest: `<path d="M-7 -8 L7 -8 L8 2 L7 10 Q7 12 5 12 Q3 12 3 10 L3 12 Q3 14 1 14 Q-1 14 -1 12 L-1 12 Q-1 14 -3 14 Q-5 14 -5 12 L-5 10 Q-7 11 -8 9 Z" fill="${fill}" stroke-width="2"/><path d="M7 -4 Q12 -1 9 5" fill="${fill}" stroke-width="1.8"/>`,
+  };
+  return `<g transform="translate(${x} ${y}) scale(${mirror ? -1.15 : 1.15} 1.15)">${shapes[kind]}</g>`;
 }
 
 /** čtyřcípá jiskra */
