@@ -69,7 +69,7 @@ const RACE_SKIN: Record<string, string> = {
   clovek: '#e0ac7e', elf: '#f1cba2', 'elf-lesni': '#c98f5f', 'elf-drow': '#5a5068', trpaslik: '#dba27c',
   'trpaslik-horsky': '#d69a72', 'trpaslik-duergar': '#8a8b90', pulcik: '#e8b48a', 'pulcik-statny': '#e2aa80',
   'pulcik-duchomudr': '#ecbd96', gnom: '#efc29c', 'gnom-lesni': '#d9a678', 'gnom-svirfneblin': '#8e8b87',
-  pulelf: '#e6b48c', pulork: '#8fa36b', tiefling: '#b5463f',
+  pulelf: '#e6b48c', pulork: '#8fa36b', tiefling: '#b5463f', aasimar: '#ecc8a4',
 };
 
 interface Look {
@@ -223,6 +223,7 @@ export function describeHero(c: Character, opts: { armorOn?: boolean; shieldOn?:
   if (isDwarf) look.beard = true;
   if (race === 'trpaslik-duergar' || race === 'gnom-svirfneblin') look.bald = true;
   if (isTief) look.eyes = '#f0c030';
+  if (race === 'aasimar') { look.eyes = '#e8d070'; look.hair = '#e0c070'; }
   if (isDragon) { look.hair = null; look.eyes = '#f0c030'; }
 
   if (t) {

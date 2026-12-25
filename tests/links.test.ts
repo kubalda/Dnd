@@ -6,8 +6,8 @@ import { SRD_SPELLS, spellRuleId } from '../src/lib/character/spellTable';
 import { parseBlocks, parseInline, splitTableRow } from '../src/lib/markdown';
 
 describe('pravidla', () => {
-  it('SRD obsahuje 106 hesel a hesla všech kouzel s unikátními id', () => {
-    expect(BASE_RULES.filter((r) => !SPELL_RULES.includes(r) && !MONSTER_RULES.includes(r)).length).toBe(106);
+  it('SRD obsahuje 106 hesel (5.1) + Aasimar (5.2) a hesla všech kouzel s unikátními id', () => {
+    expect(BASE_RULES.filter((r) => !SPELL_RULES.includes(r) && !MONSTER_RULES.includes(r)).length).toBe(107);
     expect(new Set(BASE_RULES.map((r) => r.id)).size).toBe(BASE_RULES.length);
   });
   it('každé kouzlo SRD má heslo', () => {
@@ -68,7 +68,7 @@ describe('návaznost dat průvodce na pravidla', () => {
       else for (const [a, v] of Object.entries(r.bonuses)) expect(head, r.id).toContain(`${ABILITY_INFO[a as keyof typeof ABILITY_INFO].short} +${v}`);
       expect(b, r.id).toContain(`**Rychlost:** ${String(r.speed).replace('.', ',')} m`);
       expect(b, r.id).toContain(`**Velikost:** ${r.size}`);
-      if (r.source) expect(b, r.id).toContain('mimo SRD 5.1');
+      if (r.source) expect(b, r.id).toContain(r.source.startsWith('SRD 5.2') ? 'SRD 5.2' : 'mimo SRD 5.1');
     }
   });
   it('každá základní rasa s poddruhy má všechny poddruhy v pravidlech i v průvodci', async () => {

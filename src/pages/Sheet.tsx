@@ -345,7 +345,7 @@ export function SheetPage({ id }: { id: string }) {
               <Box label="Poznámky" className="sh-grow"><p className="pre">{c.notes}</p><Lines n={c.notes ? 4 : 10} /></Box>
             </div>
           </div>
-          <footer className="sh-foot">Kodex · pravidla dle SRD 5.1 (CC BY 4.0), volný český převod</footer>
+          <footer className="sh-foot">Kodex · pravidla dle SRD 5.1 a 5.2 (CC BY 4.0), volný český převod</footer>
         </section>
       </div>
     </div>

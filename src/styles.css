@@ -2832,3 +2832,7 @@ button.icard:focus-visible { outline: 3px solid #e2b64e; outline-offset: 3px; }
 .flat-figure.is-down .flat-fig { filter: grayscale(.85) brightness(.7); }
 .figure-regen { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
 .figure-regen small { color: var(--ink-3); font-size: .78rem; }
+.race-extra { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; }
+.flex-asi { display: flex; flex-wrap: wrap; gap: 12px; }
+.flex-asi label { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+.flex-asi select { min-width: 10em; }

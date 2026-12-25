@@ -159,6 +159,7 @@ export function racialBonuses(c: Pick<Character, 'race' | 'halfElfAbilities'>): 
   const out = { sil: 0, obr: 0, odl: 0, int: 0, mdr: 0, cha: 0 } as Abilities;
   for (const a of ABILITIES) out[a] = race.bonuses[a] ?? 0;
   if (race.choice) for (const a of c.halfElfAbilities.slice(0, race.choice.abilities)) if (a !== 'cha') out[a] += 1;
+  if (race.flexAsi) c.halfElfAbilities.slice(0, 2).forEach((a, i) => (out[a] += i === 0 ? 2 : 1));
   return out;
 }
 

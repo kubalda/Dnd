@@ -58,7 +58,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
       <footer className="footer no-print">
         <div className="footer-inner">
           <p>
-            Pravidla vycházejí z System Reference Document 5.1 od Wizards of the Coast LLC, licence{' '}
+            Pravidla vycházejí z System Reference Document 5.1 a 5.2 (rasa Aasimar, dndbeyond.com/srd) od Wizards of the Coast LLC, licence{' '}
             <a href="https://creativecommons.org/licenses/by/4.0/deed.cs" target="_blank" rel="noreferrer">CC BY 4.0</a>; český převod je volný a zkrácený.
             {EXTENDED && ' Hesla se štítkem knihy jsou ze soukromého rozšíření mimo SRD a slouží jen pro osobní potřebu.'}
           </p>

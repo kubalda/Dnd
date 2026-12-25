@@ -60,7 +60,8 @@ export type RaceId =
   | 'trpaslik' | 'trpaslik-horsky' | 'trpaslik-duergar'
   | 'pulcik' | 'pulcik-statny' | 'pulcik-duchomudr'
   | 'gnom' | 'gnom-lesni' | 'gnom-svirfneblin'
-  | 'pulelf' | 'pulork' | 'tiefling' | 'drakorozeny';
+  | 'pulelf' | 'pulork' | 'tiefling' | 'drakorozeny'
+  | 'aasimar';
 
 const PH = 'Příručka hráče';
 const MP = 'Průvodce Mečovým pobřežím';
@@ -103,6 +104,10 @@ export interface Race {
   darkvision?: boolean;
   /** půlelf: +1 ke dvěma vlastnostem a 2 dovednosti dle volby */
   choice?: { abilities: number; skills: number };
+  /** rasa z pravidel 2024: +2 k jedné a +1 k jiné vlastnosti dle volby */
+  flexAsi?: boolean;
+  /** rozšíření, které se v tvorbě postavy zapíná zaškrtávátkem */
+  extra?: 'hanke';
 }
 
 export const RACES: Race[] = [
@@ -198,6 +203,17 @@ export const RACES: Race[] = [
     id: 'drakorozeny', name: 'Drakorozený', base: 'Drakorozený', ruleId: 'rasa-drakorozeny', bonuses: { sil: 2, cha: 1 }, speed: 9, size: 'střední',
     skills: [], languages: ['obecná řeč', 'dračí řeč'], weapons: [],
     traits: ['Dračí předek', 'Dechová zbraň', 'Odolnost vůči typu zranění předka'],
+  },
+  {
+    id: 'aasimar', name: 'Aasimar', base: 'Aasimar', ruleId: 'rasa-aasimar', source: 'SRD 5.2 (pravidla 2024)', extra: 'hanke', flexAsi: true,
+    bonuses: {}, speed: 9, size: 'střední (nebo malá)', skills: [], languages: ['obecná řeč', 'dva jazyky dle volby'], weapons: [], darkvision: true, castAbility: 'cha',
+    traits: [
+      'Vidění ve tmě (18 m)',
+      'Nebeská odolnost: odolnost vůči nekrotickému a zářivému zranění',
+      'Léčivé ruce: akce Magie, dotkneš se tvora a hodíš tolik k4, kolik je tvůj zdatnostní bonus; tvor získá zpět tolik životů. Jednou za dlouhý odpočinek',
+      'Nositel světla: znáš trik Světlo (sesílací vlastnost CHA)',
+      'Nebeské zjevení (od 3. úrovně): bonusovou akcí se na 1 minutu proměníš, jednou za dlouhý odpočinek. Jednou za tah přidáš k zásahu útokem nebo kouzlem zranění rovné zdatnostnímu bonusu. Volíš: Nebeská křídla (rychlost létání = tvá rychlost), Vnitřní záře (jasné světlo 3 m; na konci tahu tvorové do 3 m utrpí zářivé zranění rovné zdatnostnímu bonusu) nebo Nekrotický závoj (tvorové do 3 m kromě spojenců uspějí v záchraně CHA proti SO 8 + CHA + zdatnost, jinak jsou do konce tvého dalšího tahu vyděšení; přidané zranění je nekrotické)',
+    ],
   },
 ];
 export const RACE_BY_ID = Object.fromEntries(RACES.map((r) => [r.id, r])) as Record<RaceId, Race>;

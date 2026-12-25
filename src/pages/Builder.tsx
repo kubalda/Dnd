@@ -86,22 +86,34 @@ export function toggleIn<T>(arr: T[], v: T, max: number): T[] {
 export type Upd = (patch: Partial<Character>) => void;
 
 const RACE_BASES = [...new Set(RACES.map((r) => r.base))];
+const HANKE_KEY = 'kodex:rasy-hanke';
 
 function StepRace({ c, upd }: { c: Character; upd: Upd }) {
   const race = RACE_BY_ID[c.race];
   const subraces = RACES.filter((r) => r.base === race.base);
+  const [hanke, setHanke] = useState(() => !!race.extra || (() => { try { return localStorage.getItem(HANKE_KEY) === '1'; } catch { return false; } })());
+  const toggleHanke = (on: boolean) => {
+    setHanke(on);
+    try { localStorage.setItem(HANKE_KEY, on ? '1' : '0'); } catch { /* bez úložiště */ }
+    if (!on && race.extra) upd({ race: 'clovek', halfElfAbilities: [], halfElfSkills: [] });
+  };
+  const bases = RACE_BASES.filter((b) => hanke || !RACES.find((r) => r.base === b)?.extra);
   return (
     <>
       <h2 className="step-title">1 · Rasa</h2>
+      <label className={`check race-extra ${hanke ? 'on' : ''}`}>
+        <input type="checkbox" checked={hanke} onChange={(e) => toggleHanke(e.target.checked)} />
+        Hanke B/S <span className="muted small">další rasy (Aasimar)</span>
+      </label>
       <div className="choices">
-        {RACE_BASES.map((base) => {
+        {bases.map((base) => {
           const subs = RACES.filter((r) => r.base === base);
           const pick = (id: RaceId) => upd({ race: id, halfElfAbilities: [], halfElfSkills: [] });
           return (
             <Choice key={base} selected={race.base === base} onClick={() => race.base !== base && pick(subs[0].id)} title={base}
               sub={subs.length > 1
                 ? <><span className="choice-subrace">{subs.length} poddruhy</span>{subs.map((r) => r.subrace).join(', ')}</>
-                : `${bonusText(subs[0].bonuses)}${subs[0].choice ? ' a +1 ke dvěma' : ''} · ${fmtSpeed(subs[0].speed)}`} />
+                : `${subs[0].flexAsi ? '+2 a +1 dle volby' : bonusText(subs[0].bonuses)}${subs[0].choice ? ' a +1 ke dvěma' : ''} · ${fmtSpeed(subs[0].speed)}`} />
           );
         })}
       </div>
@@ -119,9 +131,10 @@ function StepRace({ c, upd }: { c: Character; upd: Upd }) {
       <div className="step-detail">
         <div>
           <h3>{race.base}{race.subrace && <span className="muted"> · poddruh {race.subrace}</span>}</h3>
+          {!race.subrace && race.source && <p className="muted small">Zdroj: {race.source}.</p>}
           {race.subrace && <p className="muted small">Hodnoty níže jsou rysy rasy i poddruhu dohromady. {race.source ? `Zdroj poddruhu: ${race.source} (mimo SRD 5.1).` : 'Poddruh je ze SRD 5.1.'}</p>}
           <dl className="dl">
-            <dt>Vlastnosti</dt><dd>{bonusText(race.bonuses)}{race.choice ? ' + dvě další dle volby +1' : ''}</dd>
+            <dt>Vlastnosti</dt><dd>{race.flexAsi ? '+2 k jedné a +1 k jiné vlastnosti dle volby' : bonusText(race.bonuses)}{race.choice ? ' + dvě další dle volby +1' : ''}</dd>
             <dt>Velikost</dt><dd>{race.size}</dd>
             <dt>Rychlost</dt><dd>{fmtSpeed(race.speed)}</dd>
             {race.skills.length > 0 && (<><dt>Dovednosti</dt><dd>{race.skills.map((s) => SKILL_BY_ID[s].name).join(', ')}</dd></>)}
@@ -147,6 +160,25 @@ function StepRace({ c, upd }: { c: Character; upd: Upd }) {
                   <label key={s.id} className={`check ${c.halfElfSkills.includes(s.id) ? 'on' : ''}`}>
                     <input type="checkbox" checked={c.halfElfSkills.includes(s.id)} disabled={!c.halfElfSkills.includes(s.id) && c.halfElfSkills.length >= 2} onChange={() => upd({ halfElfSkills: toggleIn(c.halfElfSkills, s.id, 2) })} />
                     {s.name} <span className="muted small">{ABILITY_INFO[s.ability].short}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
+          {race.flexAsi && (
+            <div className="subchoice">
+              <h4>Zvýšení vlastností (pravidla 2024)</h4>
+              <div className="flex-asi">
+                {(['+2', '+1'] as const).map((lab, i) => (
+                  <label key={lab}>{lab}{' '}
+                    <select className="input" value={c.halfElfAbilities[i] ?? ''} onChange={(e) => {
+                      const next = [...c.halfElfAbilities.slice(0, 2)];
+                      next[i] = e.target.value as Ability;
+                      upd({ halfElfAbilities: next.filter(Boolean) as Ability[] });
+                    }}>
+                      <option value="">vyber…</option>
+                      {ABILITIES.filter((a) => a !== c.halfElfAbilities[1 - i]).map((a) => <option key={a} value={a}>{ABILITY_INFO[a].name}</option>)}
+                    </select>
                   </label>
                 ))}
               </div>
@@ -588,6 +620,7 @@ function StepAbilities({ c, upd }: { c: Character; upd: Upd }) {
           )}
           {unassigned.length > 0 && values.length > 0 && <p className="warn small">Ještě přiřaď hodnotu: {unassigned.map((x) => ABILITY_INFO[x].name).join(', ')}.</p>}
           {RACE_BY_ID[c.race].choice && c.halfElfAbilities.length < 2 && <p className="warn small">Půlelf: v kroku Rasa ještě vyber dvě vlastnosti pro +1.</p>}
+          {RACE_BY_ID[c.race].flexAsi && c.halfElfAbilities.length < 2 && <p className="warn small">{RACE_BY_ID[c.race].name}: v kroku Rasa ještě vyber vlastnosti pro +2 a +1.</p>}
         </div>
         <RuleBox id="urceni-vlastnosti" linkOnly />
       </div>
@@ -817,6 +850,7 @@ export function checklist(c: Character): string[] {
   if (!c.name.trim()) out.push('Postava nemá jméno (krok 7).');
   if (race.choice && c.halfElfAbilities.length < 2) out.push('Půlelf: vyber dvě vlastnosti pro +1 (krok 1).');
   if (race.choice && c.halfElfSkills.length < 2) out.push('Půlelf: vyber dvě dovednosti (krok 1).');
+  if (race.flexAsi && c.halfElfAbilities.length < 2) out.push(`${race.name}: vyber vlastnosti pro +2 a +1 (krok 1).`);
   if (c.background === 'vlastni' && c.customBgSkills.length < 2) out.push('Vlastní zázemí: vyber dvě dovednosti (krok 2).');
   const fixed = fixedSkills(c);
   const list = cls.skillList ?? SKILLS.map((s) => s.id);
