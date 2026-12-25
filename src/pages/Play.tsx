@@ -453,6 +453,7 @@ export function PlayPage({ id }: { id: string }) {
   const readOnly = !own;
   const [notes, setNotes] = useState<string | null>(null);
   const [showFeat, setShowFeat] = useState(false);
+  const [showStory, setShowStory] = useState(false);
 
   useEffect(() => {
     document.title = c ? `${c.name || 'Postava'} – Kodex` : 'Postava – Kodex';
@@ -537,6 +538,21 @@ export function PlayPage({ id }: { id: string }) {
                 {features(c).map((f, i) => <li key={i}><strong>{f.name}</strong>{f.text && <>: {f.text}</>}</li>)}
               </ul>
             )}
+          </section>
+          <section className="panel play-card">
+            <h2 className="panel-title"><button type="button" className="play-toggle" aria-expanded={showStory} onClick={() => setShowStory(!showStory)}>Příběh a povaha <span>{showStory ? '▴' : '▾'}</span></button></h2>
+            {showStory && (() => {
+              const rows: [string, string][] = ([
+                ['Vzhled', c.appearance], ['Povahové rysy', c.trait], ['Ideály', c.ideal], ['Pouta', c.bond], ['Slabosti', c.flaw], ['Příběh postavy', c.backstory],
+              ] as [string, string | undefined][]).filter((r): r is [string, string] => !!r[1]?.trim());
+              return rows.length ? (
+                <dl className="play-story">
+                  {rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+                </dl>
+              ) : (
+                <p className="muted small">{readOnly ? 'Hráč zatím příběh ani povahu nevyplnil.' : <>Zatím nevyplněno. Doplníš v <a href={href.editCharacter(c.id)}>Upravit</a> (krok Popis).</>}</p>
+              );
+            })()}
           </section>
           <section className="panel play-card">
             <h2 className="panel-title">Dovednosti</h2>

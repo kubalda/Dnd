@@ -2839,3 +2839,6 @@ button.icard:focus-visible { outline: 3px solid #e2b64e; outline-offset: 3px; }
 .readonly-note { margin: 0 0 12px; padding: 10px 16px; border-left: 4px solid var(--gold); }
 .play.is-readonly .play-card :is(input, textarea, select),
 .play.is-readonly .play-card button:not(.icard):not(.play-toggle):not(.inv-view button) { pointer-events: none; opacity: .55; }
+.play-story { margin: 0; display: grid; gap: 10px; }
+.play-story dt { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.play-story dd { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
