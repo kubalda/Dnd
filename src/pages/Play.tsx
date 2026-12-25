@@ -445,8 +445,12 @@ function CoinsCard({ p, set }: { p: PlayState; set: (p: PlayState) => void }) {
 }
 
 export function PlayPage({ id }: { id: string }) {
-  const { characters, ready, saveCharacter } = useStore();
-  const c = characters.find((x) => x.id === id);
+  const { characters, players, ready, saveCharacter } = useStore();
+  // DM vidí deník postavy hráče tak, jak ho vidí hráč, ale jen k nahlédnutí
+  const own = characters.some((x) => x.id === id);
+  const c = characters.find((x) => x.id === id) ?? players.flatMap((pl) => pl.characters).find((x) => x.id === id);
+  const owner = own ? undefined : players.find((pl) => pl.characters.some((x) => x.id === id));
+  const readOnly = !own;
   const [notes, setNotes] = useState<string | null>(null);
   const [showFeat, setShowFeat] = useState(false);
 
@@ -460,14 +464,15 @@ export function PlayPage({ id }: { id: string }) {
   const p = getPlay(c);
   const d = derive(wornCharacter(c, p));
   // první změna v deníku zapamatuje, jak postavička vypadá; dál se mění jen tlačítkem Dogenerovat
-  const set = (next: PlayState) => saveCharacter({ ...c, play: next.figure || !FLAT_FIGURE ? next : { ...next, figure: figureSnap(c, p) } });
+  const set = (next: PlayState) => !readOnly && saveCharacter({ ...c, play: next.figure || !FLAT_FIGURE ? next : { ...next, figure: figureSnap(c, p) } });
   const figureStale = !!p.figure && !sameFigure(p.figure, figureSnap(c, p));
   const cls = CLASS_BY_ID[c.classId];
 
   const initials = (c.name || '?').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 
   return (
-    <main className="content play">
+    <main className={`content play${readOnly ? ' is-readonly' : ''}`}>
+      {readOnly && <p className="panel readonly-note">Náhled deníku hráče {owner?.nick ? <b>{owner.nick}</b> : ''} – takhle ho vidí hráč. Měnit ho může jen on.</p>}
       <header className="play-banner">
         <div className="play-crest" aria-hidden="true"><span>{initials}</span><em>{c.level}</em></div>
         <div className="play-id">
@@ -476,8 +481,8 @@ export function PlayPage({ id }: { id: string }) {
           <p>{RACE_BY_ID[c.race].name} · {cls.name} · {c.level}. úroveň</p>
         </div>
         <nav className="play-actions">
-          <a href={href.editCharacter(c.id)}>Upravit</a>
-          <LevelUpLink c={c} className="hot">▲ {c.level + 1}. úroveň</LevelUpLink>
+          {!readOnly && <a href={href.editCharacter(c.id)}>Upravit</a>}
+          {!readOnly && <LevelUpLink c={c} className="hot">▲ {c.level + 1}. úroveň</LevelUpLink>}
           <a href={href.sheet(c.id)}>Tisk / PDF</a>
         </nav>
       </header>
@@ -491,7 +496,7 @@ export function PlayPage({ id }: { id: string }) {
         <button type="button" className={p.inspiration ? 'on' : ''} aria-pressed={p.inspiration} onClick={() => set({ ...p, inspiration: !p.inspiration })}><b>{p.inspiration ? '★' : '☆'}</b><span>Inspirace</span></button>
       </div>
 
-      <XpBar c={c} />
+      <XpBar c={c} owner={owner?.uid} readOnly={readOnly} />
 
       <div className="play-grid">
         <div className="play-col">

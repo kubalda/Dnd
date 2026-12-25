@@ -344,7 +344,7 @@ export function PlayersCharacters() {
               ))}
             </ul>
             <div className="row-btns">
-              {p.characters.map((c) => <a key={c.id} className="btn" href={href.sheet(c.id)}>Deník: {c.name || 'Bezejmenný hrdina'}</a>)}
+              {p.characters.map((c) => <a key={c.id} className="btn" href={href.play(c.id)}>Deník: {c.name || 'Bezejmenný hrdina'}</a>)}
             </div>
           </section>
         );

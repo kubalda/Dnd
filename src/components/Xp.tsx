@@ -12,7 +12,7 @@ export function useLevelUp(c: Character, owner?: string) {
 }
 
 /** Ukazatel zkušeností v herním deníku: kolik postava má, kolik chybí do další úrovně a poslední odměny. */
-export function XpBar({ c, owner }: { c: Character; owner?: string }) {
+export function XpBar({ c, owner, readOnly }: { c: Character; owner?: string; readOnly?: boolean }) {
   const { xpLog, canAwardXp, mode } = useStore();
   const { xp, need, allowed } = useLevelUp(c, owner);
   const log = xpLog(c, owner).slice(0, 3);
@@ -30,7 +30,7 @@ export function XpBar({ c, owner }: { c: Character; owner?: string }) {
           <span style={{ width: `${pct}%` }} />
         </div>
       )}
-      {allowed && (
+      {allowed && !readOnly && (
         <a className="btn btn-red xp-go" href={href.levelUp(c.id)}>▲ Postoupit na {c.level + 1}. úroveň</a>
       )}
       {log.length > 0 && (
