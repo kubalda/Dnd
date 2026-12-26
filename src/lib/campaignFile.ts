@@ -23,7 +23,8 @@ export interface CampaignStats {
   mapy: number;
 }
 
-const MAX_SVG = 200_000;
+/** Plánek může nést vložený rastrový obrázek (data:image/…), proto větší limit. */
+const MAX_SVG = 2_000_000;
 const MAX_ERRORS = 8;
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -36,6 +37,11 @@ function svgProblem(svg: string): string | null {
   if (t.length > MAX_SVG) return `mapa.svg je moc velká (${Math.round(t.length / 1000)} kB, nejvýš ${MAX_SVG / 1000} kB)`;
   if (/<script|<foreignObject|javascript:|\son[a-z]+\s*=/i.test(t)) return 'mapa.svg obsahuje skript nebo obsluhu událostí';
   if (/(href|src)\s*=\s*["']\s*(https?:|\/\/)/i.test(t)) return 'mapa.svg odkazuje ven z obrázku';
+  // Odkazy uvnitř smí mířit jen na vlastní prvky (#id) nebo na vložený obrázek PNG, JPEG nebo WebP.
+  for (const m of t.matchAll(/(?:href|src)\s*=\s*["']\s*([^"'\s]*)/gi)) {
+    const v = m[1];
+    if (!v.startsWith('#') && !/^data:image\/(png|jpeg|webp);base64,/i.test(v)) return 'mapa.svg odkazuje ven z obrázku';
+  }
   return null;
 }
 

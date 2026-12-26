@@ -52,11 +52,16 @@ describe('kampaň ze souboru', () => {
   });
 
   it('mapa se skriptem nebo odkazem ven se odmítne', () => {
-    for (const svg of ['<svg><script>alert(1)</script></svg>', '<svg onload="x()"></svg>', '<svg><image href="https://x.cz/a.png"/></svg>', '<div></div>']) {
+    for (const svg of ['<svg><script>alert(1)</script></svg>', '<svg onload="x()"></svg>', '<svg><image href="https://x.cz/a.png"/></svg>', '<svg><image href="data:text/html;base64,PHA+"/></svg>', '<svg><use href="soubor.svg#a"/></svg>', '<div></div>']) {
       const f = file();
       f.zaznamy[0].mapa!.svg = svg;
       expect(() => parseCampaignFile(JSON.stringify(f))).toThrow('mapa.svg');
     }
+    // Vložený rastrový obrázek je povolený, i když je plánek velký.
+    const img = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><image href="data:image/jpeg;base64,${'A'.repeat(600_000)}" width="10" height="10"/><use href="#a"/></svg>`;
+    const g = file();
+    g.zaznamy[0].mapa!.svg = img;
+    expect(parseCampaignFile(JSON.stringify(g)).zaznamy[0].mapa!.svg).toBe(img);
     expect(mapImageSrc(SVG)).toMatch(/^data:image\/svg\+xml;charset=utf-8,%3Csvg/);
   });
 
