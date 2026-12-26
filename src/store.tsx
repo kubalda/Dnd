@@ -6,6 +6,7 @@ import { SAMPLE_WORLD } from './lib/sampleWorld';
 import { SAMPLE_CHARACTER, SAMPLE_CHARACTER_ID } from './lib/sampleCharacter';
 import { makeWriter, type Remote, type RemotePlayer, type Unlock } from './lib/remote';
 import { newCampaign, type Campaign, type Player } from './lib/campaign';
+import { planImport, type CampaignFile, type ImportMode, type ImportPlan } from './lib/campaignFile';
 import { parseXp, type XpAward, type XpRecord } from './lib/character/xp';
 
 export type StoreMode = 'local' | 'cloud';
@@ -40,6 +41,10 @@ interface Store {
   selectCampaign: (id: string) => void;
   saveCampaign: (k: Campaign) => void;
   deleteCampaign: (id: string) => void;
+  /** DM: co by nahrání kampaně ze souboru zapsalo (načte, co už v kampani je) */
+  planCampaignImport: (f: CampaignFile, mode: ImportMode) => Promise<ImportPlan>;
+  /** DM: zapíše kampaň a pak její záznamy, nakonec ji vybere. Při chybě vyhodí výjimku, jde bezpečně zopakovat. */
+  importCampaign: (plan: ImportPlan) => Promise<void>;
   unlocks: Unlock[];
   unlockCreatures: (list: Unlock[]) => void;
   relockCreature: (u: Unlock) => void;
@@ -209,6 +214,33 @@ export function StoreProvider({ children, remote }: { children: ReactNode; remot
     [remote, writer],
   );
 
+  const planCampaignImport = useCallback(
+    async (f: CampaignFile, mode: ImportMode) => {
+      if (!remote || !isDm) throw new Error('Kampaň ze souboru může nahrát jen přihlášený DM.');
+      const existing = campaigns.find((k) => k.id === f.kampan.id);
+      const current = existing ? await remote.listWorld(existing.id) : [];
+      return planImport(f, existing, current, mode);
+    },
+    [remote, isDm, campaigns],
+  );
+  const importCampaign = useCallback(
+    async (plan: ImportPlan) => {
+      if (!remote || !isDm) throw new Error('Kampaň ze souboru může nahrát jen přihlášený DM.');
+      const cid = plan.campaign.id;
+      // 1) kampaň (záznamy na ni mají cizí klíč); existující se nepřepisuje, hráči zůstanou
+      if (plan.isNew) {
+        await remote.putCampaign(plan.campaign);
+        setCampaigns((prev) => upsert(prev, plan.campaign));
+      }
+      // 2) záznamy po dávkách
+      if (plan.write.length) await remote.putWorldMany(cid, plan.write);
+      // 3) teprve teď vybrat (výběr načte svět kampaně); když už vybraná je, načíst svět znovu
+      if (worldCid === cid) setWorld(await remote.listWorld(cid));
+      else selectCampaign(cid);
+    },
+    [remote, isDm, worldCid, selectCampaign],
+  );
+
   const saveEntry = useCallback(
     (e: WorldEntry) => {
       setWorld((prev) => upsert(prev, e));
@@ -374,12 +406,12 @@ export function StoreProvider({ children, remote }: { children: ReactNode; remot
     () => ({
       ready, mode, me: remote ? { uid: remote.uid, isOwner: remote.isDm, email: remote.email } : null, profile: cloud ? profile : null, register, signOut, writeError,
       world, worldIndex, characters, saveEntry, deleteEntry, loadSampleWorld, loadSampleCharacter, saveCharacter, deleteCharacter, replaceAll,
-      players, refreshPlayers, setApproved, campaigns: sortedCampaigns, campaign, selectCampaign, saveCampaign, deleteCampaign, unlocks, unlockCreatures, relockCreature,
+      players, refreshPlayers, setApproved, campaigns: sortedCampaigns, campaign, selectCampaign, saveCampaign, deleteCampaign, planCampaignImport, importCampaign, unlocks, unlockCreatures, relockCreature,
       xpOf, xpLog, canAwardXp, awardXp,
       localData, importLocal, dismissLocal,
     }),
     [ready, mode, remote, cloud, profile, register, signOut, writeError, world, worldIndex, characters, saveEntry, deleteEntry, loadSampleWorld, loadSampleCharacter, saveCharacter, deleteCharacter, replaceAll,
-      players, refreshPlayers, setApproved, sortedCampaigns, campaign, selectCampaign, saveCampaign, deleteCampaign, unlocks, unlockCreatures, relockCreature, xpOf, xpLog, canAwardXp, awardXp, localData, importLocal, dismissLocal],
+      players, refreshPlayers, setApproved, sortedCampaigns, campaign, selectCampaign, saveCampaign, deleteCampaign, planCampaignImport, importCampaign, unlocks, unlockCreatures, relockCreature, xpOf, xpLog, canAwardXp, awardXp, localData, importLocal, dismissLocal],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

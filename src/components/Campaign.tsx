@@ -13,6 +13,7 @@ import { href } from '../lib/router';
 import { RULES, RULE_BY_ID } from '../lib/rules';
 import { normalize } from '../lib/text';
 import type { Unlock } from '../lib/remote';
+import { CampaignImport } from './CampaignDm';
 
 /** Jména hráčů: přezdívka, kterou si zadali při registraci. */
 function usePlayerNames(players: Player[]): Record<string, string> {
@@ -85,6 +86,7 @@ export function CampaignBar() {
         <input className="input" placeholder="Název nové kampaně" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} aria-label="Název nové kampaně" />
         <button className="btn btn-red" type="submit">+ Založit kampaň</button>
       </form>
+      <CampaignImport />
       {campaign && (
         <div className="row-btns">
           {rename ? (

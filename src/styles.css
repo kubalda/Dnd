@@ -2842,3 +2842,49 @@ button.icard:focus-visible { outline: 3px solid #e2b64e; outline-offset: 3px; }
 .play-story { margin: 0; display: grid; gap: 10px; }
 .play-story dt { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
 .play-story dd { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---------- DM: kampaň ze souboru, bytosti v kampani, mapy ---------- */
+.campaign-import { margin-top: 10px; display: grid; gap: 8px; }
+.import-confirm { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; background: var(--paper); display: grid; gap: 6px; }
+.import-confirm p { margin: 0; }
+.import-modes { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.import-modes label { display: inline-flex; gap: 6px; align-items: center; }
+.pre { white-space: pre-wrap; }
+.cc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cc-row { display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-items: start; border-bottom: 1px solid var(--line-2); padding-bottom: 8px; }
+.cc-row .bx-thumb { width: 56px; height: 56px; }
+.cc-row.is-missing { opacity: .7; }
+.cc-row.is-missing .bx-thumb { display: grid; place-items: center; font-weight: 700; color: var(--ink-3); border: 1px dashed var(--line); border-radius: 8px; }
+.cc-main { min-width: 0; }
+.cc-name { font-weight: 700; overflow-wrap: anywhere; }
+.cc-stats { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: .86rem; }
+.cc-places { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .86rem; }
+.map-group + .map-group { margin-top: 12px; }
+.map-group-h { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); margin: 0 0 6px; }
+.map-thumbs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.map-thumb { display: grid; gap: 4px; text-decoration: none; color: inherit; font-size: .86rem; }
+.map-thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #f3ead6; border: 1px solid var(--line); border-radius: 8px; }
+.map-view { margin: 0 0 18px; display: grid; gap: 8px; }
+.map-tools { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.map-tools .btn { min-width: 40px; }
+.map-zoom { font-size: .86rem; min-width: 50px; text-align: center; }
+.map-scroll { overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: #f3ead6; max-height: 75vh; -webkit-overflow-scrolling: touch; }
+.map-canvas { position: relative; min-width: 100%; }
+.map-canvas img { display: block; width: 100%; height: auto; user-select: none; }
+.map-pin { position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 4px; text-decoration: none; z-index: 1; }
+.map-pin-n { display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 5px; border-radius: 13px; background: #8b1e1e; color: #fff; font-weight: 700; font-size: .82rem; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.45); }
+.map-pin-text .map-pin-n { background: #4a3a28; }
+.map-pin-l { display: none; background: rgba(255,250,240,.94); color: #1e140c; font-size: .78rem; font-weight: 600; padding: 1px 6px; border-radius: 4px; white-space: nowrap; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.map-pin:hover .map-pin-l, .map-pin:focus .map-pin-l, .map-view.show-labels .map-pin-l { display: inline; }
+.map-pin:focus-visible .map-pin-n { outline: 3px solid #f2c14e; }
+.map-legend { margin: 0; padding-left: 0; list-style: none; columns: 2 220px; font-size: .9rem; }
+.map-legend li { break-inside: avoid; margin-bottom: 3px; }
+.map-legend b { display: inline-block; min-width: 22px; }
+.map-view.is-full { position: fixed; inset: 0; z-index: 1000; margin: 0; background: var(--paper, #fbf6ea); padding: 10px; grid-template-rows: auto 1fr auto auto; overflow: auto; }
+.map-view.is-full .map-scroll { max-height: none; min-height: 0; }
+.map-view.is-full .map-legend { max-height: 25vh; overflow: auto; }
+.encounters { margin-top: 18px; border-top: 1px solid var(--line-2); padding-top: 10px; }
+.encounters h2 { font-size: 1.05rem; margin: 0 0 6px; }
+.encounters ul { margin: 0; padding-left: 18px; }
+.encounters li { margin-bottom: 3px; }
+.enc-count { font-variant-numeric: tabular-nums; }
