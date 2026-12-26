@@ -201,3 +201,30 @@ describe('bytosti v kampani', () => {
     expect(filterCreatures(rows, '', 'goblin').map((r) => r.id)).toEqual(['bytost-goblin']);
   });
 });
+
+describe('průvodce DM v souboru kampaně', () => {
+  const withGuide = (url: unknown) => JSON.stringify({ ...file(), kampan: { id: 'k-test', name: 'Zkušební výprava', pruvodce: url } });
+  it('odkaz na claude.ai se uloží do kampaně, jinam se odmítne', () => {
+    const f = parseCampaignFile(withGuide('https://claude.ai/artifact/Abc123'), 1);
+    expect(f.kampan.pruvodce).toBe('https://claude.ai/artifact/Abc123');
+    const plan = planImport(f, undefined, [], 'doplnit', 2);
+    expect(plan.campaign.guide).toBe('https://claude.ai/artifact/Abc123');
+    expect(plan.campaignChanged).toBe(false);
+    for (const bad of ['https://example.com/x', 'javascript:alert(1)', 'http://claude.ai/x', 'https://claude.ai/x?y=<b>', 42]) {
+      expect(() => parseCampaignFile(withGuide(bad))).toThrow(/pruvodce/);
+    }
+  });
+  it('u existující kampaně se odkaz doplní a hráči zůstanou', () => {
+    const f = parseCampaignFile(withGuide('https://claude.ai/artifact/Abc123'), 1);
+    const existing = { id: 'k-test', name: 'Moje', members: [{ uid: 'u1', charIds: [] }], createdAt: 1, updatedAt: 1 };
+    const plan = planImport(f, existing, [], 'doplnit', 9);
+    expect(plan.campaignChanged).toBe(true);
+    expect(plan.campaign).toMatchObject({ name: 'Moje', members: existing.members, guide: 'https://claude.ai/artifact/Abc123' });
+    const same = planImport(f, plan.campaign, [], 'doplnit', 10);
+    expect(same.campaignChanged).toBe(false);
+  });
+  it('soubor bez odkazu funguje jako dřív', () => {
+    const plan = planImport(parseCampaignFile(JSON.stringify(file()), 1), undefined, [], 'doplnit', 2);
+    expect(plan.campaign.guide).toBeUndefined();
+  });
+});

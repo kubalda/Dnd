@@ -234,7 +234,7 @@ export function StoreProvider({ children, remote }: { children: ReactNode; remot
       if (!remote || !isDm) throw new Error('Kampaň ze souboru může nahrát jen přihlášený DM.');
       const cid = plan.campaign.id;
       // 1) kampaň (záznamy na ni mají cizí klíč); existující se nepřepisuje, hráči zůstanou
-      if (plan.isNew) {
+      if (plan.isNew || plan.campaignChanged) {
         await remote.putCampaign(plan.campaign);
         setCampaigns((prev) => upsert(prev, plan.campaign));
       }

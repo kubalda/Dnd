@@ -5,6 +5,8 @@ export interface Campaign {
   id: string;
   name: string;
   members: { uid: string; charIds: string[] }[];
+  /** odkaz na soukromého průvodce pro DM (jen https://claude.ai/…); hráči ho nevidí */
+  guide?: string;
   createdAt: number;
   updatedAt: number;
 }
@@ -32,9 +34,15 @@ export function normalizeCampaign(raw: Partial<Campaign> & { id: string }): Camp
     members: Array.isArray(raw.members)
       ? raw.members.filter((m) => m && typeof m.uid === 'string').map((m) => ({ uid: m.uid, charIds: Array.isArray(m.charIds) ? m.charIds.filter((x) => typeof x === 'string') : [] }))
       : [],
+    ...(isGuideUrl(raw.guide) ? { guide: raw.guide } : {}),
     createdAt: Number(raw.createdAt) || 0,
     updatedAt: Number(raw.updatedAt) || 0,
   };
+}
+
+/** Odkaz na průvodce smí vést jen na claude.ai (soukromý artefakt DM). */
+export function isGuideUrl(v: unknown): v is string {
+  return typeof v === 'string' && v.length <= 300 && /^https:\/\/claude\.ai\/[A-Za-z0-9/_-]+$/.test(v);
 }
 
 /** Postavy, které v kampani hrají: u hráče buď vybrané, nebo všechny jeho. */

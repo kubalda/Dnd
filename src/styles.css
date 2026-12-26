@@ -2896,3 +2896,5 @@ button.icard:focus-visible { outline: 3px solid #e2b64e; outline-offset: 3px; }
 .campaign-panel .panel-item > summary { cursor: pointer; font-weight: 600; padding: .3rem 0; }
 .campaign-panel .panel-item[open] > summary { color: var(--red); }
 .my-campaign { white-space: nowrap; }
+
+.campaign-guide{display:flex;flex-wrap:wrap;gap:12px;align-items:center}

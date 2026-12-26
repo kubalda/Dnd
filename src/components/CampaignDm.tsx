@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../store';
+import { isGuideUrl } from '../lib/campaign';
 import { ConfirmButton } from './ConfirmButton';
 import { WorldMarkdown } from './Links';
 import { EmblemSvg } from './StatBlock';
@@ -207,6 +208,18 @@ export function CampaignCreatures() {
 /* ------------------------------------------------------------------ */
 /* Mapy                                                                */
 /* ------------------------------------------------------------------ */
+
+/** Tlačítko na soukromého průvodce pro DM. Odkaz přichází jen se souborem kampaně, v aplikaci není. */
+export function CampaignGuide() {
+  const { campaign, mode, me } = useStore();
+  if (mode !== 'cloud' || !me?.isOwner || !campaign?.guide || !isGuideUrl(campaign.guide)) return null;
+  return (
+    <section className="panel campaign-guide">
+      <a className="btn btn-red" href={campaign.guide} target="_blank" rel="noopener noreferrer">Průvodce DM ↗</a>
+      <span className="muted">Jak kampaň vést, sezení po sezení. Otevře se jen tobě.</span>
+    </section>
+  );
+}
 
 export function CampaignStory() {
   const { world } = useStore();

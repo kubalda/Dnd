@@ -1,4 +1,4 @@
-import type { Campaign } from './campaign';
+import { isGuideUrl, type Campaign } from './campaign';
 import type { MonsterInfo } from './bestiary';
 import { creatureToMonster, type CreatureDraft } from './creature';
 import type { Rule } from './rules';
@@ -12,7 +12,7 @@ import { WORLD_TYPES, type Encounter, type MapPoint, type WorldEntry, type World
 export interface CampaignFile {
   format: 'kodex-kampan';
   verze: 1;
-  kampan: { id: string; name: string };
+  kampan: { id: string; name: string; pruvodce?: string };
   zaznamy: WorldEntry[];
 }
 
@@ -95,6 +95,7 @@ export function parseCampaignFile(text: string, now = Date.now()): CampaignFile 
   const k = data.kampan;
   if (!isObj(k) || typeof k.id !== 'string' || !/^[A-Za-z0-9_-]{1,60}$/.test(k.id)) throw new Error('Kampaň nemá platné id (písmena, číslice, pomlčky).');
   if (typeof k.name !== 'string' || !k.name.trim()) throw new Error('Kampaň nemá název.');
+  if (k.pruvodce !== undefined && !isGuideUrl(k.pruvodce)) throw new Error('Odkaz „pruvodce“ musí vést na https://claude.ai/.');
   if (!Array.isArray(data.zaznamy) || !data.zaznamy.length) throw new Error('Soubor neobsahuje žádné záznamy (pole "zaznamy").');
 
   const errors: string[] = [];
@@ -141,7 +142,7 @@ export function parseCampaignFile(text: string, now = Date.now()): CampaignFile 
     const more = errors.length > MAX_ERRORS ? `\n… a další chyby (celkem ${errors.length}).` : '';
     throw new Error(`Soubor má chyby, nic se nenahrálo:\n${errors.slice(0, MAX_ERRORS).join('\n')}${more}`);
   }
-  return { format: 'kodex-kampan', verze: 1, kampan: { id: k.id, name: k.name.trim() }, zaznamy };
+  return { format: 'kodex-kampan', verze: 1, kampan: { id: k.id, name: k.name.trim(), ...(isGuideUrl(k.pruvodce) ? { pruvodce: k.pruvodce } : {}) }, zaznamy };
 }
 
 export function campaignStats(f: Pick<CampaignFile, 'zaznamy'>): CampaignStats {
@@ -164,6 +165,8 @@ export interface ImportPlan {
   campaign: Campaign;
   /** kampaň zatím neexistuje, založí se */
   isNew: boolean;
+  /** u existující kampaně se změnil odkaz na průvodce, kampaň se uloží znovu */
+  campaignChanged: boolean;
   /** záznamy k zápisu */
   write: WorldEntry[];
   /** záznamy ze souboru, které už v kampani jsou a nechají se být */
@@ -177,13 +180,16 @@ export interface ImportPlan {
  */
 export function planImport(f: CampaignFile, existing: Campaign | undefined, current: WorldEntry[], mode: ImportMode, now = Date.now()): ImportPlan {
   const have = new Map(current.map((e) => [e.id, e]));
-  const campaign: Campaign = existing ?? { id: f.kampan.id, name: f.kampan.name, members: [], createdAt: now, updatedAt: now };
+  const guide = f.kampan.pruvodce;
+  const base: Campaign = existing ?? { id: f.kampan.id, name: f.kampan.name, members: [], createdAt: now, updatedAt: now };
+  const campaignChanged = !!existing && !!guide && existing.guide !== guide;
+  const campaign: Campaign = guide && base.guide !== guide ? { ...base, guide, updatedAt: existing ? now : base.updatedAt } : base;
   const mark = (e: WorldEntry): WorldEntry => (e.type === 'bytost' ? { ...e, jenKampan: true } : e);
   const write =
     mode === 'doplnit'
       ? f.zaznamy.filter((e) => !have.has(e.id)).map(mark)
       : f.zaznamy.map((e) => mark({ ...e, createdAt: have.get(e.id)?.createdAt ?? e.createdAt, updatedAt: now }));
-  return { campaign, isNew: !existing, write, skipped: f.zaznamy.length - write.length };
+  return { campaign, isNew: !existing, campaignChanged, write, skipped: f.zaznamy.length - write.length };
 }
 
 /* ------------------------------------------------------------------ */
