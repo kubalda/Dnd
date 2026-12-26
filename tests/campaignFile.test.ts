@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { campaignCreatures, campaignStats, chapterList, filterCreatures, mapImageSrc, parseCampaignFile, planImport } from '../src/lib/campaignFile';
+import { campaignCreatures, campaignPanels, campaignStats, chapterList, filterCreatures, mapImageSrc, parseCampaignFile, planImport } from '../src/lib/campaignFile';
 import { editedEntry, inBestiary, type WorldEntry } from '../src/lib/world';
 import { findRule, type Rule } from '../src/lib/rules';
 import { makeBackup, parseBackup } from '../src/lib/storage';
@@ -110,6 +110,25 @@ describe('kampaň ze souboru', () => {
     expect(kept.vypraveni).toBe(true);
     (f.zaznamy[0] as Record<string, unknown>).vypraveni = 'ano';
     expect(() => parseCampaignFile(JSON.stringify(f))).toThrow('vypraveni');
+  });
+
+  it('panely pro DM: pole se načte, panely se seskupí a seřadí podle čísla', () => {
+    const f = file();
+    const z = f.zaznamy as Record<string, unknown>[];
+    z[0].panel = '2. Úkoly';
+    z[1].panel = '1. Život ve městě';
+    z[0].text = z[0].text || 'Něco k udělání.';
+    z[1].text = z[1].text || 'Jak se tu žije.';
+    const ok = parseCampaignFile(JSON.stringify(f), 1);
+    expect(ok.zaznamy[0].panel).toBe('2. Úkoly');
+    const panels = campaignPanels(ok.zaznamy);
+    expect(panels.map((p) => p.title)).toEqual(['Život ve městě', 'Úkoly']);
+    expect(panels[1].entries.map((e) => e.id)).toEqual([ok.zaznamy[0].id]);
+    const kept = editedEntry(ok.zaznamy[0], { id: ok.zaznamy[0].id, name: 'Jiný', type: ok.zaznamy[0].type, aliases: [], text: 'x' }, 5);
+    expect(kept.panel).toBe('2. Úkoly');
+    expect(campaignPanels([{ ...ok.zaznamy[0], text: '  ' }])).toEqual([]);
+    z[0].panel = 42;
+    expect(() => parseCampaignFile(JSON.stringify(f))).toThrow('panel');
   });
 
   it('zápis po dávkách', () => {

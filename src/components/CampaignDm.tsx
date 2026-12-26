@@ -4,7 +4,7 @@ import { ConfirmButton } from './ConfirmButton';
 import { WorldMarkdown } from './Links';
 import { EmblemSvg } from './StatBlock';
 import { aideddImage, type MonsterInfo } from '../lib/bestiary';
-import { campaignCreatures, campaignStats, chapterList, filterCreatures, mapImageSrc, parseCampaignFile, type CampaignFile, type ImportMode } from '../lib/campaignFile';
+import { campaignCreatures, campaignPanels, campaignStats, chapterList, filterCreatures, mapImageSrc, parseCampaignFile, type CampaignFile, type ImportMode } from '../lib/campaignFile';
 import { findRule } from '../lib/rules';
 import { href } from '../lib/router';
 import { plural } from '../lib/text';
@@ -227,6 +227,40 @@ export function CampaignStory() {
           <WorldMarkdown src={e.text} selfId={e.id} />
           <p className="small"><a href={href.entry(e.id)}>Otevřít jako záznam</a></p>
         </article>
+      ))}
+    </section>
+  );
+}
+
+/** Další rozklikávací panely pro DM (život ve městě, postavy, setkání, úkoly…). Každý záznam se rozbalí zvlášť. */
+export function CampaignPanels() {
+  const { world } = useStore();
+  const panels = useMemo(() => campaignPanels(world), [world]);
+  return (
+    <>
+      {panels.map((p) => <CampaignPanelBox key={p.title} title={p.title} entries={p.entries} />)}
+    </>
+  );
+}
+
+function CampaignPanelBox({ title, entries }: { title: string; entries: WorldEntry[] }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <section className="panel campaign-story campaign-panel">
+      <h2 className="panel-title">
+        <button type="button" className="play-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {title} ({entries.length}) <span>{open ? '▴' : '▾'}</span>
+        </button>
+      </h2>
+      {!open && <p className="muted small">{entries.map((e) => e.name).join(' · ')}</p>}
+      {open && entries.map((e) => (
+        <details key={e.id} className="panel-item">
+          <summary>{e.name}</summary>
+          <article className="story-text article">
+            <WorldMarkdown src={e.text} selfId={e.id} />
+            <p className="small"><a href={href.entry(e.id)}>Otevřít jako záznam</a></p>
+          </article>
+        </details>
       ))}
     </section>
   );

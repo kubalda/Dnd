@@ -115,6 +115,7 @@ export function parseCampaignFile(text: string, now = Date.now()): CampaignFile 
     if (raw.aliases !== undefined && !(Array.isArray(raw.aliases) && raw.aliases.every((a) => typeof a === 'string'))) return err('aliases musí být seznam jmen');
     if (raw.kapitola !== undefined && typeof raw.kapitola !== 'string') return err('kapitola musí být text');
     if (raw.vypraveni !== undefined && typeof raw.vypraveni !== 'boolean') return err('vypraveni musí být true, nebo false');
+    if (raw.panel !== undefined && (typeof raw.panel !== 'string' || !raw.panel.trim() || raw.panel.length > 80)) return err('panel musí být krátký text');
     if (raw.bytost !== undefined && !checkCreature(raw.bytost)) return err('bytost nemá platné statistiky (vl, hd, size, cr)');
     const before = errors.length;
     const setkani = raw.setkani === undefined ? undefined : checkEncounters(raw.setkani, err);
@@ -128,6 +129,7 @@ export function parseCampaignFile(text: string, now = Date.now()): CampaignFile 
       text: (raw.text as string | undefined) ?? '',
       ...(raw.kapitola ? { kapitola: raw.kapitola as string } : {}),
       ...(raw.vypraveni === true ? { vypraveni: true } : {}),
+      ...(typeof raw.panel === 'string' ? { panel: raw.panel.trim() } : {}),
       ...(raw.bytost ? { bytost: raw.bytost as CreatureDraft } : {}),
       ...(setkani?.length ? { setkani } : {}),
       ...(mapa ? { mapa } : {}),
@@ -259,6 +261,32 @@ export function campaignCreatures(world: WorldEntry[], lookup: (id: string) => R
 /** Kapitoly kampaně v přirozeném pořadí (1, 2, … 10). */
 export function chapterList(world: WorldEntry[]): string[] {
   return [...new Set(world.map((e) => e.kapitola).filter((k): k is string => !!k))].sort((a, b) => a.localeCompare(b, 'cs', { numeric: true }));
+}
+
+export interface CampaignPanel {
+  /** název k zobrazení, bez řadicího čísla na začátku */
+  title: string;
+  entries: WorldEntry[];
+}
+
+/**
+ * Rozklikávací panely pro DM: záznamy se stejným polem `panel` dohromady.
+ * Panely i záznamy v nich se řadí podle čísla na začátku („2. Úkoly“, „03 …“), pak abecedně.
+ */
+export function campaignPanels(world: WorldEntry[]): CampaignPanel[] {
+  const cmp = (a: string, b: string) => a.localeCompare(b, 'cs', { numeric: true });
+  const m = new Map<string, WorldEntry[]>();
+  for (const e of world) {
+    if (!e.panel || !e.text.trim()) continue;
+    if (!m.has(e.panel)) m.set(e.panel, []);
+    m.get(e.panel)!.push(e);
+  }
+  return [...m.entries()]
+    .sort((a, b) => cmp(a[0], b[0]))
+    .map(([k, list]) => ({
+      title: k.replace(/^\d+\.\s*/, ''),
+      entries: [...list].sort((a, b) => cmp(a.id, b.id)),
+    }));
 }
 
 export function filterCreatures(rows: CreatureRow[], kapitola: string, query: string): CreatureRow[] {

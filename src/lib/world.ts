@@ -38,6 +38,8 @@ export interface WorldEntry {
   jenKampan?: boolean;
   /** dlouhé vyprávění o kampani, ukáže se DM v rozklikávacím panelu nad mapami */
   vypraveni?: boolean;
+  /** název rozklikávacího panelu pro DM nad mapami (např. „Život ve městě“); „2. Úkoly“ řadí podle čísla */
+  panel?: string;
   createdAt: number;
   updatedAt: number;
 }
