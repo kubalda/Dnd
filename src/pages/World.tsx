@@ -13,7 +13,7 @@ import { addItem, getPlay } from '../lib/character/play';
 import { CreatureForm } from '../components/CreatureForm';
 import { EmblemSvg, StatBlock } from '../components/StatBlock';
 import { AccountBanner, CampaignBar, PartyPanel, PlayersPanel } from '../components/Campaign';
-import { CampaignCreatures, CampaignMaps, EncounterList, MapView } from '../components/CampaignDm';
+import { CampaignCreatures, CampaignMaps, CampaignStory, EncounterList, MapView } from '../components/CampaignDm';
 import { creatureToMonster, newCreature, type CreatureDraft } from '../lib/creature';
 
 export function sceneForEntry(e: Pick<WorldEntry, 'name' | 'aliases' | 'type' | 'text'>) {
@@ -60,6 +60,7 @@ export function WorldList({ typeFilter }: { typeFilter: string | null }) {
           <CampaignBar />
           <PartyPanel />
           <PlayersPanel />
+          {campaign && <CampaignStory />}
           {campaign && <CampaignMaps />}
           {campaign && <CampaignCreatures />}
           {!campaign && <div className="panel empty"><p>Založ první kampaň. Každá má vlastní svět a vlastní družinu hráčů.</p></div>}

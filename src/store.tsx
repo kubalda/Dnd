@@ -37,6 +37,8 @@ interface Store {
   refreshPlayers: () => void;
   setApproved: (uid: string, approved: boolean) => void;
   campaigns: Campaign[];
+  /** hráč: názvy kampaní, ve kterých hraje */
+  myCampaignNames: string[];
   campaign: Campaign | null;
   selectCampaign: (id: string) => void;
   saveCampaign: (k: Campaign) => void;
@@ -104,6 +106,7 @@ export function StoreProvider({ children, remote }: { children: ReactNode; remot
   const [allChars, setAllChars] = useState<{ owner: string; character: Character }[]>([]);
   const [unlocks, setUnlocks] = useState<Unlock[]>([]);
   const [xp, setXp] = useState<XpRecord[]>([]);
+  const [myCampaignNames, setMyCampaignNames] = useState<string[]>([]);
   const [profile, setProfile] = useState<{ nick: string } | null>(remote ? { nick: remote.nick } : null);
   const loaded = useRef(false);
 
@@ -131,7 +134,10 @@ export function StoreProvider({ children, remote }: { children: ReactNode; remot
     if (isDm) {
       jobs.push(remote.listCampaigns().then((k) => live && setCampaigns(k)));
       jobs.push(remote.listUnlocks().then((u) => live && setUnlocks(u)));
-    } else jobs.push(remote.listNotes().then((n) => live && setWorld(n)));
+    } else {
+      jobs.push(remote.listNotes().then((n) => live && setWorld(n)));
+      if (remote.myCampaignNames) jobs.push(remote.myCampaignNames().then((k) => live && setMyCampaignNames(k)).catch(() => undefined));
+    }
     Promise.all(jobs)
       .catch((e) => setWriteError(`Data se nepodařilo načíst: ${e instanceof Error ? e.message : String(e)}`))
       .finally(() => live && setReady(true));
@@ -406,7 +412,7 @@ export function StoreProvider({ children, remote }: { children: ReactNode; remot
     () => ({
       ready, mode, me: remote ? { uid: remote.uid, isOwner: remote.isDm, email: remote.email } : null, profile: cloud ? profile : null, register, signOut, writeError,
       world, worldIndex, characters, saveEntry, deleteEntry, loadSampleWorld, loadSampleCharacter, saveCharacter, deleteCharacter, replaceAll,
-      players, refreshPlayers, setApproved, campaigns: sortedCampaigns, campaign, selectCampaign, saveCampaign, deleteCampaign, planCampaignImport, importCampaign, unlocks, unlockCreatures, relockCreature,
+      players, refreshPlayers, setApproved, campaigns: sortedCampaigns, myCampaignNames, campaign, selectCampaign, saveCampaign, deleteCampaign, planCampaignImport, importCampaign, unlocks, unlockCreatures, relockCreature,
       xpOf, xpLog, canAwardXp, awardXp,
       localData, importLocal, dismissLocal,
     }),

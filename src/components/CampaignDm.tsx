@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../store';
 import { ConfirmButton } from './ConfirmButton';
+import { WorldMarkdown } from './Links';
 import { EmblemSvg } from './StatBlock';
 import { aideddImage, type MonsterInfo } from '../lib/bestiary';
 import { campaignCreatures, campaignStats, chapterList, filterCreatures, mapImageSrc, parseCampaignFile, type CampaignFile, type ImportMode } from '../lib/campaignFile';
@@ -206,6 +207,30 @@ export function CampaignCreatures() {
 /* ------------------------------------------------------------------ */
 /* Mapy                                                                */
 /* ------------------------------------------------------------------ */
+
+export function CampaignStory() {
+  const { world } = useStore();
+  const [open, setOpen] = useState(false);
+  const stories = useMemo(() => world.filter((e) => e.vypraveni && e.text.trim()), [world]);
+  if (!stories.length) return null;
+  return (
+    <section className="panel campaign-story">
+      <h2 className="panel-title">
+        <button type="button" className="play-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {stories.length === 1 ? stories[0].name : `Vyprávění (${stories.length})`} <span>{open ? '▴' : '▾'}</span>
+        </button>
+      </h2>
+      {!open && <p className="muted small">O čem je tohle dobrodružství. Rozklikni a přečti si celý příběh.</p>}
+      {open && stories.map((e) => (
+        <article key={e.id} className="story-text article">
+          {stories.length > 1 && <h3>{e.name}</h3>}
+          <WorldMarkdown src={e.text} selfId={e.id} />
+          <p className="small"><a href={href.entry(e.id)}>Otevřít jako záznam</a></p>
+        </article>
+      ))}
+    </section>
+  );
+}
 
 export function CampaignMaps() {
   const { world } = useStore();

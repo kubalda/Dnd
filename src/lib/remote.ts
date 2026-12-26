@@ -58,6 +58,8 @@ export interface Remote {
   relock(u: Unlock): Promise<void>;
   /** zkušenosti: hráč dostane svoje, DM všechny */
   listXp(): Promise<XpRecord[]>;
+  /** hráč: jen názvy kampaní, ve kterých hraje některá jeho postava (nic dalšího z kampaně) */
+  myCampaignNames?(): Promise<string[]>;
   /** DM: zapíše nový součet a záznam přidělení */
   putXp(r: XpRecord): Promise<void>;
 }

@@ -2888,3 +2888,8 @@ button.icard:focus-visible { outline: 3px solid #e2b64e; outline-offset: 3px; }
 .encounters ul { margin: 0; padding-left: 18px; }
 .encounters li { margin-bottom: 3px; }
 .enc-count { font-variant-numeric: tabular-nums; }
+
+/* vyprávění kampaně (DM) */
+.campaign-story .story-text { max-width: 72ch; margin-top: .5rem; }
+.campaign-story .story-text p { line-height: 1.65; }
+.my-campaign { white-space: nowrap; }

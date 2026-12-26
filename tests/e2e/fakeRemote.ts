@@ -72,6 +72,7 @@ export function makeFakeRemote(role: 'dm' | 'hrac'): Remote {
         for (const e of list) d.world[cid] = up(d.world[cid] ?? [], e);
       }),
     deleteWorld: (cid, id) => tx((d) => (needDm(), void (d.world[cid] = (d.world[cid] ?? []).filter((e) => e.id !== id)))),
+    myCampaignNames: () => tx((d) => d.campaigns.filter((k) => k.members.some((m) => m.uid === uid)).map((k) => k.name)),
     listCampaigns: () => tx((d) => (needDm(), d.campaigns)),
     putCampaign: (k) => tx((d) => (needDm(), void (d.campaigns = up(d.campaigns, k)))),
     deleteCampaign: (id) => tx((d) => (needDm(), void (d.campaigns = d.campaigns.filter((k) => k.id !== id)))),

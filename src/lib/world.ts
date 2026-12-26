@@ -36,6 +36,8 @@ export interface WorldEntry {
   mapa?: WorldMap;
   /** bytost nahraná se souborem kampaně: patří jen do kampaně, v Bestiáři se neukazuje */
   jenKampan?: boolean;
+  /** dlouhé vyprávění o kampani, ukáže se DM v rozklikávacím panelu nad mapami */
+  vypraveni?: boolean;
   createdAt: number;
   updatedAt: number;
 }

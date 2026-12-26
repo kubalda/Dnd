@@ -139,6 +139,12 @@ export function makeRemote(s: SessionInfo): Remote {
     async relock(u) {
       check(await supabase.from('unlocks').delete().eq('owner', u.owner).eq('character_id', u.characterId).eq('creature_id', u.creatureId));
     },
+    async myCampaignNames() {
+      // funkce v databázi vrací jen názvy; dokud není nainstalovaná, hráč neuvidí nic
+      const { data, error } = await supabase.rpc('moje_kampane');
+      if (error || !Array.isArray(data)) return [];
+      return (data as { name?: unknown }[]).map((r) => String(r.name ?? '')).filter(Boolean);
+    },
     async listXp() {
       const list = check(await supabase.from('xp').select('owner, character_id, total, log')) as { owner: string; character_id: string; total: number; log: unknown }[];
       return list.map((r): XpRecord => ({ owner: r.owner, characterId: r.character_id, total: Number(r.total) || 0, log: Array.isArray(r.log) ? r.log : [] }));

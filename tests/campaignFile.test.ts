@@ -95,6 +95,18 @@ describe('kampaň ze souboru', () => {
     expect(edited.jenKampan).toBe(true);
   });
 
+  it('vyprávění: příznak se načte, špatná hodnota se odmítne a úprava ho zachová', () => {
+    const f = file();
+    (f.zaznamy[0] as Record<string, unknown>).vypraveni = true;
+    const ok = parseCampaignFile(JSON.stringify(f), 1);
+    expect(ok.zaznamy[0].vypraveni).toBe(true);
+    expect(ok.zaznamy[1].vypraveni).toBeUndefined();
+    const kept = editedEntry(ok.zaznamy[0], { id: ok.zaznamy[0].id, name: 'Jiný', type: ok.zaznamy[0].type, aliases: [], text: 'x' }, 5);
+    expect(kept.vypraveni).toBe(true);
+    (f.zaznamy[0] as Record<string, unknown>).vypraveni = 'ano';
+    expect(() => parseCampaignFile(JSON.stringify(f))).toThrow('vypraveni');
+  });
+
   it('zápis po dávkách', () => {
     expect(batches([1, 2, 3, 4, 5], 2)).toEqual([[1, 2], [3, 4], [5]]);
     expect(batches([], 40)).toEqual([]);

@@ -108,6 +108,7 @@ export function parseCampaignFile(text: string, now = Date.now()): CampaignFile 
     if (raw.text !== undefined && typeof raw.text !== 'string') return err('text musí být řetězec');
     if (raw.aliases !== undefined && !(Array.isArray(raw.aliases) && raw.aliases.every((a) => typeof a === 'string'))) return err('aliases musí být seznam jmen');
     if (raw.kapitola !== undefined && typeof raw.kapitola !== 'string') return err('kapitola musí být text');
+    if (raw.vypraveni !== undefined && typeof raw.vypraveni !== 'boolean') return err('vypraveni musí být true, nebo false');
     if (raw.bytost !== undefined && !checkCreature(raw.bytost)) return err('bytost nemá platné statistiky (vl, hd, size, cr)');
     const before = errors.length;
     const setkani = raw.setkani === undefined ? undefined : checkEncounters(raw.setkani, err);
@@ -120,6 +121,7 @@ export function parseCampaignFile(text: string, now = Date.now()): CampaignFile 
       aliases: (raw.aliases as string[] | undefined) ?? [],
       text: (raw.text as string | undefined) ?? '',
       ...(raw.kapitola ? { kapitola: raw.kapitola as string } : {}),
+      ...(raw.vypraveni === true ? { vypraveni: true } : {}),
       ...(raw.bytost ? { bytost: raw.bytost as CreatureDraft } : {}),
       ...(setkani?.length ? { setkani } : {}),
       ...(mapa ? { mapa } : {}),
