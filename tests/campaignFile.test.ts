@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { campaignCreatures, campaignStats, chapterList, filterCreatures, mapImageSrc, parseCampaignFile, planImport } from '../src/lib/campaignFile';
-import { editedEntry, type WorldEntry } from '../src/lib/world';
+import { editedEntry, inBestiary, type WorldEntry } from '../src/lib/world';
 import { findRule, type Rule } from '../src/lib/rules';
 import { makeBackup, parseBackup } from '../src/lib/storage';
 import { newCreature } from '../src/lib/creature';
@@ -81,6 +81,18 @@ describe('kampaň ze souboru', () => {
     // doplní jen chybějící
     const part = planImport(f, existing, [first.write[0]], 'doplnit', 5);
     expect(part.write.map((e) => e.id)).toEqual(['t-mlynar', 't-sklep', 't-stin']);
+  });
+
+  it('bytosti ze souboru patří jen do kampaně, ne do Bestiáře', () => {
+    const f = parseCampaignFile(JSON.stringify(file()), 1);
+    const { write } = planImport(f, undefined, [], 'doplnit', 2);
+    expect(write.filter((e) => e.type === 'bytost').every((e) => e.jenKampan)).toBe(true);
+    expect(write.filter((e) => e.type !== 'bytost').some((e) => e.jenKampan)).toBe(false);
+    expect(write.filter(inBestiary)).toEqual([]);
+    const own: WorldEntry = { id: 'moje', name: 'Bažinný škrkal', type: 'bytost', aliases: [], text: '', bytost: write.find((e) => e.bytost)!.bytost, createdAt: 1, updatedAt: 1 };
+    expect(inBestiary(own)).toBe(true);
+    const edited = editedEntry(write.find((e) => e.bytost)!, { id: 't-stin', name: 'Stín', type: 'bytost', aliases: [], text: 'x' }, 3);
+    expect(edited.jenKampan).toBe(true);
   });
 
   it('zápis po dávkách', () => {

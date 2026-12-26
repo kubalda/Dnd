@@ -189,7 +189,7 @@ export function WorldEntryView({ id }: { id: string }) {
     <>
       <Hero
         scene={sceneForEntry(entry)}
-        kicker={entry.bytost ? <><a href={href.bestiary()}>Bestiář</a> · vlastní bytost</> : <><a href={href.world()}>Svět</a> · <a href={href.world(entry.type)}>{WORLD_TYPE_LABEL[entry.type]}</a></>}
+        kicker={entry.bytost && !entry.jenKampan ? <><a href={href.bestiary()}>Bestiář</a> · vlastní bytost</> : <><a href={href.world()}>Svět</a> · <a href={href.world(entry.type)}>{WORLD_TYPE_LABEL[entry.type]}</a></>}
         title={entry.name}
         subtitle={entry.aliases.length ? `Též: ${entry.aliases.join(', ')}` : undefined}
       />
@@ -203,7 +203,7 @@ export function WorldEntryView({ id }: { id: string }) {
                 <figure className="sb-portrait sb-emblem" aria-label={`Znak typu: ${m.sk}`}>
                   <EmblemSvg group={m.sk} />
                   <strong>{m.sk}</strong>
-                  <figcaption>Vlastní bytost</figcaption>
+                  <figcaption>{entry.jenKampan ? 'Bytost z kampaně' : 'Vlastní bytost'}</figcaption>
                 </figure>
               </div>
             );

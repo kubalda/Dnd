@@ -2,6 +2,9 @@ import { findRule, type Rule } from './rules';
 import type { CreatureDraft } from './creature';
 import { nameWordMatch, normalize, tokenize } from './text';
 
+/** vlastní bytost, která patří do Bestiáře (ne ty, co přišly jen se souborem kampaně) */
+export const inBestiary = (e: WorldEntry) => e.type === 'bytost' && !!e.bytost && !e.jenKampan;
+
 export type WorldType = 'misto' | 'postava' | 'frakce' | 'predmet' | 'udalost' | 'pribeh' | 'bytost' | 'jine';
 
 export const WORLD_TYPES: { id: WorldType; label: string; plural: string; icon: string }[] = [
@@ -31,6 +34,8 @@ export interface WorldEntry {
   setkani?: Encounter[];
   /** mapa: SVG a klikací body, x a y v procentech šířky a výšky */
   mapa?: WorldMap;
+  /** bytost nahraná se souborem kampaně: patří jen do kampaně, v Bestiáři se neukazuje */
+  jenKampan?: boolean;
   createdAt: number;
   updatedAt: number;
 }

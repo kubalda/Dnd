@@ -168,10 +168,11 @@ export interface ImportPlan {
 export function planImport(f: CampaignFile, existing: Campaign | undefined, current: WorldEntry[], mode: ImportMode, now = Date.now()): ImportPlan {
   const have = new Map(current.map((e) => [e.id, e]));
   const campaign: Campaign = existing ?? { id: f.kampan.id, name: f.kampan.name, members: [], createdAt: now, updatedAt: now };
+  const mark = (e: WorldEntry): WorldEntry => (e.type === 'bytost' ? { ...e, jenKampan: true } : e);
   const write =
     mode === 'doplnit'
-      ? f.zaznamy.filter((e) => !have.has(e.id))
-      : f.zaznamy.map((e) => ({ ...e, createdAt: have.get(e.id)?.createdAt ?? e.createdAt, updatedAt: now }));
+      ? f.zaznamy.filter((e) => !have.has(e.id)).map(mark)
+      : f.zaznamy.map((e) => mark({ ...e, createdAt: have.get(e.id)?.createdAt ?? e.createdAt, updatedAt: now }));
   return { campaign, isNew: !existing, write, skipped: f.zaznamy.length - write.length };
 }
 
