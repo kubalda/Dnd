@@ -42,6 +42,8 @@ export interface Remote {
   listWorld(campaignId: string): Promise<WorldEntry[]>;
   putWorld(campaignId: string, e: WorldEntry): Promise<void>;
   deleteWorld(campaignId: string, id: string): Promise<void>;
+  /** DM: zapíše víc záznamů světa najednou (po dávkách) do dané kampaně */
+  putWorldMany(campaignId: string, entries: WorldEntry[]): Promise<void>;
 
   /* jen DM */
   listCampaigns(): Promise<Campaign[]>;
@@ -56,6 +58,8 @@ export interface Remote {
   relock(u: Unlock): Promise<void>;
   /** zkušenosti: hráč dostane svoje, DM všechny */
   listXp(): Promise<XpRecord[]>;
+  /** hráč: jen názvy kampaní, ve kterých hraje některá jeho postava (nic dalšího z kampaně) */
+  myCampaignNames?(): Promise<string[]>;
   /** DM: zapíše nový součet a záznam přidělení */
   putXp(r: XpRecord): Promise<void>;
 }
@@ -92,6 +96,13 @@ export function makeWriter(onError: (e: unknown) => void) {
       return busy.has(key) || latest.has(key);
     },
   };
+}
+
+/** Rozdělí seznam na dávky pro hromadný zápis. */
+export function batches<T>(list: T[], size: number): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
+  return out;
 }
 
 /** Odstraní z objektu hodnoty undefined (server bere jen čistý JSON). */

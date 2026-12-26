@@ -5,7 +5,7 @@ import { WorldLink, WorldMarkdown } from '../components/Links';
 import { MentionSnippet } from '../components/Snippet';
 import { href, navigate } from '../lib/router';
 import { escapeRegExp, normalize, plural } from '../lib/text';
-import { findWorldEntry, newEntryId, WORLD_TYPE_LABEL, WORLD_TYPES, type WorldEntry, type WorldType } from '../lib/world';
+import { editedEntry, findWorldEntry, newEntryId, WORLD_TYPE_LABEL, WORLD_TYPES, type WorldEntry, type WorldType } from '../lib/world';
 import { findRule } from '../lib/rules';
 import { pickScene } from '../scenes/themes';
 import { useStore } from '../store';
@@ -13,6 +13,7 @@ import { addItem, getPlay } from '../lib/character/play';
 import { CreatureForm } from '../components/CreatureForm';
 import { EmblemSvg, StatBlock } from '../components/StatBlock';
 import { AccountBanner, CampaignBar, PartyPanel, PlayersPanel } from '../components/Campaign';
+import { CampaignCreatures, CampaignMaps, CampaignPanels, CampaignStory, EncounterList, MapView } from '../components/CampaignDm';
 import { creatureToMonster, newCreature, type CreatureDraft } from '../lib/creature';
 
 export function sceneForEntry(e: Pick<WorldEntry, 'name' | 'aliases' | 'type' | 'text'>) {
@@ -59,6 +60,10 @@ export function WorldList({ typeFilter }: { typeFilter: string | null }) {
           <CampaignBar />
           <PartyPanel />
           <PlayersPanel />
+          {campaign && <CampaignStory />}
+          {campaign && <CampaignPanels />}
+          {campaign && <CampaignMaps />}
+          {campaign && <CampaignCreatures />}
           {!campaign && <div className="panel empty"><p>Založ první kampaň. Každá má vlastní svět a vlastní družinu hráčů.</p></div>}
         </div>
       )}
@@ -186,7 +191,7 @@ export function WorldEntryView({ id }: { id: string }) {
     <>
       <Hero
         scene={sceneForEntry(entry)}
-        kicker={entry.bytost ? <><a href={href.bestiary()}>Bestiář</a> · vlastní bytost</> : <><a href={href.world()}>Svět</a> · <a href={href.world(entry.type)}>{WORLD_TYPE_LABEL[entry.type]}</a></>}
+        kicker={entry.bytost && !entry.jenKampan ? <><a href={href.bestiary()}>Bestiář</a> · vlastní bytost</> : <><a href={href.world()}>Svět</a> · <a href={href.world(entry.type)}>{WORLD_TYPE_LABEL[entry.type]}</a></>}
         title={entry.name}
         subtitle={entry.aliases.length ? `Též: ${entry.aliases.join(', ')}` : undefined}
       />
@@ -200,12 +205,14 @@ export function WorldEntryView({ id }: { id: string }) {
                 <figure className="sb-portrait sb-emblem" aria-label={`Znak typu: ${m.sk}`}>
                   <EmblemSvg group={m.sk} />
                   <strong>{m.sk}</strong>
-                  <figcaption>Vlastní bytost</figcaption>
+                  <figcaption>{entry.jenKampan ? 'Bytost z kampaně' : 'Vlastní bytost'}</figcaption>
                 </figure>
               </div>
             );
           })()}
+          {entry.mapa && typeof entry.mapa.svg === 'string' && <MapView mapa={entry.mapa} title={entry.name} />}
           {entry.text.trim() ? <WorldMarkdown src={entry.text} selfId={entry.id} /> : <p className="muted">Záznam zatím nemá žádný text.</p>}
+          {entry.setkani && <EncounterList list={entry.setkani} />}
           <div className="row-btns">
             <a className="btn btn-violet" href={href.editEntry(entry.id)}>Upravit</a>
             <ConfirmButton
@@ -302,17 +309,7 @@ export function WorldEditor({ id, presetName, presetType }: { id?: string; prese
   const save = () => {
     const n = name.trim();
     if (!n) return;
-    const now = Date.now();
-    const entry: WorldEntry = {
-      id: existing?.id ?? newEntryId(n, world),
-      name: n,
-      type,
-      aliases: aliasList,
-      text,
-      ...(type === 'bytost' ? { bytost: creature } : {}),
-      createdAt: existing?.createdAt ?? now,
-      updatedAt: now,
-    };
+    const entry = editedEntry(existing, { id: existing?.id ?? newEntryId(n, world), name: n, type, aliases: aliasList, text, ...(type === 'bytost' ? { bytost: creature } : {}) }, Date.now());
     // přejmenování: přepiš explicitní odkazy [[Staré jméno]] v ostatních záznamech
     if (existing && existing.name !== n) {
       const re = new RegExp(`\\[\\[\\s*${escapeRegExp(existing.name)}\\s*(\\|[^\\]]*)?\\]\\]`, 'gi');

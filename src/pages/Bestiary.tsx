@@ -7,6 +7,7 @@ import { href } from '../lib/router';
 import { normalize } from '../lib/text';
 import { pickScene } from '../scenes/themes';
 import { creatureToMonster } from '../lib/creature';
+import { inBestiary } from '../lib/world';
 import { useStore } from '../store';
 
 const MONSTERS: Rule[] = (RULES_BY_CATEGORY['Bestiář'] ?? []).filter((r) => r.mon);
@@ -61,7 +62,7 @@ export function BestiaryPage() {
   const custom = useMemo<Rule[]>(
     () =>
       world
-        .filter((e) => e.type === 'bytost' && e.bytost)
+        .filter(inBestiary)
         .map((e) => ({ id: e.id, t: e.name, en: e.aliases.join(', '), c: 'Bestiář', k: '', b: '', z: VLASTNI, mon: creatureToMonster(e.bytost!) }) as unknown as Rule),
     [world],
   );

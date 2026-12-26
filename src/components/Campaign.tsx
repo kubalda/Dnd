@@ -13,6 +13,7 @@ import { href } from '../lib/router';
 import { RULES, RULE_BY_ID } from '../lib/rules';
 import { normalize } from '../lib/text';
 import type { Unlock } from '../lib/remote';
+import { CampaignImport } from './CampaignDm';
 
 /** Jména hráčů: přezdívka, kterou si zadali při registraci. */
 function usePlayerNames(players: Player[]): Record<string, string> {
@@ -24,7 +25,7 @@ function usePlayerNames(players: Player[]): Record<string, string> {
 /* ------------------------------------------------------------------ */
 
 export function AccountBanner() {
-  const { mode, me, profile, signOut, players, campaigns, localData, importLocal, dismissLocal, writeError } = useStore();
+  const { mode, me, profile, signOut, players, campaigns, myCampaignNames, localData, importLocal, dismissLocal, writeError } = useStore();
   if (mode !== 'cloud' || !me) return null;
   const fresh = newPlayers(players, campaigns);
   return (
@@ -40,7 +41,9 @@ export function AccountBanner() {
         </div>
       ) : (
         <div className="panel account-bar">
-          <span>Přihlášen jako <strong>{profile?.nick || 'hráč'}</strong>. Postavy a poznámky vidíš jen ty, postavy vidí i DM.</span>
+          <span>Přihlášen jako <strong>{profile?.nick || 'hráč'}</strong>. Postavy a poznámky vidíš jen ty, postavy vidí i DM.
+            {myCampaignNames.length > 0 && <> <span className="my-campaign">{myCampaignNames.length === 1 ? 'Hraješ kampaň' : 'Hraješ kampaně'} <strong>{myCampaignNames.join(', ')}</strong>.</span></>}
+          </span>
           <button className="btn" onClick={signOut}>Odhlásit</button>
         </div>
       )}
@@ -85,6 +88,7 @@ export function CampaignBar() {
         <input className="input" placeholder="Název nové kampaně" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} aria-label="Název nové kampaně" />
         <button className="btn btn-red" type="submit">+ Založit kampaň</button>
       </form>
+      <CampaignImport />
       {campaign && (
         <div className="row-btns">
           {rename ? (
