@@ -2,6 +2,9 @@ import { findRule, type Rule } from './rules';
 import type { CreatureDraft } from './creature';
 import { nameWordMatch, normalize, tokenize } from './text';
 
+/** vlastní bytost, která patří do Bestiáře (ne ty, co přišly jen se souborem kampaně) */
+export const inBestiary = (e: WorldEntry) => e.type === 'bytost' && !!e.bytost && !e.jenKampan;
+
 export type WorldType = 'misto' | 'postava' | 'frakce' | 'predmet' | 'udalost' | 'pribeh' | 'bytost' | 'jine';
 
 export const WORLD_TYPES: { id: WorldType; label: string; plural: string; icon: string }[] = [
@@ -25,8 +28,60 @@ export interface WorldEntry {
   text: string;
   /** statistiky vlastní bytosti (jen u typu „bytost“) */
   bytost?: CreatureDraft;
+  /** kapitola nebo část kampaně, podle které se přehledy seskupují */
+  kapitola?: string;
+  /** koho tu postavy můžou potkat; bytost = id z bestiáře („bytost-…“) nebo id záznamu světa */
+  setkani?: Encounter[];
+  /** mapa: SVG a klikací body, x a y v procentech šířky a výšky */
+  mapa?: WorldMap;
+  /** bytost nahraná se souborem kampaně: patří jen do kampaně, v Bestiáři se neukazuje */
+  jenKampan?: boolean;
+  /** dlouhé vyprávění o kampani, ukáže se DM v rozklikávacím panelu nad mapami */
+  vypraveni?: boolean;
+  /** název rozklikávacího panelu pro DM nad mapami (např. „Život ve městě“); „2. Úkoly“ řadí podle čísla */
+  panel?: string;
   createdAt: number;
   updatedAt: number;
+}
+
+export interface Encounter {
+  bytost: string;
+  pocet: string;
+  pozn?: string;
+}
+
+export interface MapPoint {
+  x: number;
+  y: number;
+  n: string;
+  nazev: string;
+  cil?: string;
+}
+
+export interface WorldMap {
+  svg: string;
+  popis?: string;
+  body: MapPoint[];
+}
+
+/**
+ * Záznam po úpravě ve formuláři: pole, která formulář neupravuje (kapitola,
+ * setkání, mapa…), zůstanou zachovaná. Statistiky bytosti platí jen u typu „bytost“.
+ */
+export function editedEntry(
+  existing: WorldEntry | undefined,
+  fields: Pick<WorldEntry, 'id' | 'name' | 'type' | 'aliases' | 'text'> & { bytost?: CreatureDraft },
+  now: number,
+): WorldEntry {
+  const { bytost: _old, ...keep } = existing ?? ({} as Partial<WorldEntry>);
+  const { bytost, ...rest } = fields;
+  return {
+    ...keep,
+    ...rest,
+    ...(fields.type === 'bytost' && bytost ? { bytost } : {}),
+    createdAt: existing?.createdAt ?? now,
+    updatedAt: now,
+  };
 }
 
 export function allNames(e: WorldEntry): string[] {

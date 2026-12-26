@@ -3,7 +3,7 @@ import { AccountBanner } from '../components/Campaign';
 import { SearchBox } from '../components/SearchBox';
 import { RULES, CATEGORIES, RULES_BY_CATEGORY } from '../lib/rules';
 import { href } from '../lib/router';
-import { WORLD_TYPE_LABEL } from '../lib/world';
+import { WORLD_TYPE_LABEL, inBestiary } from '../lib/world';
 import { useStore } from '../store';
 import { CLASS_BY_ID, RACE_BY_ID } from '../lib/character/data';
 import { plural } from '../lib/text';
@@ -15,7 +15,7 @@ export function Home() {
   const dm = mode === 'cloud' && !!me?.isOwner;
   const characters = dm ? players.flatMap((p) => p.characters) : own;
   const ownerNick = (id: string) => players.find((p) => p.characters.some((c) => c.id === id))?.nick;
-  const customCount = world.filter((e) => e.type === 'bytost' && e.bytost).length;
+  const customCount = world.filter(inBestiary).length;
   const recent = [...world].sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 5);
   return (
     <>

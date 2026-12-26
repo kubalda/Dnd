@@ -2,7 +2,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { SUPABASE_KEY, SUPABASE_URL } from './config';
 import type { Remote, RemotePlayer, Unlock } from '../lib/remote';
 import type { XpRecord } from '../lib/character/xp';
-import { plain } from '../lib/remote';
+import { batches, plain } from '../lib/remote';
 import type { Character } from '../lib/character/calc';
 import type { WorldEntry } from '../lib/world';
 import { normalizeCampaign, type Campaign } from '../lib/campaign';
@@ -98,6 +98,12 @@ export function makeRemote(s: SessionInfo): Remote {
     async putWorld(cid, e) {
       check(await supabase.from('campaign_world').upsert({ campaign_id: cid, id: e.id, data: plain(e), updated_at: new Date().toISOString() }));
     },
+    async putWorldMany(cid, list) {
+      const at = new Date().toISOString();
+      for (const part of batches(list, 40)) {
+        check(await supabase.from('campaign_world').upsert(part.map((e) => ({ campaign_id: cid, id: e.id, data: plain(e), updated_at: at }))));
+      }
+    },
     async deleteWorld(cid, id) {
       check(await supabase.from('campaign_world').delete().eq('campaign_id', cid).eq('id', id));
     },
@@ -132,6 +138,12 @@ export function makeRemote(s: SessionInfo): Remote {
     },
     async relock(u) {
       check(await supabase.from('unlocks').delete().eq('owner', u.owner).eq('character_id', u.characterId).eq('creature_id', u.creatureId));
+    },
+    async myCampaignNames() {
+      // funkce v databázi vrací jen názvy; dokud není nainstalovaná, hráč neuvidí nic
+      const { data, error } = await supabase.rpc('moje_kampane');
+      if (error || !Array.isArray(data)) return [];
+      return (data as { name?: unknown }[]).map((r) => String(r.name ?? '')).filter(Boolean);
     },
     async listXp() {
       const list = check(await supabase.from('xp').select('owner, character_id, total, log')) as { owner: string; character_id: string; total: number; log: unknown }[];

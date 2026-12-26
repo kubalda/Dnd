@@ -20,7 +20,7 @@ export function Layout({ route, children }: { route: Route; children: ReactNode 
   const [p0, p1] = route.path;
   const isCreature =
     (p0 === 'pravidla' && p1?.startsWith('bytost-')) ||
-    (p0 === 'svet' && (p1 === 'novy' ? route.query.get('typ') === 'bytost' : !!p1 && world.some((e) => e.id === p1 && e.type === 'bytost')));
+    (p0 === 'svet' && (p1 === 'novy' ? route.query.get('typ') === 'bytost' : !!p1 && world.some((e) => e.id === p1 && e.type === 'bytost' && !e.jenKampan)));
   const section = isCreature ? 'bestiar' : p0 ?? '';
   const q = section === 'hledat' ? route.query.get('q') ?? '' : '';
   useEffect(() => setMenu(false), [route.raw]);

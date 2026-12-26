@@ -150,3 +150,13 @@ create policy "zkušenosti: hráč čte svoje" on public.xp for select to authen
 drop policy if exists "zkušenosti: DM" on public.xp;
 create policy "zkušenosti: DM" on public.xp for all to authenticated using (public.is_dm()) with check (public.is_dm());
 grant select, insert, update, delete on public.xp to authenticated;
+
+-- hráč smí znát jen NÁZEV kampaně, ve které hraje některá jeho postava; nic dalšího z kampaně
+create or replace function public.moje_kampane() returns table (name text)
+  language sql stable security definer set search_path = public as $$
+  select c.data->>'name' from public.campaigns c
+  where exists (select 1 from jsonb_array_elements(coalesce(c.data->'members', '[]'::jsonb)) m where m->>'uid' = auth.uid()::text)
+  order by c.data->>'name';
+$$;
+revoke all on function public.moje_kampane() from public, anon;
+grant execute on function public.moje_kampane() to authenticated;
